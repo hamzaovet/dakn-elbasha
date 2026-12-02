@@ -3,6 +3,7 @@
 import React, { useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
+import PwaInstallButton from "@/components/PwaInstallButton";
 import {
   Lock,
   User,
@@ -196,6 +197,11 @@ export default function StaffLoginPage() {
             <span>{loading ? "جارٍ التحقق..." : "تسجيل الدخول للمنظومة 🔒"}</span>
           </button>
         </form>
+
+        {/* Quick Tablet / iPhone / Windows App Install */}
+        <div className="pt-2 flex justify-center">
+          <PwaInstallButton variant="compact" />
+        </div>
 
         {/* Back to Homepage */}
         <div className="text-center pt-1">

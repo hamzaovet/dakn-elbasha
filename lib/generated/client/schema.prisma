@@ -156,18 +156,18 @@ model Booking {
 // 7. IN-CHAIR LIVE TICKETS (شاشة المتخصص والكرسي اللحظية)
 // ----------------------------------------------------
 model Ticket {
-  id            String     @id @default(cuid())
-  ticketNumber  String     @unique // CHAIR-XXXX
+  id            String      @id @default(cuid())
+  ticketNumber  String      @unique // CHAIR-XXXX
   branchId      String
-  branch        Branch     @relation(fields: [branchId], references: [id], onDelete: Cascade)
-  specialistId  String
-  specialist    Specialist @relation(fields: [specialistId], references: [id], onDelete: Cascade)
+  branch        Branch      @relation(fields: [branchId], references: [id], onDelete: Cascade)
+  specialistId  String?
+  specialist    Specialist? @relation(fields: [specialistId], references: [id], onDelete: SetNull)
   customerId    String?
-  customer      Customer?  @relation(fields: [customerId], references: [id], onDelete: SetNull)
+  customer      Customer?   @relation(fields: [customerId], references: [id], onDelete: SetNull)
   customerName  String
   customerPhone String?
-  chairNumber   Int        @default(1)
-  status        String     @default("IN_CHAIR") // IN_CHAIR, READY_FOR_CASHIER, COMPLETED, CANCELLED
+  chairNumber   Int         @default(1)
+  status        String      @default("IN_CHAIR") // IN_CHAIR, READY_FOR_CASHIER, COMPLETED, CANCELLED
 
   services    String @default("[]") // JSON: [{ id, nameAr, price, addedAt }]
   retailItems String @default("[]") // JSON: [{ id, nameAr, price, qty, total }]

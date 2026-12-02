@@ -39,6 +39,7 @@ import QRCode from "qrcode";
 import { generateCode128Svg } from "@/lib/barcode-svg";
 import { playAttendanceChime } from "@/lib/attendance-sound";
 import PrinterDiagnosticsTool from "@/components/PrinterDiagnosticsTool";
+import PwaInstallButton from "@/components/PwaInstallButton";
 
 export default function CashierPosPage() {
   const router = useRouter();
@@ -137,16 +138,36 @@ export default function CashierPosPage() {
       .replace(/\s+/g, " ")
       .trim();
 
+    const isNewSkinThemeImg = isNewSkin;
+    const defaultThermalLogoPath = isNewSkinThemeImg
+      ? "/newskin-logo-thermal.png"
+      : isHammam
+      ? "/hammam-logo-thermal.png"
+      : "/dakn-logo-thermal.png";
+
     const logoPath = isNewSkin
       ? "/newskin-logo.jpg"
       : isHammam
       ? "/hammam-logo.jpg"
       : settings?.logoUrl || "/dakn-logo.jpg";
 
+    // For custom uploaded logos (when settings.logoUrl was customized), prefer cached monochrome canvas dataURL or fallback to logoPath
+    const isBuiltInLogo =
+      logoPath === "/dakn-logo.jpg" ||
+      logoPath === "/hammam-logo.jpg" ||
+      logoPath === "/newskin-logo.jpg";
+    const thermalLogoPath = isBuiltInLogo
+      ? defaultThermalLogoPath
+      : thermalLogoCacheRef.current[logoPath] || logoPath;
+
     const originPrefix = typeof window !== "undefined" ? window.location.origin : "";
-    const logoFullUrl = logoPath.startsWith("http")
+    const logoFullUrl = logoPath.startsWith("http") || logoPath.startsWith("data:")
       ? logoPath
       : `${originPrefix}${logoPath.startsWith("/") ? logoPath : `/${logoPath}`}`;
+    const thermalLogoFullUrl =
+      thermalLogoPath.startsWith("http") || thermalLogoPath.startsWith("data:")
+        ? thermalLogoPath
+        : `${originPrefix}${thermalLogoPath.startsWith("/") ? thermalLogoPath : `/${thermalLogoPath}`}`;
 
     const branchAddress =
       ticket?.branch?.address ||
@@ -169,12 +190,74 @@ export default function CashierPosPage() {
       brandSub,
       cleanBranchName,
       logoPath,
+      thermalLogoPath,
       logoFullUrl,
+      thermalLogoFullUrl,
       branchAddress,
       contactPhones,
       footerNote,
     };
   };
+
+  // Thermal logo auto-monochrome cache (ensures even future uploaded logos never print as solid black blocks)
+  const thermalLogoCacheRef = useRef<Record<string, string>>({});
+  const [creatingQuickRetail, setCreatingQuickRetail] = useState<boolean>(false);
+
+  const ensureCustomThermalLogo = (srcUrl: string) => {
+    if (
+      typeof window === "undefined" ||
+      !srcUrl ||
+      srcUrl === "/dakn-logo.jpg" ||
+      srcUrl === "/hammam-logo.jpg" ||
+      srcUrl === "/newskin-logo.jpg" ||
+      thermalLogoCacheRef.current[srcUrl]
+    ) {
+      return;
+    }
+    try {
+      const img = new Image();
+      img.crossOrigin = "anonymous";
+      img.onload = () => {
+        try {
+          const size = 220;
+          const canvas = document.createElement("canvas");
+          canvas.width = size;
+          canvas.height = size;
+          const ctx = canvas.getContext("2d");
+          if (!ctx) return;
+          ctx.fillStyle = "#ffffff";
+          ctx.fillRect(0, 0, size, size);
+          ctx.drawImage(img, 0, 0, size, size);
+          const imageData = ctx.getImageData(0, 0, size, size);
+          const d = imageData.data;
+
+          // Detect dark-background logo by checking corner brightness
+          const corners = [0, (size - 1) * 4, (size * (size - 1)) * 4, (size * size - 1) * 4];
+          const avgCorner =
+            corners.reduce((s, i) => s + (d[i] * 0.299 + d[i + 1] * 0.587 + d[i + 2] * 0.114), 0) /
+            corners.length;
+          const invertBg = avgCorner < 110;
+
+          for (let i = 0; i < d.length; i += 4) {
+            let lum = d[i] * 0.299 + d[i + 1] * 0.587 + d[i + 2] * 0.114;
+            if (invertBg) lum = 255 - lum;
+            const val = lum > 175 ? 255 : lum < 115 ? 0 : Math.round(((lum - 115) * 255) / 60);
+            d[i] = val;
+            d[i + 1] = val;
+            d[i + 2] = val;
+            d[i + 3] = 255;
+          }
+          ctx.putImageData(imageData, 0, 0);
+          thermalLogoCacheRef.current[srcUrl] = canvas.toDataURL("image/png");
+        } catch {}
+      };
+      img.src = srcUrl;
+    } catch {}
+  };
+
+  useEffect(() => {
+    if (settings?.logoUrl) ensureCustomThermalLogo(settings.logoUrl);
+  }, [settings?.logoUrl]);
 
   // Shift Close Modal State
   const [showCloseShiftModal, setShowCloseShiftModal] = useState<boolean>(false);
@@ -730,7 +813,7 @@ export default function CashierPosPage() {
     setCheckoutCustomerPhone(t.customerPhone || "");
   };
 
-  // Add Retail Product to Active Ticket
+  // Add Retail Product to Active Ticket (instant optimistic UI + lightweight update, no 6-API waterfall!)
   const handleAddRetailProduct = async (prod: any) => {
     if (!selectedTicket) return;
     try {
@@ -749,8 +832,13 @@ export default function CashierPosPage() {
 
       const data = await res.json();
       if (data.success && data.ticket) {
-        setSelectedTicket(data.ticket);
-        fetchPosData();
+        setSelectedTicket((prev: any) => (prev ? { ...prev, ...data.ticket } : data.ticket));
+        setTickets((prev) =>
+          prev.map((t) => (t.id === data.ticket.id ? { ...t, ...data.ticket } : t))
+        );
+        setRetailProducts((prev) =>
+          prev.map((p) => (p.id === prod.id ? { ...p, stockQty: Math.max(0, (p.stockQty || 1) - 1) } : p))
+        );
       }
     } catch (e) {
       console.error(e);
@@ -793,34 +881,45 @@ export default function CashierPosPage() {
     }, 100);
   };
 
-  // Open Quick Direct Retail Ticket (Walk-in Customer Buying Retail)
+  // Open Quick Direct Retail Ticket (Walk-in Customer Buying Retail — Cashier Only, No Specialist Commission)
   const handleCreateQuickRetailTicket = async () => {
-    if (!activeBranchId) return;
+    if (!activeBranchId || creatingQuickRetail) return;
     try {
-      const spec = specialists[0];
+      setCreatingQuickRetail(true);
       const res = await fetch("/api/tickets", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          specialistId: spec?.id || "spec-retail",
+          isDirectRetail: true,
+          specialistId: null,
           branchId: activeBranchId,
           customerName: "عميل شراء مباشر 🛍️",
           status: "READY_FOR_CASHIER",
           initialServices: [],
-          notes: "فاتورة بيع منتجات ومستحضرات تجميل مباشرة",
+          notes: "فاتورة بيع مباشر من الكاشير 🛍️",
         }),
       });
       const data = await res.json();
       if (data.success && data.ticket) {
+        setTickets((prev) => [data.ticket, ...prev]);
         setSelectedTicket(data.ticket);
-        await fetchPosData();
+        setDiscountAmount(0);
+        setTipAmount(0);
+        setPaymentMethod("CASH");
+        setCheckoutCustomerName("");
+        setCheckoutCustomerPhone("");
         showToast("success", "تم فتح فاتورة بيع مباشر جديدة! جاهز لمسح الباركود 🔫");
         setTimeout(() => {
           posBarcodeInputRef.current?.focus();
-        }, 150);
+        }, 60);
+      } else {
+        showToast("error", data.error || "تعذر فتح فاتورة بيع مباشر");
       }
     } catch (e) {
       console.error(e);
+      showToast("error", "تعذر الاتصال بالخادم");
+    } finally {
+      setCreatingQuickRetail(false);
     }
   };
 
@@ -830,11 +929,12 @@ export default function CashierPosPage() {
 
     try {
       setSettlingTicket(true);
+      const settledId = selectedTicket.id;
       const res = await fetch("/api/tickets", {
         method: "PATCH",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          ticketId: selectedTicket.id,
+          ticketId: settledId,
           action: "SETTLE_CASHIER",
           paymentMethod,
           discount: discountAmount,
@@ -848,14 +948,16 @@ export default function CashierPosPage() {
       const data = await res.json();
       if (data.success && data.ticket) {
         setLastPrintedTicket(data.ticket);
+        setTickets((prev) => prev.filter((t) => t.id !== settledId));
         setSelectedTicket(null);
         setShowReceiptModal(true);
-        fetchPosData();
+        // Trigger lightweight dynamic refresh in background without blocking print
+        fetchDynamicPosData();
 
-        // Trigger direct thermal print with high-precision 80mm window
+        // Trigger thermal print via isolated hidden iframe (zero popup delay!)
         setTimeout(() => {
           executePrintThermal(data.ticket);
-        }, 300);
+        }, 120);
       } else {
         showToast("error", data.error || "فشل تحصيل التذكرة");
       }
@@ -891,17 +993,13 @@ export default function CashierPosPage() {
       brandName,
       brandSub,
       cleanBranchName,
-      logoFullUrl,
+      thermalLogoFullUrl,
       branchAddress,
       contactPhones,
       footerNote,
     } = getReceiptMeta(ticket);
 
-    const printWin = window.open("", "_blank", "width=420,height=620");
-    if (!printWin) {
-      window.print();
-      return;
-    }
+    const hasSpecialist = Boolean(ticket.specialistId && ticket.specialist?.name);
 
     const itemsRows = [
       ...services.map((it: any) => `
@@ -933,7 +1031,7 @@ export default function CashierPosPage() {
 
     const rawTotal = (ticket.servicesTotal || 0) + (ticket.retailTotal || 0);
 
-    printWin.document.write(`
+    const receiptHtml = `
       <!DOCTYPE html>
       <html dir="rtl" lang="ar">
       <head>
@@ -1026,10 +1124,10 @@ export default function CashierPosPage() {
       <body>
         <div class="text-center" style="margin-bottom: 4px;">
           <img
-            src="${logoFullUrl}"
+            src="${thermalLogoFullUrl}"
             alt="${brandName}"
             onerror="this.style.display='none'"
-            style="width: 58px; height: 58px; border-radius: 50%; object-fit: cover; border: 2px solid #000; display: block; margin: 0 auto 5px auto;"
+            style="width: 64px; height: 64px; border-radius: 50%; object-fit: contain; background: #fff; display: block; margin: 0 auto 4px auto;"
           />
           <div class="black" style="font-size: 14px; margin-top: 2px;">${brandName}</div>
           <div style="font-size: 8.5px; font-weight: 700; letter-spacing: 0.5px; margin-top: 1px;">${brandSub}</div>
@@ -1059,10 +1157,12 @@ export default function CashierPosPage() {
             <span style="font-family: monospace;">${ticket.customerPhone}</span>
           </div>
           ` : ""}
+          ${hasSpecialist ? `
           <div style="display: flex; justify-content: space-between; margin-top: 2px;">
             <span>المتخصص والكرسي:</span>
-            <span class="bold">${ticket.specialist?.name || "كابتن الباشا"} (كرسي #${ticket.chairNumber || 1})</span>
+            <span class="bold">${ticket.specialist.name} (كرسي #${ticket.chairNumber || 1})</span>
           </div>
+          ` : ""}
           <div style="display: flex; justify-content: space-between; margin-top: 2px;">
             <span>الكاشير:</span>
             <span>${ticket.cashierName || currentUser?.name || "كاشير الباشا"}</span>
@@ -1146,18 +1246,51 @@ export default function CashierPosPage() {
         </div>
 
         <div class="cut-line">- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -</div>
-
-        <script>
-          window.onload = function() {
-            window.focus();
-            window.print();
-            setTimeout(function() { window.close(); }, 1200);
-          };
-        </script>
       </body>
       </html>
-    `);
-    printWin.document.close();
+    `;
+
+    // Print via hidden in-page iframe (instant, zero extra popup window flash, works silently with --kiosk-printing)
+    try {
+      const prevFrame = document.getElementById("basha-thermal-print-frame");
+      if (prevFrame) prevFrame.remove();
+
+      const iframe = document.createElement("iframe");
+      iframe.id = "basha-thermal-print-frame";
+      iframe.style.position = "fixed";
+      iframe.style.width = "0";
+      iframe.style.height = "0";
+      iframe.style.border = "0";
+      iframe.style.visibility = "hidden";
+      document.body.appendChild(iframe);
+
+      const frameDoc = iframe.contentWindow?.document;
+      if (frameDoc) {
+        let printed = false;
+        const triggerPrint = () => {
+          if (printed) return;
+          printed = true;
+          try {
+            iframe.contentWindow?.focus();
+            iframe.contentWindow?.print();
+          } catch {}
+          setTimeout(() => {
+            try {
+              iframe.remove();
+            } catch {}
+          }, 2500);
+        };
+
+        iframe.onload = () => setTimeout(triggerPrint, 60);
+        frameDoc.open();
+        frameDoc.write(receiptHtml);
+        frameDoc.close();
+        setTimeout(triggerPrint, 450);
+        return;
+      }
+    } catch {}
+
+    window.print();
   };
 
   // 2. Direct A4 Royal Invoice Print (Full-Page Corporate Tax Invoice)
@@ -1835,17 +1968,14 @@ ${servicesText ? `*الخدمات:* \n${servicesText}\n` : ""}${productsText ? `
       }`}
       dir="rtl"
     >
-      {/* Dynamic Ambient Background Glows */}
-      {isWomenTheme ? (
-        <>
-          <div className="absolute w-[500px] h-[500px] bg-rose-600/10 blur-[140px] rounded-full pointer-events-none -top-20 -right-20 animate-pulse" />
-          <div className="absolute w-[400px] h-[400px] bg-pink-500/10 blur-[130px] rounded-full pointer-events-none bottom-20 -left-20" />
-        </>
-      ) : (
-        <>
-          <div className="absolute w-96 h-96 bg-amber-500/10 blur-[130px] rounded-full pointer-events-none -top-10 -right-10" />
-        </>
-      )}
+      {/* Lightweight Ambient Background Tint (Zero GPU blur lag on tablets/POS) */}
+      <div
+        className={`fixed inset-0 pointer-events-none opacity-40 ${
+          isWomenTheme
+            ? "bg-[radial-gradient(circle_at_top_right,rgba(225,29,72,0.12),transparent_55%)]"
+            : "bg-[radial-gradient(circle_at_top_right,rgba(245,158,11,0.10),transparent_55%)]"
+        }`}
+      />
 
       {/* ─────────────────────────────────────────────────────────────
           1. POS HEADER (CLEAN 2-TIER RESPONSIVE COMMAND BAR)
@@ -1930,6 +2060,8 @@ ${servicesText ? `*الخدمات:* \n${servicesText}\n` : ""}${productsText ? `
                   <span className="text-[10px] opacity-75">(فرعك 🔒)</span>
                 </div>
               )}
+
+              <PwaInstallButton variant="compact" />
 
               <button
                 onClick={fetchPosData}
@@ -2231,6 +2363,7 @@ ${servicesText ? `*الخدمات:* \n${servicesText}\n` : ""}${productsText ? `
                       {chairTickets.map((t) => {
                         const isSelected = selectedTicket?.id === t.id;
                         const isReadyForCashier = t.status === "READY_FOR_CASHIER";
+                        const isDirectRetail = !t.specialistId || (!t.specialist && t.ticketNumber?.startsWith("POS-"));
 
                         let servCount = 0;
                         try {
@@ -2245,6 +2378,8 @@ ${servicesText ? `*الخدمات:* \n${servicesText}\n` : ""}${productsText ? `
                             className={`cursor-pointer p-4 rounded-2xl border transition space-y-3 flex flex-col justify-between ${
                               isSelected
                                 ? "bg-amber-500/20 border-amber-400 ring-2 ring-amber-400 shadow-lg shadow-amber-500/10"
+                                : isDirectRetail
+                                ? "bg-gradient-to-b from-[#131a24] to-[#11151d] border-sky-500/45 hover:border-sky-400"
                                 : isReadyForCashier
                                 ? "bg-gradient-to-b from-[#181822] to-[#121218] border-emerald-500/50 hover:border-emerald-400 ring-1 ring-emerald-500/30"
                                 : "bg-[#14141c] hover:bg-[#181824] border-white/10"
@@ -2256,25 +2391,39 @@ ${servicesText ? `*الخدمات:* \n${servicesText}\n` : ""}${productsText ? `
                               </span>
                               <span
                                 className={`py-0.5 px-2 rounded-full text-[10px] font-black ${
-                                  isReadyForCashier
-                                    ? "bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 animate-pulse"
+                                  isDirectRetail
+                                    ? "bg-sky-500/20 text-sky-300 border border-sky-500/40"
+                                    : isReadyForCashier
+                                    ? "bg-emerald-500/20 text-emerald-300 border border-emerald-500/40"
                                     : "bg-amber-500/15 text-amber-300 border border-amber-500/30"
                                 }`}
                               >
-                                {isReadyForCashier ? "جاهز للحساب 💰" : "على الكرسي ✂️"}
+                                {isDirectRetail
+                                  ? "بيع مباشر 🛍️"
+                                  : isReadyForCashier
+                                  ? "جاهز للحساب 💰"
+                                  : "على الكرسي ✂️"}
                               </span>
                             </div>
 
                             <div>
                               <h4 className="font-black text-sm text-white">{t.customerName}</h4>
-                              <p className="text-xs text-slate-400">
-                                المتخصص: <strong className="text-amber-300">{t.specialist?.name}</strong>{" "}
-                                (ك #{t.chairNumber})
-                              </p>
+                              {isDirectRetail ? (
+                                <p className="text-xs text-slate-400">
+                                  البائع: <strong className="text-sky-300">{t.cashierName || currentUser?.name || "الكاشير"}</strong> (بدون متخصص)
+                                </p>
+                              ) : (
+                                <p className="text-xs text-slate-400">
+                                  المتخصص: <strong className="text-amber-300">{t.specialist?.name}</strong>{" "}
+                                  (ك #{t.chairNumber})
+                                </p>
+                              )}
                             </div>
 
                             <div className="flex items-center justify-between border-t border-white/5 pt-2 text-xs">
-                              <span className="text-slate-400">{servCount} خدمات مسجلة</span>
+                              <span className="text-slate-400">
+                                {isDirectRetail ? "مبيعات مباشرة" : `${servCount} خدمات مسجلة`}
+                              </span>
                               <span className="font-mono text-base font-black text-amber-400">
                                 {t.finalAmount} ج.م
                               </span>
@@ -2300,12 +2449,13 @@ ${servicesText ? `*الخدمات:* \n${servicesText}\n` : ""}${productsText ? `
               </div>
               <button
                 type="button"
+                disabled={creatingQuickRetail}
                 onClick={handleCreateQuickRetailTicket}
-                className="py-1 px-3 rounded-xl bg-amber-500/20 hover:bg-amber-500/30 text-amber-300 border border-amber-500/40 text-[11px] font-bold transition flex items-center gap-1.5 cursor-pointer shadow-sm"
+                className="py-1 px-3 rounded-xl bg-amber-500/20 hover:bg-amber-500/30 text-amber-300 border border-amber-500/40 text-[11px] font-bold transition flex items-center gap-1.5 cursor-pointer shadow-sm disabled:opacity-60"
                 title="فتح فاتورة بيع جديدة للعميل فوراً بدون حلاقة"
               >
                 <Plus className="w-3.5 h-3.5" />
-                <span>فاتورة بيع مباشر سريع 🛍️</span>
+                <span>{creatingQuickRetail ? "جاري الفتح..." : "فاتورة بيع مباشر سريع 🛍️"}</span>
               </button>
             </div>
 
@@ -2403,12 +2553,19 @@ ${servicesText ? `*الخدمات:* \n${servicesText}\n` : ""}${productsText ? `
                     <span className="text-slate-400">العميل الحالي:</span>
                     <strong className="text-white font-bold">{selectedTicket.customerName}</strong>
                   </div>
-                  <div className="flex justify-between">
-                    <span className="text-slate-400">المتخصص:</span>
-                    <span className="text-amber-300 font-bold">
-                      {selectedTicket.specialist?.name} (كرسي #{selectedTicket.chairNumber})
-                    </span>
-                  </div>
+                  {selectedTicket.specialist?.name ? (
+                    <div className="flex justify-between">
+                      <span className="text-slate-400">المتخصص:</span>
+                      <span className="text-amber-300 font-bold">
+                        {selectedTicket.specialist.name} (كرسي #{selectedTicket.chairNumber})
+                      </span>
+                    </div>
+                  ) : (
+                    <div className="flex justify-between">
+                      <span className="text-slate-400">نوع الفاتورة:</span>
+                      <span className="text-sky-300 font-bold">بيع مباشر — كاشير (بدون عمولة متخصص) 🛍️</span>
+                    </div>
+                  )}
                 </div>
 
                 {/* Cashier Customer Registration Card (Strict: Cashier records name/phone) */}
@@ -3433,9 +3590,9 @@ ${servicesText ? `*الخدمات:* \n${servicesText}\n` : ""}${productsText ? `
           <div id="thermal-receipt" className="hidden print:block text-black font-sans" dir="rtl">
             <div className="text-center space-y-1 border-b-2 border-black pb-2 mb-2">
               <img
-                src={meta.logoPath}
+                src={meta.thermalLogoPath}
                 alt={meta.brandName}
-                className="w-14 h-14 rounded-full object-cover border-2 border-black mx-auto mb-1"
+                className="w-16 h-16 rounded-full object-contain bg-white mx-auto mb-1"
               />
               <h2 className="text-base font-black tracking-wider">
                 {meta.brandName}
@@ -3475,12 +3632,14 @@ ${servicesText ? `*الخدمات:* \n${servicesText}\n` : ""}${productsText ? `
                   <span className="font-mono">{lastPrintedTicket.customerPhone}</span>
                 </div>
               )}
-              <div className="flex justify-between items-center">
-                <span>المتخصص والكرسي:</span>
-                <strong>
-                  {lastPrintedTicket.specialist?.name || "كابتن الباشا"} (كرسي #{lastPrintedTicket.chairNumber || 1})
-                </strong>
-              </div>
+              {lastPrintedTicket.specialist?.name && (
+                <div className="flex justify-between items-center">
+                  <span>المتخصص والكرسي:</span>
+                  <strong>
+                    {lastPrintedTicket.specialist.name} (كرسي #{lastPrintedTicket.chairNumber || 1})
+                  </strong>
+                </div>
+              )}
               <div className="flex justify-between items-center text-[10px]">
                 <span>الكاشير المسؤول:</span>
                 <span>{lastPrintedTicket.cashierName || currentUser?.name || "كاشير الباشا"}</span>
@@ -3677,9 +3836,9 @@ ${servicesText ? `*الخدمات:* \n${servicesText}\n` : ""}${productsText ? `
                     <div className="w-[300px] bg-white text-black p-4 rounded-xl shadow-2xl font-sans text-xs space-y-2 border border-slate-300">
                       <div className="text-center space-y-1 border-b border-black pb-2">
                         <img
-                          src={meta.logoPath}
+                          src={meta.thermalLogoPath}
                           alt={meta.brandName}
-                          className="w-12 h-12 rounded-full object-cover border-2 border-black mx-auto mb-1"
+                          className="w-14 h-14 rounded-full object-contain bg-white mx-auto mb-1"
                         />
                         <h4 className="font-black text-sm">{meta.brandName}</h4>
                         <p className="text-[10px] font-bold text-gray-700">
@@ -3699,10 +3858,12 @@ ${servicesText ? `*الخدمات:* \n${servicesText}\n` : ""}${productsText ? `
                           <span>العميل:</span>
                           <strong>{lastPrintedTicket.customerName}</strong>
                         </div>
-                        <div className="flex justify-between">
-                          <span>المتخصص:</span>
-                          <span>{lastPrintedTicket.specialist?.name || "كابتن الباشا"} (كرسي #{lastPrintedTicket.chairNumber || 1})</span>
-                        </div>
+                        {lastPrintedTicket.specialist?.name && (
+                          <div className="flex justify-between">
+                            <span>المتخصص:</span>
+                            <span>{lastPrintedTicket.specialist.name} (كرسي #{lastPrintedTicket.chairNumber || 1})</span>
+                          </div>
+                        )}
                         <div className="flex justify-between">
                           <span>طريقة الدفع:</span>
                           <span className="font-bold">
@@ -3858,46 +4019,62 @@ ${servicesText ? `*الخدمات:* \n${servicesText}\n` : ""}${productsText ? `
                 </div>
 
                 {/* Dispatch & Print Buttons */}
-                <div className="pt-2 border-t border-white/10 flex flex-wrap items-center justify-between gap-2 shrink-0">
-                  <div className="flex items-center gap-2">
-                    <button
-                      type="button"
-                      onClick={() => executePrintThermal(lastPrintedTicket)}
-                      className="py-2.5 px-4 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-black text-xs transition flex items-center gap-2 shadow-lg shadow-amber-500/20 cursor-pointer"
-                    >
-                      <Printer className="w-4 h-4" />
-                      <span>طباعة إيصال كاشير (80mm Xprinter)</span>
-                    </button>
-
-                    <button
-                      type="button"
-                      onClick={() => executePrintA4Invoice(lastPrintedTicket)}
-                      className="py-2.5 px-3.5 rounded-xl bg-white/10 hover:bg-white/20 text-white font-bold text-xs transition flex items-center gap-2 border border-white/10 cursor-pointer"
-                    >
-                      <FileText className="w-4 h-4 text-amber-400" />
-                      <span>طباعة فاتورة A4 رسمية</span>
-                    </button>
-
-                    {lastPrintedTicket.customerPhone && (
+                <div className="pt-2 border-t border-white/10 space-y-2 shrink-0">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <div className="flex flex-wrap items-center gap-2">
                       <button
                         type="button"
-                        onClick={() => handleSendReceiptWhatsApp(lastPrintedTicket)}
-                        className="py-2.5 px-3.5 rounded-xl bg-emerald-600/20 hover:bg-emerald-600/30 text-emerald-300 font-bold text-xs transition flex items-center gap-1.5 border border-emerald-500/30 cursor-pointer"
-                        title="إرسال إيصال الدفع عبر واتساب للعميل"
+                        onClick={() => executePrintThermal(lastPrintedTicket)}
+                        className="py-2.5 px-4 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-black text-xs transition flex items-center gap-2 shadow-lg shadow-amber-500/20 cursor-pointer"
                       >
-                        <Share2 className="w-4 h-4" />
-                        <span>إرسال واتساب</span>
+                        <Printer className="w-4 h-4" />
+                        <span>طباعة إيصال كاشير (80mm Xprinter)</span>
                       </button>
-                    )}
+
+                      <button
+                        type="button"
+                        onClick={() => executePrintA4Invoice(lastPrintedTicket)}
+                        className="py-2.5 px-3.5 rounded-xl bg-white/10 hover:bg-white/20 text-white font-bold text-xs transition flex items-center gap-2 border border-white/10 cursor-pointer"
+                      >
+                        <FileText className="w-4 h-4 text-amber-400" />
+                        <span>طباعة فاتورة A4 رسمية</span>
+                      </button>
+
+                      {lastPrintedTicket.customerPhone && (
+                        <button
+                          type="button"
+                          onClick={() => handleSendReceiptWhatsApp(lastPrintedTicket)}
+                          className="py-2.5 px-3.5 rounded-xl bg-emerald-600/20 hover:bg-emerald-600/30 text-emerald-300 font-bold text-xs transition flex items-center gap-1.5 border border-emerald-500/30 cursor-pointer"
+                          title="إرسال إيصال الدفع عبر واتساب للعميل"
+                        >
+                          <Share2 className="w-4 h-4" />
+                          <span>إرسال واتساب</span>
+                        </button>
+                      )}
+                    </div>
+
+                    <button
+                      type="button"
+                      onClick={() => setShowReceiptModal(false)}
+                      className="py-2.5 px-4 rounded-xl bg-white/5 hover:bg-white/10 text-slate-300 text-xs font-bold transition cursor-pointer"
+                    >
+                      إغلاق
+                    </button>
                   </div>
 
-                  <button
-                    type="button"
-                    onClick={() => setShowReceiptModal(false)}
-                    className="py-2.5 px-4 rounded-xl bg-white/5 hover:bg-white/10 text-slate-300 text-xs font-bold transition cursor-pointer"
-                  >
-                    إغلاق
-                  </button>
+                  {/* Direct Silent Printing Bar (Eliminates Windows Print Dialog when launched from Desktop App) */}
+                  <div className="p-2.5 rounded-xl bg-sky-500/10 border border-sky-500/30 flex flex-wrap items-center justify-between gap-2 text-[11px]">
+                    <span className="text-sky-200 font-bold">
+                      ⚡ لإلغاء نافذة تأكيد الطباعة والطباعة فوراً بضغطة زر على Xprinter:
+                    </span>
+                    <a
+                      href="/api/desktop-installer"
+                      download="Install-DaknElBasha-DirectPrint.bat"
+                      className="py-1 px-3 rounded-lg bg-sky-500 hover:bg-sky-400 text-slate-950 font-black transition whitespace-nowrap"
+                    >
+                      تفعيل اختصار الطباعة الصامتة 🖨️
+                    </a>
+                  </div>
                 </div>
               </div>
             </div>

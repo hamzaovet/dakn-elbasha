@@ -1,7 +1,22 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
-import { Download, Monitor, CheckCircle, Sparkles, X, Smartphone, Info } from "lucide-react";
+import QRCode from "qrcode";
+import {
+  Download,
+  Monitor,
+  CheckCircle,
+  Sparkles,
+  X,
+  Smartphone,
+  Tablet,
+  Info,
+  Apple,
+  QrCode,
+  Share2,
+  PlusSquare,
+  Printer,
+} from "lucide-react";
 
 interface PwaInstallButtonProps {
   className?: string;
@@ -12,19 +27,32 @@ interface PwaInstallButtonProps {
 export default function PwaInstallButton({
   className = "",
   variant = "button",
-  showPlatformLabel = true,
 }: PwaInstallButtonProps) {
   const [deferredPrompt, setDeferredPrompt] = useState<any>(null);
   const [isInstalled, setIsInstalled] = useState<boolean>(false);
-  const [isWindows, setIsWindows] = useState<boolean>(false);
-  const [isMobile, setIsMobile] = useState<boolean>(false);
   const [showHelpModal, setShowHelpModal] = useState<boolean>(false);
+  const [activeTab, setActiveTab] = useState<"MOBILE" | "WINDOWS">("MOBILE");
   const [installSuccess, setInstallSuccess] = useState<boolean>(false);
+  const [qrCodeUrl, setQrCodeUrl] = useState<string>("");
+  const [isAppleDevice, setIsAppleDevice] = useState<boolean>(false);
+  const [isAndroidDevice, setIsAndroidDevice] = useState<boolean>(false);
 
   useEffect(() => {
     if (typeof window === "undefined") return;
 
-    // Check if already in standalone app mode
+    const targetUrl = `${window.location.origin}/?source=basha_app_install`;
+    QRCode.toDataURL(targetUrl, {
+      width: 280,
+      margin: 1,
+      color: {
+        dark: "#000000",
+        light: "#ffffff",
+      },
+    })
+      .then((url) => setQrCodeUrl(url))
+      .catch((e) => console.error("Error generating mobile QR:", e));
+
+    // Check if already running in standalone installed mode
     const isStandalone =
       window.matchMedia("(display-mode: standalone)").matches ||
       (window.navigator as any).standalone === true ||
@@ -34,20 +62,26 @@ export default function PwaInstallButton({
       setIsInstalled(true);
     }
 
-    // Detect OS
+    // Platform detection (includes iPadOS desktop UA & Android Tablets)
     const ua = window.navigator.userAgent.toLowerCase();
-    const isWin = ua.includes("win");
-    const isMob = /iphone|ipad|ipod|android|mobile/.test(ua);
-    setIsWindows(isWin);
-    setIsMobile(isMob);
+    const apple =
+      /iphone|ipad|ipod/.test(ua) ||
+      (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+    const android = /android/.test(ua);
+    setIsAppleDevice(apple);
+    setIsAndroidDevice(android);
 
-    // Listen for beforeinstallprompt
+    if (apple || android) {
+      setActiveTab("MOBILE");
+    } else if (ua.includes("win")) {
+      setActiveTab("WINDOWS");
+    }
+
     const handleBeforeInstallPrompt = (e: Event) => {
       e.preventDefault();
       setDeferredPrompt(e);
     };
 
-    // Listen for appinstalled
     const handleAppInstalled = () => {
       setIsInstalled(true);
       setInstallSuccess(true);
@@ -64,7 +98,7 @@ export default function PwaInstallButton({
     };
   }, []);
 
-  const handleInstallClick = async () => {
+  const handleMobileInstall = async () => {
     if (deferredPrompt) {
       try {
         deferredPrompt.prompt();
@@ -72,174 +106,318 @@ export default function PwaInstallButton({
         if (outcome === "accepted") {
           setIsInstalled(true);
           setInstallSuccess(true);
+          setShowHelpModal(false);
         }
         setDeferredPrompt(null);
       } catch (err) {
         console.error("Install prompt error:", err);
       }
     } else {
-      // If deferredPrompt is not yet triggered by browser, show friendly guidance modal
+      setActiveTab("MOBILE");
       setShowHelpModal(true);
     }
   };
 
-  // If already running inside installed standalone app, hide or show subtle check
+  const openModal = (tab: "MOBILE" | "WINDOWS" = "MOBILE") => {
+    setActiveTab(tab);
+    setShowHelpModal(true);
+  };
+
+  // Hide install button if already inside standalone PWA
   if (isInstalled && !installSuccess) {
     return null;
   }
 
-  // Label text based on platform
-  const label = isWindows
-    ? "تثبيت برنامج دقن الباشا للويندوز 💻"
-    : isMobile
-    ? "تثبيت التطبيق على الموبايل 📱"
-    : "تثبيت التطبيق على الكمبيوتر 💻";
-
   return (
     <>
       {variant === "compact" ? (
-        <button
-          type="button"
-          onClick={handleInstallClick}
-          className={`px-3 py-1.5 rounded-xl bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 text-black font-black text-xs flex items-center gap-1.5 shadow-md shadow-amber-500/20 active:scale-95 transition-all ${className}`}
-          title="تثبيت التطبيق على جهاز الكمبيوتر وسطح المكتب"
-        >
-          {isWindows ? <Monitor size={14} /> : <Download size={14} />}
-          <span>{label}</span>
-        </button>
+        <div className={`flex items-center gap-1.5 flex-wrap ${className}`}>
+          <button
+            type="button"
+            onClick={() => (deferredPrompt && isAndroidDevice ? handleMobileInstall() : openModal("MOBILE"))}
+            className="px-2.5 sm:px-3 py-1.5 rounded-xl bg-gradient-to-r from-emerald-500 to-emerald-600 hover:from-emerald-400 hover:to-emerald-500 text-black font-black text-[11px] sm:text-xs flex items-center gap-1.5 shadow-md shadow-emerald-500/20 active:scale-95 transition-all cursor-pointer whitespace-nowrap"
+            title="تثبيت التطبيق على التابلت والموبايل (أندرويد، آيباد، وآيفون)"
+          >
+            <Smartphone size={14} />
+            <span>📲 تثبيت للتابلت / الموبايل</span>
+          </button>
+
+          <button
+            type="button"
+            onClick={() => openModal("WINDOWS")}
+            className="hidden md:flex px-2.5 sm:px-3 py-1.5 rounded-xl bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 text-black font-black text-[11px] sm:text-xs items-center gap-1.5 shadow-md shadow-amber-500/20 active:scale-95 transition-all cursor-pointer whitespace-nowrap"
+            title="تثبيت برنامج الكاشير للويندوز + تفعيل الطباعة الصامتة المباشرة"
+          >
+            <Monitor size={14} />
+            <span>💻 للويندوز</span>
+          </button>
+        </div>
       ) : variant === "banner" ? (
         <div
-          className={`p-3 sm:p-4 rounded-2xl bg-gradient-to-r from-[#181510] via-[#12121a] to-[#181510] border border-amber-500/40 flex flex-col sm:flex-row items-center justify-between gap-3 shadow-xl ${className}`}
+          className={`p-4 sm:p-5 rounded-3xl bg-gradient-to-r from-[#181510] via-[#12121a] to-[#181510] border border-amber-500/40 shadow-2xl flex flex-col md:flex-row items-center justify-between gap-4 ${className}`}
         >
-          <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-amber-500/20 border border-amber-500/40 text-amber-400 flex items-center justify-center shrink-0">
-              {isWindows ? <Monitor size={20} /> : <Sparkles size={20} />}
+          <div className="flex items-center gap-3.5 text-right w-full md:w-auto">
+            <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-amber-500/20 to-amber-600/30 border border-amber-500/50 text-amber-400 flex items-center justify-center shrink-0 shadow-inner">
+              <Tablet size={24} />
             </div>
-            <div className="text-right">
-              <h4 className="text-xs sm:text-sm font-black text-white flex items-center gap-1.5">
-                <span>تثبيت برنامج صالون دقن الباشا وحمام الباشا VIP كأبليكيشن مستقل</span>
-                <span className="text-[10px] bg-amber-500/20 text-amber-300 px-2 py-0.5 rounded-full border border-amber-500/30">
-                  {isWindows ? "نسخة الويندوز 10/11" : "متاح للكمبيوتر والموبايل"}
+            <div>
+              <div className="flex items-center gap-2 flex-wrap">
+                <h4 className="text-sm sm:text-base font-black text-white">
+                  تطبيق صالون دقن الباشا وحمام الباشا (تابلت • آيفون • كمبيوتر)
+                </h4>
+                <span className="text-[10px] bg-emerald-500/20 text-emerald-300 px-2.5 py-0.5 rounded-full border border-emerald-500/40 font-bold">
+                  أندرويد • آيباد • آيفون • ويندوز
                 </span>
-              </h4>
-              <p className="text-[11px] text-white/60 mt-0.5">
-                افتح الكاشير والحجوزات والإدارة مباشرة من سطح المكتب بدون متصفح وبضغطة زر واحدة!
+              </div>
+              <p className="text-xs text-white/60 mt-1">
+                ثبّت المنظومة كـ تطبيق مستقل على شاشة التابلت أو الموبايل أو الكمبيوتر بضغطة زر!
               </p>
             </div>
           </div>
 
-          <button
-            type="button"
-            onClick={handleInstallClick}
-            className="w-full sm:w-auto px-5 py-2.5 rounded-xl bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 text-black font-black text-xs flex items-center justify-center gap-2 shadow-lg shadow-amber-500/25 active:scale-95 transition-all shrink-0"
-          >
-            <Download size={15} />
-            <span>{label}</span>
-          </button>
+          <div className="flex items-center gap-2.5 w-full md:w-auto justify-end flex-wrap sm:flex-nowrap">
+            <button
+              type="button"
+              onClick={() => openModal("MOBILE")}
+              className="flex-1 sm:flex-initial px-4 py-2.5 rounded-xl bg-gradient-to-r from-emerald-500 to-emerald-600 hover:from-emerald-400 hover:to-emerald-500 text-black font-black text-xs flex items-center justify-center gap-2 shadow-lg shadow-emerald-500/20 active:scale-95 transition-all cursor-pointer whitespace-nowrap"
+            >
+              <Smartphone size={16} />
+              <span>📱 تثبيت على التابلت / الموبايل</span>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => openModal("WINDOWS")}
+              className="flex-1 sm:flex-initial px-4 py-2.5 rounded-xl bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 text-black font-black text-xs flex items-center justify-center gap-2 shadow-lg shadow-amber-500/20 active:scale-95 transition-all cursor-pointer whitespace-nowrap"
+            >
+              <Monitor size={16} />
+              <span>💻 برنامج الويندوز (طباعة صامتة)</span>
+            </button>
+          </div>
         </div>
       ) : (
-        <button
-          type="button"
-          onClick={handleInstallClick}
-          className={`px-4 py-2.5 rounded-2xl bg-gradient-to-r from-amber-500 via-amber-400 to-amber-500 hover:brightness-110 text-black font-black text-xs flex items-center justify-center gap-2 shadow-lg shadow-amber-500/20 active:scale-95 transition-all ${className}`}
-        >
-          {isWindows ? <Monitor size={15} /> : <Download size={15} />}
-          <span>{label}</span>
-        </button>
+        <div className={`flex items-center gap-2 flex-wrap ${className}`}>
+          <button
+            type="button"
+            onClick={() => openModal("MOBILE")}
+            className="px-4 py-2 rounded-xl bg-gradient-to-r from-emerald-500 to-emerald-600 hover:brightness-110 text-black font-black text-xs flex items-center justify-center gap-2 shadow-lg shadow-emerald-500/20 active:scale-95 transition-all cursor-pointer"
+          >
+            <Smartphone size={15} />
+            <span>📲 تطبيق التابلت والموبايل</span>
+          </button>
+          <button
+            type="button"
+            onClick={() => openModal("WINDOWS")}
+            className="px-4 py-2 rounded-xl bg-gradient-to-r from-amber-500 to-amber-600 hover:brightness-110 text-black font-black text-xs flex items-center justify-center gap-2 shadow-lg shadow-amber-500/20 active:scale-95 transition-all cursor-pointer"
+          >
+            <Monitor size={15} />
+            <span>💻 برنامج الويندوز</span>
+          </button>
+        </div>
       )}
 
-      {/* Success Notification */}
+      {/* Success Toast */}
       {installSuccess && (
-        <div className="fixed bottom-5 right-5 z-50 p-4 rounded-2xl bg-emerald-950/90 border border-emerald-500 text-white flex items-center gap-3 shadow-2xl animate-in slide-in-from-bottom duration-300">
+        <div className="fixed bottom-5 right-5 z-[99999] p-4 rounded-2xl bg-emerald-950/95 border border-emerald-500 text-white flex items-center gap-3 shadow-2xl">
           <CheckCircle className="text-emerald-400" size={20} />
           <div>
             <div className="text-xs font-black text-white">تم تثبيت التطبيق بنجاح! 🎉</div>
             <div className="text-[10px] text-white/70">
-              أيقونة صالون دقن الباشا وحمام الباشا VIP أصبحت الآن على سطح المكتب وقائمة Start.
+              أصبحت أيقونة التطبيق متوفرة الآن على شاشتك الرئيسية.
             </div>
           </div>
         </div>
       )}
 
-      {/* Manual Guidance Modal (When browser doesn't expose prompt directly) */}
+      {/* Multi-Platform Install Modal (Tablet, Android, iPhone/iPad, Windows) */}
       {showHelpModal && (
-        <div className="fixed inset-0 z-50 bg-black/85 backdrop-blur-md flex items-center justify-center p-4">
-          <div className="bg-[#12121a] border border-amber-500/40 rounded-3xl w-full max-w-md p-6 shadow-2xl text-white relative space-y-4 animate-in fade-in zoom-in-95 duration-200 text-right">
+        <div
+          className="fixed inset-0 z-[99999] bg-black/85 backdrop-blur-md flex items-center justify-center p-4"
+          dir="rtl"
+        >
+          <div className="bg-[#12121a] border border-amber-500/40 rounded-3xl w-full max-w-lg p-5 sm:p-6 shadow-2xl text-white relative space-y-4 text-right max-h-[90vh] overflow-y-auto">
+            {/* Modal Header */}
             <div className="flex items-center justify-between pb-3 border-b border-white/10">
-              <div className="flex items-center gap-2">
-                <div className="p-2 rounded-xl bg-amber-500/20 text-amber-400">
-                  <Monitor size={20} />
+              <div className="flex items-center gap-2.5">
+                <div className="p-2.5 rounded-xl bg-amber-500/20 text-amber-400">
+                  <Smartphone size={22} />
                 </div>
                 <div>
-                  <h3 className="text-sm font-black text-white">
-                    تثبيت برنامج صالون دقن الباشا وحمام الباشا VIP على الويندوز
+                  <h3 className="text-base font-black text-white">
+                    تثبيت تطبيق الباشا على التابلت والموبايل والكمبيوتر
                   </h3>
-                  <p className="text-[10px] text-white/50">بضغطة واحدة من شريط المتصفح</p>
+                  <p className="text-[11px] text-white/50">يدعم تابلت أندرويد • آيباد • آيفون • ويندوز</p>
                 </div>
               </div>
 
               <button
                 type="button"
                 onClick={() => setShowHelpModal(false)}
-                className="p-1.5 rounded-xl bg-white/5 hover:bg-white/15 text-white/70"
+                className="p-1.5 rounded-xl bg-white/5 hover:bg-white/15 text-white/70 cursor-pointer"
               >
-                <X size={16} />
+                <X size={18} />
               </button>
             </div>
 
-            <div className="space-y-3 text-xs leading-relaxed text-white/80">
-              {isWindows && (
-                <div className="p-3.5 rounded-2xl bg-gradient-to-br from-amber-500/15 via-black/40 to-black/60 border border-amber-500/30 space-y-2">
-                  <div className="font-black text-amber-300 text-xs flex items-center gap-2">
-                    <Sparkles size={15} />
-                    <span>تثبيت فوري على سطح المكتب (ضغطة واحدة):</span>
+            {/* Platform Tabs */}
+            <div className="grid grid-cols-2 gap-2 bg-black/50 p-1.5 rounded-2xl border border-white/10">
+              <button
+                type="button"
+                onClick={() => setActiveTab("MOBILE")}
+                className={`py-2 px-3 rounded-xl text-xs font-black flex items-center justify-center gap-2 transition-all cursor-pointer ${
+                  activeTab === "MOBILE"
+                    ? "bg-emerald-500 text-black shadow-md shadow-emerald-500/20"
+                    : "text-white/70 hover:text-white"
+                }`}
+              >
+                <Tablet size={16} />
+                <span>📱 التابلت والموبايل (iOS / Android)</span>
+              </button>
+
+              <button
+                type="button"
+                onClick={() => setActiveTab("WINDOWS")}
+                className={`py-2 px-3 rounded-xl text-xs font-black flex items-center justify-center gap-2 transition-all cursor-pointer ${
+                  activeTab === "WINDOWS"
+                    ? "bg-amber-500 text-black shadow-md shadow-amber-500/20"
+                    : "text-white/70 hover:text-white"
+                }`}
+              >
+                <Monitor size={16} />
+                <span>💻 ويندوز (طباعة صامتة)</span>
+              </button>
+            </div>
+
+            {/* Tab 1: TABLET / MOBILE / iPHONE / iPAD */}
+            {activeTab === "MOBILE" && (
+              <div className="space-y-3.5 text-xs text-white/80">
+                {/* 1. Android Tablet & Phone One-Click Install */}
+                <div className="p-3.5 rounded-2xl bg-emerald-500/10 border border-emerald-500/30 space-y-2">
+                  <div className="font-black text-emerald-400 flex items-center gap-2">
+                    <Tablet size={16} />
+                    <span>لأجهزة تابلت وموبايل أندرويد (Samsung, Lenovo, Xiaomi, Oppo):</span>
                   </div>
-                  <p className="text-[11px] text-white/70">
-                    يمكنك تحميل أداة التثبيت الفورية، وبمجرد تشغيلها ستنشئ أيقونة صالون دقن الباشا وحمام الباشا VIP الملكية فوراً على الديسك توب وقائمة ابدأ!
+                  {deferredPrompt ? (
+                    <>
+                      <p className="text-[11px] text-white/75">
+                        المتصفح جاهز للتثبيت الآن بضغطة زر واحدة بدون متجر جوجل:
+                      </p>
+                      <button
+                        type="button"
+                        onClick={handleMobileInstall}
+                        className="w-full py-2.5 px-3 rounded-xl bg-gradient-to-r from-emerald-500 to-emerald-600 hover:brightness-110 text-black font-black text-xs flex items-center justify-center gap-2 shadow-lg shadow-emerald-500/20 active:scale-95 transition-all cursor-pointer animate-pulse"
+                      >
+                        <Download size={15} />
+                        <span>تثبيت التطبيق الآن بضغطة واحدة 📱</span>
+                      </button>
+                    </>
+                  ) : (
+                    <ol className="list-decimal list-inside space-y-1 text-[11px] text-white/75 pr-1">
+                      <li>افتح الرابط في متصفح <strong>Google Chrome</strong> (وليس متصفح واتساب/فيسبوك).</li>
+                      <li>اضغط على قائمة <strong>(⋮)</strong> أعلى يمين/يسار المتصفح.</li>
+                      <li>اضغط على <strong>&quot;تثبيت التطبيق&quot; (Install app)</strong> أو <strong>&quot;إضافة للشاشة الرئيسية&quot;</strong>.</li>
+                    </ol>
+                  )}
+                </div>
+
+                {/* 2. iPhone & iPad Safari Visual Guide */}
+                <div
+                  className={`p-3.5 rounded-2xl border space-y-2 ${
+                    isAppleDevice
+                      ? "bg-amber-500/15 border-amber-400/60"
+                      : "bg-white/5 border-white/10"
+                  }`}
+                >
+                  <div className="font-black text-amber-300 flex items-center gap-2">
+                    <Apple size={16} />
+                    <span>لأجهزة الآيفون والآيباد (Apple iPhone &amp; iPad):</span>
+                  </div>
+                  <ol className="list-decimal list-inside space-y-1.5 text-[11px] text-white/80 pr-1 leading-relaxed">
+                    <li>
+                      تأكد من فتح الموقع داخل متصفح <strong>Safari الرسمي</strong> (لا يظهر زر التثبيت من داخل Chrome على iOS).
+                    </li>
+                    <li className="flex flex-wrap items-center gap-1">
+                      <span>اضغط على أيقونة</span>
+                      <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-white/10 text-amber-300 font-bold">
+                        <Share2 size={12} /> المشاركة (Share)
+                      </span>
+                      <span>في شريط سفاري (بالأسفل في الآيفون أو بالأعلى في الآيباد).</span>
+                    </li>
+                    <li className="flex flex-wrap items-center gap-1">
+                      <span>اختر</span>
+                      <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-300 font-bold">
+                        <PlusSquare size={12} /> إضافة إلى الشاشة الرئيسية (Add to Home Screen)
+                      </span>
+                    </li>
+                    <li>
+                      اضغط <strong>إضافة (Add)</strong> — سيظهر التطبيق بأيقونة الباشا كـ App مستقل!
+                    </li>
+                  </ol>
+                </div>
+
+                {/* 3. QR Code for instant scan from tablet/phone camera */}
+                <div className="p-3.5 rounded-2xl bg-black/60 border border-white/10 text-center flex flex-col items-center justify-center space-y-2">
+                  <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-[10px] text-emerald-300 font-bold">
+                    <QrCode size={12} />
+                    <span>امسح الكود بكاميرا التابلت أو الآيفون لفتحه وتثبيته مباشرة:</span>
+                  </div>
+                  <div className="p-2 bg-white rounded-2xl shadow-xl border-2 border-emerald-400 inline-block">
+                    {qrCodeUrl ? (
+                      <img src={qrCodeUrl} alt="Install QR" className="w-36 h-36 object-contain rounded-lg" />
+                    ) : (
+                      <div className="w-36 h-36 flex items-center justify-center text-black font-bold">
+                        جاري التجهيز...
+                      </div>
+                    )}
+                  </div>
+                </div>
+              </div>
+            )}
+
+            {/* Tab 2: WINDOWS DESKTOP + SILENT KIOSK PRINTING */}
+            {activeTab === "WINDOWS" && (
+              <div className="space-y-3.5 text-xs text-white/80">
+                <div className="p-4 rounded-2xl bg-gradient-to-br from-amber-500/15 via-black/40 to-black/60 border border-amber-500/30 space-y-2.5">
+                  <div className="font-black text-amber-300 text-xs flex items-center gap-2">
+                    <Printer size={16} />
+                    <span>تثبيت تطبيق الكاشير + تفعيل الطباعة المباشرة بدون نافذة تأكيد:</span>
+                  </div>
+                  <p className="text-[11px] text-white/75 leading-relaxed">
+                    ملف التثبيت ينشئ اختصارات مستقلة على سطح المكتب مع تفعيل خيار{" "}
+                    <code className="px-1.5 py-0.5 rounded bg-black/60 text-amber-300 font-mono text-[10px]">
+                      --kiosk-printing
+                    </code>{" "}
+                    للطباعة الفورية الصامتة على طابعة Xprinter XP-80 بدون ظهور نافذة Print في كل فاتورة!
                   </p>
                   <a
-                    href="/saddam-desktop-installer.bat"
-                    download="saddam-desktop-installer.bat"
-                    className="w-full py-2.5 px-3 rounded-xl bg-gradient-to-r from-amber-500 via-amber-400 to-amber-500 hover:brightness-110 text-black font-black text-xs flex items-center justify-center gap-2 shadow-lg shadow-amber-500/20 active:scale-95 transition-all text-center"
+                    href="/api/desktop-installer"
+                    download="Install-DaknElBasha-DirectPrint.bat"
+                    className="w-full py-3 px-3 rounded-xl bg-gradient-to-r from-amber-500 via-amber-400 to-amber-500 hover:brightness-110 text-black font-black text-xs flex items-center justify-center gap-2 shadow-lg shadow-amber-500/20 active:scale-95 transition-all text-center cursor-pointer"
                   >
-                    <Download size={15} />
-                    <span>تحميل أداة التثبيت لسطح المكتب (.bat)</span>
+                    <Download size={16} />
+                    <span>تحميل أداة التثبيت والطباعة الصامتة (.bat) 💻</span>
                   </a>
                 </div>
-              )}
 
-              <div className="p-3 rounded-2xl bg-black/50 border border-white/10 space-y-1.5">
-                <div className="font-bold text-amber-300 flex items-center gap-1.5">
-                  <Info size={14} />
-                  <span>أو التثبيت من متصفح Chrome / Edge:</span>
+                <div className="p-3 rounded-2xl bg-black/50 border border-white/10 space-y-1 text-[11px] text-white/70">
+                  <div className="font-bold text-amber-300 flex items-center gap-1.5">
+                    <Info size={14} />
+                    <span>أو التثبيت العادي من متصفح Chrome / Edge:</span>
+                  </div>
+                  <p>
+                    اضغط على أيقونة التثبيت الصغيرة في نهاية شريط العنوان بالأعلى ثم اختر{" "}
+                    <strong>&quot;تثبيت (Install)&quot;</strong>.
+                  </p>
                 </div>
-                <ol className="list-decimal list-inside space-y-1 text-[11px] text-white/70 pr-2">
-                  <li>
-                    انظر إلى <strong>شريط العنوان (URL Bar)</strong> أعلى المتصفح.
-                  </li>
-                  <li>
-                    ستجد أيقونة تثبيت صغيرة (<strong>كمبيوتر مع سهم 💻</strong> أو علامة <strong>⊕</strong>).
-                  </li>
-                  <li>
-                    اضغط عليها ثم اختر <strong>تثبيت (Install)</strong>.
-                  </li>
-                  <li>
-                    أو اضغط على <strong>القائمة (⋮ ثلاث نقاط)</strong> ⬅️ <strong>تطبيقات (Apps)</strong> ⬅️ <strong>تثبيت هذا الموقع كتطبيق (Install Saddam)</strong>.
-                  </li>
-                </ol>
               </div>
-
-              <div className="text-[11px] text-emerald-400 font-bold bg-emerald-500/10 border border-emerald-500/20 p-2.5 rounded-xl text-center">
-                ✓ سيتم إنشاء أيقونة رسمية فوراً على الديسك توب لفتح شاشات الكاشير والإدارة بدون متصفح!
-              </div>
-            </div>
+            )}
 
             <button
               type="button"
               onClick={() => setShowHelpModal(false)}
-              className="w-full py-2.5 rounded-xl bg-white/10 hover:bg-white/15 text-white text-xs font-bold"
+              className="w-full py-2.5 rounded-xl bg-white/10 hover:bg-white/15 text-white text-xs font-bold transition-all cursor-pointer"
             >
-              حسناً، فهمت
+              إغلاق النافذة
             </button>
           </div>
         </div>

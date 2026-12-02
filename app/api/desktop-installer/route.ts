@@ -40,9 +40,10 @@ try {
 }
 
 $apps = @(
-    @{ name = "Dakn El Basha VIP.lnk"; url = "${cleanOrigin}/"; desc = "Dakn El Basha VIP Salon & Spa" },
-    @{ name = "Dakn El Basha Admin.lnk"; url = "${cleanOrigin}/login"; desc = "Dakn El Basha Admin" },
-    @{ name = "Dakn El Basha Coordinator.lnk"; url = "${cleanOrigin}/coordinator"; desc = "Dakn El Basha Coordinator" }
+    @{ name = "Dakn El Basha VIP.lnk"; url = "${cleanOrigin}/"; desc = "Dakn El Basha VIP Salon & Spa"; args = "" },
+    @{ name = "Dakn El Basha POS (Direct Print).lnk"; url = "${cleanOrigin}/pos"; desc = "Cashier POS with Silent Instant 80mm Printing"; args = " --kiosk-printing" },
+    @{ name = "Dakn El Basha Admin.lnk"; url = "${cleanOrigin}/login"; desc = "Dakn El Basha Admin"; args = " --kiosk-printing" },
+    @{ name = "Dakn El Basha Coordinator.lnk"; url = "${cleanOrigin}/coordinator"; desc = "Dakn El Basha Coordinator"; args = " --kiosk-printing" }
 )
 
 foreach ($app in $apps) {
@@ -51,7 +52,7 @@ foreach ($app in $apps) {
         $sc = $ws.CreateShortcut($p)
         if ($browser) {
             $sc.TargetPath = $browser
-            $sc.Arguments = "--app=" + $app.url + " --start-maximized"
+            $sc.Arguments = "--app=" + $app.url + " --start-maximized" + $app.args
         } else {
             $sc.TargetPath = $app.url
         }
@@ -63,12 +64,12 @@ foreach ($app in $apps) {
 
 Write-Host ""
 Write-Host "==========================================================" -ForegroundColor Yellow
-Write-Host "  [OK] تم بنجاح تثبيت صالونات وسبا الباشا VIP على الكمبيوتر!" -ForegroundColor Green
+Write-Host "  [OK] تم بنجاح تثبيت صالونات الباشا + الطباعة الصامتة المباشرة!" -ForegroundColor Green
 Write-Host "==========================================================" -ForegroundColor Yellow
 Write-Host ""
 
 if ($browser) {
-    Start-Process $browser -ArgumentList ("--app=${cleanOrigin}/ --start-maximized")
+    Start-Process $browser -ArgumentList ("--app=${cleanOrigin}/pos --start-maximized --kiosk-printing")
 }
 `;
 

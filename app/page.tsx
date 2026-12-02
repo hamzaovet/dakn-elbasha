@@ -4,6 +4,7 @@ import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import CardQRModal from "@/components/CardQRModal";
 import CustomerChatWidget from "@/components/CustomerChatWidget";
+import PwaInstallButton from "@/components/PwaInstallButton";
 import {
   Scissors,
   Sparkles,
@@ -1075,30 +1076,8 @@ export default function HomePage() {
               <span>منظومة الباشا الملكية VIP • اختر القسم للدخول</span>
             </div>
 
-            <div className="flex items-center gap-2">
-              {/* Mobile Install App Button (Visible on mobile screens) */}
-              <button
-                type="button"
-                onClick={() => {
-                  window.dispatchEvent(new CustomEvent("trigger-basha-pwa-install"));
-                }}
-                className="flex sm:hidden py-1.5 px-3 rounded-xl bg-gradient-to-r from-amber-500 to-amber-400 text-slate-950 font-black text-xs transition items-center gap-1.5 shadow-md shadow-amber-500/25 animate-pulse cursor-pointer"
-                title="تثبيت التطبيق على هاتفك"
-              >
-                <Smartphone className="w-3.5 h-3.5" />
-                <span>تثبيت التطبيق 📱</span>
-              </button>
-
-              {/* Desktop Batch Installer (Visible on larger screens) */}
-              <a
-                href="/api/desktop-installer"
-                download="Install-DaknElBasha.bat"
-                className="hidden sm:flex py-1.5 px-3 rounded-xl bg-white/10 hover:bg-white/15 border border-white/20 text-white text-xs font-black transition items-center gap-1.5"
-                title="تنزيل اختصار سطح المكتب للكمبيوتر"
-              >
-                <Monitor className="w-3.5 h-3.5" />
-                <span>نسخة الكمبيوتر 💻</span>
-              </a>
+            <div className="flex items-center gap-2 flex-wrap justify-end">
+              <PwaInstallButton variant="compact" />
 
               <Link
                 href="/login"
@@ -1313,18 +1292,9 @@ export default function HomePage() {
           </button>
         </div>
 
-        {/* Desktop Action Buttons */}
+        {/* Tablet & Desktop Action Buttons */}
         <div className="hidden md:flex items-center gap-2 shrink-0">
-          {/* Desktop Installer Button */}
-          <a
-            href="/api/desktop-installer"
-            download="Install-DaknElBasha.bat"
-            className="py-1.5 px-3 rounded-xl bg-white/5 hover:bg-white/10 border border-white/15 text-slate-200 text-xs font-bold transition flex items-center gap-1.5 shrink-0"
-            title="تثبيت اختصار سطح المكتب للكمبيوتر"
-          >
-            <Monitor className="w-4 h-4 text-amber-400 shrink-0" />
-            <span className="hidden lg:inline">تثبيت للكمبيوتر 💻</span>
-          </a>
+          <PwaInstallButton variant="compact" />
 
           {/* Card 2 QR Button */}
           <button
@@ -1426,7 +1396,8 @@ export default function HomePage() {
         </div>
 
         {/* 📱 Mobile Actions Bar (Completely Overlap-Proof!) */}
-        <div className="flex md:hidden items-center gap-2 shrink-0">
+        <div className="flex md:hidden items-center gap-1.5 shrink-0">
+          <PwaInstallButton variant="compact" />
           {/* Quick Branch Badge / Switcher */}
           <button
             type="button"

@@ -9,6 +9,7 @@ import CentralWarehouseTab from "@/components/CentralWarehouseTab";
 import CCTVMonitoringTab from "@/components/CCTVMonitoringTab";
 import StaffArchiveManagementTab from "@/components/StaffArchiveManagementTab";
 import PrinterDiagnosticsTool from "@/components/PrinterDiagnosticsTool";
+import PwaInstallButton from "@/components/PwaInstallButton";
 import {
   FolderArchive,
   Video,
@@ -2144,7 +2145,8 @@ export default function AdminPage() {
         </div>
 
         {/* Top Controls: Branch Switch (Owner/GM Only) or Locked Branch Badge (Managers), Kill Switch, POS, QR, Logout */}
-        <div className="flex items-center gap-2 sm:gap-3">
+        <div className="flex items-center gap-2 sm:gap-3 flex-wrap">
+          <PwaInstallButton variant="compact" />
           {/* Branch Control */}
           {isOwnerOrGM ? (
             <select

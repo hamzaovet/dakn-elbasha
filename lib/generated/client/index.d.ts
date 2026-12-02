@@ -11083,7 +11083,7 @@ export namespace Prisma {
     id: string
     ticketNumber: string
     branchId: string
-    specialistId: string
+    specialistId: string | null
     customerId: string | null
     customerName: string
     customerPhone: string | null
@@ -11151,7 +11151,7 @@ export namespace Prisma {
     createdAt?: boolean
     updatedAt?: boolean
     branch?: boolean | BranchDefaultArgs<ExtArgs>
-    specialist?: boolean | SpecialistDefaultArgs<ExtArgs>
+    specialist?: boolean | Ticket$specialistArgs<ExtArgs>
     customer?: boolean | Ticket$customerArgs<ExtArgs>
   }, ExtArgs["result"]["ticket"]>
 
@@ -11181,7 +11181,7 @@ export namespace Prisma {
     createdAt?: boolean
     updatedAt?: boolean
     branch?: boolean | BranchDefaultArgs<ExtArgs>
-    specialist?: boolean | SpecialistDefaultArgs<ExtArgs>
+    specialist?: boolean | Ticket$specialistArgs<ExtArgs>
     customer?: boolean | Ticket$customerArgs<ExtArgs>
   }, ExtArgs["result"]["ticket"]>
 
@@ -11211,7 +11211,7 @@ export namespace Prisma {
     createdAt?: boolean
     updatedAt?: boolean
     branch?: boolean | BranchDefaultArgs<ExtArgs>
-    specialist?: boolean | SpecialistDefaultArgs<ExtArgs>
+    specialist?: boolean | Ticket$specialistArgs<ExtArgs>
     customer?: boolean | Ticket$customerArgs<ExtArgs>
   }, ExtArgs["result"]["ticket"]>
 
@@ -11245,17 +11245,17 @@ export namespace Prisma {
   export type TicketOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "ticketNumber" | "branchId" | "specialistId" | "customerId" | "customerName" | "customerPhone" | "chairNumber" | "status" | "services" | "retailItems" | "servicesTotal" | "retailTotal" | "discount" | "tipAmount" | "finalAmount" | "paymentMethod" | "startTime" | "endTime" | "durationMinutes" | "cashierName" | "notes" | "createdAt" | "updatedAt", ExtArgs["result"]["ticket"]>
   export type TicketInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     branch?: boolean | BranchDefaultArgs<ExtArgs>
-    specialist?: boolean | SpecialistDefaultArgs<ExtArgs>
+    specialist?: boolean | Ticket$specialistArgs<ExtArgs>
     customer?: boolean | Ticket$customerArgs<ExtArgs>
   }
   export type TicketIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     branch?: boolean | BranchDefaultArgs<ExtArgs>
-    specialist?: boolean | SpecialistDefaultArgs<ExtArgs>
+    specialist?: boolean | Ticket$specialistArgs<ExtArgs>
     customer?: boolean | Ticket$customerArgs<ExtArgs>
   }
   export type TicketIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     branch?: boolean | BranchDefaultArgs<ExtArgs>
-    specialist?: boolean | SpecialistDefaultArgs<ExtArgs>
+    specialist?: boolean | Ticket$specialistArgs<ExtArgs>
     customer?: boolean | Ticket$customerArgs<ExtArgs>
   }
 
@@ -11263,14 +11263,14 @@ export namespace Prisma {
     name: "Ticket"
     objects: {
       branch: Prisma.$BranchPayload<ExtArgs>
-      specialist: Prisma.$SpecialistPayload<ExtArgs>
+      specialist: Prisma.$SpecialistPayload<ExtArgs> | null
       customer: Prisma.$CustomerPayload<ExtArgs> | null
     }
     scalars: $Extensions.GetPayloadResult<{
       id: string
       ticketNumber: string
       branchId: string
-      specialistId: string
+      specialistId: string | null
       customerId: string | null
       customerName: string
       customerPhone: string | null
@@ -11686,7 +11686,7 @@ export namespace Prisma {
   export interface Prisma__TicketClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
     readonly [Symbol.toStringTag]: "PrismaPromise"
     branch<T extends BranchDefaultArgs<ExtArgs> = {}>(args?: Subset<T, BranchDefaultArgs<ExtArgs>>): Prisma__BranchClient<$Result.GetResult<Prisma.$BranchPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
-    specialist<T extends SpecialistDefaultArgs<ExtArgs> = {}>(args?: Subset<T, SpecialistDefaultArgs<ExtArgs>>): Prisma__SpecialistClient<$Result.GetResult<Prisma.$SpecialistPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    specialist<T extends Ticket$specialistArgs<ExtArgs> = {}>(args?: Subset<T, Ticket$specialistArgs<ExtArgs>>): Prisma__SpecialistClient<$Result.GetResult<Prisma.$SpecialistPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
     customer<T extends Ticket$customerArgs<ExtArgs> = {}>(args?: Subset<T, Ticket$customerArgs<ExtArgs>>): Prisma__CustomerClient<$Result.GetResult<Prisma.$CustomerPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
@@ -12139,6 +12139,25 @@ export namespace Prisma {
      * Limit how many Tickets to delete.
      */
     limit?: number
+  }
+
+  /**
+   * Ticket.specialist
+   */
+  export type Ticket$specialistArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Specialist
+     */
+    select?: SpecialistSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Specialist
+     */
+    omit?: SpecialistOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SpecialistInclude<ExtArgs> | null
+    where?: SpecialistWhereInput
   }
 
   /**
@@ -31033,7 +31052,7 @@ export namespace Prisma {
     id?: StringFilter<"Ticket"> | string
     ticketNumber?: StringFilter<"Ticket"> | string
     branchId?: StringFilter<"Ticket"> | string
-    specialistId?: StringFilter<"Ticket"> | string
+    specialistId?: StringNullableFilter<"Ticket"> | string | null
     customerId?: StringNullableFilter<"Ticket"> | string | null
     customerName?: StringFilter<"Ticket"> | string
     customerPhone?: StringNullableFilter<"Ticket"> | string | null
@@ -31055,7 +31074,7 @@ export namespace Prisma {
     createdAt?: DateTimeFilter<"Ticket"> | Date | string
     updatedAt?: DateTimeFilter<"Ticket"> | Date | string
     branch?: XOR<BranchScalarRelationFilter, BranchWhereInput>
-    specialist?: XOR<SpecialistScalarRelationFilter, SpecialistWhereInput>
+    specialist?: XOR<SpecialistNullableScalarRelationFilter, SpecialistWhereInput> | null
     customer?: XOR<CustomerNullableScalarRelationFilter, CustomerWhereInput> | null
   }
 
@@ -31063,7 +31082,7 @@ export namespace Prisma {
     id?: SortOrder
     ticketNumber?: SortOrder
     branchId?: SortOrder
-    specialistId?: SortOrder
+    specialistId?: SortOrderInput | SortOrder
     customerId?: SortOrderInput | SortOrder
     customerName?: SortOrder
     customerPhone?: SortOrderInput | SortOrder
@@ -31096,7 +31115,7 @@ export namespace Prisma {
     OR?: TicketWhereInput[]
     NOT?: TicketWhereInput | TicketWhereInput[]
     branchId?: StringFilter<"Ticket"> | string
-    specialistId?: StringFilter<"Ticket"> | string
+    specialistId?: StringNullableFilter<"Ticket"> | string | null
     customerId?: StringNullableFilter<"Ticket"> | string | null
     customerName?: StringFilter<"Ticket"> | string
     customerPhone?: StringNullableFilter<"Ticket"> | string | null
@@ -31118,7 +31137,7 @@ export namespace Prisma {
     createdAt?: DateTimeFilter<"Ticket"> | Date | string
     updatedAt?: DateTimeFilter<"Ticket"> | Date | string
     branch?: XOR<BranchScalarRelationFilter, BranchWhereInput>
-    specialist?: XOR<SpecialistScalarRelationFilter, SpecialistWhereInput>
+    specialist?: XOR<SpecialistNullableScalarRelationFilter, SpecialistWhereInput> | null
     customer?: XOR<CustomerNullableScalarRelationFilter, CustomerWhereInput> | null
   }, "id" | "ticketNumber">
 
@@ -31126,7 +31145,7 @@ export namespace Prisma {
     id?: SortOrder
     ticketNumber?: SortOrder
     branchId?: SortOrder
-    specialistId?: SortOrder
+    specialistId?: SortOrderInput | SortOrder
     customerId?: SortOrderInput | SortOrder
     customerName?: SortOrder
     customerPhone?: SortOrderInput | SortOrder
@@ -31161,7 +31180,7 @@ export namespace Prisma {
     id?: StringWithAggregatesFilter<"Ticket"> | string
     ticketNumber?: StringWithAggregatesFilter<"Ticket"> | string
     branchId?: StringWithAggregatesFilter<"Ticket"> | string
-    specialistId?: StringWithAggregatesFilter<"Ticket"> | string
+    specialistId?: StringNullableWithAggregatesFilter<"Ticket"> | string | null
     customerId?: StringNullableWithAggregatesFilter<"Ticket"> | string | null
     customerName?: StringWithAggregatesFilter<"Ticket"> | string
     customerPhone?: StringNullableWithAggregatesFilter<"Ticket"> | string | null
@@ -33576,7 +33595,7 @@ export namespace Prisma {
     createdAt?: Date | string
     updatedAt?: Date | string
     branch: BranchCreateNestedOneWithoutTicketsInput
-    specialist: SpecialistCreateNestedOneWithoutTicketsInput
+    specialist?: SpecialistCreateNestedOneWithoutTicketsInput
     customer?: CustomerCreateNestedOneWithoutTicketsInput
   }
 
@@ -33584,7 +33603,7 @@ export namespace Prisma {
     id?: string
     ticketNumber: string
     branchId: string
-    specialistId: string
+    specialistId?: string | null
     customerId?: string | null
     customerName: string
     customerPhone?: string | null
@@ -33630,7 +33649,7 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     branch?: BranchUpdateOneRequiredWithoutTicketsNestedInput
-    specialist?: SpecialistUpdateOneRequiredWithoutTicketsNestedInput
+    specialist?: SpecialistUpdateOneWithoutTicketsNestedInput
     customer?: CustomerUpdateOneWithoutTicketsNestedInput
   }
 
@@ -33638,7 +33657,7 @@ export namespace Prisma {
     id?: StringFieldUpdateOperationsInput | string
     ticketNumber?: StringFieldUpdateOperationsInput | string
     branchId?: StringFieldUpdateOperationsInput | string
-    specialistId?: StringFieldUpdateOperationsInput | string
+    specialistId?: NullableStringFieldUpdateOperationsInput | string | null
     customerId?: NullableStringFieldUpdateOperationsInput | string | null
     customerName?: StringFieldUpdateOperationsInput | string
     customerPhone?: NullableStringFieldUpdateOperationsInput | string | null
@@ -33665,7 +33684,7 @@ export namespace Prisma {
     id?: string
     ticketNumber: string
     branchId: string
-    specialistId: string
+    specialistId?: string | null
     customerId?: string | null
     customerName: string
     customerPhone?: string | null
@@ -33716,7 +33735,7 @@ export namespace Prisma {
     id?: StringFieldUpdateOperationsInput | string
     ticketNumber?: StringFieldUpdateOperationsInput | string
     branchId?: StringFieldUpdateOperationsInput | string
-    specialistId?: StringFieldUpdateOperationsInput | string
+    specialistId?: NullableStringFieldUpdateOperationsInput | string | null
     customerId?: NullableStringFieldUpdateOperationsInput | string | null
     customerName?: StringFieldUpdateOperationsInput | string
     customerPhone?: NullableStringFieldUpdateOperationsInput | string | null
@@ -36367,11 +36386,6 @@ export namespace Prisma {
     not?: NestedIntNullableFilter<$PrismaModel> | number | null
   }
 
-  export type SpecialistScalarRelationFilter = {
-    is?: SpecialistWhereInput
-    isNot?: SpecialistWhereInput
-  }
-
   export type CustomerNullableScalarRelationFilter = {
     is?: CustomerWhereInput | null
     isNot?: CustomerWhereInput | null
@@ -36591,6 +36605,11 @@ export namespace Prisma {
     centralStockQty?: SortOrder
     estimatedUsesPerUnit?: SortOrder
     currentOpenedUnits?: SortOrder
+  }
+
+  export type SpecialistScalarRelationFilter = {
+    is?: SpecialistWhereInput
+    isNot?: SpecialistWhereInput
   }
 
   export type SpecialistLedgerCountOrderByAggregateInput = {
@@ -38597,10 +38616,12 @@ export namespace Prisma {
     update?: XOR<XOR<BranchUpdateToOneWithWhereWithoutTicketsInput, BranchUpdateWithoutTicketsInput>, BranchUncheckedUpdateWithoutTicketsInput>
   }
 
-  export type SpecialistUpdateOneRequiredWithoutTicketsNestedInput = {
+  export type SpecialistUpdateOneWithoutTicketsNestedInput = {
     create?: XOR<SpecialistCreateWithoutTicketsInput, SpecialistUncheckedCreateWithoutTicketsInput>
     connectOrCreate?: SpecialistCreateOrConnectWithoutTicketsInput
     upsert?: SpecialistUpsertWithoutTicketsInput
+    disconnect?: SpecialistWhereInput | boolean
+    delete?: SpecialistWhereInput | boolean
     connect?: SpecialistWhereUniqueInput
     update?: XOR<XOR<SpecialistUpdateToOneWithWhereWithoutTicketsInput, SpecialistUpdateWithoutTicketsInput>, SpecialistUncheckedUpdateWithoutTicketsInput>
   }
@@ -39376,14 +39397,14 @@ export namespace Prisma {
     notes?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
-    specialist: SpecialistCreateNestedOneWithoutTicketsInput
+    specialist?: SpecialistCreateNestedOneWithoutTicketsInput
     customer?: CustomerCreateNestedOneWithoutTicketsInput
   }
 
   export type TicketUncheckedCreateWithoutBranchInput = {
     id?: string
     ticketNumber: string
-    specialistId: string
+    specialistId?: string | null
     customerId?: string | null
     customerName: string
     customerPhone?: string | null
@@ -40059,7 +40080,7 @@ export namespace Prisma {
     id?: StringFilter<"Ticket"> | string
     ticketNumber?: StringFilter<"Ticket"> | string
     branchId?: StringFilter<"Ticket"> | string
-    specialistId?: StringFilter<"Ticket"> | string
+    specialistId?: StringNullableFilter<"Ticket"> | string | null
     customerId?: StringNullableFilter<"Ticket"> | string | null
     customerName?: StringFilter<"Ticket"> | string
     customerPhone?: StringNullableFilter<"Ticket"> | string | null
@@ -41221,14 +41242,14 @@ export namespace Prisma {
     createdAt?: Date | string
     updatedAt?: Date | string
     branch: BranchCreateNestedOneWithoutTicketsInput
-    specialist: SpecialistCreateNestedOneWithoutTicketsInput
+    specialist?: SpecialistCreateNestedOneWithoutTicketsInput
   }
 
   export type TicketUncheckedCreateWithoutCustomerInput = {
     id?: string
     ticketNumber: string
     branchId: string
-    specialistId: string
+    specialistId?: string | null
     customerName: string
     customerPhone?: string | null
     chairNumber?: number
@@ -43981,7 +44002,7 @@ export namespace Prisma {
   export type TicketCreateManyBranchInput = {
     id?: string
     ticketNumber: string
-    specialistId: string
+    specialistId?: string | null
     customerId?: string | null
     customerName: string
     customerPhone?: string | null
@@ -44378,14 +44399,14 @@ export namespace Prisma {
     notes?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    specialist?: SpecialistUpdateOneRequiredWithoutTicketsNestedInput
+    specialist?: SpecialistUpdateOneWithoutTicketsNestedInput
     customer?: CustomerUpdateOneWithoutTicketsNestedInput
   }
 
   export type TicketUncheckedUpdateWithoutBranchInput = {
     id?: StringFieldUpdateOperationsInput | string
     ticketNumber?: StringFieldUpdateOperationsInput | string
-    specialistId?: StringFieldUpdateOperationsInput | string
+    specialistId?: NullableStringFieldUpdateOperationsInput | string | null
     customerId?: NullableStringFieldUpdateOperationsInput | string | null
     customerName?: StringFieldUpdateOperationsInput | string
     customerPhone?: NullableStringFieldUpdateOperationsInput | string | null
@@ -44411,7 +44432,7 @@ export namespace Prisma {
   export type TicketUncheckedUpdateManyWithoutBranchInput = {
     id?: StringFieldUpdateOperationsInput | string
     ticketNumber?: StringFieldUpdateOperationsInput | string
-    specialistId?: StringFieldUpdateOperationsInput | string
+    specialistId?: NullableStringFieldUpdateOperationsInput | string | null
     customerId?: NullableStringFieldUpdateOperationsInput | string | null
     customerName?: StringFieldUpdateOperationsInput | string
     customerPhone?: NullableStringFieldUpdateOperationsInput | string | null
@@ -45323,7 +45344,7 @@ export namespace Prisma {
     id?: string
     ticketNumber: string
     branchId: string
-    specialistId: string
+    specialistId?: string | null
     customerName: string
     customerPhone?: string | null
     chairNumber?: number
@@ -45419,14 +45440,14 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     branch?: BranchUpdateOneRequiredWithoutTicketsNestedInput
-    specialist?: SpecialistUpdateOneRequiredWithoutTicketsNestedInput
+    specialist?: SpecialistUpdateOneWithoutTicketsNestedInput
   }
 
   export type TicketUncheckedUpdateWithoutCustomerInput = {
     id?: StringFieldUpdateOperationsInput | string
     ticketNumber?: StringFieldUpdateOperationsInput | string
     branchId?: StringFieldUpdateOperationsInput | string
-    specialistId?: StringFieldUpdateOperationsInput | string
+    specialistId?: NullableStringFieldUpdateOperationsInput | string | null
     customerName?: StringFieldUpdateOperationsInput | string
     customerPhone?: NullableStringFieldUpdateOperationsInput | string | null
     chairNumber?: IntFieldUpdateOperationsInput | number
@@ -45452,7 +45473,7 @@ export namespace Prisma {
     id?: StringFieldUpdateOperationsInput | string
     ticketNumber?: StringFieldUpdateOperationsInput | string
     branchId?: StringFieldUpdateOperationsInput | string
-    specialistId?: StringFieldUpdateOperationsInput | string
+    specialistId?: NullableStringFieldUpdateOperationsInput | string | null
     customerName?: StringFieldUpdateOperationsInput | string
     customerPhone?: NullableStringFieldUpdateOperationsInput | string | null
     chairNumber?: IntFieldUpdateOperationsInput | number

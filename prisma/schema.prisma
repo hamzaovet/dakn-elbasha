@@ -160,8 +160,8 @@ model Ticket {
   ticketNumber    String             @unique // CHAIR-XXXX
   branchId        String
   branch          Branch             @relation(fields: [branchId], references: [id], onDelete: Cascade)
-  specialistId    String
-  specialist      Specialist         @relation(fields: [specialistId], references: [id], onDelete: Cascade)
+  specialistId    String?
+  specialist      Specialist?        @relation(fields: [specialistId], references: [id], onDelete: SetNull)
   customerId      String?
   customer        Customer?          @relation(fields: [customerId], references: [id], onDelete: SetNull)
   customerName    String

@@ -51,50 +51,59 @@ export async function POST(req: Request) {
       initialServices,
       status: requestedStatus,
       waitingMode,
+      isDirectRetail,
       notes,
     } = body;
 
-    if (!specialistId || !branchId || !customerName) {
+    const directSale = Boolean(isDirectRetail) || (!specialistId && requestedStatus === "READY_FOR_CASHIER");
+
+    if (!branchId || !customerName || (!directSale && !specialistId)) {
       return NextResponse.json(
-        { success: false, error: "بيانات المتخصص والفرع واسم العميل مطلوبة" },
+        { success: false, error: "بيانات الفرع واسم العميل مطلوبة" },
         { status: 400 }
       );
     }
 
-    // Get Specialist chair number
-    const specialist = await prisma.specialist.findUnique({
-      where: { id: specialistId },
-    });
-
-    if (!specialist) {
-      return NextResponse.json({ success: false, error: "المتخصص غير موجود" }, { status: 404 });
+    let specialist: any = null;
+    if (!directSale && specialistId) {
+      specialist = await prisma.specialist.findUnique({
+        where: { id: specialistId },
+      });
+      if (!specialist) {
+        return NextResponse.json({ success: false, error: "المتخصص غير موجود" }, { status: 404 });
+      }
     }
 
-    const ticketNumber = `CHAIR-${Math.floor(1000 + Math.random() * 9000)}`;
-    const isWaiting = requestedStatus === "WAITING";
+    const ticketNumber = directSale
+      ? `POS-${Math.floor(1000 + Math.random() * 9000)}`
+      : `CHAIR-${Math.floor(1000 + Math.random() * 9000)}`;
+    const isWaiting = !directSale && requestedStatus === "WAITING";
+    const resolvedStatus = directSale ? "READY_FOR_CASHIER" : isWaiting ? "WAITING" : "IN_CHAIR";
 
     // Prepare initial services
-    let servicesList = initialServices || [];
-    let servicesTotal = servicesList.reduce((sum: number, s: any) => sum + Number(s.price || 0), 0);
+    const servicesList = directSale ? [] : initialServices || [];
+    const servicesTotal = servicesList.reduce((sum: number, s: any) => sum + Number(s.price || 0), 0);
 
     const ticketNotes =
       notes ||
-      (isWaiting
+      (directSale
+        ? "فاتورة بيع مباشر من الكاشير 🛍️"
+        : isWaiting
         ? waitingMode === "FIRST_AVAILABLE"
           ? "🛋️ صالة الاستراحة: في انتظار أول كابتن يفضى"
-          : `🛋️ صالة الاستراحة: طلب كابتن (${specialist.name}) بالاسم`
+          : `🛋️ صالة الاستراحة: طلب كابتن (${specialist?.name}) بالاسم`
         : null);
 
     const ticket = await prisma.ticket.create({
       data: {
         ticketNumber,
         branchId,
-        specialistId,
-        chairNumber: specialist.chairNumber,
+        specialistId: directSale ? null : specialistId,
+        chairNumber: directSale ? 0 : specialist?.chairNumber || 1,
         customerId: customerId || null,
         customerName: customerName.trim(),
         customerPhone: customerPhone?.trim() || null,
-        status: isWaiting ? "WAITING" : "IN_CHAIR",
+        status: resolvedStatus,
         services: JSON.stringify(servicesList),
         servicesTotal,
         finalAmount: servicesTotal,
@@ -105,13 +114,13 @@ export async function POST(req: Request) {
         specialist: {
           select: { id: true, name: true, photo: true, chairNumber: true, status: true, commissionRate: true },
         },
-        branch: { select: { id: true, name: true, code: true } },
+        branch: { select: { id: true, name: true, code: true, address: true, phone: true } },
         customer: { select: { id: true, name: true, phone: true } },
       },
     });
 
-    // Update specialist status to WITH_CLIENT only if actually seated in chair
-    if (!isWaiting) {
+    // Update specialist status to WITH_CLIENT only if actually seated on chair
+    if (!directSale && !isWaiting && specialistId) {
       await prisma.specialist.update({
         where: { id: specialistId },
         data: { status: "WITH_CLIENT" },
@@ -405,10 +414,12 @@ export async function PATCH(req: Request) {
       });
 
       // Free chair
-      await prisma.specialist.update({
-        where: { id: ticket.specialistId },
-        data: { status: "AVAILABLE" },
-      });
+      if (ticket.specialistId) {
+        await prisma.specialist.update({
+          where: { id: ticket.specialistId },
+          data: { status: "AVAILABLE" },
+        });
+      }
 
       return NextResponse.json({ success: true, ticket: updated });
     }
@@ -433,10 +444,17 @@ export async function PATCH(req: Request) {
           tipAmount: tipNum,
           finalAmount: finalTotal,
           cashierName: cashierName || "كاشير مجموعة الباشا VIP",
-          notes: notes || null,
+          notes: notes !== undefined ? notes : ticket.notes,
           endTime,
           customerName: finalCustName,
           customerPhone: finalCustPhone,
+        },
+        include: {
+          specialist: {
+            select: { id: true, name: true, photo: true, chairNumber: true, status: true, commissionRate: true },
+          },
+          branch: { select: { id: true, name: true, code: true, address: true, phone: true } },
+          customer: { select: { id: true, name: true, phone: true } },
         },
       });
 
@@ -454,8 +472,8 @@ export async function PATCH(req: Request) {
         } catch {}
       }
 
-      // Record commission in SpecialistLedger
-      if (ticket.specialist) {
+      // Record commission ONLY when a specialist actually performed salon services (never on direct retail sales)
+      if (ticket.specialist && ticket.specialistId && ticket.servicesTotal > 0) {
         const commRate = ticket.specialist.commissionRate || 20;
         const commAmount = Math.round((ticket.servicesTotal * commRate) / 100);
 

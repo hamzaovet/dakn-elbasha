@@ -254,7 +254,7 @@ export default function MobilePwaPrompt() {
                       1
                     </span>
                     <div className="leading-snug">
-                      اضغط على زر <strong>المشاركة (Share)</strong> أسفل شاشة Safari:
+                      اضغط على زر <strong>المشاركة (Share)</strong> في شريط Safari (بالأسفل في الآيفون أو بالأعلى في الآيباد):
                       <div className="inline-flex items-center gap-1 mr-1 px-2 py-0.5 rounded-lg bg-white/10 text-amber-300 font-bold border border-white/10">
                         <Share2 className="w-3.5 h-3.5 text-amber-400 inline" />
                         <span>أيقونة المربع وسهم لأعلى</span>
@@ -321,7 +321,7 @@ export default function MobilePwaPrompt() {
             {isAndroid && !deferredPrompt && (
               <div className="p-3.5 rounded-2xl bg-amber-500/10 border border-amber-500/30 space-y-2.5 text-xs text-amber-200">
                 <p className="font-black text-amber-300 flex items-center gap-2 text-sm">
-                  <span>🤖 خطوات تثبيت التطبيق على هاتف الأندرويد:</span>
+                  <span>🤖 خطوات تثبيت التطبيق على تابلت وهاتف الأندرويد:</span>
                 </p>
                 <div className="space-y-2 pr-1 text-[11px] text-slate-200">
                   <div className="flex items-center gap-2.5 bg-black/40 p-2 rounded-xl border border-white/5">
