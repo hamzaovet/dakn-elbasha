@@ -82,7 +82,14 @@ export default function SpecialistChairPage() {
         return;
       }
       const user = JSON.parse(saved);
-      if (user.role !== "specialist" && user.role !== "owner" && user.role !== "general_manager" && user.role !== "manager") {
+      if (
+        user.role !== "specialist" &&
+        user.role !== "buffet" &&
+        user.role !== "owner" &&
+        user.role !== "general_manager" &&
+        user.role !== "operations_manager" &&
+        user.role !== "manager"
+      ) {
         router.push("/login");
         return;
       }

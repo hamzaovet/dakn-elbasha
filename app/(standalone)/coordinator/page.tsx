@@ -161,6 +161,19 @@ export default function CoordinatorControlPage() {
     notifyCustomer: true,
   });
 
+  // Sales Team New Booking Modal State
+  const [showSalesBookingModal, setShowSalesBookingModal] = useState(false);
+  const [salesBookingForm, setSalesBookingForm] = useState({
+    branchId: "",
+    customerName: "",
+    customerPhone: "",
+    specialistId: "",
+    bookingDate: new Date().toISOString().split("T")[0],
+    timeSlot: "06:00 PM",
+    notes: "",
+  });
+  const [salesSelectedServices, setSalesSelectedServices] = useState<any[]>([]);
+
   // Shift Attendance Modal
   const [showShiftModal, setShowShiftModal] = useState(false);
 
@@ -221,8 +234,11 @@ export default function CoordinatorControlPage() {
       }
       const user = JSON.parse(saved);
       if (
+        user.role !== "sales" &&
         user.role !== "booking_dispatcher" &&
         user.role !== "coordinator" &&
+        user.role !== "receptionist" &&
+        user.role !== "operations_manager" &&
         user.role !== "manager" &&
         user.role !== "general_manager" &&
         user.role !== "owner"
@@ -700,7 +716,9 @@ export default function CoordinatorControlPage() {
     const isBranchLocked = Boolean(
       currentUser?.branchId &&
         currentUser?.role !== "owner" &&
-        currentUser?.role !== "general_manager"
+        currentUser?.role !== "general_manager" &&
+        currentUser?.role !== "operations_manager" &&
+        currentUser?.role !== "sales"
     );
     const targetBranchId = isBranchLocked
       ? currentUser.branchId
@@ -1042,7 +1060,51 @@ export default function CoordinatorControlPage() {
     !currentUser?.branchId &&
     (currentUser?.role === "owner" ||
       currentUser?.role === "general_manager" ||
+      currentUser?.role === "operations_manager" ||
+      currentUser?.role === "sales" ||
       currentUser?.role === "booking_dispatcher");
+
+  const handleCreateSalesBooking = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!salesBookingForm.branchId || !salesBookingForm.customerName.trim() || !salesBookingForm.customerPhone.trim()) {
+      notify("error", "يرجى إدخال الفرع واسم العميل ورقم الموبايل");
+      return;
+    }
+    try {
+      setActionLoading(true);
+      const res = await fetch("/api/bookings", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          branchId: salesBookingForm.branchId,
+          customerName: salesBookingForm.customerName.trim(),
+          customerPhone: salesBookingForm.customerPhone.trim(),
+          specialistId: salesBookingForm.specialistId || null,
+          serviceIds: salesSelectedServices,
+          bookingDate: salesBookingForm.bookingDate,
+          timeSlot: salesBookingForm.timeSlot,
+          status: "CONFIRMED",
+          notes: salesBookingForm.notes.trim() || `حجز عبر السيلز (${currentUser?.name || "فريق المبيعات"})`,
+          createdByUserId: currentUser?.id,
+          createdByName: currentUser?.name,
+          createdByRole: currentUser?.role,
+        }),
+      });
+      const data = await res.json();
+      if (data.success) {
+        notify("success", `✅ تم تسجيل حجز #${data.booking?.bookingNumber} وتأكيده باسمك في تقارير السيلز!`);
+        setShowSalesBookingModal(false);
+        setSalesSelectedServices([]);
+        await fetchAll(true);
+      } else {
+        notify("error", data.error || "تعذر تسجيل الحجز");
+      }
+    } catch {
+      notify("error", "تعذر الاتصال بالخادم");
+    } finally {
+      setActionLoading(false);
+    }
+  };
 
   const activeBranchName = useMemo(() => {
     const bId = currentUser?.branchId || (selectedBranchId !== "ALL" ? selectedBranchId : "");
@@ -1064,7 +1126,9 @@ export default function CoordinatorControlPage() {
           <div className="min-w-0">
             <div className="flex flex-wrap items-center gap-2">
               <h1 className="text-sm sm:text-lg font-black text-amber-400 truncate">
-                {currentUser?.role === "booking_dispatcher"
+                {currentUser?.role === "sales"
+                  ? "شاشة فريق السيلز والحجوزات والمتابعة 📅"
+                  : currentUser?.role === "booking_dispatcher"
                   ? "شاشة مسئول الحجوزات المركزي لكافة الفروع 📅"
                   : isGlobalViewer
                   ? "غرفة التنسيق والراوتر الموحد 🧭"
@@ -1101,6 +1165,28 @@ export default function CoordinatorControlPage() {
             </select>
           )}
 
+          {/* New Sales Booking Button */}
+          <button
+            type="button"
+            onClick={() => {
+              setSalesBookingForm({
+                branchId: selectedBranchId !== "ALL" ? selectedBranchId : branches[0]?.id || "",
+                customerName: "",
+                customerPhone: "",
+                specialistId: "",
+                bookingDate: new Date().toISOString().split("T")[0],
+                timeSlot: "06:00 PM",
+                notes: "",
+              });
+              setSalesSelectedServices([]);
+              setShowSalesBookingModal(true);
+            }}
+            className="py-2 px-3.5 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-500 hover:brightness-110 text-slate-950 font-black text-xs transition flex items-center gap-1.5 shadow-lg shadow-emerald-500/20 cursor-pointer"
+          >
+            <Calendar className="w-4 h-4" />
+            <span>حجز موعد عميل (سيلز) 📅</span>
+          </button>
+
           {/* New Walk-in Reception */}
           <button
             type="button"
@@ -1133,6 +1219,7 @@ export default function CoordinatorControlPage() {
           {/* Shortcut to POS or Admin for Management */}
           {(currentUser?.role === "owner" ||
             currentUser?.role === "general_manager" ||
+            currentUser?.role === "operations_manager" ||
             currentUser?.role === "manager") && (
             <>
               <Link
@@ -3342,6 +3429,176 @@ export default function CoordinatorControlPage() {
                 </div>
               ))}
             </div>
+          </div>
+        </div>
+      )}
+
+      {/* ─────────────────────────────────────────────────────────────
+          SALES TEAM NEW BOOKING MODAL
+         ───────────────────────────────────────────────────────────── */}
+      {showSalesBookingModal && (
+        <div className="fixed inset-0 z-50 overflow-y-auto bg-black/85 backdrop-blur-md flex items-center justify-center p-4 font-sans" dir="rtl">
+          <div className="w-full max-w-xl bg-[#12121a] border-2 border-emerald-500/45 rounded-3xl p-5 sm:p-6 shadow-2xl space-y-4">
+            <div className="flex items-center justify-between border-b border-white/10 pb-3">
+              <div>
+                <h3 className="text-sm sm:text-base font-black text-emerald-300">
+                  تسجيل حجز موعد عميل جديد (فريق السيلز) 📅
+                </h3>
+                <p className="text-[11px] text-slate-400">
+                  يُحتسب الحجز تلقائياً في تقرير مبيعاتك: {currentUser?.name}
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={() => setShowSalesBookingModal(false)}
+                className="w-8 h-8 rounded-full bg-white/5 hover:bg-white/10 text-slate-300 flex items-center justify-center cursor-pointer"
+              >
+                ✕
+              </button>
+            </div>
+
+            <form onSubmit={handleCreateSalesBooking} className="space-y-3 text-xs">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                  <label className="text-slate-300 font-bold block mb-1">الفرع *:</label>
+                  <select
+                    required
+                    value={salesBookingForm.branchId}
+                    onChange={(e) => setSalesBookingForm({ ...salesBookingForm, branchId: e.target.value, specialistId: "" })}
+                    className="w-full py-2 px-3 rounded-xl bg-black/60 border border-white/10 text-white font-bold"
+                  >
+                    {branches.map((b) => (
+                      <option key={b.id} value={b.id}>{b.name}</option>
+                    ))}
+                  </select>
+                </div>
+                <div>
+                  <label className="text-slate-300 font-bold block mb-1">المتخصص / الخبيرة:</label>
+                  <select
+                    value={salesBookingForm.specialistId}
+                    onChange={(e) => setSalesBookingForm({ ...salesBookingForm, specialistId: e.target.value })}
+                    className="w-full py-2 px-3 rounded-xl bg-black/60 border border-white/10 text-white font-bold"
+                  >
+                    <option value="">أول كرسي متاح</option>
+                    {specialists
+                      .filter((s) => !salesBookingForm.branchId || s.branchId === salesBookingForm.branchId)
+                      .map((sp) => (
+                        <option key={sp.id} value={sp.id}>{sp.name} (ك #{sp.chairNumber})</option>
+                      ))}
+                  </select>
+                </div>
+                <div>
+                  <label className="text-slate-300 font-bold block mb-1">اسم العميل *:</label>
+                  <input
+                    type="text"
+                    required
+                    value={salesBookingForm.customerName}
+                    onChange={(e) => setSalesBookingForm({ ...salesBookingForm, customerName: e.target.value })}
+                    placeholder="مثال: أ. كريم"
+                    className="w-full py-2 px-3 rounded-xl bg-black/60 border border-white/10 text-white font-bold"
+                  />
+                </div>
+                <div>
+                  <label className="text-slate-300 font-bold block mb-1">رقم الموبايل *:</label>
+                  <input
+                    type="tel"
+                    required
+                    value={salesBookingForm.customerPhone}
+                    onChange={(e) => setSalesBookingForm({ ...salesBookingForm, customerPhone: e.target.value })}
+                    placeholder="010XXXXXXXX"
+                    className="w-full py-2 px-3 rounded-xl bg-black/60 border border-white/10 text-white font-mono text-left"
+                  />
+                </div>
+                <div>
+                  <label className="text-slate-300 font-bold block mb-1">التاريخ *:</label>
+                  <input
+                    type="date"
+                    required
+                    value={salesBookingForm.bookingDate}
+                    onChange={(e) => setSalesBookingForm({ ...salesBookingForm, bookingDate: e.target.value })}
+                    className="w-full py-2 px-3 rounded-xl bg-black/60 border border-white/10 text-white font-mono"
+                  />
+                </div>
+                <div>
+                  <label className="text-slate-300 font-bold block mb-1">الساعة *:</label>
+                  <select
+                    value={salesBookingForm.timeSlot}
+                    onChange={(e) => setSalesBookingForm({ ...salesBookingForm, timeSlot: e.target.value })}
+                    className="w-full py-2 px-3 rounded-xl bg-black/60 border border-white/10 text-white font-mono"
+                  >
+                    {[
+                      "11:00 AM","11:30 AM","12:00 PM","12:30 PM","01:00 PM","01:30 PM",
+                      "02:00 PM","02:30 PM","03:00 PM","03:30 PM","04:00 PM","04:30 PM",
+                      "05:00 PM","05:30 PM","06:00 PM","06:30 PM","07:00 PM","07:30 PM",
+                      "08:00 PM","08:30 PM","09:00 PM","09:30 PM","10:00 PM","10:30 PM",
+                      "11:00 PM","11:30 PM","12:00 AM","12:30 AM","01:00 AM",
+                    ].map((sl) => (
+                      <option key={sl} value={sl}>{sl}</option>
+                    ))}
+                  </select>
+                </div>
+              </div>
+
+              <div>
+                <label className="text-slate-300 font-bold block mb-1.5">
+                  الخدمات المطلوبة ({salesSelectedServices.length}):
+                </label>
+                <div className="grid grid-cols-2 sm:grid-cols-3 gap-1.5 max-h-36 overflow-y-auto p-2 rounded-xl bg-black/40 border border-white/10">
+                  {services.map((srv) => {
+                    const picked = salesSelectedServices.some((x) => x.id === srv.id);
+                    return (
+                      <button
+                        key={srv.id}
+                        type="button"
+                        onClick={() =>
+                          setSalesSelectedServices((prev) =>
+                            picked
+                              ? prev.filter((x) => x.id !== srv.id)
+                              : [...prev, { id: srv.id, nameAr: srv.nameAr, price: srv.price, durationMinutes: srv.durationMinutes || 30 }]
+                          )
+                        }
+                        className={`p-2 rounded-xl text-right border text-[11px] font-bold transition cursor-pointer ${
+                          picked
+                            ? "bg-emerald-500/20 border-emerald-400 text-emerald-200"
+                            : "bg-white/5 border-white/10 text-slate-300 hover:bg-white/10"
+                        }`}
+                      >
+                        <div className="truncate">{srv.nameAr}</div>
+                        <div className="text-amber-400 font-mono text-[10px]">{srv.price} ج</div>
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+
+              <div>
+                <label className="text-slate-300 font-bold block mb-1">ملاحظات الحجز:</label>
+                <input
+                  type="text"
+                  value={salesBookingForm.notes}
+                  onChange={(e) => setSalesBookingForm({ ...salesBookingForm, notes: e.target.value })}
+                  placeholder="ملاحظات اختيارية للفرع أو المتخصص..."
+                  className="w-full py-2 px-3 rounded-xl bg-black/60 border border-white/10 text-white"
+                />
+              </div>
+
+              <div className="flex items-center justify-end gap-2 pt-2">
+                <button
+                  type="button"
+                  onClick={() => setShowSalesBookingModal(false)}
+                  className="py-2 px-4 rounded-xl bg-white/5 hover:bg-white/10 text-slate-300 font-bold cursor-pointer"
+                >
+                  إلغاء
+                </button>
+                <button
+                  type="submit"
+                  disabled={actionLoading}
+                  className="py-2 px-5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black cursor-pointer disabled:opacity-50"
+                >
+                  {actionLoading ? "جاري الحفظ..." : "تأكيد وتسجيل الحجز ✅"}
+                </button>
+              </div>
+            </form>
           </div>
         </div>
       )}

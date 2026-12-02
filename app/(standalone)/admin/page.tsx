@@ -10,6 +10,7 @@ import CCTVMonitoringTab from "@/components/CCTVMonitoringTab";
 import StaffArchiveManagementTab from "@/components/StaffArchiveManagementTab";
 import PrinterDiagnosticsTool from "@/components/PrinterDiagnosticsTool";
 import PwaInstallButton from "@/components/PwaInstallButton";
+import StaffReportsTab from "@/components/StaffReportsTab";
 import {
   FolderArchive,
   Video,
@@ -102,6 +103,8 @@ export default function AdminPage() {
     | "attendance"
     | "cctv"
     | "hr"
+    | "reports"
+    | "discounts"
   >("overview");
 
   // Data States
@@ -141,7 +144,9 @@ export default function AdminPage() {
 
   // User Privileges & Multi-Branch Locking
   const isOwnerOrGM = currentUser?.role === "owner" || currentUser?.role === "general_manager";
-  const isBranchManager = !isOwnerOrGM; // Any staff role other than Owner or GM is strictly locked
+  const isOpsManager = currentUser?.role === "operations_manager"; // مدام شيماء & أحمد بيبو
+  const canSwitchBranches = isOwnerOrGM || isOpsManager;
+  const isBranchManager = !canSwitchBranches;
 
   // Identify Branches
   const hammamBranch = branches.find(
@@ -154,8 +159,13 @@ export default function AdminPage() {
     (b) => b.code === "BR-NEWSKIN" || b.name?.includes("نيو سكين") || b.name?.includes("Skin")
   );
 
-  // Effective Active Branch ID: If not Owner or GM, strictly locked to their branch
-  const activeBranchId = isOwnerOrGM ? selectedBranchId : (currentUser?.branchId || branches[0]?.id || "ALL");
+  // Operations managers follow Dakn & Hammam branches
+  const visibleBranchesForSwitcher = isOpsManager
+    ? branches.filter((b) => b.code !== "BR-NEWSKIN")
+    : branches;
+
+  // Effective Active Branch ID: Owner/GM/OpsManager can switch branches; branch staff locked to assigned branch
+  const activeBranchId = canSwitchBranches ? selectedBranchId : (currentUser?.branchId || branches[0]?.id || "ALL");
 
   // New Skin (Clinic/Laser) vs Women's Spa (Hammam) vs Men's (Dakn) vs Central (ALL)
   const isNewSkinTheme = Boolean(
@@ -191,7 +201,14 @@ export default function AdminPage() {
       (branches.find((b) => b.id === activeBranchId)?.code === "BR-DAKN-MEN")
     )
   );
-  const isAllBranches = activeBranchId === "ALL" && isOwnerOrGM;
+  const isAllBranches = activeBranchId === "ALL" && canSwitchBranches;
+
+  // Cashier Percentage Discount Approval State
+  const [discountRequests, setDiscountRequests] = useState<any[]>([]);
+  const [modifyPercentMap, setModifyPercentMap] = useState<Record<string, number>>({});
+  const prevPendingDiscountsRef = useRef<number>(-1);
+  const [editingBranchCodeId, setEditingBranchCodeId] = useState<string | null>(null);
+  const [editingBranchCodeVal, setEditingBranchCodeVal] = useState<string>("");
 
   // Expense Modal State
   const [showExpenseModal, setShowExpenseModal] = useState<boolean>(false);
@@ -456,14 +473,13 @@ export default function AdminPage() {
         setActiveTab("services");
       }
     } else {
-      if (!isOwnerOrGM && activeTab === "cctv") {
+      if (isOpsManager && ["cctv", "branches", "settings", "users", "hr"].includes(activeTab)) {
         setActiveTab("overview");
-      }
-      if (isBranchManager && (activeTab === "branches" || activeTab === "settings")) {
+      } else if (!isOwnerOrGM && !isOpsManager && ["cctv", "branches", "settings"].includes(activeTab)) {
         setActiveTab("overview");
       }
     }
-  }, [isBranchManager, isOwnerOrGM, activeTab, currentUser]);
+  }, [isBranchManager, isOwnerOrGM, isOpsManager, activeTab, currentUser]);
 
   // Audio Alarm Logic (Web Audio API Synthesizer - Royal Chime)
   const startAlarmSound = () => {
@@ -574,6 +590,7 @@ export default function AdminPage() {
         resTreasury,
         resShifts,
         resWatchdog,
+        resDiscounts,
       ] = await Promise.all([
         fetch("/api/settings"),
         fetch("/api/branches"),
@@ -590,6 +607,7 @@ export default function AdminPage() {
         fetch(`/api/treasury?period=${treasuryPeriod}&branchId=${activeBranchId}`),
         fetch(`/api/shifts?branchId=${activeBranchId}`),
         fetch(`/api/bookings/watchdog?branchId=${activeBranchId}`),
+        fetch(`/api/discounts?branchId=${activeBranchId}`),
       ]);
 
       const [
@@ -608,6 +626,7 @@ export default function AdminPage() {
         dataTreasury,
         dataShifts,
         dataWatchdog,
+        dataDiscounts,
       ] = await Promise.all([
         resSet.json(),
         resB.json(),
@@ -624,6 +643,7 @@ export default function AdminPage() {
         resTreasury.json(),
         resShifts.json(),
         resWatchdog.json().catch(() => ({ success: false })),
+        resDiscounts.json().catch(() => ({ success: false })),
       ]);
 
       if (dataSet.success && dataSet.settings) {
@@ -700,6 +720,16 @@ export default function AdminPage() {
           playWatchdogChime();
         }
         prevAdminWatchdogRef.current = totalAlerts;
+      }
+
+      // Percentage Discount Requests (Live Notification for Shimaa, Ahmed Bibo, GM & Owner)
+      if (dataDiscounts?.success && dataDiscounts.requests) {
+        setDiscountRequests(dataDiscounts.requests);
+        const pendingCnt = dataDiscounts.requests.filter((r: any) => r.status === "PENDING").length;
+        if (prevPendingDiscountsRef.current !== -1 && pendingCnt > prevPendingDiscountsRef.current) {
+          playWatchdogChime();
+        }
+        prevPendingDiscountsRef.current = pendingCnt;
       }
 
       // Chat Data
@@ -1745,6 +1775,41 @@ export default function AdminPage() {
     }
   };
 
+  // Branch Discount Approval Handler (for Shimaa, Ahmed Bibo, GM & Owner)
+  const handleReviewDiscountRequest = async (
+    reqId: string,
+    decision: "ACCEPT" | "MODIFY" | "REJECT",
+    customPercent?: number
+  ) => {
+    try {
+      const res = await fetch("/api/discounts", {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          id: reqId,
+          decision,
+          approvedPercent: customPercent,
+          reviewedByUserId: currentUser?.id,
+          reviewedByName: currentUser?.name || "الإدارة",
+        }),
+      });
+      const data = await res.json();
+      if (data.success) {
+        showToast(
+          decision === "REJECT" ? "info" : "success",
+          decision === "REJECT"
+            ? "تم رفض طلب الخصم وإبلاغ الكاشير ❌"
+            : `✅ تم اعتماد الخصم (${data.discountRequest?.approvedPercent}%) وإشعار الكاشير فوراً!`
+        );
+        await loadAllData();
+      } else {
+        showToast("error", data.error || "فشل معالجة طلب الخصم");
+      }
+    } catch {
+      showToast("error", "تعذر الاتصال بالخادم");
+    }
+  };
+
   // Branch Actions
   const handleSaveBranch = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -1969,7 +2034,21 @@ export default function AdminPage() {
       }`,
       icon: Calendar,
     },
-    { id: "offers", label: "العروض الملكية 👑", icon: Sparkles },
+    ...(canSwitchBranches
+      ? [
+          {
+            id: "discounts",
+            label: `الخصومات 🏷️ ${
+              discountRequests.filter((r) => r.status === "PENDING").length > 0
+                ? `(${discountRequests.filter((r) => r.status === "PENDING").length})`
+                : ""
+            }`,
+            icon: Tag,
+          },
+          { id: "reports", label: "التقارير الشاملة 📈", icon: FileText },
+        ]
+      : [{ id: "reports", label: "التقارير 📈", icon: FileText }]),
+    { id: "offers", label: "العروض 👑", icon: Sparkles },
     {
       id: "chat",
       label: `شات العملاء 💬 ${unreadChatTotal > 0 ? `(${unreadChatTotal})` : ""}`,
@@ -1991,7 +2070,11 @@ export default function AdminPage() {
       icon: ShoppingBag,
     },
     { id: "attendance", label: "بصمة الحضور والانصراف ⏰", icon: Clock },
-    { id: "hr", label: "أرشيف العاملين والتوظيف 📁", icon: FolderArchive },
+    ...(isOwnerOrGM
+      ? [
+          { id: "hr", label: "أرشيف العاملين والتوظيف 📁", icon: FolderArchive },
+        ]
+      : []),
     { id: "customers", label: "قاعدة العملاء 👥", icon: Users },
     ...(isOwnerOrGM
       ? [
@@ -2000,6 +2083,8 @@ export default function AdminPage() {
           { id: "branches", label: "الفروع 📍", icon: MapPin },
           { id: "settings", label: "الإعدادات ⚙️", icon: Settings },
         ]
+      : isOpsManager
+      ? []
       : [{ id: "users", label: "طاقم عمل الفرع 👥", icon: ShieldCheck }]),
   ];
 
@@ -2083,6 +2168,110 @@ export default function AdminPage() {
         )}
 
       {/* ─────────────────────────────────────────────────────────────
+          1.7 LIVE CASHIER PERCENTAGE DISCOUNT APPROVAL BANNER
+         ───────────────────────────────────────────────────────────── */}
+      {canSwitchBranches &&
+        discountRequests.filter((r) => r.status === "PENDING").length > 0 && (
+          <div className="bg-gradient-to-r from-amber-950/95 via-[#2a1506] to-amber-950/95 text-white px-4 py-3 z-40 border-b-2 border-amber-400 shadow-2xl space-y-2.5 text-xs">
+            <div className="flex items-center justify-between flex-wrap gap-2">
+              <div className="flex items-center gap-2 font-black text-amber-300">
+                <Tag className="w-4 h-4 animate-bounce" />
+                <span>
+                  🏷️ طلبات خصم عاجلة من الكاشير بانتظار موافقتك (
+                  {discountRequests.filter((r) => r.status === "PENDING").length})
+                </span>
+              </div>
+              <button
+                type="button"
+                onClick={() => setActiveTab("discounts")}
+                className="py-1 px-3 rounded-xl bg-white/10 hover:bg-white/20 text-amber-200 font-bold text-[11px] cursor-pointer"
+              >
+                فتح سجل الخصومات بالكامل ↗
+              </button>
+            </div>
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-2.5">
+              {discountRequests
+                .filter((r) => r.status === "PENDING")
+                .map((req) => {
+                  const chosenPct = modifyPercentMap[req.id] ?? req.requestedPercent;
+                  let items: any[] = [];
+                  try {
+                    items = JSON.parse(req.itemsSummary || "[]");
+                  } catch {}
+                  return (
+                    <div
+                      key={`banner-disc-${req.id}`}
+                      className="p-3 rounded-2xl bg-black/55 border border-amber-500/45 space-y-2"
+                    >
+                      <div className="flex flex-wrap items-center justify-between gap-2">
+                        <div>
+                          <span className="font-mono font-black text-amber-400">#{req.ticketNumber}</span> •{" "}
+                          <strong className="text-white">{req.branch?.name}</strong> • الكاشير:{" "}
+                          <strong className="text-sky-300">{req.cashierName}</strong>
+                        </div>
+                        <span className="py-0.5 px-2 rounded-full bg-rose-500/20 text-rose-300 border border-rose-500/40 font-black">
+                          طلب خصم {req.requestedPercent}% ({req.discountAmount} ج) • كود: {req.discountCodeUsed}
+                        </span>
+                      </div>
+                      <div className="text-[11px] text-slate-300">
+                        العميل: <strong className="text-white">{req.customerName}</strong> • الإجمالي قبل الخصم:{" "}
+                        <strong className="font-mono text-emerald-300">{req.originalAmount} ج</strong>
+                        {items.length > 0 && (
+                          <span className="block text-[10px] text-slate-400 mt-0.5">
+                            البنود: {items.map((it: any) => `${it.name} (${it.price}ج)`).join("، ")}
+                          </span>
+                        )}
+                      </div>
+                      <div className="flex flex-wrap items-center gap-1.5 pt-1">
+                        <button
+                          type="button"
+                          onClick={() => handleReviewDiscountRequest(req.id, "ACCEPT")}
+                          className="py-1.5 px-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black cursor-pointer"
+                        >
+                          قبول {req.requestedPercent}% ✅
+                        </button>
+                        <div className="flex items-center gap-1 bg-black/60 border border-white/15 rounded-xl px-2 py-1">
+                          <span className="text-[10px] text-slate-400">تعديل إلى:</span>
+                          <select
+                            value={chosenPct}
+                            onChange={(e) =>
+                              setModifyPercentMap((prev) => ({
+                                ...prev,
+                                [req.id]: Number(e.target.value),
+                              }))
+                            }
+                            className="bg-transparent text-amber-300 font-mono font-black text-xs focus:outline-none"
+                          >
+                            {[5, 10, 15, 20, 25, 30].map((p) => (
+                              <option key={p} value={p} className="bg-[#12121a]">
+                                {p}%
+                              </option>
+                            ))}
+                          </select>
+                          <button
+                            type="button"
+                            onClick={() => handleReviewDiscountRequest(req.id, "MODIFY", chosenPct)}
+                            className="py-0.5 px-2 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 font-black text-[10px] cursor-pointer"
+                          >
+                            اعتماد ✏️
+                          </button>
+                        </div>
+                        <button
+                          type="button"
+                          onClick={() => handleReviewDiscountRequest(req.id, "REJECT")}
+                          className="py-1.5 px-3 rounded-xl bg-rose-600/25 hover:bg-rose-600/40 text-rose-200 border border-rose-500/40 font-bold cursor-pointer"
+                        >
+                          رفض ❌
+                        </button>
+                      </div>
+                    </div>
+                  );
+                })}
+            </div>
+          </div>
+        )}
+
+      {/* ─────────────────────────────────────────────────────────────
           2. TOP HEADER
          ───────────────────────────────────────────────────────────── */}
       <header
@@ -2147,8 +2336,8 @@ export default function AdminPage() {
         {/* Top Controls: Branch Switch (Owner/GM Only) or Locked Branch Badge (Managers), Kill Switch, POS, QR, Logout */}
         <div className="flex items-center gap-2 sm:gap-3 flex-wrap">
           <PwaInstallButton variant="compact" />
-          {/* Branch Control */}
-          {isOwnerOrGM ? (
+          {/* Branch Control (Owner, GM & Operations Managers for Dakn + Hammam) */}
+          {canSwitchBranches ? (
             <select
               value={activeBranchId}
               onChange={(e) => setSelectedBranchId(e.target.value)}
@@ -2160,8 +2349,10 @@ export default function AdminPage() {
                   : "border-amber-500/40 text-amber-300 focus:border-amber-400"
               }`}
             >
-              <option value="ALL">🏢 إجمالي كل الفروع (المركزية)</option>
-              {branches.map((b) => (
+              <option value="ALL">
+                {isOpsManager ? "🏢 فرعي دقن الباشا وحمام الباشا معاً" : "🏢 إجمالي كل الفروع (المركزية)"}
+              </option>
+              {visibleBranchesForSwitcher.map((b) => (
                 <option key={b.id} value={b.id}>
                   {b.name}
                 </option>
@@ -4955,13 +5146,16 @@ export default function AdminPage() {
                         }`}>
                           {u.role === "owner" && (u.username === "maestro" ? "المطور والمالك (Maestro) 👑" : "المدير العام والمالك 🏢👑")}
                           {u.role === "general_manager" && "المدير العام 🏢"}
+                          {u.role === "operations_manager" && "مدير عمليات (دقن + حمام) 👔"}
+                          {u.role === "sales" && "طقم السيلز والحجوزات 📅"}
                           {u.role === "booking_dispatcher" && "مسئول الحجوزات المركزي 📅"}
                           {u.role === "warehouse_manager" && "مسئول المخزن العام 📦"}
                           {u.role === "manager" && "مدير فرع 👔"}
                           {u.role === "cashier" && "كاشير POS 💳"}
                           {u.role === "specialist" && "متخصص / خبيرة ✂️"}
+                          {u.role === "buffet" && "بوفيه وضيافة ☕"}
                           {u.role === "worker" && "عامل ضيافة ☕"}
-                          {!["owner", "general_manager", "booking_dispatcher", "warehouse_manager", "manager", "cashier", "specialist", "worker"].includes(u.role) && u.role}
+                          {!["owner", "general_manager", "operations_manager", "sales", "booking_dispatcher", "warehouse_manager", "manager", "cashier", "specialist", "buffet", "worker"].includes(u.role) && u.role}
                         </span>
                       </td>
                       <td className="p-3.5 text-slate-400">{u.branchName}</td>
@@ -5033,13 +5227,62 @@ export default function AdminPage() {
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               {branches.map((b) => (
-                <div key={b.id} className="p-5 rounded-3xl bg-[#14141e] border border-amber-500/30 space-y-2">
+                <div key={b.id} className="p-5 rounded-3xl bg-[#14141e] border border-amber-500/30 space-y-2.5">
                   <div className="flex items-center justify-between">
                     <h4 className="font-black text-base text-amber-400">{b.name}</h4>
                     <span className="font-mono text-xs font-bold text-slate-400">{b.code}</span>
                   </div>
                   <p className="text-xs text-slate-300">{b.address}</p>
                   <p className="text-xs font-mono text-amber-300 font-bold">الهاتف والواتساب: {b.phone}</p>
+                  <div className="pt-2 border-t border-white/10 flex items-center justify-between gap-2 text-xs">
+                    <span className="text-slate-400 font-bold">🔐 كود خصم الفرع للكاشير:</span>
+                    {editingBranchCodeId === b.id ? (
+                      <div className="flex items-center gap-1.5">
+                        <input
+                          type="text"
+                          value={editingBranchCodeVal}
+                          onChange={(e) => setEditingBranchCodeVal(e.target.value.toUpperCase())}
+                          className="w-28 py-1 px-2 rounded-lg bg-black/70 border border-amber-400 text-amber-300 font-mono font-black text-xs"
+                        />
+                        <button
+                          type="button"
+                          onClick={async () => {
+                            if (!editingBranchCodeVal.trim()) return;
+                            const res = await fetch("/api/branches", {
+                              method: "PATCH",
+                              headers: { "Content-Type": "application/json" },
+                              body: JSON.stringify({ id: b.id, discountCode: editingBranchCodeVal.trim() }),
+                            });
+                            const data = await res.json();
+                            if (data.success) {
+                              showToast("success", `تم تحديث كود خصم ${b.name} إلى ${editingBranchCodeVal.trim()}`);
+                              setEditingBranchCodeId(null);
+                              await loadAllData();
+                            }
+                          }}
+                          className="py-1 px-2 rounded-lg bg-emerald-500 text-slate-950 font-black text-[10px] cursor-pointer"
+                        >
+                          حفظ ✅
+                        </button>
+                      </div>
+                    ) : (
+                      <div className="flex items-center gap-2">
+                        <span className="py-0.5 px-2.5 rounded-lg bg-amber-500/15 text-amber-300 border border-amber-500/35 font-mono font-black">
+                          {b.discountCode || "BASHA10"}
+                        </span>
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setEditingBranchCodeId(b.id);
+                            setEditingBranchCodeVal(b.discountCode || "BASHA10");
+                          }}
+                          className="text-[11px] text-sky-300 hover:underline cursor-pointer"
+                        >
+                          تعديل
+                        </button>
+                      </div>
+                    )}
+                  </div>
                 </div>
               ))}
             </div>
@@ -5547,6 +5790,170 @@ export default function AdminPage() {
           </div>
         )}
 
+        {/* ========================================================
+            TAB: COMPREHENSIVE STAFF, SPECIALISTS & SALES REPORTS
+           ======================================================== */}
+        {activeTab === "reports" && (
+          <StaffReportsTab
+            activeBranchId={activeBranchId}
+            branches={visibleBranchesForSwitcher}
+            currentUser={currentUser}
+            isOwnerOrGM={isOwnerOrGM}
+          />
+        )}
+
+        {/* ========================================================
+            TAB: DISCOUNT REQUESTS & MANAGER APPROVAL LOG
+           ======================================================== */}
+        {activeTab === "discounts" && canSwitchBranches && (
+          <div className="space-y-6 animate-fade-in text-xs">
+            <div className="p-5 rounded-3xl bg-[#14141e] border border-amber-500/30 flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <h3 className="text-base font-black text-white flex items-center gap-2">
+                  <Tag className="w-5 h-5 text-amber-400" />
+                  <span>إدارة وموافقات الخصومات اللحظية (10% / 20% / 30%) 🏷️</span>
+                </h3>
+                <p className="text-[11px] text-slate-400">
+                  الطلبات المرسلة من الكاشير بكود الفرع لتأكيدها، تعديل نسبتها، أو رفضها مع تسجيل اسم المدير الموافق لتقفيل اليومية
+                </p>
+              </div>
+              <div className="flex flex-wrap gap-2">
+                {visibleBranchesForSwitcher.map((b) => (
+                  <div key={`code-badge-${b.id}`} className="py-1.5 px-3 rounded-xl bg-black/50 border border-white/10">
+                    <span className="text-slate-400">{b.name}: </span>
+                    <strong className="font-mono text-amber-300">{b.discountCode || "BASHA10"}</strong>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            <div className="overflow-x-auto rounded-3xl border border-white/10 bg-[#14141e]">
+              <table className="w-full text-right text-xs">
+                <thead className="bg-black/40 text-slate-400 border-b border-white/10">
+                  <tr>
+                    <th className="p-3">الفاتورة</th>
+                    <th className="p-3">الفرع والكاشير</th>
+                    <th className="p-3">العميل والبنود</th>
+                    <th className="p-3">الأصل والمطلوب</th>
+                    <th className="p-3">الحالة / القرار</th>
+                    <th className="p-3">الإجراء المباشر</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-white/5">
+                  {discountRequests.length === 0 ? (
+                    <tr>
+                      <td colSpan={6} className="p-10 text-center text-slate-500 font-bold">
+                        لا توجد طلبات خصم مسجلة حتى الآن
+                      </td>
+                    </tr>
+                  ) : (
+                    discountRequests.map((req) => {
+                      const chosenPct = modifyPercentMap[req.id] ?? req.requestedPercent;
+                      let items: any[] = [];
+                      try {
+                        items = JSON.parse(req.itemsSummary || "[]");
+                      } catch {}
+                      return (
+                        <tr key={req.id} className="hover:bg-white/5">
+                          <td className="p-3 font-mono font-black text-amber-400">
+                            #{req.ticketNumber}
+                            <span className="block text-[10px] text-slate-500">
+                              كود: {req.discountCodeUsed}
+                            </span>
+                          </td>
+                          <td className="p-3">
+                            <strong className="text-white block">{req.branch?.name}</strong>
+                            <span className="text-[11px] text-sky-300">الكاشير: {req.cashierName}</span>
+                          </td>
+                          <td className="p-3 max-w-xs">
+                            <strong className="text-white block">{req.customerName}</strong>
+                            <span className="text-[10px] text-slate-400">
+                              {items.map((it: any) => `${it.name} (${it.price}ج)`).join("، ") || "-"}
+                            </span>
+                          </td>
+                          <td className="p-3 font-mono">
+                            <span className="text-slate-300 block">الأصل: {req.originalAmount} ج</span>
+                            <strong className="text-amber-300">
+                              المطلوب: {req.requestedPercent}% (-{req.discountAmount} ج)
+                            </strong>
+                          </td>
+                          <td className="p-3">
+                            <span
+                              className={`py-0.5 px-2.5 rounded-full text-[10px] font-black border ${
+                                req.status === "PENDING"
+                                  ? "bg-amber-500/20 text-amber-300 border-amber-500/40 animate-pulse"
+                                  : req.status === "REJECTED"
+                                  ? "bg-rose-500/20 text-rose-300 border-rose-500/40"
+                                  : "bg-emerald-500/20 text-emerald-300 border-emerald-500/40"
+                              }`}
+                            >
+                              {req.status === "PENDING"
+                                ? "بانتظار الموافقة ⏳"
+                                : req.status === "REJECTED"
+                                ? "مرفوض ❌"
+                                : req.status === "MODIFIED"
+                                ? `تم التعديل إلى ${req.approvedPercent}% ✅`
+                                : `معتمد ${req.approvedPercent}% ✅`}
+                            </span>
+                            {req.reviewedByName && (
+                              <span className="block text-[10px] text-slate-400 mt-1">
+                                بواسطة: <strong className="text-white">{req.reviewedByName}</strong>
+                              </span>
+                            )}
+                          </td>
+                          <td className="p-3">
+                            {req.status === "PENDING" ? (
+                              <div className="flex flex-wrap items-center gap-1.5">
+                                <button
+                                  type="button"
+                                  onClick={() => handleReviewDiscountRequest(req.id, "ACCEPT")}
+                                  className="py-1 px-2.5 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-[11px] cursor-pointer"
+                                >
+                                  قبول {req.requestedPercent}% ✅
+                                </button>
+                                <select
+                                  value={chosenPct}
+                                  onChange={(e) =>
+                                    setModifyPercentMap((prev) => ({
+                                      ...prev,
+                                      [req.id]: Number(e.target.value),
+                                    }))
+                                  }
+                                  className="py-1 px-1.5 rounded-lg bg-black/70 border border-white/15 text-amber-300 font-mono font-bold text-[11px]"
+                                >
+                                  {[5, 10, 15, 20, 25, 30].map((p) => (
+                                    <option key={p} value={p}>{p}%</option>
+                                  ))}
+                                </select>
+                                <button
+                                  type="button"
+                                  onClick={() => handleReviewDiscountRequest(req.id, "MODIFY", chosenPct)}
+                                  className="py-1 px-2 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 font-black text-[11px] cursor-pointer"
+                                >
+                                  تعديل ✏️
+                                </button>
+                                <button
+                                  type="button"
+                                  onClick={() => handleReviewDiscountRequest(req.id, "REJECT")}
+                                  className="py-1 px-2 rounded-lg bg-rose-600/30 hover:bg-rose-600/50 text-rose-200 font-bold text-[11px] cursor-pointer"
+                                >
+                                  رفض ❌
+                                </button>
+                              </div>
+                            ) : (
+                              <span className="text-slate-500 text-[11px]">مغلق</span>
+                            )}
+                          </td>
+                        </tr>
+                      );
+                    })
+                  )}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        )}
+
         {/* 13. ATTENDANCE & STAFF PUNCH TAB */}
         {activeTab === "attendance" && (
           <AttendanceManagementTab
@@ -5823,11 +6230,14 @@ export default function AdminPage() {
                       <option value="owner">المالك الأساسي (Maestro)</option>
                     )}
                     <option value="general_manager">المدير العام للمجموعة 🏢👑</option>
+                    <option value="operations_manager">مدير عمليات (دقن الباشا + حمام الباشا) 👔</option>
+                    <option value="sales">طقم السيلز والحجوزات 📅</option>
                     <option value="booking_dispatcher">مسئول الحجوزات المركزي لكافة الفروع</option>
                     <option value="warehouse_manager">مسئول المخزن العام ومستلزمات الفروع</option>
                     <option value="manager">مدير فرع</option>
                     <option value="cashier">كاشير نقطة البيع POS</option>
                     <option value="specialist">متخصص / خبيرة (حلاقة أو سبا)</option>
+                    <option value="buffet">بوفيه وضيافة ☕</option>
                     <option value="worker">عامل صالون وضيافة</option>
                   </select>
                 </div>

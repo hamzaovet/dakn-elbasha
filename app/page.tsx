@@ -430,7 +430,7 @@ export default function HomePage() {
           fetch("/api/settings", { cache: "no-store" }),
           fetch("/api/branches", { cache: "no-store" }),
           fetch("/api/services", { cache: "no-store" }),
-          fetch("/api/specialists", { cache: "no-store" }),
+          fetch("/api/specialists?landingOnly=true", { cache: "no-store" }),
           fetch("/api/offers?activeOnly=true", { cache: "no-store" }),
         ]);
 

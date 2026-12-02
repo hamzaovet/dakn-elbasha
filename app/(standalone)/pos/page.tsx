@@ -105,6 +105,12 @@ export default function CashierPosPage() {
     }
   }, [lastPrintedTicket]);
 
+  // Percentage Discount (10% / 20% / 30%) + Branch Code + Live Manager Approval State
+  const [selectedDiscountPercent, setSelectedDiscountPercent] = useState<number>(0);
+  const [branchDiscountCodeInput, setBranchDiscountCodeInput] = useState<string>("");
+  const [activeDiscountRequest, setActiveDiscountRequest] = useState<any>(null);
+  const [submittingDiscountReq, setSubmittingDiscountReq] = useState<boolean>(false);
+
   // Sound ref for new ticket alert
   const audioCtxRef = useRef<AudioContext | null>(null);
 
@@ -306,6 +312,7 @@ export default function CashierPosPage() {
       if (
         user.role !== "cashier" &&
         user.role !== "manager" &&
+        user.role !== "operations_manager" &&
         user.role !== "general_manager" &&
         user.role !== "owner"
       ) {
@@ -362,7 +369,10 @@ export default function CashierPosPage() {
   };
 
   // Privileges & Branch Locking
-  const isOwnerOrGM = currentUser?.role === "owner" || currentUser?.role === "general_manager";
+  const isOwnerOrGM =
+    currentUser?.role === "owner" ||
+    currentUser?.role === "general_manager" ||
+    currentUser?.role === "operations_manager";
   const isBranchStaff = !isOwnerOrGM;
 
   // Identify Branches
@@ -677,9 +687,9 @@ export default function CashierPosPage() {
         setShiftForm({
           actualCash: data.liveStats?.expectedCash || 0,
           handedTo: isWomenTheme
-            ? "أ / ندى المحمدي (مديرة فرع حمام الباشا VIP) 🧖‍♀️"
+            ? "مدام شيماء (مديرة دقن وحمام الباشا)"
             : isMenTheme
-            ? "أ / أحمد عبد الرحيم (مدير فرع صالون دقن الباشا) 💈"
+            ? "أحمد بيبو (مدير دقن وحمام الباشا)"
             : "أ/ حمزة عباس (المايسترو - المالك) 👑",
           notes: "",
         });
@@ -803,14 +813,95 @@ export default function CashierPosPage() {
     }
   }, [currentUser, selectedBranchId, activeBranchId]);
 
+  // Poll live status while selected ticket has a PENDING discount request
+  useEffect(() => {
+    if (!selectedTicket?.id || activeDiscountRequest?.status !== "PENDING") return;
+    const pollId = setInterval(async () => {
+      try {
+        const res = await fetch(`/api/discounts?ticketId=${selectedTicket.id}`, { cache: "no-store" });
+        const data = await res.json();
+        const latest = data.requests?.[0];
+        if (latest && latest.status !== "PENDING") {
+          setActiveDiscountRequest(latest);
+          if (latest.status === "REJECTED") {
+            setDiscountAmount(0);
+            showToast("error", `❌ تم رفض طلب الخصم بواسطة (${latest.reviewedByName || "الإدارة"})`);
+          } else {
+            setDiscountAmount(Number(latest.discountAmount || 0));
+            showToast(
+              "success",
+              `✅ تم اعتماد خصم ${latest.approvedPercent}% (${latest.discountAmount} ج.م) بواسطة ${latest.reviewedByName || "الإدارة"}`
+            );
+          }
+        }
+      } catch {}
+    }, 2500);
+    return () => clearInterval(pollId);
+  }, [selectedTicket?.id, activeDiscountRequest?.status]);
+
+  // Request Percentage Discount (10% / 20% / 30%) using Branch Discount Code
+  const handleRequestPercentageDiscount = async () => {
+    if (!selectedTicket || !selectedDiscountPercent) {
+      showToast("error", "اختر نسبة الخصم (10% أو 20% أو 30%) أولاً");
+      return;
+    }
+    if (!branchDiscountCodeInput.trim()) {
+      showToast("error", "يرجى إدخال كود الخصم الخاص بالفرع 🔐");
+      return;
+    }
+    try {
+      setSubmittingDiscountReq(true);
+      const res = await fetch("/api/discounts", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          ticketId: selectedTicket.id,
+          branchId: selectedTicket.branchId || activeBranchId,
+          cashierId: currentUser?.id,
+          cashierName: currentUser?.name || "كاشير الفرع",
+          requestedPercent: selectedDiscountPercent,
+          discountCode: branchDiscountCodeInput.trim(),
+        }),
+      });
+      const data = await res.json();
+      if (data.success && data.discountRequest) {
+        setActiveDiscountRequest(data.discountRequest);
+        showToast(
+          "info",
+          `⏳ تم إرسال طلب خصم ${selectedDiscountPercent}% لمديرين التشغيل (مدام شيماء / أ. أحمد بيبو) للمراجعة الفورية`
+        );
+      } else {
+        showToast("error", data.error || "فشل إرسال طلب الخصم");
+      }
+    } catch {
+      showToast("error", "تعذر الاتصال بالخادم");
+    } finally {
+      setSubmittingDiscountReq(false);
+    }
+  };
+
   // Select Ticket for Checkout
-  const handleSelectTicket = (t: any) => {
+  const handleSelectTicket = async (t: any) => {
     setSelectedTicket(t);
-    setDiscountAmount(0);
+    setDiscountAmount(Number(t.discount || 0));
+    setSelectedDiscountPercent(Number(t.discountPercent || 0));
+    setBranchDiscountCodeInput("");
+    setActiveDiscountRequest(null);
     setTipAmount(0);
     setPaymentMethod("CASH");
     setCheckoutCustomerName(t.customerName?.startsWith("عميل صالة") ? "" : (t.customerName || ""));
     setCheckoutCustomerPhone(t.customerPhone || "");
+    try {
+      const res = await fetch(`/api/discounts?ticketId=${t.id}`, { cache: "no-store" });
+      const data = await res.json();
+      if (data.success && data.requests?.length > 0) {
+        const latest = data.requests[0];
+        setActiveDiscountRequest(latest);
+        if (latest.status === "APPROVED" || latest.status === "MODIFIED") {
+          setDiscountAmount(Number(latest.discountAmount || 0));
+        }
+      }
+    } catch {}
   };
 
   // Add Retail Product to Active Ticket (instant optimistic UI + lightweight update, no 6-API waterfall!)
@@ -1127,7 +1218,7 @@ export default function CashierPosPage() {
             src="${thermalLogoFullUrl}"
             alt="${brandName}"
             onerror="this.style.display='none'"
-            style="width: 64px; height: 64px; border-radius: 50%; object-fit: contain; background: #fff; display: block; margin: 0 auto 4px auto;"
+            style="width: 118px; max-width: 100%; height: auto; max-height: 76px; object-fit: contain; background: #fff; display: block; margin: 0 auto 5px auto;"
           />
           <div class="black" style="font-size: 14px; margin-top: 2px;">${brandName}</div>
           <div style="font-size: 8.5px; font-weight: 700; letter-spacing: 0.5px; margin-top: 1px;">${brandSub}</div>
@@ -2623,17 +2714,97 @@ ${servicesText ? `*الخدمات:* \n${servicesText}\n` : ""}${productsText ? `
                   ))}
                 </div>
 
-                {/* Discount & Tip Inputs */}
-                <div className="grid grid-cols-2 gap-2 pt-2 border-t border-white/10">
-                  <div className="space-y-1">
-                    <label className="text-[11px] font-bold text-slate-400">خصم (ج.م):</label>
-                    <input
-                      type="number"
-                      min={0}
-                      value={discountAmount}
-                      onChange={(e) => setDiscountAmount(Number(e.target.value) || 0)}
-                      className="w-full py-1.5 px-2.5 rounded-xl bg-black/60 border border-white/10 text-xs font-mono font-bold text-white focus:outline-none focus:border-amber-400"
-                    />
+                {/* Percentage Discount (10% / 20% / 30%) + Branch Code Approval & Tip */}
+                <div className="space-y-3 pt-2 border-t border-white/10">
+                  <div className="p-3 rounded-2xl bg-black/50 border border-amber-500/25 space-y-2.5">
+                    <div className="flex items-center justify-between">
+                      <label className="text-[11px] font-black text-amber-300 flex items-center gap-1.5">
+                        <Tag className="w-3.5 h-3.5" />
+                        <span>طلب خصم بنسبة مئوية (يتطلب كود الفرع + موافقة الإدارة):</span>
+                      </label>
+                      {discountAmount > 0 && (
+                        <span className="font-mono font-black text-emerald-400 text-[11px]">
+                          -{discountAmount} ج.م
+                        </span>
+                      )}
+                    </div>
+
+                    <div className="grid grid-cols-4 gap-1.5">
+                      {[0, 10, 20, 30].map((pct) => (
+                        <button
+                          key={`pct-${pct}`}
+                          type="button"
+                          onClick={() => {
+                            setSelectedDiscountPercent(pct);
+                            if (pct === 0 && !activeDiscountRequest) {
+                              setDiscountAmount(0);
+                            }
+                          }}
+                          className={`py-1.5 px-2 rounded-xl text-xs font-black transition cursor-pointer ${
+                            selectedDiscountPercent === pct
+                              ? pct === 0
+                                ? "bg-slate-600 text-white"
+                                : "bg-amber-500 text-slate-950 shadow-md"
+                              : "bg-white/5 hover:bg-white/10 text-slate-300 border border-white/10"
+                          }`}
+                        >
+                          {pct === 0 ? "بدون" : `${pct}%`}
+                        </button>
+                      ))}
+                    </div>
+
+                    {selectedDiscountPercent > 0 && (
+                      <div className="flex items-center gap-2">
+                        <input
+                          type="text"
+                          value={branchDiscountCodeInput}
+                          onChange={(e) => setBranchDiscountCodeInput(e.target.value.toUpperCase())}
+                          placeholder="أدخل كود خصم الفرع..."
+                          className="flex-1 py-1.5 px-2.5 rounded-xl bg-black/70 border border-amber-500/35 text-xs font-mono font-bold text-amber-300 focus:outline-none focus:border-amber-400"
+                        />
+                        <button
+                          type="button"
+                          disabled={submittingDiscountReq || activeDiscountRequest?.status === "PENDING"}
+                          onClick={handleRequestPercentageDiscount}
+                          className="py-1.5 px-3 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-black text-[11px] transition disabled:opacity-50 cursor-pointer shrink-0"
+                        >
+                          {submittingDiscountReq
+                            ? "جاري الإرسال..."
+                            : activeDiscountRequest?.status === "PENDING"
+                            ? "بانتظار الإدارة ⏳"
+                            : "إرسال للإدارة 🔐"}
+                        </button>
+                      </div>
+                    )}
+
+                    {activeDiscountRequest && (
+                      <div
+                        className={`p-2 rounded-xl text-[11px] font-bold border ${
+                          activeDiscountRequest.status === "PENDING"
+                            ? "bg-amber-500/15 border-amber-500/40 text-amber-200 animate-pulse"
+                            : activeDiscountRequest.status === "REJECTED"
+                            ? "bg-rose-500/15 border-rose-500/40 text-rose-200"
+                            : "bg-emerald-500/15 border-emerald-500/40 text-emerald-200"
+                        }`}
+                      >
+                        {activeDiscountRequest.status === "PENDING" && (
+                          <span>
+                            ⏳ تم إرسال طلب خصم {activeDiscountRequest.requestedPercent}% بكود ({activeDiscountRequest.discountCodeUsed}) — بانتظار قرار مدام شيماء / أ. أحمد بيبو...
+                          </span>
+                        )}
+                        {(activeDiscountRequest.status === "APPROVED" ||
+                          activeDiscountRequest.status === "MODIFIED") && (
+                          <span>
+                            ✅ تمت الموافقة على خصم {activeDiscountRequest.approvedPercent}% ({activeDiscountRequest.discountAmount} ج.م) بواسطة: {activeDiscountRequest.reviewedByName}
+                          </span>
+                        )}
+                        {activeDiscountRequest.status === "REJECTED" && (
+                          <span>
+                            ❌ تم رفض طلب الخصم ({activeDiscountRequest.requestedPercent}%) بواسطة: {activeDiscountRequest.reviewedByName || "الإدارة"}
+                          </span>
+                        )}
+                      </div>
+                    )}
                   </div>
 
                   <div className="space-y-1">
@@ -3409,8 +3580,8 @@ ${servicesText ? `*الخدمات:* \n${servicesText}\n` : ""}${productsText ? `
                           })}
                         </div>
 
-                        {/* Interactive Square Tiles Grid (Responsive 2 to 5 columns) */}
-                        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 xl:grid-cols-5 gap-2.5 max-h-[50vh] overflow-y-auto pr-1.5 custom-scrollbar">
+                        {/* Interactive Service Cards Grid (Fixed min-height & auto-rows-max prevents any vertical overlap!) */}
+                        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3 max-h-[50vh] overflow-y-auto pr-1.5 content-start auto-rows-max custom-scrollbar">
                           {filteredServices.length === 0 ? (
                             <div className="col-span-full py-12 text-center text-slate-500 text-xs font-bold">
                               لا توجد خدمات مطابقة لبحثك في هذا القسم 🔎
@@ -3441,10 +3612,10 @@ ${servicesText ? `*الخدمات:* \n${servicesText}\n` : ""}${productsText ? `
                                       ]);
                                     }
                                   }}
-                                  className={`relative group rounded-2xl p-2.5 sm:p-3 text-right border-2 transition-all duration-200 flex flex-col justify-between cursor-pointer select-none overflow-hidden aspect-square ${
+                                  className={`relative group rounded-2xl p-2.5 sm:p-3 text-right border-2 transition-colors duration-150 flex flex-col justify-between cursor-pointer select-none overflow-hidden min-h-[118px] h-[122px] w-full ${
                                     isSelected
-                                      ? `${style.activeBorder} ${style.activeBg} scale-[1.03]`
-                                      : `bg-gradient-to-br ${style.bg} ${style.border} hover:scale-[1.02] hover:shadow-lg`
+                                      ? `${style.activeBorder} ${style.activeBg}`
+                                      : `bg-gradient-to-br ${style.bg} ${style.border} hover:border-amber-400/60`
                                   }`}
                                 >
                                   {/* Top Row: Category Icon Badge & Selection Checkmark */}
@@ -3592,7 +3763,7 @@ ${servicesText ? `*الخدمات:* \n${servicesText}\n` : ""}${productsText ? `
               <img
                 src={meta.thermalLogoPath}
                 alt={meta.brandName}
-                className="w-16 h-16 rounded-full object-contain bg-white mx-auto mb-1"
+                className="w-28 max-h-16 object-contain bg-white mx-auto mb-1"
               />
               <h2 className="text-base font-black tracking-wider">
                 {meta.brandName}
@@ -3838,7 +4009,7 @@ ${servicesText ? `*الخدمات:* \n${servicesText}\n` : ""}${productsText ? `
                         <img
                           src={meta.thermalLogoPath}
                           alt={meta.brandName}
-                          className="w-14 h-14 rounded-full object-contain bg-white mx-auto mb-1"
+                          className="w-28 max-h-16 object-contain bg-white mx-auto mb-1"
                         />
                         <h4 className="font-black text-sm">{meta.brandName}</h4>
                         <p className="text-[10px] font-bold text-gray-700">
@@ -4182,6 +4353,31 @@ ${servicesText ? `*الخدمات:* \n${servicesText}\n` : ""}${productsText ? `
                     {shiftStats?.expectedCash || 0} ج.م
                   </span>
                 </div>
+
+                {/* Shift Discounts Audit Report (For End-of-Day Handover) */}
+                {(shiftStats?.discountsTotal > 0 || (shiftStats?.approvedDiscounts?.length || 0) > 0) && (
+                  <div className="p-3 rounded-xl bg-rose-500/10 border border-rose-500/30 space-y-1.5 text-[11px]">
+                    <div className="flex items-center justify-between font-black text-rose-300">
+                      <span>🏷️ تقرير الخصومات المعتمدة بالوردية ({shiftStats?.approvedDiscounts?.length || 0}):</span>
+                      <span className="font-mono">-{shiftStats?.discountsTotal || 0} ج.م</span>
+                    </div>
+                    <div className="space-y-1 max-h-28 overflow-y-auto">
+                      {(shiftStats?.approvedDiscounts || []).map((d: any) => (
+                        <div key={d.id} className="flex items-center justify-between text-[10px] bg-black/40 p-1.5 rounded-lg">
+                          <div>
+                            <strong className="text-white">#{d.ticketNumber}</strong> • {d.customerName}
+                            <span className="block text-slate-400">
+                              كود: {d.discountCodeUsed} • موافقة: <strong className="text-emerald-300">{d.discountApprovedBy}</strong>
+                            </span>
+                          </div>
+                          <span className="font-mono font-bold text-rose-300">
+                            {d.discountPercent ? `${d.discountPercent}% ` : ""}(-{d.discount} ج)
+                          </span>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                )}
               </div>
 
               <form onSubmit={handleExecuteCloseShift} className="space-y-3 text-xs">

@@ -49,6 +49,9 @@ export async function POST(req: Request) {
       bookingDate,
       timeSlot,
       notes,
+      createdByUserId,
+      createdByName,
+      createdByRole,
     } = body;
 
     if (!branchId || !bookingDate || !timeSlot) {
@@ -138,6 +141,9 @@ export async function POST(req: Request) {
         status: body.status || "PENDING",
         totalAmount,
         notes: notes?.trim() || null,
+        createdByUserId: createdByUserId || null,
+        createdByName: createdByName?.trim() || null,
+        createdByRole: createdByRole || null,
       },
       include: {
         branch: true,

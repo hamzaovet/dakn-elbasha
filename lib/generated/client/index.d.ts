@@ -118,6 +118,11 @@ export type StaffDossier = $Result.DefaultSelection<Prisma.$StaffDossierPayload>
  * 
  */
 export type JobApplication = $Result.DefaultSelection<Prisma.$JobApplicationPayload>
+/**
+ * Model DiscountRequest
+ * 
+ */
+export type DiscountRequest = $Result.DefaultSelection<Prisma.$DiscountRequestPayload>
 
 /**
  * ##  Prisma Client ʲˢ
@@ -449,6 +454,16 @@ export class PrismaClient<
     * ```
     */
   get jobApplication(): Prisma.JobApplicationDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.discountRequest`: Exposes CRUD operations for the **DiscountRequest** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more DiscountRequests
+    * const discountRequests = await prisma.discountRequest.findMany()
+    * ```
+    */
+  get discountRequest(): Prisma.DiscountRequestDelegate<ExtArgs, ClientOptions>;
 }
 
 export namespace Prisma {
@@ -916,7 +931,8 @@ export namespace Prisma {
     MaterialConsumptionLog: 'MaterialConsumptionLog',
     SecurityCamera: 'SecurityCamera',
     StaffDossier: 'StaffDossier',
-    JobApplication: 'JobApplication'
+    JobApplication: 'JobApplication',
+    DiscountRequest: 'DiscountRequest'
   };
 
   export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -932,7 +948,7 @@ export namespace Prisma {
       omit: GlobalOmitOptions
     }
     meta: {
-      modelProps: "branch" | "user" | "specialist" | "service" | "customer" | "booking" | "ticket" | "product" | "specialistLedger" | "systemSettings" | "offer" | "chatMessage" | "cashShift" | "treasuryExpense" | "attendanceRecord" | "stockPurchase" | "stockTransfer" | "materialConsumptionLog" | "securityCamera" | "staffDossier" | "jobApplication"
+      modelProps: "branch" | "user" | "specialist" | "service" | "customer" | "booking" | "ticket" | "product" | "specialistLedger" | "systemSettings" | "offer" | "chatMessage" | "cashShift" | "treasuryExpense" | "attendanceRecord" | "stockPurchase" | "stockTransfer" | "materialConsumptionLog" | "securityCamera" | "staffDossier" | "jobApplication" | "discountRequest"
       txIsolationLevel: Prisma.TransactionIsolationLevel
     }
     model: {
@@ -2490,6 +2506,80 @@ export namespace Prisma {
           }
         }
       }
+      DiscountRequest: {
+        payload: Prisma.$DiscountRequestPayload<ExtArgs>
+        fields: Prisma.DiscountRequestFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.DiscountRequestFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$DiscountRequestPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.DiscountRequestFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$DiscountRequestPayload>
+          }
+          findFirst: {
+            args: Prisma.DiscountRequestFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$DiscountRequestPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.DiscountRequestFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$DiscountRequestPayload>
+          }
+          findMany: {
+            args: Prisma.DiscountRequestFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$DiscountRequestPayload>[]
+          }
+          create: {
+            args: Prisma.DiscountRequestCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$DiscountRequestPayload>
+          }
+          createMany: {
+            args: Prisma.DiscountRequestCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.DiscountRequestCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$DiscountRequestPayload>[]
+          }
+          delete: {
+            args: Prisma.DiscountRequestDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$DiscountRequestPayload>
+          }
+          update: {
+            args: Prisma.DiscountRequestUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$DiscountRequestPayload>
+          }
+          deleteMany: {
+            args: Prisma.DiscountRequestDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.DiscountRequestUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.DiscountRequestUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$DiscountRequestPayload>[]
+          }
+          upsert: {
+            args: Prisma.DiscountRequestUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$DiscountRequestPayload>
+          }
+          aggregate: {
+            args: Prisma.DiscountRequestAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateDiscountRequest>
+          }
+          groupBy: {
+            args: Prisma.DiscountRequestGroupByArgs<ExtArgs>
+            result: $Utils.Optional<DiscountRequestGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.DiscountRequestCountArgs<ExtArgs>
+            result: $Utils.Optional<DiscountRequestCountAggregateOutputType> | number
+          }
+        }
+      }
     }
   } & {
     other: {
@@ -2634,6 +2724,7 @@ export namespace Prisma {
     securityCamera?: SecurityCameraOmit
     staffDossier?: StaffDossierOmit
     jobApplication?: JobApplicationOmit
+    discountRequest?: DiscountRequestOmit
   }
 
   /* Types for Logging */
@@ -2729,6 +2820,7 @@ export namespace Prisma {
     consumptionLogs: number
     cameras: number
     staffDossiers: number
+    discountRequests: number
   }
 
   export type BranchCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -2747,6 +2839,7 @@ export namespace Prisma {
     consumptionLogs?: boolean | BranchCountOutputTypeCountConsumptionLogsArgs
     cameras?: boolean | BranchCountOutputTypeCountCamerasArgs
     staffDossiers?: boolean | BranchCountOutputTypeCountStaffDossiersArgs
+    discountRequests?: boolean | BranchCountOutputTypeCountDiscountRequestsArgs
   }
 
   // Custom InputTypes
@@ -2863,6 +2956,13 @@ export namespace Prisma {
    */
   export type BranchCountOutputTypeCountStaffDossiersArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: StaffDossierWhereInput
+  }
+
+  /**
+   * BranchCountOutputType without action
+   */
+  export type BranchCountOutputTypeCountDiscountRequestsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: DiscountRequestWhereInput
   }
 
 
@@ -3057,6 +3157,7 @@ export namespace Prisma {
     phone: string | null
     whatsapp: string | null
     googleMapsUrl: string | null
+    discountCode: string | null
     isActive: boolean | null
     createdAt: Date | null
   }
@@ -3069,6 +3170,7 @@ export namespace Prisma {
     phone: string | null
     whatsapp: string | null
     googleMapsUrl: string | null
+    discountCode: string | null
     isActive: boolean | null
     createdAt: Date | null
   }
@@ -3081,6 +3183,7 @@ export namespace Prisma {
     phone: number
     whatsapp: number
     googleMapsUrl: number
+    discountCode: number
     isActive: number
     createdAt: number
     _all: number
@@ -3095,6 +3198,7 @@ export namespace Prisma {
     phone?: true
     whatsapp?: true
     googleMapsUrl?: true
+    discountCode?: true
     isActive?: true
     createdAt?: true
   }
@@ -3107,6 +3211,7 @@ export namespace Prisma {
     phone?: true
     whatsapp?: true
     googleMapsUrl?: true
+    discountCode?: true
     isActive?: true
     createdAt?: true
   }
@@ -3119,6 +3224,7 @@ export namespace Prisma {
     phone?: true
     whatsapp?: true
     googleMapsUrl?: true
+    discountCode?: true
     isActive?: true
     createdAt?: true
     _all?: true
@@ -3204,6 +3310,7 @@ export namespace Prisma {
     phone: string
     whatsapp: string | null
     googleMapsUrl: string | null
+    discountCode: string
     isActive: boolean
     createdAt: Date
     _count: BranchCountAggregateOutputType | null
@@ -3233,6 +3340,7 @@ export namespace Prisma {
     phone?: boolean
     whatsapp?: boolean
     googleMapsUrl?: boolean
+    discountCode?: boolean
     isActive?: boolean
     createdAt?: boolean
     users?: boolean | Branch$usersArgs<ExtArgs>
@@ -3250,6 +3358,7 @@ export namespace Prisma {
     consumptionLogs?: boolean | Branch$consumptionLogsArgs<ExtArgs>
     cameras?: boolean | Branch$camerasArgs<ExtArgs>
     staffDossiers?: boolean | Branch$staffDossiersArgs<ExtArgs>
+    discountRequests?: boolean | Branch$discountRequestsArgs<ExtArgs>
     _count?: boolean | BranchCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["branch"]>
 
@@ -3261,6 +3370,7 @@ export namespace Prisma {
     phone?: boolean
     whatsapp?: boolean
     googleMapsUrl?: boolean
+    discountCode?: boolean
     isActive?: boolean
     createdAt?: boolean
   }, ExtArgs["result"]["branch"]>
@@ -3273,6 +3383,7 @@ export namespace Prisma {
     phone?: boolean
     whatsapp?: boolean
     googleMapsUrl?: boolean
+    discountCode?: boolean
     isActive?: boolean
     createdAt?: boolean
   }, ExtArgs["result"]["branch"]>
@@ -3285,11 +3396,12 @@ export namespace Prisma {
     phone?: boolean
     whatsapp?: boolean
     googleMapsUrl?: boolean
+    discountCode?: boolean
     isActive?: boolean
     createdAt?: boolean
   }
 
-  export type BranchOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "name" | "code" | "address" | "phone" | "whatsapp" | "googleMapsUrl" | "isActive" | "createdAt", ExtArgs["result"]["branch"]>
+  export type BranchOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "name" | "code" | "address" | "phone" | "whatsapp" | "googleMapsUrl" | "discountCode" | "isActive" | "createdAt", ExtArgs["result"]["branch"]>
   export type BranchInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     users?: boolean | Branch$usersArgs<ExtArgs>
     specialists?: boolean | Branch$specialistsArgs<ExtArgs>
@@ -3306,6 +3418,7 @@ export namespace Prisma {
     consumptionLogs?: boolean | Branch$consumptionLogsArgs<ExtArgs>
     cameras?: boolean | Branch$camerasArgs<ExtArgs>
     staffDossiers?: boolean | Branch$staffDossiersArgs<ExtArgs>
+    discountRequests?: boolean | Branch$discountRequestsArgs<ExtArgs>
     _count?: boolean | BranchCountOutputTypeDefaultArgs<ExtArgs>
   }
   export type BranchIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {}
@@ -3329,6 +3442,7 @@ export namespace Prisma {
       consumptionLogs: Prisma.$MaterialConsumptionLogPayload<ExtArgs>[]
       cameras: Prisma.$SecurityCameraPayload<ExtArgs>[]
       staffDossiers: Prisma.$StaffDossierPayload<ExtArgs>[]
+      discountRequests: Prisma.$DiscountRequestPayload<ExtArgs>[]
     }
     scalars: $Extensions.GetPayloadResult<{
       id: string
@@ -3338,6 +3452,7 @@ export namespace Prisma {
       phone: string
       whatsapp: string | null
       googleMapsUrl: string | null
+      discountCode: string
       isActive: boolean
       createdAt: Date
     }, ExtArgs["result"]["branch"]>
@@ -3749,6 +3864,7 @@ export namespace Prisma {
     consumptionLogs<T extends Branch$consumptionLogsArgs<ExtArgs> = {}>(args?: Subset<T, Branch$consumptionLogsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$MaterialConsumptionLogPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     cameras<T extends Branch$camerasArgs<ExtArgs> = {}>(args?: Subset<T, Branch$camerasArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$SecurityCameraPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     staffDossiers<T extends Branch$staffDossiersArgs<ExtArgs> = {}>(args?: Subset<T, Branch$staffDossiersArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$StaffDossierPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    discountRequests<T extends Branch$discountRequestsArgs<ExtArgs> = {}>(args?: Subset<T, Branch$discountRequestsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$DiscountRequestPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -3785,6 +3901,7 @@ export namespace Prisma {
     readonly phone: FieldRef<"Branch", 'String'>
     readonly whatsapp: FieldRef<"Branch", 'String'>
     readonly googleMapsUrl: FieldRef<"Branch", 'String'>
+    readonly discountCode: FieldRef<"Branch", 'String'>
     readonly isActive: FieldRef<"Branch", 'Boolean'>
     readonly createdAt: FieldRef<"Branch", 'DateTime'>
   }
@@ -4537,6 +4654,30 @@ export namespace Prisma {
     take?: number
     skip?: number
     distinct?: StaffDossierScalarFieldEnum | StaffDossierScalarFieldEnum[]
+  }
+
+  /**
+   * Branch.discountRequests
+   */
+  export type Branch$discountRequestsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the DiscountRequest
+     */
+    select?: DiscountRequestSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the DiscountRequest
+     */
+    omit?: DiscountRequestOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: DiscountRequestInclude<ExtArgs> | null
+    where?: DiscountRequestWhereInput
+    orderBy?: DiscountRequestOrderByWithRelationInput | DiscountRequestOrderByWithRelationInput[]
+    cursor?: DiscountRequestWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: DiscountRequestScalarFieldEnum | DiscountRequestScalarFieldEnum[]
   }
 
   /**
@@ -5812,6 +5953,8 @@ export namespace Prisma {
     payType: string | null
     baseSalary: number | null
     commissionRate: number | null
+    roleCategory: string | null
+    showOnLanding: boolean | null
     isActive: boolean | null
     createdAt: Date | null
   }
@@ -5831,6 +5974,8 @@ export namespace Prisma {
     payType: string | null
     baseSalary: number | null
     commissionRate: number | null
+    roleCategory: string | null
+    showOnLanding: boolean | null
     isActive: boolean | null
     createdAt: Date | null
   }
@@ -5850,6 +5995,8 @@ export namespace Prisma {
     payType: number
     baseSalary: number
     commissionRate: number
+    roleCategory: number
+    showOnLanding: number
     isActive: number
     createdAt: number
     _all: number
@@ -5885,6 +6032,8 @@ export namespace Prisma {
     payType?: true
     baseSalary?: true
     commissionRate?: true
+    roleCategory?: true
+    showOnLanding?: true
     isActive?: true
     createdAt?: true
   }
@@ -5904,6 +6053,8 @@ export namespace Prisma {
     payType?: true
     baseSalary?: true
     commissionRate?: true
+    roleCategory?: true
+    showOnLanding?: true
     isActive?: true
     createdAt?: true
   }
@@ -5923,6 +6074,8 @@ export namespace Prisma {
     payType?: true
     baseSalary?: true
     commissionRate?: true
+    roleCategory?: true
+    showOnLanding?: true
     isActive?: true
     createdAt?: true
     _all?: true
@@ -6029,6 +6182,8 @@ export namespace Prisma {
     payType: string
     baseSalary: number
     commissionRate: number
+    roleCategory: string
+    showOnLanding: boolean
     isActive: boolean
     createdAt: Date
     _count: SpecialistCountAggregateOutputType | null
@@ -6067,6 +6222,8 @@ export namespace Prisma {
     payType?: boolean
     baseSalary?: boolean
     commissionRate?: boolean
+    roleCategory?: boolean
+    showOnLanding?: boolean
     isActive?: boolean
     createdAt?: boolean
     user?: boolean | Specialist$userArgs<ExtArgs>
@@ -6092,6 +6249,8 @@ export namespace Prisma {
     payType?: boolean
     baseSalary?: boolean
     commissionRate?: boolean
+    roleCategory?: boolean
+    showOnLanding?: boolean
     isActive?: boolean
     createdAt?: boolean
     user?: boolean | Specialist$userArgs<ExtArgs>
@@ -6113,6 +6272,8 @@ export namespace Prisma {
     payType?: boolean
     baseSalary?: boolean
     commissionRate?: boolean
+    roleCategory?: boolean
+    showOnLanding?: boolean
     isActive?: boolean
     createdAt?: boolean
     user?: boolean | Specialist$userArgs<ExtArgs>
@@ -6134,11 +6295,13 @@ export namespace Prisma {
     payType?: boolean
     baseSalary?: boolean
     commissionRate?: boolean
+    roleCategory?: boolean
+    showOnLanding?: boolean
     isActive?: boolean
     createdAt?: boolean
   }
 
-  export type SpecialistOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "userId" | "branchId" | "name" | "phone" | "photo" | "title" | "chairNumber" | "status" | "statusReason" | "rating" | "payType" | "baseSalary" | "commissionRate" | "isActive" | "createdAt", ExtArgs["result"]["specialist"]>
+  export type SpecialistOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "userId" | "branchId" | "name" | "phone" | "photo" | "title" | "chairNumber" | "status" | "statusReason" | "rating" | "payType" | "baseSalary" | "commissionRate" | "roleCategory" | "showOnLanding" | "isActive" | "createdAt", ExtArgs["result"]["specialist"]>
   export type SpecialistInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     user?: boolean | Specialist$userArgs<ExtArgs>
     branch?: boolean | BranchDefaultArgs<ExtArgs>
@@ -6180,6 +6343,8 @@ export namespace Prisma {
       payType: string
       baseSalary: number
       commissionRate: number
+      roleCategory: string
+      showOnLanding: boolean
       isActive: boolean
       createdAt: Date
     }, ExtArgs["result"]["specialist"]>
@@ -6624,6 +6789,8 @@ export namespace Prisma {
     readonly payType: FieldRef<"Specialist", 'String'>
     readonly baseSalary: FieldRef<"Specialist", 'Float'>
     readonly commissionRate: FieldRef<"Specialist", 'Float'>
+    readonly roleCategory: FieldRef<"Specialist", 'String'>
+    readonly showOnLanding: FieldRef<"Specialist", 'Boolean'>
     readonly isActive: FieldRef<"Specialist", 'Boolean'>
     readonly createdAt: FieldRef<"Specialist", 'DateTime'>
   }
@@ -9546,6 +9713,9 @@ export namespace Prisma {
     status: string | null
     notes: string | null
     totalAmount: number | null
+    createdByUserId: string | null
+    createdByName: string | null
+    createdByRole: string | null
     reminderSentAt: Date | null
     overdueAlertSentAt: Date | null
     createdAt: Date | null
@@ -9564,6 +9734,9 @@ export namespace Prisma {
     status: string | null
     notes: string | null
     totalAmount: number | null
+    createdByUserId: string | null
+    createdByName: string | null
+    createdByRole: string | null
     reminderSentAt: Date | null
     overdueAlertSentAt: Date | null
     createdAt: Date | null
@@ -9582,6 +9755,9 @@ export namespace Prisma {
     status: number
     notes: number
     totalAmount: number
+    createdByUserId: number
+    createdByName: number
+    createdByRole: number
     reminderSentAt: number
     overdueAlertSentAt: number
     createdAt: number
@@ -9610,6 +9786,9 @@ export namespace Prisma {
     status?: true
     notes?: true
     totalAmount?: true
+    createdByUserId?: true
+    createdByName?: true
+    createdByRole?: true
     reminderSentAt?: true
     overdueAlertSentAt?: true
     createdAt?: true
@@ -9628,6 +9807,9 @@ export namespace Prisma {
     status?: true
     notes?: true
     totalAmount?: true
+    createdByUserId?: true
+    createdByName?: true
+    createdByRole?: true
     reminderSentAt?: true
     overdueAlertSentAt?: true
     createdAt?: true
@@ -9646,6 +9828,9 @@ export namespace Prisma {
     status?: true
     notes?: true
     totalAmount?: true
+    createdByUserId?: true
+    createdByName?: true
+    createdByRole?: true
     reminderSentAt?: true
     overdueAlertSentAt?: true
     createdAt?: true
@@ -9751,6 +9936,9 @@ export namespace Prisma {
     status: string
     notes: string | null
     totalAmount: number
+    createdByUserId: string | null
+    createdByName: string | null
+    createdByRole: string | null
     reminderSentAt: Date | null
     overdueAlertSentAt: Date | null
     createdAt: Date
@@ -9788,6 +9976,9 @@ export namespace Prisma {
     status?: boolean
     notes?: boolean
     totalAmount?: boolean
+    createdByUserId?: boolean
+    createdByName?: boolean
+    createdByRole?: boolean
     reminderSentAt?: boolean
     overdueAlertSentAt?: boolean
     createdAt?: boolean
@@ -9809,6 +10000,9 @@ export namespace Prisma {
     status?: boolean
     notes?: boolean
     totalAmount?: boolean
+    createdByUserId?: boolean
+    createdByName?: boolean
+    createdByRole?: boolean
     reminderSentAt?: boolean
     overdueAlertSentAt?: boolean
     createdAt?: boolean
@@ -9830,6 +10024,9 @@ export namespace Prisma {
     status?: boolean
     notes?: boolean
     totalAmount?: boolean
+    createdByUserId?: boolean
+    createdByName?: boolean
+    createdByRole?: boolean
     reminderSentAt?: boolean
     overdueAlertSentAt?: boolean
     createdAt?: boolean
@@ -9851,13 +10048,16 @@ export namespace Prisma {
     status?: boolean
     notes?: boolean
     totalAmount?: boolean
+    createdByUserId?: boolean
+    createdByName?: boolean
+    createdByRole?: boolean
     reminderSentAt?: boolean
     overdueAlertSentAt?: boolean
     createdAt?: boolean
     updatedAt?: boolean
   }
 
-  export type BookingOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "bookingNumber" | "customerId" | "branchId" | "specialistId" | "serviceIds" | "bookingDate" | "timeSlot" | "status" | "notes" | "totalAmount" | "reminderSentAt" | "overdueAlertSentAt" | "createdAt" | "updatedAt", ExtArgs["result"]["booking"]>
+  export type BookingOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "bookingNumber" | "customerId" | "branchId" | "specialistId" | "serviceIds" | "bookingDate" | "timeSlot" | "status" | "notes" | "totalAmount" | "createdByUserId" | "createdByName" | "createdByRole" | "reminderSentAt" | "overdueAlertSentAt" | "createdAt" | "updatedAt", ExtArgs["result"]["booking"]>
   export type BookingInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     customer?: boolean | CustomerDefaultArgs<ExtArgs>
     branch?: boolean | BranchDefaultArgs<ExtArgs>
@@ -9893,6 +10093,9 @@ export namespace Prisma {
       status: string
       notes: string | null
       totalAmount: number
+      createdByUserId: string | null
+      createdByName: string | null
+      createdByRole: string | null
       reminderSentAt: Date | null
       overdueAlertSentAt: Date | null
       createdAt: Date
@@ -10334,6 +10537,9 @@ export namespace Prisma {
     readonly status: FieldRef<"Booking", 'String'>
     readonly notes: FieldRef<"Booking", 'String'>
     readonly totalAmount: FieldRef<"Booking", 'Float'>
+    readonly createdByUserId: FieldRef<"Booking", 'String'>
+    readonly createdByName: FieldRef<"Booking", 'String'>
+    readonly createdByRole: FieldRef<"Booking", 'String'>
     readonly reminderSentAt: FieldRef<"Booking", 'DateTime'>
     readonly overdueAlertSentAt: FieldRef<"Booking", 'DateTime'>
     readonly createdAt: FieldRef<"Booking", 'DateTime'>
@@ -10793,6 +10999,7 @@ export namespace Prisma {
     servicesTotal: number | null
     retailTotal: number | null
     discount: number | null
+    discountPercent: number | null
     tipAmount: number | null
     finalAmount: number | null
     durationMinutes: number | null
@@ -10803,6 +11010,7 @@ export namespace Prisma {
     servicesTotal: number | null
     retailTotal: number | null
     discount: number | null
+    discountPercent: number | null
     tipAmount: number | null
     finalAmount: number | null
     durationMinutes: number | null
@@ -10823,6 +11031,9 @@ export namespace Prisma {
     servicesTotal: number | null
     retailTotal: number | null
     discount: number | null
+    discountPercent: number | null
+    discountCodeUsed: string | null
+    discountApprovedBy: string | null
     tipAmount: number | null
     finalAmount: number | null
     paymentMethod: string | null
@@ -10850,6 +11061,9 @@ export namespace Prisma {
     servicesTotal: number | null
     retailTotal: number | null
     discount: number | null
+    discountPercent: number | null
+    discountCodeUsed: string | null
+    discountApprovedBy: string | null
     tipAmount: number | null
     finalAmount: number | null
     paymentMethod: string | null
@@ -10877,6 +11091,9 @@ export namespace Prisma {
     servicesTotal: number
     retailTotal: number
     discount: number
+    discountPercent: number
+    discountCodeUsed: number
+    discountApprovedBy: number
     tipAmount: number
     finalAmount: number
     paymentMethod: number
@@ -10896,6 +11113,7 @@ export namespace Prisma {
     servicesTotal?: true
     retailTotal?: true
     discount?: true
+    discountPercent?: true
     tipAmount?: true
     finalAmount?: true
     durationMinutes?: true
@@ -10906,6 +11124,7 @@ export namespace Prisma {
     servicesTotal?: true
     retailTotal?: true
     discount?: true
+    discountPercent?: true
     tipAmount?: true
     finalAmount?: true
     durationMinutes?: true
@@ -10926,6 +11145,9 @@ export namespace Prisma {
     servicesTotal?: true
     retailTotal?: true
     discount?: true
+    discountPercent?: true
+    discountCodeUsed?: true
+    discountApprovedBy?: true
     tipAmount?: true
     finalAmount?: true
     paymentMethod?: true
@@ -10953,6 +11175,9 @@ export namespace Prisma {
     servicesTotal?: true
     retailTotal?: true
     discount?: true
+    discountPercent?: true
+    discountCodeUsed?: true
+    discountApprovedBy?: true
     tipAmount?: true
     finalAmount?: true
     paymentMethod?: true
@@ -10980,6 +11205,9 @@ export namespace Prisma {
     servicesTotal?: true
     retailTotal?: true
     discount?: true
+    discountPercent?: true
+    discountCodeUsed?: true
+    discountApprovedBy?: true
     tipAmount?: true
     finalAmount?: true
     paymentMethod?: true
@@ -11094,6 +11322,9 @@ export namespace Prisma {
     servicesTotal: number
     retailTotal: number
     discount: number
+    discountPercent: number
+    discountCodeUsed: string | null
+    discountApprovedBy: string | null
     tipAmount: number
     finalAmount: number
     paymentMethod: string
@@ -11140,6 +11371,9 @@ export namespace Prisma {
     servicesTotal?: boolean
     retailTotal?: boolean
     discount?: boolean
+    discountPercent?: boolean
+    discountCodeUsed?: boolean
+    discountApprovedBy?: boolean
     tipAmount?: boolean
     finalAmount?: boolean
     paymentMethod?: boolean
@@ -11170,6 +11404,9 @@ export namespace Prisma {
     servicesTotal?: boolean
     retailTotal?: boolean
     discount?: boolean
+    discountPercent?: boolean
+    discountCodeUsed?: boolean
+    discountApprovedBy?: boolean
     tipAmount?: boolean
     finalAmount?: boolean
     paymentMethod?: boolean
@@ -11200,6 +11437,9 @@ export namespace Prisma {
     servicesTotal?: boolean
     retailTotal?: boolean
     discount?: boolean
+    discountPercent?: boolean
+    discountCodeUsed?: boolean
+    discountApprovedBy?: boolean
     tipAmount?: boolean
     finalAmount?: boolean
     paymentMethod?: boolean
@@ -11230,6 +11470,9 @@ export namespace Prisma {
     servicesTotal?: boolean
     retailTotal?: boolean
     discount?: boolean
+    discountPercent?: boolean
+    discountCodeUsed?: boolean
+    discountApprovedBy?: boolean
     tipAmount?: boolean
     finalAmount?: boolean
     paymentMethod?: boolean
@@ -11242,7 +11485,7 @@ export namespace Prisma {
     updatedAt?: boolean
   }
 
-  export type TicketOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "ticketNumber" | "branchId" | "specialistId" | "customerId" | "customerName" | "customerPhone" | "chairNumber" | "status" | "services" | "retailItems" | "servicesTotal" | "retailTotal" | "discount" | "tipAmount" | "finalAmount" | "paymentMethod" | "startTime" | "endTime" | "durationMinutes" | "cashierName" | "notes" | "createdAt" | "updatedAt", ExtArgs["result"]["ticket"]>
+  export type TicketOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "ticketNumber" | "branchId" | "specialistId" | "customerId" | "customerName" | "customerPhone" | "chairNumber" | "status" | "services" | "retailItems" | "servicesTotal" | "retailTotal" | "discount" | "discountPercent" | "discountCodeUsed" | "discountApprovedBy" | "tipAmount" | "finalAmount" | "paymentMethod" | "startTime" | "endTime" | "durationMinutes" | "cashierName" | "notes" | "createdAt" | "updatedAt", ExtArgs["result"]["ticket"]>
   export type TicketInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     branch?: boolean | BranchDefaultArgs<ExtArgs>
     specialist?: boolean | Ticket$specialistArgs<ExtArgs>
@@ -11281,6 +11524,9 @@ export namespace Prisma {
       servicesTotal: number
       retailTotal: number
       discount: number
+      discountPercent: number
+      discountCodeUsed: string | null
+      discountApprovedBy: string | null
       tipAmount: number
       finalAmount: number
       paymentMethod: string
@@ -11731,6 +11977,9 @@ export namespace Prisma {
     readonly servicesTotal: FieldRef<"Ticket", 'Float'>
     readonly retailTotal: FieldRef<"Ticket", 'Float'>
     readonly discount: FieldRef<"Ticket", 'Float'>
+    readonly discountPercent: FieldRef<"Ticket", 'Float'>
+    readonly discountCodeUsed: FieldRef<"Ticket", 'String'>
+    readonly discountApprovedBy: FieldRef<"Ticket", 'String'>
     readonly tipAmount: FieldRef<"Ticket", 'Float'>
     readonly finalAmount: FieldRef<"Ticket", 'Float'>
     readonly paymentMethod: FieldRef<"Ticket", 'String'>
@@ -29843,6 +30092,1323 @@ export namespace Prisma {
 
 
   /**
+   * Model DiscountRequest
+   */
+
+  export type AggregateDiscountRequest = {
+    _count: DiscountRequestCountAggregateOutputType | null
+    _avg: DiscountRequestAvgAggregateOutputType | null
+    _sum: DiscountRequestSumAggregateOutputType | null
+    _min: DiscountRequestMinAggregateOutputType | null
+    _max: DiscountRequestMaxAggregateOutputType | null
+  }
+
+  export type DiscountRequestAvgAggregateOutputType = {
+    originalAmount: number | null
+    requestedPercent: number | null
+    approvedPercent: number | null
+    discountAmount: number | null
+  }
+
+  export type DiscountRequestSumAggregateOutputType = {
+    originalAmount: number | null
+    requestedPercent: number | null
+    approvedPercent: number | null
+    discountAmount: number | null
+  }
+
+  export type DiscountRequestMinAggregateOutputType = {
+    id: string | null
+    ticketId: string | null
+    ticketNumber: string | null
+    branchId: string | null
+    cashierId: string | null
+    cashierName: string | null
+    customerName: string | null
+    customerPhone: string | null
+    originalAmount: number | null
+    requestedPercent: number | null
+    approvedPercent: number | null
+    discountAmount: number | null
+    discountCodeUsed: string | null
+    itemsSummary: string | null
+    status: string | null
+    reviewedByUserId: string | null
+    reviewedByName: string | null
+    managerNotes: string | null
+    reviewedAt: Date | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type DiscountRequestMaxAggregateOutputType = {
+    id: string | null
+    ticketId: string | null
+    ticketNumber: string | null
+    branchId: string | null
+    cashierId: string | null
+    cashierName: string | null
+    customerName: string | null
+    customerPhone: string | null
+    originalAmount: number | null
+    requestedPercent: number | null
+    approvedPercent: number | null
+    discountAmount: number | null
+    discountCodeUsed: string | null
+    itemsSummary: string | null
+    status: string | null
+    reviewedByUserId: string | null
+    reviewedByName: string | null
+    managerNotes: string | null
+    reviewedAt: Date | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type DiscountRequestCountAggregateOutputType = {
+    id: number
+    ticketId: number
+    ticketNumber: number
+    branchId: number
+    cashierId: number
+    cashierName: number
+    customerName: number
+    customerPhone: number
+    originalAmount: number
+    requestedPercent: number
+    approvedPercent: number
+    discountAmount: number
+    discountCodeUsed: number
+    itemsSummary: number
+    status: number
+    reviewedByUserId: number
+    reviewedByName: number
+    managerNotes: number
+    reviewedAt: number
+    createdAt: number
+    updatedAt: number
+    _all: number
+  }
+
+
+  export type DiscountRequestAvgAggregateInputType = {
+    originalAmount?: true
+    requestedPercent?: true
+    approvedPercent?: true
+    discountAmount?: true
+  }
+
+  export type DiscountRequestSumAggregateInputType = {
+    originalAmount?: true
+    requestedPercent?: true
+    approvedPercent?: true
+    discountAmount?: true
+  }
+
+  export type DiscountRequestMinAggregateInputType = {
+    id?: true
+    ticketId?: true
+    ticketNumber?: true
+    branchId?: true
+    cashierId?: true
+    cashierName?: true
+    customerName?: true
+    customerPhone?: true
+    originalAmount?: true
+    requestedPercent?: true
+    approvedPercent?: true
+    discountAmount?: true
+    discountCodeUsed?: true
+    itemsSummary?: true
+    status?: true
+    reviewedByUserId?: true
+    reviewedByName?: true
+    managerNotes?: true
+    reviewedAt?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type DiscountRequestMaxAggregateInputType = {
+    id?: true
+    ticketId?: true
+    ticketNumber?: true
+    branchId?: true
+    cashierId?: true
+    cashierName?: true
+    customerName?: true
+    customerPhone?: true
+    originalAmount?: true
+    requestedPercent?: true
+    approvedPercent?: true
+    discountAmount?: true
+    discountCodeUsed?: true
+    itemsSummary?: true
+    status?: true
+    reviewedByUserId?: true
+    reviewedByName?: true
+    managerNotes?: true
+    reviewedAt?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type DiscountRequestCountAggregateInputType = {
+    id?: true
+    ticketId?: true
+    ticketNumber?: true
+    branchId?: true
+    cashierId?: true
+    cashierName?: true
+    customerName?: true
+    customerPhone?: true
+    originalAmount?: true
+    requestedPercent?: true
+    approvedPercent?: true
+    discountAmount?: true
+    discountCodeUsed?: true
+    itemsSummary?: true
+    status?: true
+    reviewedByUserId?: true
+    reviewedByName?: true
+    managerNotes?: true
+    reviewedAt?: true
+    createdAt?: true
+    updatedAt?: true
+    _all?: true
+  }
+
+  export type DiscountRequestAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which DiscountRequest to aggregate.
+     */
+    where?: DiscountRequestWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of DiscountRequests to fetch.
+     */
+    orderBy?: DiscountRequestOrderByWithRelationInput | DiscountRequestOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: DiscountRequestWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` DiscountRequests from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` DiscountRequests.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned DiscountRequests
+    **/
+    _count?: true | DiscountRequestCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: DiscountRequestAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: DiscountRequestSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: DiscountRequestMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: DiscountRequestMaxAggregateInputType
+  }
+
+  export type GetDiscountRequestAggregateType<T extends DiscountRequestAggregateArgs> = {
+        [P in keyof T & keyof AggregateDiscountRequest]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateDiscountRequest[P]>
+      : GetScalarType<T[P], AggregateDiscountRequest[P]>
+  }
+
+
+
+
+  export type DiscountRequestGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: DiscountRequestWhereInput
+    orderBy?: DiscountRequestOrderByWithAggregationInput | DiscountRequestOrderByWithAggregationInput[]
+    by: DiscountRequestScalarFieldEnum[] | DiscountRequestScalarFieldEnum
+    having?: DiscountRequestScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: DiscountRequestCountAggregateInputType | true
+    _avg?: DiscountRequestAvgAggregateInputType
+    _sum?: DiscountRequestSumAggregateInputType
+    _min?: DiscountRequestMinAggregateInputType
+    _max?: DiscountRequestMaxAggregateInputType
+  }
+
+  export type DiscountRequestGroupByOutputType = {
+    id: string
+    ticketId: string
+    ticketNumber: string
+    branchId: string
+    cashierId: string | null
+    cashierName: string
+    customerName: string
+    customerPhone: string | null
+    originalAmount: number
+    requestedPercent: number
+    approvedPercent: number | null
+    discountAmount: number
+    discountCodeUsed: string
+    itemsSummary: string
+    status: string
+    reviewedByUserId: string | null
+    reviewedByName: string | null
+    managerNotes: string | null
+    reviewedAt: Date | null
+    createdAt: Date
+    updatedAt: Date
+    _count: DiscountRequestCountAggregateOutputType | null
+    _avg: DiscountRequestAvgAggregateOutputType | null
+    _sum: DiscountRequestSumAggregateOutputType | null
+    _min: DiscountRequestMinAggregateOutputType | null
+    _max: DiscountRequestMaxAggregateOutputType | null
+  }
+
+  type GetDiscountRequestGroupByPayload<T extends DiscountRequestGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<DiscountRequestGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof DiscountRequestGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], DiscountRequestGroupByOutputType[P]>
+            : GetScalarType<T[P], DiscountRequestGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type DiscountRequestSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    ticketId?: boolean
+    ticketNumber?: boolean
+    branchId?: boolean
+    cashierId?: boolean
+    cashierName?: boolean
+    customerName?: boolean
+    customerPhone?: boolean
+    originalAmount?: boolean
+    requestedPercent?: boolean
+    approvedPercent?: boolean
+    discountAmount?: boolean
+    discountCodeUsed?: boolean
+    itemsSummary?: boolean
+    status?: boolean
+    reviewedByUserId?: boolean
+    reviewedByName?: boolean
+    managerNotes?: boolean
+    reviewedAt?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    branch?: boolean | BranchDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["discountRequest"]>
+
+  export type DiscountRequestSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    ticketId?: boolean
+    ticketNumber?: boolean
+    branchId?: boolean
+    cashierId?: boolean
+    cashierName?: boolean
+    customerName?: boolean
+    customerPhone?: boolean
+    originalAmount?: boolean
+    requestedPercent?: boolean
+    approvedPercent?: boolean
+    discountAmount?: boolean
+    discountCodeUsed?: boolean
+    itemsSummary?: boolean
+    status?: boolean
+    reviewedByUserId?: boolean
+    reviewedByName?: boolean
+    managerNotes?: boolean
+    reviewedAt?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    branch?: boolean | BranchDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["discountRequest"]>
+
+  export type DiscountRequestSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    ticketId?: boolean
+    ticketNumber?: boolean
+    branchId?: boolean
+    cashierId?: boolean
+    cashierName?: boolean
+    customerName?: boolean
+    customerPhone?: boolean
+    originalAmount?: boolean
+    requestedPercent?: boolean
+    approvedPercent?: boolean
+    discountAmount?: boolean
+    discountCodeUsed?: boolean
+    itemsSummary?: boolean
+    status?: boolean
+    reviewedByUserId?: boolean
+    reviewedByName?: boolean
+    managerNotes?: boolean
+    reviewedAt?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    branch?: boolean | BranchDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["discountRequest"]>
+
+  export type DiscountRequestSelectScalar = {
+    id?: boolean
+    ticketId?: boolean
+    ticketNumber?: boolean
+    branchId?: boolean
+    cashierId?: boolean
+    cashierName?: boolean
+    customerName?: boolean
+    customerPhone?: boolean
+    originalAmount?: boolean
+    requestedPercent?: boolean
+    approvedPercent?: boolean
+    discountAmount?: boolean
+    discountCodeUsed?: boolean
+    itemsSummary?: boolean
+    status?: boolean
+    reviewedByUserId?: boolean
+    reviewedByName?: boolean
+    managerNotes?: boolean
+    reviewedAt?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+  }
+
+  export type DiscountRequestOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "ticketId" | "ticketNumber" | "branchId" | "cashierId" | "cashierName" | "customerName" | "customerPhone" | "originalAmount" | "requestedPercent" | "approvedPercent" | "discountAmount" | "discountCodeUsed" | "itemsSummary" | "status" | "reviewedByUserId" | "reviewedByName" | "managerNotes" | "reviewedAt" | "createdAt" | "updatedAt", ExtArgs["result"]["discountRequest"]>
+  export type DiscountRequestInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    branch?: boolean | BranchDefaultArgs<ExtArgs>
+  }
+  export type DiscountRequestIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    branch?: boolean | BranchDefaultArgs<ExtArgs>
+  }
+  export type DiscountRequestIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    branch?: boolean | BranchDefaultArgs<ExtArgs>
+  }
+
+  export type $DiscountRequestPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "DiscountRequest"
+    objects: {
+      branch: Prisma.$BranchPayload<ExtArgs>
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      ticketId: string
+      ticketNumber: string
+      branchId: string
+      cashierId: string | null
+      cashierName: string
+      customerName: string
+      customerPhone: string | null
+      originalAmount: number
+      requestedPercent: number
+      approvedPercent: number | null
+      discountAmount: number
+      discountCodeUsed: string
+      itemsSummary: string
+      status: string
+      reviewedByUserId: string | null
+      reviewedByName: string | null
+      managerNotes: string | null
+      reviewedAt: Date | null
+      createdAt: Date
+      updatedAt: Date
+    }, ExtArgs["result"]["discountRequest"]>
+    composites: {}
+  }
+
+  type DiscountRequestGetPayload<S extends boolean | null | undefined | DiscountRequestDefaultArgs> = $Result.GetResult<Prisma.$DiscountRequestPayload, S>
+
+  type DiscountRequestCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<DiscountRequestFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: DiscountRequestCountAggregateInputType | true
+    }
+
+  export interface DiscountRequestDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['DiscountRequest'], meta: { name: 'DiscountRequest' } }
+    /**
+     * Find zero or one DiscountRequest that matches the filter.
+     * @param {DiscountRequestFindUniqueArgs} args - Arguments to find a DiscountRequest
+     * @example
+     * // Get one DiscountRequest
+     * const discountRequest = await prisma.discountRequest.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends DiscountRequestFindUniqueArgs>(args: SelectSubset<T, DiscountRequestFindUniqueArgs<ExtArgs>>): Prisma__DiscountRequestClient<$Result.GetResult<Prisma.$DiscountRequestPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one DiscountRequest that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {DiscountRequestFindUniqueOrThrowArgs} args - Arguments to find a DiscountRequest
+     * @example
+     * // Get one DiscountRequest
+     * const discountRequest = await prisma.discountRequest.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends DiscountRequestFindUniqueOrThrowArgs>(args: SelectSubset<T, DiscountRequestFindUniqueOrThrowArgs<ExtArgs>>): Prisma__DiscountRequestClient<$Result.GetResult<Prisma.$DiscountRequestPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first DiscountRequest that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {DiscountRequestFindFirstArgs} args - Arguments to find a DiscountRequest
+     * @example
+     * // Get one DiscountRequest
+     * const discountRequest = await prisma.discountRequest.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends DiscountRequestFindFirstArgs>(args?: SelectSubset<T, DiscountRequestFindFirstArgs<ExtArgs>>): Prisma__DiscountRequestClient<$Result.GetResult<Prisma.$DiscountRequestPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first DiscountRequest that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {DiscountRequestFindFirstOrThrowArgs} args - Arguments to find a DiscountRequest
+     * @example
+     * // Get one DiscountRequest
+     * const discountRequest = await prisma.discountRequest.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends DiscountRequestFindFirstOrThrowArgs>(args?: SelectSubset<T, DiscountRequestFindFirstOrThrowArgs<ExtArgs>>): Prisma__DiscountRequestClient<$Result.GetResult<Prisma.$DiscountRequestPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more DiscountRequests that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {DiscountRequestFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all DiscountRequests
+     * const discountRequests = await prisma.discountRequest.findMany()
+     * 
+     * // Get first 10 DiscountRequests
+     * const discountRequests = await prisma.discountRequest.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const discountRequestWithIdOnly = await prisma.discountRequest.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends DiscountRequestFindManyArgs>(args?: SelectSubset<T, DiscountRequestFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$DiscountRequestPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a DiscountRequest.
+     * @param {DiscountRequestCreateArgs} args - Arguments to create a DiscountRequest.
+     * @example
+     * // Create one DiscountRequest
+     * const DiscountRequest = await prisma.discountRequest.create({
+     *   data: {
+     *     // ... data to create a DiscountRequest
+     *   }
+     * })
+     * 
+     */
+    create<T extends DiscountRequestCreateArgs>(args: SelectSubset<T, DiscountRequestCreateArgs<ExtArgs>>): Prisma__DiscountRequestClient<$Result.GetResult<Prisma.$DiscountRequestPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many DiscountRequests.
+     * @param {DiscountRequestCreateManyArgs} args - Arguments to create many DiscountRequests.
+     * @example
+     * // Create many DiscountRequests
+     * const discountRequest = await prisma.discountRequest.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends DiscountRequestCreateManyArgs>(args?: SelectSubset<T, DiscountRequestCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many DiscountRequests and returns the data saved in the database.
+     * @param {DiscountRequestCreateManyAndReturnArgs} args - Arguments to create many DiscountRequests.
+     * @example
+     * // Create many DiscountRequests
+     * const discountRequest = await prisma.discountRequest.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many DiscountRequests and only return the `id`
+     * const discountRequestWithIdOnly = await prisma.discountRequest.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends DiscountRequestCreateManyAndReturnArgs>(args?: SelectSubset<T, DiscountRequestCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$DiscountRequestPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a DiscountRequest.
+     * @param {DiscountRequestDeleteArgs} args - Arguments to delete one DiscountRequest.
+     * @example
+     * // Delete one DiscountRequest
+     * const DiscountRequest = await prisma.discountRequest.delete({
+     *   where: {
+     *     // ... filter to delete one DiscountRequest
+     *   }
+     * })
+     * 
+     */
+    delete<T extends DiscountRequestDeleteArgs>(args: SelectSubset<T, DiscountRequestDeleteArgs<ExtArgs>>): Prisma__DiscountRequestClient<$Result.GetResult<Prisma.$DiscountRequestPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one DiscountRequest.
+     * @param {DiscountRequestUpdateArgs} args - Arguments to update one DiscountRequest.
+     * @example
+     * // Update one DiscountRequest
+     * const discountRequest = await prisma.discountRequest.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends DiscountRequestUpdateArgs>(args: SelectSubset<T, DiscountRequestUpdateArgs<ExtArgs>>): Prisma__DiscountRequestClient<$Result.GetResult<Prisma.$DiscountRequestPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more DiscountRequests.
+     * @param {DiscountRequestDeleteManyArgs} args - Arguments to filter DiscountRequests to delete.
+     * @example
+     * // Delete a few DiscountRequests
+     * const { count } = await prisma.discountRequest.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends DiscountRequestDeleteManyArgs>(args?: SelectSubset<T, DiscountRequestDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more DiscountRequests.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {DiscountRequestUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many DiscountRequests
+     * const discountRequest = await prisma.discountRequest.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends DiscountRequestUpdateManyArgs>(args: SelectSubset<T, DiscountRequestUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more DiscountRequests and returns the data updated in the database.
+     * @param {DiscountRequestUpdateManyAndReturnArgs} args - Arguments to update many DiscountRequests.
+     * @example
+     * // Update many DiscountRequests
+     * const discountRequest = await prisma.discountRequest.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more DiscountRequests and only return the `id`
+     * const discountRequestWithIdOnly = await prisma.discountRequest.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends DiscountRequestUpdateManyAndReturnArgs>(args: SelectSubset<T, DiscountRequestUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$DiscountRequestPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one DiscountRequest.
+     * @param {DiscountRequestUpsertArgs} args - Arguments to update or create a DiscountRequest.
+     * @example
+     * // Update or create a DiscountRequest
+     * const discountRequest = await prisma.discountRequest.upsert({
+     *   create: {
+     *     // ... data to create a DiscountRequest
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the DiscountRequest we want to update
+     *   }
+     * })
+     */
+    upsert<T extends DiscountRequestUpsertArgs>(args: SelectSubset<T, DiscountRequestUpsertArgs<ExtArgs>>): Prisma__DiscountRequestClient<$Result.GetResult<Prisma.$DiscountRequestPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of DiscountRequests.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {DiscountRequestCountArgs} args - Arguments to filter DiscountRequests to count.
+     * @example
+     * // Count the number of DiscountRequests
+     * const count = await prisma.discountRequest.count({
+     *   where: {
+     *     // ... the filter for the DiscountRequests we want to count
+     *   }
+     * })
+    **/
+    count<T extends DiscountRequestCountArgs>(
+      args?: Subset<T, DiscountRequestCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], DiscountRequestCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a DiscountRequest.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {DiscountRequestAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends DiscountRequestAggregateArgs>(args: Subset<T, DiscountRequestAggregateArgs>): Prisma.PrismaPromise<GetDiscountRequestAggregateType<T>>
+
+    /**
+     * Group by DiscountRequest.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {DiscountRequestGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends DiscountRequestGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: DiscountRequestGroupByArgs['orderBy'] }
+        : { orderBy?: DiscountRequestGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, DiscountRequestGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetDiscountRequestGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the DiscountRequest model
+   */
+  readonly fields: DiscountRequestFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for DiscountRequest.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__DiscountRequestClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    branch<T extends BranchDefaultArgs<ExtArgs> = {}>(args?: Subset<T, BranchDefaultArgs<ExtArgs>>): Prisma__BranchClient<$Result.GetResult<Prisma.$BranchPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the DiscountRequest model
+   */
+  interface DiscountRequestFieldRefs {
+    readonly id: FieldRef<"DiscountRequest", 'String'>
+    readonly ticketId: FieldRef<"DiscountRequest", 'String'>
+    readonly ticketNumber: FieldRef<"DiscountRequest", 'String'>
+    readonly branchId: FieldRef<"DiscountRequest", 'String'>
+    readonly cashierId: FieldRef<"DiscountRequest", 'String'>
+    readonly cashierName: FieldRef<"DiscountRequest", 'String'>
+    readonly customerName: FieldRef<"DiscountRequest", 'String'>
+    readonly customerPhone: FieldRef<"DiscountRequest", 'String'>
+    readonly originalAmount: FieldRef<"DiscountRequest", 'Float'>
+    readonly requestedPercent: FieldRef<"DiscountRequest", 'Float'>
+    readonly approvedPercent: FieldRef<"DiscountRequest", 'Float'>
+    readonly discountAmount: FieldRef<"DiscountRequest", 'Float'>
+    readonly discountCodeUsed: FieldRef<"DiscountRequest", 'String'>
+    readonly itemsSummary: FieldRef<"DiscountRequest", 'String'>
+    readonly status: FieldRef<"DiscountRequest", 'String'>
+    readonly reviewedByUserId: FieldRef<"DiscountRequest", 'String'>
+    readonly reviewedByName: FieldRef<"DiscountRequest", 'String'>
+    readonly managerNotes: FieldRef<"DiscountRequest", 'String'>
+    readonly reviewedAt: FieldRef<"DiscountRequest", 'DateTime'>
+    readonly createdAt: FieldRef<"DiscountRequest", 'DateTime'>
+    readonly updatedAt: FieldRef<"DiscountRequest", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * DiscountRequest findUnique
+   */
+  export type DiscountRequestFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the DiscountRequest
+     */
+    select?: DiscountRequestSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the DiscountRequest
+     */
+    omit?: DiscountRequestOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: DiscountRequestInclude<ExtArgs> | null
+    /**
+     * Filter, which DiscountRequest to fetch.
+     */
+    where: DiscountRequestWhereUniqueInput
+  }
+
+  /**
+   * DiscountRequest findUniqueOrThrow
+   */
+  export type DiscountRequestFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the DiscountRequest
+     */
+    select?: DiscountRequestSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the DiscountRequest
+     */
+    omit?: DiscountRequestOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: DiscountRequestInclude<ExtArgs> | null
+    /**
+     * Filter, which DiscountRequest to fetch.
+     */
+    where: DiscountRequestWhereUniqueInput
+  }
+
+  /**
+   * DiscountRequest findFirst
+   */
+  export type DiscountRequestFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the DiscountRequest
+     */
+    select?: DiscountRequestSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the DiscountRequest
+     */
+    omit?: DiscountRequestOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: DiscountRequestInclude<ExtArgs> | null
+    /**
+     * Filter, which DiscountRequest to fetch.
+     */
+    where?: DiscountRequestWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of DiscountRequests to fetch.
+     */
+    orderBy?: DiscountRequestOrderByWithRelationInput | DiscountRequestOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for DiscountRequests.
+     */
+    cursor?: DiscountRequestWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` DiscountRequests from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` DiscountRequests.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of DiscountRequests.
+     */
+    distinct?: DiscountRequestScalarFieldEnum | DiscountRequestScalarFieldEnum[]
+  }
+
+  /**
+   * DiscountRequest findFirstOrThrow
+   */
+  export type DiscountRequestFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the DiscountRequest
+     */
+    select?: DiscountRequestSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the DiscountRequest
+     */
+    omit?: DiscountRequestOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: DiscountRequestInclude<ExtArgs> | null
+    /**
+     * Filter, which DiscountRequest to fetch.
+     */
+    where?: DiscountRequestWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of DiscountRequests to fetch.
+     */
+    orderBy?: DiscountRequestOrderByWithRelationInput | DiscountRequestOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for DiscountRequests.
+     */
+    cursor?: DiscountRequestWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` DiscountRequests from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` DiscountRequests.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of DiscountRequests.
+     */
+    distinct?: DiscountRequestScalarFieldEnum | DiscountRequestScalarFieldEnum[]
+  }
+
+  /**
+   * DiscountRequest findMany
+   */
+  export type DiscountRequestFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the DiscountRequest
+     */
+    select?: DiscountRequestSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the DiscountRequest
+     */
+    omit?: DiscountRequestOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: DiscountRequestInclude<ExtArgs> | null
+    /**
+     * Filter, which DiscountRequests to fetch.
+     */
+    where?: DiscountRequestWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of DiscountRequests to fetch.
+     */
+    orderBy?: DiscountRequestOrderByWithRelationInput | DiscountRequestOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing DiscountRequests.
+     */
+    cursor?: DiscountRequestWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` DiscountRequests from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` DiscountRequests.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of DiscountRequests.
+     */
+    distinct?: DiscountRequestScalarFieldEnum | DiscountRequestScalarFieldEnum[]
+  }
+
+  /**
+   * DiscountRequest create
+   */
+  export type DiscountRequestCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the DiscountRequest
+     */
+    select?: DiscountRequestSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the DiscountRequest
+     */
+    omit?: DiscountRequestOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: DiscountRequestInclude<ExtArgs> | null
+    /**
+     * The data needed to create a DiscountRequest.
+     */
+    data: XOR<DiscountRequestCreateInput, DiscountRequestUncheckedCreateInput>
+  }
+
+  /**
+   * DiscountRequest createMany
+   */
+  export type DiscountRequestCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many DiscountRequests.
+     */
+    data: DiscountRequestCreateManyInput | DiscountRequestCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * DiscountRequest createManyAndReturn
+   */
+  export type DiscountRequestCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the DiscountRequest
+     */
+    select?: DiscountRequestSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the DiscountRequest
+     */
+    omit?: DiscountRequestOmit<ExtArgs> | null
+    /**
+     * The data used to create many DiscountRequests.
+     */
+    data: DiscountRequestCreateManyInput | DiscountRequestCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: DiscountRequestIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * DiscountRequest update
+   */
+  export type DiscountRequestUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the DiscountRequest
+     */
+    select?: DiscountRequestSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the DiscountRequest
+     */
+    omit?: DiscountRequestOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: DiscountRequestInclude<ExtArgs> | null
+    /**
+     * The data needed to update a DiscountRequest.
+     */
+    data: XOR<DiscountRequestUpdateInput, DiscountRequestUncheckedUpdateInput>
+    /**
+     * Choose, which DiscountRequest to update.
+     */
+    where: DiscountRequestWhereUniqueInput
+  }
+
+  /**
+   * DiscountRequest updateMany
+   */
+  export type DiscountRequestUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update DiscountRequests.
+     */
+    data: XOR<DiscountRequestUpdateManyMutationInput, DiscountRequestUncheckedUpdateManyInput>
+    /**
+     * Filter which DiscountRequests to update
+     */
+    where?: DiscountRequestWhereInput
+    /**
+     * Limit how many DiscountRequests to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * DiscountRequest updateManyAndReturn
+   */
+  export type DiscountRequestUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the DiscountRequest
+     */
+    select?: DiscountRequestSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the DiscountRequest
+     */
+    omit?: DiscountRequestOmit<ExtArgs> | null
+    /**
+     * The data used to update DiscountRequests.
+     */
+    data: XOR<DiscountRequestUpdateManyMutationInput, DiscountRequestUncheckedUpdateManyInput>
+    /**
+     * Filter which DiscountRequests to update
+     */
+    where?: DiscountRequestWhereInput
+    /**
+     * Limit how many DiscountRequests to update.
+     */
+    limit?: number
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: DiscountRequestIncludeUpdateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * DiscountRequest upsert
+   */
+  export type DiscountRequestUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the DiscountRequest
+     */
+    select?: DiscountRequestSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the DiscountRequest
+     */
+    omit?: DiscountRequestOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: DiscountRequestInclude<ExtArgs> | null
+    /**
+     * The filter to search for the DiscountRequest to update in case it exists.
+     */
+    where: DiscountRequestWhereUniqueInput
+    /**
+     * In case the DiscountRequest found by the `where` argument doesn't exist, create a new DiscountRequest with this data.
+     */
+    create: XOR<DiscountRequestCreateInput, DiscountRequestUncheckedCreateInput>
+    /**
+     * In case the DiscountRequest was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<DiscountRequestUpdateInput, DiscountRequestUncheckedUpdateInput>
+  }
+
+  /**
+   * DiscountRequest delete
+   */
+  export type DiscountRequestDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the DiscountRequest
+     */
+    select?: DiscountRequestSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the DiscountRequest
+     */
+    omit?: DiscountRequestOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: DiscountRequestInclude<ExtArgs> | null
+    /**
+     * Filter which DiscountRequest to delete.
+     */
+    where: DiscountRequestWhereUniqueInput
+  }
+
+  /**
+   * DiscountRequest deleteMany
+   */
+  export type DiscountRequestDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which DiscountRequests to delete
+     */
+    where?: DiscountRequestWhereInput
+    /**
+     * Limit how many DiscountRequests to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * DiscountRequest without action
+   */
+  export type DiscountRequestDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the DiscountRequest
+     */
+    select?: DiscountRequestSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the DiscountRequest
+     */
+    omit?: DiscountRequestOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: DiscountRequestInclude<ExtArgs> | null
+  }
+
+
+  /**
    * Enums
    */
 
@@ -29864,6 +31430,7 @@ export namespace Prisma {
     phone: 'phone',
     whatsapp: 'whatsapp',
     googleMapsUrl: 'googleMapsUrl',
+    discountCode: 'discountCode',
     isActive: 'isActive',
     createdAt: 'createdAt'
   };
@@ -29903,6 +31470,8 @@ export namespace Prisma {
     payType: 'payType',
     baseSalary: 'baseSalary',
     commissionRate: 'commissionRate',
+    roleCategory: 'roleCategory',
+    showOnLanding: 'showOnLanding',
     isActive: 'isActive',
     createdAt: 'createdAt'
   };
@@ -29959,6 +31528,9 @@ export namespace Prisma {
     status: 'status',
     notes: 'notes',
     totalAmount: 'totalAmount',
+    createdByUserId: 'createdByUserId',
+    createdByName: 'createdByName',
+    createdByRole: 'createdByRole',
     reminderSentAt: 'reminderSentAt',
     overdueAlertSentAt: 'overdueAlertSentAt',
     createdAt: 'createdAt',
@@ -29983,6 +31555,9 @@ export namespace Prisma {
     servicesTotal: 'servicesTotal',
     retailTotal: 'retailTotal',
     discount: 'discount',
+    discountPercent: 'discountPercent',
+    discountCodeUsed: 'discountCodeUsed',
+    discountApprovedBy: 'discountApprovedBy',
     tipAmount: 'tipAmount',
     finalAmount: 'finalAmount',
     paymentMethod: 'paymentMethod',
@@ -30316,6 +31891,33 @@ export namespace Prisma {
   export type JobApplicationScalarFieldEnum = (typeof JobApplicationScalarFieldEnum)[keyof typeof JobApplicationScalarFieldEnum]
 
 
+  export const DiscountRequestScalarFieldEnum: {
+    id: 'id',
+    ticketId: 'ticketId',
+    ticketNumber: 'ticketNumber',
+    branchId: 'branchId',
+    cashierId: 'cashierId',
+    cashierName: 'cashierName',
+    customerName: 'customerName',
+    customerPhone: 'customerPhone',
+    originalAmount: 'originalAmount',
+    requestedPercent: 'requestedPercent',
+    approvedPercent: 'approvedPercent',
+    discountAmount: 'discountAmount',
+    discountCodeUsed: 'discountCodeUsed',
+    itemsSummary: 'itemsSummary',
+    status: 'status',
+    reviewedByUserId: 'reviewedByUserId',
+    reviewedByName: 'reviewedByName',
+    managerNotes: 'managerNotes',
+    reviewedAt: 'reviewedAt',
+    createdAt: 'createdAt',
+    updatedAt: 'updatedAt'
+  };
+
+  export type DiscountRequestScalarFieldEnum = (typeof DiscountRequestScalarFieldEnum)[keyof typeof DiscountRequestScalarFieldEnum]
+
+
   export const SortOrder: {
     asc: 'asc',
     desc: 'desc'
@@ -30422,6 +32024,7 @@ export namespace Prisma {
     phone?: StringFilter<"Branch"> | string
     whatsapp?: StringNullableFilter<"Branch"> | string | null
     googleMapsUrl?: StringNullableFilter<"Branch"> | string | null
+    discountCode?: StringFilter<"Branch"> | string
     isActive?: BoolFilter<"Branch"> | boolean
     createdAt?: DateTimeFilter<"Branch"> | Date | string
     users?: UserListRelationFilter
@@ -30439,6 +32042,7 @@ export namespace Prisma {
     consumptionLogs?: MaterialConsumptionLogListRelationFilter
     cameras?: SecurityCameraListRelationFilter
     staffDossiers?: StaffDossierListRelationFilter
+    discountRequests?: DiscountRequestListRelationFilter
   }
 
   export type BranchOrderByWithRelationInput = {
@@ -30449,6 +32053,7 @@ export namespace Prisma {
     phone?: SortOrder
     whatsapp?: SortOrderInput | SortOrder
     googleMapsUrl?: SortOrderInput | SortOrder
+    discountCode?: SortOrder
     isActive?: SortOrder
     createdAt?: SortOrder
     users?: UserOrderByRelationAggregateInput
@@ -30466,6 +32071,7 @@ export namespace Prisma {
     consumptionLogs?: MaterialConsumptionLogOrderByRelationAggregateInput
     cameras?: SecurityCameraOrderByRelationAggregateInput
     staffDossiers?: StaffDossierOrderByRelationAggregateInput
+    discountRequests?: DiscountRequestOrderByRelationAggregateInput
   }
 
   export type BranchWhereUniqueInput = Prisma.AtLeast<{
@@ -30479,6 +32085,7 @@ export namespace Prisma {
     phone?: StringFilter<"Branch"> | string
     whatsapp?: StringNullableFilter<"Branch"> | string | null
     googleMapsUrl?: StringNullableFilter<"Branch"> | string | null
+    discountCode?: StringFilter<"Branch"> | string
     isActive?: BoolFilter<"Branch"> | boolean
     createdAt?: DateTimeFilter<"Branch"> | Date | string
     users?: UserListRelationFilter
@@ -30496,6 +32103,7 @@ export namespace Prisma {
     consumptionLogs?: MaterialConsumptionLogListRelationFilter
     cameras?: SecurityCameraListRelationFilter
     staffDossiers?: StaffDossierListRelationFilter
+    discountRequests?: DiscountRequestListRelationFilter
   }, "id" | "code">
 
   export type BranchOrderByWithAggregationInput = {
@@ -30506,6 +32114,7 @@ export namespace Prisma {
     phone?: SortOrder
     whatsapp?: SortOrderInput | SortOrder
     googleMapsUrl?: SortOrderInput | SortOrder
+    discountCode?: SortOrder
     isActive?: SortOrder
     createdAt?: SortOrder
     _count?: BranchCountOrderByAggregateInput
@@ -30524,6 +32133,7 @@ export namespace Prisma {
     phone?: StringWithAggregatesFilter<"Branch"> | string
     whatsapp?: StringNullableWithAggregatesFilter<"Branch"> | string | null
     googleMapsUrl?: StringNullableWithAggregatesFilter<"Branch"> | string | null
+    discountCode?: StringWithAggregatesFilter<"Branch"> | string
     isActive?: BoolWithAggregatesFilter<"Branch"> | boolean
     createdAt?: DateTimeWithAggregatesFilter<"Branch"> | Date | string
   }
@@ -30637,6 +32247,8 @@ export namespace Prisma {
     payType?: StringFilter<"Specialist"> | string
     baseSalary?: FloatFilter<"Specialist"> | number
     commissionRate?: FloatFilter<"Specialist"> | number
+    roleCategory?: StringFilter<"Specialist"> | string
+    showOnLanding?: BoolFilter<"Specialist"> | boolean
     isActive?: BoolFilter<"Specialist"> | boolean
     createdAt?: DateTimeFilter<"Specialist"> | Date | string
     user?: XOR<UserNullableScalarRelationFilter, UserWhereInput> | null
@@ -30661,6 +32273,8 @@ export namespace Prisma {
     payType?: SortOrder
     baseSalary?: SortOrder
     commissionRate?: SortOrder
+    roleCategory?: SortOrder
+    showOnLanding?: SortOrder
     isActive?: SortOrder
     createdAt?: SortOrder
     user?: UserOrderByWithRelationInput
@@ -30688,6 +32302,8 @@ export namespace Prisma {
     payType?: StringFilter<"Specialist"> | string
     baseSalary?: FloatFilter<"Specialist"> | number
     commissionRate?: FloatFilter<"Specialist"> | number
+    roleCategory?: StringFilter<"Specialist"> | string
+    showOnLanding?: BoolFilter<"Specialist"> | boolean
     isActive?: BoolFilter<"Specialist"> | boolean
     createdAt?: DateTimeFilter<"Specialist"> | Date | string
     user?: XOR<UserNullableScalarRelationFilter, UserWhereInput> | null
@@ -30712,6 +32328,8 @@ export namespace Prisma {
     payType?: SortOrder
     baseSalary?: SortOrder
     commissionRate?: SortOrder
+    roleCategory?: SortOrder
+    showOnLanding?: SortOrder
     isActive?: SortOrder
     createdAt?: SortOrder
     _count?: SpecialistCountOrderByAggregateInput
@@ -30739,6 +32357,8 @@ export namespace Prisma {
     payType?: StringWithAggregatesFilter<"Specialist"> | string
     baseSalary?: FloatWithAggregatesFilter<"Specialist"> | number
     commissionRate?: FloatWithAggregatesFilter<"Specialist"> | number
+    roleCategory?: StringWithAggregatesFilter<"Specialist"> | string
+    showOnLanding?: BoolWithAggregatesFilter<"Specialist"> | boolean
     isActive?: BoolWithAggregatesFilter<"Specialist"> | boolean
     createdAt?: DateTimeWithAggregatesFilter<"Specialist"> | Date | string
   }
@@ -30947,6 +32567,9 @@ export namespace Prisma {
     status?: StringFilter<"Booking"> | string
     notes?: StringNullableFilter<"Booking"> | string | null
     totalAmount?: FloatFilter<"Booking"> | number
+    createdByUserId?: StringNullableFilter<"Booking"> | string | null
+    createdByName?: StringNullableFilter<"Booking"> | string | null
+    createdByRole?: StringNullableFilter<"Booking"> | string | null
     reminderSentAt?: DateTimeNullableFilter<"Booking"> | Date | string | null
     overdueAlertSentAt?: DateTimeNullableFilter<"Booking"> | Date | string | null
     createdAt?: DateTimeFilter<"Booking"> | Date | string
@@ -30968,6 +32591,9 @@ export namespace Prisma {
     status?: SortOrder
     notes?: SortOrderInput | SortOrder
     totalAmount?: SortOrder
+    createdByUserId?: SortOrderInput | SortOrder
+    createdByName?: SortOrderInput | SortOrder
+    createdByRole?: SortOrderInput | SortOrder
     reminderSentAt?: SortOrderInput | SortOrder
     overdueAlertSentAt?: SortOrderInput | SortOrder
     createdAt?: SortOrder
@@ -30992,6 +32618,9 @@ export namespace Prisma {
     status?: StringFilter<"Booking"> | string
     notes?: StringNullableFilter<"Booking"> | string | null
     totalAmount?: FloatFilter<"Booking"> | number
+    createdByUserId?: StringNullableFilter<"Booking"> | string | null
+    createdByName?: StringNullableFilter<"Booking"> | string | null
+    createdByRole?: StringNullableFilter<"Booking"> | string | null
     reminderSentAt?: DateTimeNullableFilter<"Booking"> | Date | string | null
     overdueAlertSentAt?: DateTimeNullableFilter<"Booking"> | Date | string | null
     createdAt?: DateTimeFilter<"Booking"> | Date | string
@@ -31013,6 +32642,9 @@ export namespace Prisma {
     status?: SortOrder
     notes?: SortOrderInput | SortOrder
     totalAmount?: SortOrder
+    createdByUserId?: SortOrderInput | SortOrder
+    createdByName?: SortOrderInput | SortOrder
+    createdByRole?: SortOrderInput | SortOrder
     reminderSentAt?: SortOrderInput | SortOrder
     overdueAlertSentAt?: SortOrderInput | SortOrder
     createdAt?: SortOrder
@@ -31039,6 +32671,9 @@ export namespace Prisma {
     status?: StringWithAggregatesFilter<"Booking"> | string
     notes?: StringNullableWithAggregatesFilter<"Booking"> | string | null
     totalAmount?: FloatWithAggregatesFilter<"Booking"> | number
+    createdByUserId?: StringNullableWithAggregatesFilter<"Booking"> | string | null
+    createdByName?: StringNullableWithAggregatesFilter<"Booking"> | string | null
+    createdByRole?: StringNullableWithAggregatesFilter<"Booking"> | string | null
     reminderSentAt?: DateTimeNullableWithAggregatesFilter<"Booking"> | Date | string | null
     overdueAlertSentAt?: DateTimeNullableWithAggregatesFilter<"Booking"> | Date | string | null
     createdAt?: DateTimeWithAggregatesFilter<"Booking"> | Date | string
@@ -31063,6 +32698,9 @@ export namespace Prisma {
     servicesTotal?: FloatFilter<"Ticket"> | number
     retailTotal?: FloatFilter<"Ticket"> | number
     discount?: FloatFilter<"Ticket"> | number
+    discountPercent?: FloatFilter<"Ticket"> | number
+    discountCodeUsed?: StringNullableFilter<"Ticket"> | string | null
+    discountApprovedBy?: StringNullableFilter<"Ticket"> | string | null
     tipAmount?: FloatFilter<"Ticket"> | number
     finalAmount?: FloatFilter<"Ticket"> | number
     paymentMethod?: StringFilter<"Ticket"> | string
@@ -31093,6 +32731,9 @@ export namespace Prisma {
     servicesTotal?: SortOrder
     retailTotal?: SortOrder
     discount?: SortOrder
+    discountPercent?: SortOrder
+    discountCodeUsed?: SortOrderInput | SortOrder
+    discountApprovedBy?: SortOrderInput | SortOrder
     tipAmount?: SortOrder
     finalAmount?: SortOrder
     paymentMethod?: SortOrder
@@ -31126,6 +32767,9 @@ export namespace Prisma {
     servicesTotal?: FloatFilter<"Ticket"> | number
     retailTotal?: FloatFilter<"Ticket"> | number
     discount?: FloatFilter<"Ticket"> | number
+    discountPercent?: FloatFilter<"Ticket"> | number
+    discountCodeUsed?: StringNullableFilter<"Ticket"> | string | null
+    discountApprovedBy?: StringNullableFilter<"Ticket"> | string | null
     tipAmount?: FloatFilter<"Ticket"> | number
     finalAmount?: FloatFilter<"Ticket"> | number
     paymentMethod?: StringFilter<"Ticket"> | string
@@ -31156,6 +32800,9 @@ export namespace Prisma {
     servicesTotal?: SortOrder
     retailTotal?: SortOrder
     discount?: SortOrder
+    discountPercent?: SortOrder
+    discountCodeUsed?: SortOrderInput | SortOrder
+    discountApprovedBy?: SortOrderInput | SortOrder
     tipAmount?: SortOrder
     finalAmount?: SortOrder
     paymentMethod?: SortOrder
@@ -31191,6 +32838,9 @@ export namespace Prisma {
     servicesTotal?: FloatWithAggregatesFilter<"Ticket"> | number
     retailTotal?: FloatWithAggregatesFilter<"Ticket"> | number
     discount?: FloatWithAggregatesFilter<"Ticket"> | number
+    discountPercent?: FloatWithAggregatesFilter<"Ticket"> | number
+    discountCodeUsed?: StringNullableWithAggregatesFilter<"Ticket"> | string | null
+    discountApprovedBy?: StringNullableWithAggregatesFilter<"Ticket"> | string | null
     tipAmount?: FloatWithAggregatesFilter<"Ticket"> | number
     finalAmount?: FloatWithAggregatesFilter<"Ticket"> | number
     paymentMethod?: StringWithAggregatesFilter<"Ticket"> | string
@@ -32832,6 +34482,143 @@ export namespace Prisma {
     updatedAt?: DateTimeWithAggregatesFilter<"JobApplication"> | Date | string
   }
 
+  export type DiscountRequestWhereInput = {
+    AND?: DiscountRequestWhereInput | DiscountRequestWhereInput[]
+    OR?: DiscountRequestWhereInput[]
+    NOT?: DiscountRequestWhereInput | DiscountRequestWhereInput[]
+    id?: StringFilter<"DiscountRequest"> | string
+    ticketId?: StringFilter<"DiscountRequest"> | string
+    ticketNumber?: StringFilter<"DiscountRequest"> | string
+    branchId?: StringFilter<"DiscountRequest"> | string
+    cashierId?: StringNullableFilter<"DiscountRequest"> | string | null
+    cashierName?: StringFilter<"DiscountRequest"> | string
+    customerName?: StringFilter<"DiscountRequest"> | string
+    customerPhone?: StringNullableFilter<"DiscountRequest"> | string | null
+    originalAmount?: FloatFilter<"DiscountRequest"> | number
+    requestedPercent?: FloatFilter<"DiscountRequest"> | number
+    approvedPercent?: FloatNullableFilter<"DiscountRequest"> | number | null
+    discountAmount?: FloatFilter<"DiscountRequest"> | number
+    discountCodeUsed?: StringFilter<"DiscountRequest"> | string
+    itemsSummary?: StringFilter<"DiscountRequest"> | string
+    status?: StringFilter<"DiscountRequest"> | string
+    reviewedByUserId?: StringNullableFilter<"DiscountRequest"> | string | null
+    reviewedByName?: StringNullableFilter<"DiscountRequest"> | string | null
+    managerNotes?: StringNullableFilter<"DiscountRequest"> | string | null
+    reviewedAt?: DateTimeNullableFilter<"DiscountRequest"> | Date | string | null
+    createdAt?: DateTimeFilter<"DiscountRequest"> | Date | string
+    updatedAt?: DateTimeFilter<"DiscountRequest"> | Date | string
+    branch?: XOR<BranchScalarRelationFilter, BranchWhereInput>
+  }
+
+  export type DiscountRequestOrderByWithRelationInput = {
+    id?: SortOrder
+    ticketId?: SortOrder
+    ticketNumber?: SortOrder
+    branchId?: SortOrder
+    cashierId?: SortOrderInput | SortOrder
+    cashierName?: SortOrder
+    customerName?: SortOrder
+    customerPhone?: SortOrderInput | SortOrder
+    originalAmount?: SortOrder
+    requestedPercent?: SortOrder
+    approvedPercent?: SortOrderInput | SortOrder
+    discountAmount?: SortOrder
+    discountCodeUsed?: SortOrder
+    itemsSummary?: SortOrder
+    status?: SortOrder
+    reviewedByUserId?: SortOrderInput | SortOrder
+    reviewedByName?: SortOrderInput | SortOrder
+    managerNotes?: SortOrderInput | SortOrder
+    reviewedAt?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    branch?: BranchOrderByWithRelationInput
+  }
+
+  export type DiscountRequestWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    AND?: DiscountRequestWhereInput | DiscountRequestWhereInput[]
+    OR?: DiscountRequestWhereInput[]
+    NOT?: DiscountRequestWhereInput | DiscountRequestWhereInput[]
+    ticketId?: StringFilter<"DiscountRequest"> | string
+    ticketNumber?: StringFilter<"DiscountRequest"> | string
+    branchId?: StringFilter<"DiscountRequest"> | string
+    cashierId?: StringNullableFilter<"DiscountRequest"> | string | null
+    cashierName?: StringFilter<"DiscountRequest"> | string
+    customerName?: StringFilter<"DiscountRequest"> | string
+    customerPhone?: StringNullableFilter<"DiscountRequest"> | string | null
+    originalAmount?: FloatFilter<"DiscountRequest"> | number
+    requestedPercent?: FloatFilter<"DiscountRequest"> | number
+    approvedPercent?: FloatNullableFilter<"DiscountRequest"> | number | null
+    discountAmount?: FloatFilter<"DiscountRequest"> | number
+    discountCodeUsed?: StringFilter<"DiscountRequest"> | string
+    itemsSummary?: StringFilter<"DiscountRequest"> | string
+    status?: StringFilter<"DiscountRequest"> | string
+    reviewedByUserId?: StringNullableFilter<"DiscountRequest"> | string | null
+    reviewedByName?: StringNullableFilter<"DiscountRequest"> | string | null
+    managerNotes?: StringNullableFilter<"DiscountRequest"> | string | null
+    reviewedAt?: DateTimeNullableFilter<"DiscountRequest"> | Date | string | null
+    createdAt?: DateTimeFilter<"DiscountRequest"> | Date | string
+    updatedAt?: DateTimeFilter<"DiscountRequest"> | Date | string
+    branch?: XOR<BranchScalarRelationFilter, BranchWhereInput>
+  }, "id">
+
+  export type DiscountRequestOrderByWithAggregationInput = {
+    id?: SortOrder
+    ticketId?: SortOrder
+    ticketNumber?: SortOrder
+    branchId?: SortOrder
+    cashierId?: SortOrderInput | SortOrder
+    cashierName?: SortOrder
+    customerName?: SortOrder
+    customerPhone?: SortOrderInput | SortOrder
+    originalAmount?: SortOrder
+    requestedPercent?: SortOrder
+    approvedPercent?: SortOrderInput | SortOrder
+    discountAmount?: SortOrder
+    discountCodeUsed?: SortOrder
+    itemsSummary?: SortOrder
+    status?: SortOrder
+    reviewedByUserId?: SortOrderInput | SortOrder
+    reviewedByName?: SortOrderInput | SortOrder
+    managerNotes?: SortOrderInput | SortOrder
+    reviewedAt?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    _count?: DiscountRequestCountOrderByAggregateInput
+    _avg?: DiscountRequestAvgOrderByAggregateInput
+    _max?: DiscountRequestMaxOrderByAggregateInput
+    _min?: DiscountRequestMinOrderByAggregateInput
+    _sum?: DiscountRequestSumOrderByAggregateInput
+  }
+
+  export type DiscountRequestScalarWhereWithAggregatesInput = {
+    AND?: DiscountRequestScalarWhereWithAggregatesInput | DiscountRequestScalarWhereWithAggregatesInput[]
+    OR?: DiscountRequestScalarWhereWithAggregatesInput[]
+    NOT?: DiscountRequestScalarWhereWithAggregatesInput | DiscountRequestScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"DiscountRequest"> | string
+    ticketId?: StringWithAggregatesFilter<"DiscountRequest"> | string
+    ticketNumber?: StringWithAggregatesFilter<"DiscountRequest"> | string
+    branchId?: StringWithAggregatesFilter<"DiscountRequest"> | string
+    cashierId?: StringNullableWithAggregatesFilter<"DiscountRequest"> | string | null
+    cashierName?: StringWithAggregatesFilter<"DiscountRequest"> | string
+    customerName?: StringWithAggregatesFilter<"DiscountRequest"> | string
+    customerPhone?: StringNullableWithAggregatesFilter<"DiscountRequest"> | string | null
+    originalAmount?: FloatWithAggregatesFilter<"DiscountRequest"> | number
+    requestedPercent?: FloatWithAggregatesFilter<"DiscountRequest"> | number
+    approvedPercent?: FloatNullableWithAggregatesFilter<"DiscountRequest"> | number | null
+    discountAmount?: FloatWithAggregatesFilter<"DiscountRequest"> | number
+    discountCodeUsed?: StringWithAggregatesFilter<"DiscountRequest"> | string
+    itemsSummary?: StringWithAggregatesFilter<"DiscountRequest"> | string
+    status?: StringWithAggregatesFilter<"DiscountRequest"> | string
+    reviewedByUserId?: StringNullableWithAggregatesFilter<"DiscountRequest"> | string | null
+    reviewedByName?: StringNullableWithAggregatesFilter<"DiscountRequest"> | string | null
+    managerNotes?: StringNullableWithAggregatesFilter<"DiscountRequest"> | string | null
+    reviewedAt?: DateTimeNullableWithAggregatesFilter<"DiscountRequest"> | Date | string | null
+    createdAt?: DateTimeWithAggregatesFilter<"DiscountRequest"> | Date | string
+    updatedAt?: DateTimeWithAggregatesFilter<"DiscountRequest"> | Date | string
+  }
+
   export type BranchCreateInput = {
     id?: string
     name: string
@@ -32840,6 +34627,7 @@ export namespace Prisma {
     phone: string
     whatsapp?: string | null
     googleMapsUrl?: string | null
+    discountCode?: string
     isActive?: boolean
     createdAt?: Date | string
     users?: UserCreateNestedManyWithoutBranchInput
@@ -32857,6 +34645,7 @@ export namespace Prisma {
     consumptionLogs?: MaterialConsumptionLogCreateNestedManyWithoutBranchInput
     cameras?: SecurityCameraCreateNestedManyWithoutBranchInput
     staffDossiers?: StaffDossierCreateNestedManyWithoutBranchInput
+    discountRequests?: DiscountRequestCreateNestedManyWithoutBranchInput
   }
 
   export type BranchUncheckedCreateInput = {
@@ -32867,6 +34656,7 @@ export namespace Prisma {
     phone: string
     whatsapp?: string | null
     googleMapsUrl?: string | null
+    discountCode?: string
     isActive?: boolean
     createdAt?: Date | string
     users?: UserUncheckedCreateNestedManyWithoutBranchInput
@@ -32884,6 +34674,7 @@ export namespace Prisma {
     consumptionLogs?: MaterialConsumptionLogUncheckedCreateNestedManyWithoutBranchInput
     cameras?: SecurityCameraUncheckedCreateNestedManyWithoutBranchInput
     staffDossiers?: StaffDossierUncheckedCreateNestedManyWithoutBranchInput
+    discountRequests?: DiscountRequestUncheckedCreateNestedManyWithoutBranchInput
   }
 
   export type BranchUpdateInput = {
@@ -32894,6 +34685,7 @@ export namespace Prisma {
     phone?: StringFieldUpdateOperationsInput | string
     whatsapp?: NullableStringFieldUpdateOperationsInput | string | null
     googleMapsUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    discountCode?: StringFieldUpdateOperationsInput | string
     isActive?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     users?: UserUpdateManyWithoutBranchNestedInput
@@ -32911,6 +34703,7 @@ export namespace Prisma {
     consumptionLogs?: MaterialConsumptionLogUpdateManyWithoutBranchNestedInput
     cameras?: SecurityCameraUpdateManyWithoutBranchNestedInput
     staffDossiers?: StaffDossierUpdateManyWithoutBranchNestedInput
+    discountRequests?: DiscountRequestUpdateManyWithoutBranchNestedInput
   }
 
   export type BranchUncheckedUpdateInput = {
@@ -32921,6 +34714,7 @@ export namespace Prisma {
     phone?: StringFieldUpdateOperationsInput | string
     whatsapp?: NullableStringFieldUpdateOperationsInput | string | null
     googleMapsUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    discountCode?: StringFieldUpdateOperationsInput | string
     isActive?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     users?: UserUncheckedUpdateManyWithoutBranchNestedInput
@@ -32938,6 +34732,7 @@ export namespace Prisma {
     consumptionLogs?: MaterialConsumptionLogUncheckedUpdateManyWithoutBranchNestedInput
     cameras?: SecurityCameraUncheckedUpdateManyWithoutBranchNestedInput
     staffDossiers?: StaffDossierUncheckedUpdateManyWithoutBranchNestedInput
+    discountRequests?: DiscountRequestUncheckedUpdateManyWithoutBranchNestedInput
   }
 
   export type BranchCreateManyInput = {
@@ -32948,6 +34743,7 @@ export namespace Prisma {
     phone: string
     whatsapp?: string | null
     googleMapsUrl?: string | null
+    discountCode?: string
     isActive?: boolean
     createdAt?: Date | string
   }
@@ -32960,6 +34756,7 @@ export namespace Prisma {
     phone?: StringFieldUpdateOperationsInput | string
     whatsapp?: NullableStringFieldUpdateOperationsInput | string | null
     googleMapsUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    discountCode?: StringFieldUpdateOperationsInput | string
     isActive?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -32972,6 +34769,7 @@ export namespace Prisma {
     phone?: StringFieldUpdateOperationsInput | string
     whatsapp?: NullableStringFieldUpdateOperationsInput | string | null
     googleMapsUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    discountCode?: StringFieldUpdateOperationsInput | string
     isActive?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -33094,6 +34892,8 @@ export namespace Prisma {
     payType?: string
     baseSalary?: number
     commissionRate?: number
+    roleCategory?: string
+    showOnLanding?: boolean
     isActive?: boolean
     createdAt?: Date | string
     user?: UserCreateNestedOneWithoutSpecialistProfileInput
@@ -33118,6 +34918,8 @@ export namespace Prisma {
     payType?: string
     baseSalary?: number
     commissionRate?: number
+    roleCategory?: string
+    showOnLanding?: boolean
     isActive?: boolean
     createdAt?: Date | string
     bookings?: BookingUncheckedCreateNestedManyWithoutSpecialistInput
@@ -33138,6 +34940,8 @@ export namespace Prisma {
     payType?: StringFieldUpdateOperationsInput | string
     baseSalary?: FloatFieldUpdateOperationsInput | number
     commissionRate?: FloatFieldUpdateOperationsInput | number
+    roleCategory?: StringFieldUpdateOperationsInput | string
+    showOnLanding?: BoolFieldUpdateOperationsInput | boolean
     isActive?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     user?: UserUpdateOneWithoutSpecialistProfileNestedInput
@@ -33162,6 +34966,8 @@ export namespace Prisma {
     payType?: StringFieldUpdateOperationsInput | string
     baseSalary?: FloatFieldUpdateOperationsInput | number
     commissionRate?: FloatFieldUpdateOperationsInput | number
+    roleCategory?: StringFieldUpdateOperationsInput | string
+    showOnLanding?: BoolFieldUpdateOperationsInput | boolean
     isActive?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     bookings?: BookingUncheckedUpdateManyWithoutSpecialistNestedInput
@@ -33184,6 +34990,8 @@ export namespace Prisma {
     payType?: string
     baseSalary?: number
     commissionRate?: number
+    roleCategory?: string
+    showOnLanding?: boolean
     isActive?: boolean
     createdAt?: Date | string
   }
@@ -33201,6 +35009,8 @@ export namespace Prisma {
     payType?: StringFieldUpdateOperationsInput | string
     baseSalary?: FloatFieldUpdateOperationsInput | number
     commissionRate?: FloatFieldUpdateOperationsInput | number
+    roleCategory?: StringFieldUpdateOperationsInput | string
+    showOnLanding?: BoolFieldUpdateOperationsInput | boolean
     isActive?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -33220,6 +35030,8 @@ export namespace Prisma {
     payType?: StringFieldUpdateOperationsInput | string
     baseSalary?: FloatFieldUpdateOperationsInput | number
     commissionRate?: FloatFieldUpdateOperationsInput | number
+    roleCategory?: StringFieldUpdateOperationsInput | string
+    showOnLanding?: BoolFieldUpdateOperationsInput | boolean
     isActive?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -33458,6 +35270,9 @@ export namespace Prisma {
     status?: string
     notes?: string | null
     totalAmount?: number
+    createdByUserId?: string | null
+    createdByName?: string | null
+    createdByRole?: string | null
     reminderSentAt?: Date | string | null
     overdueAlertSentAt?: Date | string | null
     createdAt?: Date | string
@@ -33479,6 +35294,9 @@ export namespace Prisma {
     status?: string
     notes?: string | null
     totalAmount?: number
+    createdByUserId?: string | null
+    createdByName?: string | null
+    createdByRole?: string | null
     reminderSentAt?: Date | string | null
     overdueAlertSentAt?: Date | string | null
     createdAt?: Date | string
@@ -33494,6 +35312,9 @@ export namespace Prisma {
     status?: StringFieldUpdateOperationsInput | string
     notes?: NullableStringFieldUpdateOperationsInput | string | null
     totalAmount?: FloatFieldUpdateOperationsInput | number
+    createdByUserId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdByName?: NullableStringFieldUpdateOperationsInput | string | null
+    createdByRole?: NullableStringFieldUpdateOperationsInput | string | null
     reminderSentAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     overdueAlertSentAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -33515,6 +35336,9 @@ export namespace Prisma {
     status?: StringFieldUpdateOperationsInput | string
     notes?: NullableStringFieldUpdateOperationsInput | string | null
     totalAmount?: FloatFieldUpdateOperationsInput | number
+    createdByUserId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdByName?: NullableStringFieldUpdateOperationsInput | string | null
+    createdByRole?: NullableStringFieldUpdateOperationsInput | string | null
     reminderSentAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     overdueAlertSentAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -33533,6 +35357,9 @@ export namespace Prisma {
     status?: string
     notes?: string | null
     totalAmount?: number
+    createdByUserId?: string | null
+    createdByName?: string | null
+    createdByRole?: string | null
     reminderSentAt?: Date | string | null
     overdueAlertSentAt?: Date | string | null
     createdAt?: Date | string
@@ -33548,6 +35375,9 @@ export namespace Prisma {
     status?: StringFieldUpdateOperationsInput | string
     notes?: NullableStringFieldUpdateOperationsInput | string | null
     totalAmount?: FloatFieldUpdateOperationsInput | number
+    createdByUserId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdByName?: NullableStringFieldUpdateOperationsInput | string | null
+    createdByRole?: NullableStringFieldUpdateOperationsInput | string | null
     reminderSentAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     overdueAlertSentAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -33566,6 +35396,9 @@ export namespace Prisma {
     status?: StringFieldUpdateOperationsInput | string
     notes?: NullableStringFieldUpdateOperationsInput | string | null
     totalAmount?: FloatFieldUpdateOperationsInput | number
+    createdByUserId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdByName?: NullableStringFieldUpdateOperationsInput | string | null
+    createdByRole?: NullableStringFieldUpdateOperationsInput | string | null
     reminderSentAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     overdueAlertSentAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -33584,6 +35417,9 @@ export namespace Prisma {
     servicesTotal?: number
     retailTotal?: number
     discount?: number
+    discountPercent?: number
+    discountCodeUsed?: string | null
+    discountApprovedBy?: string | null
     tipAmount?: number
     finalAmount?: number
     paymentMethod?: string
@@ -33614,6 +35450,9 @@ export namespace Prisma {
     servicesTotal?: number
     retailTotal?: number
     discount?: number
+    discountPercent?: number
+    discountCodeUsed?: string | null
+    discountApprovedBy?: string | null
     tipAmount?: number
     finalAmount?: number
     paymentMethod?: string
@@ -33638,6 +35477,9 @@ export namespace Prisma {
     servicesTotal?: FloatFieldUpdateOperationsInput | number
     retailTotal?: FloatFieldUpdateOperationsInput | number
     discount?: FloatFieldUpdateOperationsInput | number
+    discountPercent?: FloatFieldUpdateOperationsInput | number
+    discountCodeUsed?: NullableStringFieldUpdateOperationsInput | string | null
+    discountApprovedBy?: NullableStringFieldUpdateOperationsInput | string | null
     tipAmount?: FloatFieldUpdateOperationsInput | number
     finalAmount?: FloatFieldUpdateOperationsInput | number
     paymentMethod?: StringFieldUpdateOperationsInput | string
@@ -33668,6 +35510,9 @@ export namespace Prisma {
     servicesTotal?: FloatFieldUpdateOperationsInput | number
     retailTotal?: FloatFieldUpdateOperationsInput | number
     discount?: FloatFieldUpdateOperationsInput | number
+    discountPercent?: FloatFieldUpdateOperationsInput | number
+    discountCodeUsed?: NullableStringFieldUpdateOperationsInput | string | null
+    discountApprovedBy?: NullableStringFieldUpdateOperationsInput | string | null
     tipAmount?: FloatFieldUpdateOperationsInput | number
     finalAmount?: FloatFieldUpdateOperationsInput | number
     paymentMethod?: StringFieldUpdateOperationsInput | string
@@ -33695,6 +35540,9 @@ export namespace Prisma {
     servicesTotal?: number
     retailTotal?: number
     discount?: number
+    discountPercent?: number
+    discountCodeUsed?: string | null
+    discountApprovedBy?: string | null
     tipAmount?: number
     finalAmount?: number
     paymentMethod?: string
@@ -33719,6 +35567,9 @@ export namespace Prisma {
     servicesTotal?: FloatFieldUpdateOperationsInput | number
     retailTotal?: FloatFieldUpdateOperationsInput | number
     discount?: FloatFieldUpdateOperationsInput | number
+    discountPercent?: FloatFieldUpdateOperationsInput | number
+    discountCodeUsed?: NullableStringFieldUpdateOperationsInput | string | null
+    discountApprovedBy?: NullableStringFieldUpdateOperationsInput | string | null
     tipAmount?: FloatFieldUpdateOperationsInput | number
     finalAmount?: FloatFieldUpdateOperationsInput | number
     paymentMethod?: StringFieldUpdateOperationsInput | string
@@ -33746,6 +35597,9 @@ export namespace Prisma {
     servicesTotal?: FloatFieldUpdateOperationsInput | number
     retailTotal?: FloatFieldUpdateOperationsInput | number
     discount?: FloatFieldUpdateOperationsInput | number
+    discountPercent?: FloatFieldUpdateOperationsInput | number
+    discountCodeUsed?: NullableStringFieldUpdateOperationsInput | string | null
+    discountApprovedBy?: NullableStringFieldUpdateOperationsInput | string | null
     tipAmount?: FloatFieldUpdateOperationsInput | number
     finalAmount?: FloatFieldUpdateOperationsInput | number
     paymentMethod?: StringFieldUpdateOperationsInput | string
@@ -35686,6 +37540,173 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
+  export type DiscountRequestCreateInput = {
+    id?: string
+    ticketId: string
+    ticketNumber: string
+    cashierId?: string | null
+    cashierName: string
+    customerName: string
+    customerPhone?: string | null
+    originalAmount: number
+    requestedPercent: number
+    approvedPercent?: number | null
+    discountAmount?: number
+    discountCodeUsed: string
+    itemsSummary?: string
+    status?: string
+    reviewedByUserId?: string | null
+    reviewedByName?: string | null
+    managerNotes?: string | null
+    reviewedAt?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    branch: BranchCreateNestedOneWithoutDiscountRequestsInput
+  }
+
+  export type DiscountRequestUncheckedCreateInput = {
+    id?: string
+    ticketId: string
+    ticketNumber: string
+    branchId: string
+    cashierId?: string | null
+    cashierName: string
+    customerName: string
+    customerPhone?: string | null
+    originalAmount: number
+    requestedPercent: number
+    approvedPercent?: number | null
+    discountAmount?: number
+    discountCodeUsed: string
+    itemsSummary?: string
+    status?: string
+    reviewedByUserId?: string | null
+    reviewedByName?: string | null
+    managerNotes?: string | null
+    reviewedAt?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type DiscountRequestUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    ticketId?: StringFieldUpdateOperationsInput | string
+    ticketNumber?: StringFieldUpdateOperationsInput | string
+    cashierId?: NullableStringFieldUpdateOperationsInput | string | null
+    cashierName?: StringFieldUpdateOperationsInput | string
+    customerName?: StringFieldUpdateOperationsInput | string
+    customerPhone?: NullableStringFieldUpdateOperationsInput | string | null
+    originalAmount?: FloatFieldUpdateOperationsInput | number
+    requestedPercent?: FloatFieldUpdateOperationsInput | number
+    approvedPercent?: NullableFloatFieldUpdateOperationsInput | number | null
+    discountAmount?: FloatFieldUpdateOperationsInput | number
+    discountCodeUsed?: StringFieldUpdateOperationsInput | string
+    itemsSummary?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
+    reviewedByUserId?: NullableStringFieldUpdateOperationsInput | string | null
+    reviewedByName?: NullableStringFieldUpdateOperationsInput | string | null
+    managerNotes?: NullableStringFieldUpdateOperationsInput | string | null
+    reviewedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    branch?: BranchUpdateOneRequiredWithoutDiscountRequestsNestedInput
+  }
+
+  export type DiscountRequestUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    ticketId?: StringFieldUpdateOperationsInput | string
+    ticketNumber?: StringFieldUpdateOperationsInput | string
+    branchId?: StringFieldUpdateOperationsInput | string
+    cashierId?: NullableStringFieldUpdateOperationsInput | string | null
+    cashierName?: StringFieldUpdateOperationsInput | string
+    customerName?: StringFieldUpdateOperationsInput | string
+    customerPhone?: NullableStringFieldUpdateOperationsInput | string | null
+    originalAmount?: FloatFieldUpdateOperationsInput | number
+    requestedPercent?: FloatFieldUpdateOperationsInput | number
+    approvedPercent?: NullableFloatFieldUpdateOperationsInput | number | null
+    discountAmount?: FloatFieldUpdateOperationsInput | number
+    discountCodeUsed?: StringFieldUpdateOperationsInput | string
+    itemsSummary?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
+    reviewedByUserId?: NullableStringFieldUpdateOperationsInput | string | null
+    reviewedByName?: NullableStringFieldUpdateOperationsInput | string | null
+    managerNotes?: NullableStringFieldUpdateOperationsInput | string | null
+    reviewedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type DiscountRequestCreateManyInput = {
+    id?: string
+    ticketId: string
+    ticketNumber: string
+    branchId: string
+    cashierId?: string | null
+    cashierName: string
+    customerName: string
+    customerPhone?: string | null
+    originalAmount: number
+    requestedPercent: number
+    approvedPercent?: number | null
+    discountAmount?: number
+    discountCodeUsed: string
+    itemsSummary?: string
+    status?: string
+    reviewedByUserId?: string | null
+    reviewedByName?: string | null
+    managerNotes?: string | null
+    reviewedAt?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type DiscountRequestUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    ticketId?: StringFieldUpdateOperationsInput | string
+    ticketNumber?: StringFieldUpdateOperationsInput | string
+    cashierId?: NullableStringFieldUpdateOperationsInput | string | null
+    cashierName?: StringFieldUpdateOperationsInput | string
+    customerName?: StringFieldUpdateOperationsInput | string
+    customerPhone?: NullableStringFieldUpdateOperationsInput | string | null
+    originalAmount?: FloatFieldUpdateOperationsInput | number
+    requestedPercent?: FloatFieldUpdateOperationsInput | number
+    approvedPercent?: NullableFloatFieldUpdateOperationsInput | number | null
+    discountAmount?: FloatFieldUpdateOperationsInput | number
+    discountCodeUsed?: StringFieldUpdateOperationsInput | string
+    itemsSummary?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
+    reviewedByUserId?: NullableStringFieldUpdateOperationsInput | string | null
+    reviewedByName?: NullableStringFieldUpdateOperationsInput | string | null
+    managerNotes?: NullableStringFieldUpdateOperationsInput | string | null
+    reviewedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type DiscountRequestUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    ticketId?: StringFieldUpdateOperationsInput | string
+    ticketNumber?: StringFieldUpdateOperationsInput | string
+    branchId?: StringFieldUpdateOperationsInput | string
+    cashierId?: NullableStringFieldUpdateOperationsInput | string | null
+    cashierName?: StringFieldUpdateOperationsInput | string
+    customerName?: StringFieldUpdateOperationsInput | string
+    customerPhone?: NullableStringFieldUpdateOperationsInput | string | null
+    originalAmount?: FloatFieldUpdateOperationsInput | number
+    requestedPercent?: FloatFieldUpdateOperationsInput | number
+    approvedPercent?: NullableFloatFieldUpdateOperationsInput | number | null
+    discountAmount?: FloatFieldUpdateOperationsInput | number
+    discountCodeUsed?: StringFieldUpdateOperationsInput | string
+    itemsSummary?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
+    reviewedByUserId?: NullableStringFieldUpdateOperationsInput | string | null
+    reviewedByName?: NullableStringFieldUpdateOperationsInput | string | null
+    managerNotes?: NullableStringFieldUpdateOperationsInput | string | null
+    reviewedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
   export type StringFilter<$PrismaModel = never> = {
     equals?: string | StringFieldRefInput<$PrismaModel>
     in?: string[] | ListStringFieldRefInput<$PrismaModel>
@@ -35822,6 +37843,12 @@ export namespace Prisma {
     none?: StaffDossierWhereInput
   }
 
+  export type DiscountRequestListRelationFilter = {
+    every?: DiscountRequestWhereInput
+    some?: DiscountRequestWhereInput
+    none?: DiscountRequestWhereInput
+  }
+
   export type SortOrderInput = {
     sort: SortOrder
     nulls?: NullsOrder
@@ -35887,6 +37914,10 @@ export namespace Prisma {
     _count?: SortOrder
   }
 
+  export type DiscountRequestOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
   export type BranchCountOrderByAggregateInput = {
     id?: SortOrder
     name?: SortOrder
@@ -35895,6 +37926,7 @@ export namespace Prisma {
     phone?: SortOrder
     whatsapp?: SortOrder
     googleMapsUrl?: SortOrder
+    discountCode?: SortOrder
     isActive?: SortOrder
     createdAt?: SortOrder
   }
@@ -35907,6 +37939,7 @@ export namespace Prisma {
     phone?: SortOrder
     whatsapp?: SortOrder
     googleMapsUrl?: SortOrder
+    discountCode?: SortOrder
     isActive?: SortOrder
     createdAt?: SortOrder
   }
@@ -35919,6 +37952,7 @@ export namespace Prisma {
     phone?: SortOrder
     whatsapp?: SortOrder
     googleMapsUrl?: SortOrder
+    discountCode?: SortOrder
     isActive?: SortOrder
     createdAt?: SortOrder
   }
@@ -36080,6 +38114,8 @@ export namespace Prisma {
     payType?: SortOrder
     baseSalary?: SortOrder
     commissionRate?: SortOrder
+    roleCategory?: SortOrder
+    showOnLanding?: SortOrder
     isActive?: SortOrder
     createdAt?: SortOrder
   }
@@ -36106,6 +38142,8 @@ export namespace Prisma {
     payType?: SortOrder
     baseSalary?: SortOrder
     commissionRate?: SortOrder
+    roleCategory?: SortOrder
+    showOnLanding?: SortOrder
     isActive?: SortOrder
     createdAt?: SortOrder
   }
@@ -36125,6 +38163,8 @@ export namespace Prisma {
     payType?: SortOrder
     baseSalary?: SortOrder
     commissionRate?: SortOrder
+    roleCategory?: SortOrder
+    showOnLanding?: SortOrder
     isActive?: SortOrder
     createdAt?: SortOrder
   }
@@ -36325,6 +38365,9 @@ export namespace Prisma {
     status?: SortOrder
     notes?: SortOrder
     totalAmount?: SortOrder
+    createdByUserId?: SortOrder
+    createdByName?: SortOrder
+    createdByRole?: SortOrder
     reminderSentAt?: SortOrder
     overdueAlertSentAt?: SortOrder
     createdAt?: SortOrder
@@ -36347,6 +38390,9 @@ export namespace Prisma {
     status?: SortOrder
     notes?: SortOrder
     totalAmount?: SortOrder
+    createdByUserId?: SortOrder
+    createdByName?: SortOrder
+    createdByRole?: SortOrder
     reminderSentAt?: SortOrder
     overdueAlertSentAt?: SortOrder
     createdAt?: SortOrder
@@ -36365,6 +38411,9 @@ export namespace Prisma {
     status?: SortOrder
     notes?: SortOrder
     totalAmount?: SortOrder
+    createdByUserId?: SortOrder
+    createdByName?: SortOrder
+    createdByRole?: SortOrder
     reminderSentAt?: SortOrder
     overdueAlertSentAt?: SortOrder
     createdAt?: SortOrder
@@ -36406,6 +38455,9 @@ export namespace Prisma {
     servicesTotal?: SortOrder
     retailTotal?: SortOrder
     discount?: SortOrder
+    discountPercent?: SortOrder
+    discountCodeUsed?: SortOrder
+    discountApprovedBy?: SortOrder
     tipAmount?: SortOrder
     finalAmount?: SortOrder
     paymentMethod?: SortOrder
@@ -36423,6 +38475,7 @@ export namespace Prisma {
     servicesTotal?: SortOrder
     retailTotal?: SortOrder
     discount?: SortOrder
+    discountPercent?: SortOrder
     tipAmount?: SortOrder
     finalAmount?: SortOrder
     durationMinutes?: SortOrder
@@ -36443,6 +38496,9 @@ export namespace Prisma {
     servicesTotal?: SortOrder
     retailTotal?: SortOrder
     discount?: SortOrder
+    discountPercent?: SortOrder
+    discountCodeUsed?: SortOrder
+    discountApprovedBy?: SortOrder
     tipAmount?: SortOrder
     finalAmount?: SortOrder
     paymentMethod?: SortOrder
@@ -36470,6 +38526,9 @@ export namespace Prisma {
     servicesTotal?: SortOrder
     retailTotal?: SortOrder
     discount?: SortOrder
+    discountPercent?: SortOrder
+    discountCodeUsed?: SortOrder
+    discountApprovedBy?: SortOrder
     tipAmount?: SortOrder
     finalAmount?: SortOrder
     paymentMethod?: SortOrder
@@ -36487,6 +38546,7 @@ export namespace Prisma {
     servicesTotal?: SortOrder
     retailTotal?: SortOrder
     discount?: SortOrder
+    discountPercent?: SortOrder
     tipAmount?: SortOrder
     finalAmount?: SortOrder
     durationMinutes?: SortOrder
@@ -37542,6 +39602,92 @@ export namespace Prisma {
     expectedSalary?: SortOrder
   }
 
+  export type DiscountRequestCountOrderByAggregateInput = {
+    id?: SortOrder
+    ticketId?: SortOrder
+    ticketNumber?: SortOrder
+    branchId?: SortOrder
+    cashierId?: SortOrder
+    cashierName?: SortOrder
+    customerName?: SortOrder
+    customerPhone?: SortOrder
+    originalAmount?: SortOrder
+    requestedPercent?: SortOrder
+    approvedPercent?: SortOrder
+    discountAmount?: SortOrder
+    discountCodeUsed?: SortOrder
+    itemsSummary?: SortOrder
+    status?: SortOrder
+    reviewedByUserId?: SortOrder
+    reviewedByName?: SortOrder
+    managerNotes?: SortOrder
+    reviewedAt?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type DiscountRequestAvgOrderByAggregateInput = {
+    originalAmount?: SortOrder
+    requestedPercent?: SortOrder
+    approvedPercent?: SortOrder
+    discountAmount?: SortOrder
+  }
+
+  export type DiscountRequestMaxOrderByAggregateInput = {
+    id?: SortOrder
+    ticketId?: SortOrder
+    ticketNumber?: SortOrder
+    branchId?: SortOrder
+    cashierId?: SortOrder
+    cashierName?: SortOrder
+    customerName?: SortOrder
+    customerPhone?: SortOrder
+    originalAmount?: SortOrder
+    requestedPercent?: SortOrder
+    approvedPercent?: SortOrder
+    discountAmount?: SortOrder
+    discountCodeUsed?: SortOrder
+    itemsSummary?: SortOrder
+    status?: SortOrder
+    reviewedByUserId?: SortOrder
+    reviewedByName?: SortOrder
+    managerNotes?: SortOrder
+    reviewedAt?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type DiscountRequestMinOrderByAggregateInput = {
+    id?: SortOrder
+    ticketId?: SortOrder
+    ticketNumber?: SortOrder
+    branchId?: SortOrder
+    cashierId?: SortOrder
+    cashierName?: SortOrder
+    customerName?: SortOrder
+    customerPhone?: SortOrder
+    originalAmount?: SortOrder
+    requestedPercent?: SortOrder
+    approvedPercent?: SortOrder
+    discountAmount?: SortOrder
+    discountCodeUsed?: SortOrder
+    itemsSummary?: SortOrder
+    status?: SortOrder
+    reviewedByUserId?: SortOrder
+    reviewedByName?: SortOrder
+    managerNotes?: SortOrder
+    reviewedAt?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type DiscountRequestSumOrderByAggregateInput = {
+    originalAmount?: SortOrder
+    requestedPercent?: SortOrder
+    approvedPercent?: SortOrder
+    discountAmount?: SortOrder
+  }
+
   export type UserCreateNestedManyWithoutBranchInput = {
     create?: XOR<UserCreateWithoutBranchInput, UserUncheckedCreateWithoutBranchInput> | UserCreateWithoutBranchInput[] | UserUncheckedCreateWithoutBranchInput[]
     connectOrCreate?: UserCreateOrConnectWithoutBranchInput | UserCreateOrConnectWithoutBranchInput[]
@@ -37647,6 +39793,13 @@ export namespace Prisma {
     connect?: StaffDossierWhereUniqueInput | StaffDossierWhereUniqueInput[]
   }
 
+  export type DiscountRequestCreateNestedManyWithoutBranchInput = {
+    create?: XOR<DiscountRequestCreateWithoutBranchInput, DiscountRequestUncheckedCreateWithoutBranchInput> | DiscountRequestCreateWithoutBranchInput[] | DiscountRequestUncheckedCreateWithoutBranchInput[]
+    connectOrCreate?: DiscountRequestCreateOrConnectWithoutBranchInput | DiscountRequestCreateOrConnectWithoutBranchInput[]
+    createMany?: DiscountRequestCreateManyBranchInputEnvelope
+    connect?: DiscountRequestWhereUniqueInput | DiscountRequestWhereUniqueInput[]
+  }
+
   export type UserUncheckedCreateNestedManyWithoutBranchInput = {
     create?: XOR<UserCreateWithoutBranchInput, UserUncheckedCreateWithoutBranchInput> | UserCreateWithoutBranchInput[] | UserUncheckedCreateWithoutBranchInput[]
     connectOrCreate?: UserCreateOrConnectWithoutBranchInput | UserCreateOrConnectWithoutBranchInput[]
@@ -37750,6 +39903,13 @@ export namespace Prisma {
     connectOrCreate?: StaffDossierCreateOrConnectWithoutBranchInput | StaffDossierCreateOrConnectWithoutBranchInput[]
     createMany?: StaffDossierCreateManyBranchInputEnvelope
     connect?: StaffDossierWhereUniqueInput | StaffDossierWhereUniqueInput[]
+  }
+
+  export type DiscountRequestUncheckedCreateNestedManyWithoutBranchInput = {
+    create?: XOR<DiscountRequestCreateWithoutBranchInput, DiscountRequestUncheckedCreateWithoutBranchInput> | DiscountRequestCreateWithoutBranchInput[] | DiscountRequestUncheckedCreateWithoutBranchInput[]
+    connectOrCreate?: DiscountRequestCreateOrConnectWithoutBranchInput | DiscountRequestCreateOrConnectWithoutBranchInput[]
+    createMany?: DiscountRequestCreateManyBranchInputEnvelope
+    connect?: DiscountRequestWhereUniqueInput | DiscountRequestWhereUniqueInput[]
   }
 
   export type StringFieldUpdateOperationsInput = {
@@ -37978,6 +40138,20 @@ export namespace Prisma {
     deleteMany?: StaffDossierScalarWhereInput | StaffDossierScalarWhereInput[]
   }
 
+  export type DiscountRequestUpdateManyWithoutBranchNestedInput = {
+    create?: XOR<DiscountRequestCreateWithoutBranchInput, DiscountRequestUncheckedCreateWithoutBranchInput> | DiscountRequestCreateWithoutBranchInput[] | DiscountRequestUncheckedCreateWithoutBranchInput[]
+    connectOrCreate?: DiscountRequestCreateOrConnectWithoutBranchInput | DiscountRequestCreateOrConnectWithoutBranchInput[]
+    upsert?: DiscountRequestUpsertWithWhereUniqueWithoutBranchInput | DiscountRequestUpsertWithWhereUniqueWithoutBranchInput[]
+    createMany?: DiscountRequestCreateManyBranchInputEnvelope
+    set?: DiscountRequestWhereUniqueInput | DiscountRequestWhereUniqueInput[]
+    disconnect?: DiscountRequestWhereUniqueInput | DiscountRequestWhereUniqueInput[]
+    delete?: DiscountRequestWhereUniqueInput | DiscountRequestWhereUniqueInput[]
+    connect?: DiscountRequestWhereUniqueInput | DiscountRequestWhereUniqueInput[]
+    update?: DiscountRequestUpdateWithWhereUniqueWithoutBranchInput | DiscountRequestUpdateWithWhereUniqueWithoutBranchInput[]
+    updateMany?: DiscountRequestUpdateManyWithWhereWithoutBranchInput | DiscountRequestUpdateManyWithWhereWithoutBranchInput[]
+    deleteMany?: DiscountRequestScalarWhereInput | DiscountRequestScalarWhereInput[]
+  }
+
   export type UserUncheckedUpdateManyWithoutBranchNestedInput = {
     create?: XOR<UserCreateWithoutBranchInput, UserUncheckedCreateWithoutBranchInput> | UserCreateWithoutBranchInput[] | UserUncheckedCreateWithoutBranchInput[]
     connectOrCreate?: UserCreateOrConnectWithoutBranchInput | UserCreateOrConnectWithoutBranchInput[]
@@ -38186,6 +40360,20 @@ export namespace Prisma {
     update?: StaffDossierUpdateWithWhereUniqueWithoutBranchInput | StaffDossierUpdateWithWhereUniqueWithoutBranchInput[]
     updateMany?: StaffDossierUpdateManyWithWhereWithoutBranchInput | StaffDossierUpdateManyWithWhereWithoutBranchInput[]
     deleteMany?: StaffDossierScalarWhereInput | StaffDossierScalarWhereInput[]
+  }
+
+  export type DiscountRequestUncheckedUpdateManyWithoutBranchNestedInput = {
+    create?: XOR<DiscountRequestCreateWithoutBranchInput, DiscountRequestUncheckedCreateWithoutBranchInput> | DiscountRequestCreateWithoutBranchInput[] | DiscountRequestUncheckedCreateWithoutBranchInput[]
+    connectOrCreate?: DiscountRequestCreateOrConnectWithoutBranchInput | DiscountRequestCreateOrConnectWithoutBranchInput[]
+    upsert?: DiscountRequestUpsertWithWhereUniqueWithoutBranchInput | DiscountRequestUpsertWithWhereUniqueWithoutBranchInput[]
+    createMany?: DiscountRequestCreateManyBranchInputEnvelope
+    set?: DiscountRequestWhereUniqueInput | DiscountRequestWhereUniqueInput[]
+    disconnect?: DiscountRequestWhereUniqueInput | DiscountRequestWhereUniqueInput[]
+    delete?: DiscountRequestWhereUniqueInput | DiscountRequestWhereUniqueInput[]
+    connect?: DiscountRequestWhereUniqueInput | DiscountRequestWhereUniqueInput[]
+    update?: DiscountRequestUpdateWithWhereUniqueWithoutBranchInput | DiscountRequestUpdateWithWhereUniqueWithoutBranchInput[]
+    updateMany?: DiscountRequestUpdateManyWithWhereWithoutBranchInput | DiscountRequestUpdateManyWithWhereWithoutBranchInput[]
+    deleteMany?: DiscountRequestScalarWhereInput | DiscountRequestScalarWhereInput[]
   }
 
   export type BranchCreateNestedOneWithoutUsersInput = {
@@ -39006,6 +41194,20 @@ export namespace Prisma {
     update?: XOR<XOR<BranchUpdateToOneWithWhereWithoutStaffDossiersInput, BranchUpdateWithoutStaffDossiersInput>, BranchUncheckedUpdateWithoutStaffDossiersInput>
   }
 
+  export type BranchCreateNestedOneWithoutDiscountRequestsInput = {
+    create?: XOR<BranchCreateWithoutDiscountRequestsInput, BranchUncheckedCreateWithoutDiscountRequestsInput>
+    connectOrCreate?: BranchCreateOrConnectWithoutDiscountRequestsInput
+    connect?: BranchWhereUniqueInput
+  }
+
+  export type BranchUpdateOneRequiredWithoutDiscountRequestsNestedInput = {
+    create?: XOR<BranchCreateWithoutDiscountRequestsInput, BranchUncheckedCreateWithoutDiscountRequestsInput>
+    connectOrCreate?: BranchCreateOrConnectWithoutDiscountRequestsInput
+    upsert?: BranchUpsertWithoutDiscountRequestsInput
+    connect?: BranchWhereUniqueInput
+    update?: XOR<XOR<BranchUpdateToOneWithWhereWithoutDiscountRequestsInput, BranchUpdateWithoutDiscountRequestsInput>, BranchUncheckedUpdateWithoutDiscountRequestsInput>
+  }
+
   export type NestedStringFilter<$PrismaModel = never> = {
     equals?: string | StringFieldRefInput<$PrismaModel>
     in?: string[] | ListStringFieldRefInput<$PrismaModel>
@@ -39292,6 +41494,8 @@ export namespace Prisma {
     payType?: string
     baseSalary?: number
     commissionRate?: number
+    roleCategory?: string
+    showOnLanding?: boolean
     isActive?: boolean
     createdAt?: Date | string
     user?: UserCreateNestedOneWithoutSpecialistProfileInput
@@ -39314,6 +41518,8 @@ export namespace Prisma {
     payType?: string
     baseSalary?: number
     commissionRate?: number
+    roleCategory?: string
+    showOnLanding?: boolean
     isActive?: boolean
     createdAt?: Date | string
     bookings?: BookingUncheckedCreateNestedManyWithoutSpecialistInput
@@ -39340,6 +41546,9 @@ export namespace Prisma {
     status?: string
     notes?: string | null
     totalAmount?: number
+    createdByUserId?: string | null
+    createdByName?: string | null
+    createdByRole?: string | null
     reminderSentAt?: Date | string | null
     overdueAlertSentAt?: Date | string | null
     createdAt?: Date | string
@@ -39359,6 +41568,9 @@ export namespace Prisma {
     status?: string
     notes?: string | null
     totalAmount?: number
+    createdByUserId?: string | null
+    createdByName?: string | null
+    createdByRole?: string | null
     reminderSentAt?: Date | string | null
     overdueAlertSentAt?: Date | string | null
     createdAt?: Date | string
@@ -39387,6 +41599,9 @@ export namespace Prisma {
     servicesTotal?: number
     retailTotal?: number
     discount?: number
+    discountPercent?: number
+    discountCodeUsed?: string | null
+    discountApprovedBy?: string | null
     tipAmount?: number
     finalAmount?: number
     paymentMethod?: string
@@ -39415,6 +41630,9 @@ export namespace Prisma {
     servicesTotal?: number
     retailTotal?: number
     discount?: number
+    discountPercent?: number
+    discountCodeUsed?: string | null
+    discountApprovedBy?: string | null
     tipAmount?: number
     finalAmount?: number
     paymentMethod?: string
@@ -39949,6 +42167,62 @@ export namespace Prisma {
     skipDuplicates?: boolean
   }
 
+  export type DiscountRequestCreateWithoutBranchInput = {
+    id?: string
+    ticketId: string
+    ticketNumber: string
+    cashierId?: string | null
+    cashierName: string
+    customerName: string
+    customerPhone?: string | null
+    originalAmount: number
+    requestedPercent: number
+    approvedPercent?: number | null
+    discountAmount?: number
+    discountCodeUsed: string
+    itemsSummary?: string
+    status?: string
+    reviewedByUserId?: string | null
+    reviewedByName?: string | null
+    managerNotes?: string | null
+    reviewedAt?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type DiscountRequestUncheckedCreateWithoutBranchInput = {
+    id?: string
+    ticketId: string
+    ticketNumber: string
+    cashierId?: string | null
+    cashierName: string
+    customerName: string
+    customerPhone?: string | null
+    originalAmount: number
+    requestedPercent: number
+    approvedPercent?: number | null
+    discountAmount?: number
+    discountCodeUsed: string
+    itemsSummary?: string
+    status?: string
+    reviewedByUserId?: string | null
+    reviewedByName?: string | null
+    managerNotes?: string | null
+    reviewedAt?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type DiscountRequestCreateOrConnectWithoutBranchInput = {
+    where: DiscountRequestWhereUniqueInput
+    create: XOR<DiscountRequestCreateWithoutBranchInput, DiscountRequestUncheckedCreateWithoutBranchInput>
+  }
+
+  export type DiscountRequestCreateManyBranchInputEnvelope = {
+    data: DiscountRequestCreateManyBranchInput | DiscountRequestCreateManyBranchInput[]
+    skipDuplicates?: boolean
+  }
+
   export type UserUpsertWithWhereUniqueWithoutBranchInput = {
     where: UserWhereUniqueInput
     update: XOR<UserUpdateWithoutBranchInput, UserUncheckedUpdateWithoutBranchInput>
@@ -40016,6 +42290,8 @@ export namespace Prisma {
     payType?: StringFilter<"Specialist"> | string
     baseSalary?: FloatFilter<"Specialist"> | number
     commissionRate?: FloatFilter<"Specialist"> | number
+    roleCategory?: StringFilter<"Specialist"> | string
+    showOnLanding?: BoolFilter<"Specialist"> | boolean
     isActive?: BoolFilter<"Specialist"> | boolean
     createdAt?: DateTimeFilter<"Specialist"> | Date | string
   }
@@ -40051,6 +42327,9 @@ export namespace Prisma {
     status?: StringFilter<"Booking"> | string
     notes?: StringNullableFilter<"Booking"> | string | null
     totalAmount?: FloatFilter<"Booking"> | number
+    createdByUserId?: StringNullableFilter<"Booking"> | string | null
+    createdByName?: StringNullableFilter<"Booking"> | string | null
+    createdByRole?: StringNullableFilter<"Booking"> | string | null
     reminderSentAt?: DateTimeNullableFilter<"Booking"> | Date | string | null
     overdueAlertSentAt?: DateTimeNullableFilter<"Booking"> | Date | string | null
     createdAt?: DateTimeFilter<"Booking"> | Date | string
@@ -40091,6 +42370,9 @@ export namespace Prisma {
     servicesTotal?: FloatFilter<"Ticket"> | number
     retailTotal?: FloatFilter<"Ticket"> | number
     discount?: FloatFilter<"Ticket"> | number
+    discountPercent?: FloatFilter<"Ticket"> | number
+    discountCodeUsed?: StringNullableFilter<"Ticket"> | string | null
+    discountApprovedBy?: StringNullableFilter<"Ticket"> | string | null
     tipAmount?: FloatFilter<"Ticket"> | number
     finalAmount?: FloatFilter<"Ticket"> | number
     paymentMethod?: StringFilter<"Ticket"> | string
@@ -40521,6 +42803,49 @@ export namespace Prisma {
     updatedAt?: DateTimeFilter<"StaffDossier"> | Date | string
   }
 
+  export type DiscountRequestUpsertWithWhereUniqueWithoutBranchInput = {
+    where: DiscountRequestWhereUniqueInput
+    update: XOR<DiscountRequestUpdateWithoutBranchInput, DiscountRequestUncheckedUpdateWithoutBranchInput>
+    create: XOR<DiscountRequestCreateWithoutBranchInput, DiscountRequestUncheckedCreateWithoutBranchInput>
+  }
+
+  export type DiscountRequestUpdateWithWhereUniqueWithoutBranchInput = {
+    where: DiscountRequestWhereUniqueInput
+    data: XOR<DiscountRequestUpdateWithoutBranchInput, DiscountRequestUncheckedUpdateWithoutBranchInput>
+  }
+
+  export type DiscountRequestUpdateManyWithWhereWithoutBranchInput = {
+    where: DiscountRequestScalarWhereInput
+    data: XOR<DiscountRequestUpdateManyMutationInput, DiscountRequestUncheckedUpdateManyWithoutBranchInput>
+  }
+
+  export type DiscountRequestScalarWhereInput = {
+    AND?: DiscountRequestScalarWhereInput | DiscountRequestScalarWhereInput[]
+    OR?: DiscountRequestScalarWhereInput[]
+    NOT?: DiscountRequestScalarWhereInput | DiscountRequestScalarWhereInput[]
+    id?: StringFilter<"DiscountRequest"> | string
+    ticketId?: StringFilter<"DiscountRequest"> | string
+    ticketNumber?: StringFilter<"DiscountRequest"> | string
+    branchId?: StringFilter<"DiscountRequest"> | string
+    cashierId?: StringNullableFilter<"DiscountRequest"> | string | null
+    cashierName?: StringFilter<"DiscountRequest"> | string
+    customerName?: StringFilter<"DiscountRequest"> | string
+    customerPhone?: StringNullableFilter<"DiscountRequest"> | string | null
+    originalAmount?: FloatFilter<"DiscountRequest"> | number
+    requestedPercent?: FloatFilter<"DiscountRequest"> | number
+    approvedPercent?: FloatNullableFilter<"DiscountRequest"> | number | null
+    discountAmount?: FloatFilter<"DiscountRequest"> | number
+    discountCodeUsed?: StringFilter<"DiscountRequest"> | string
+    itemsSummary?: StringFilter<"DiscountRequest"> | string
+    status?: StringFilter<"DiscountRequest"> | string
+    reviewedByUserId?: StringNullableFilter<"DiscountRequest"> | string | null
+    reviewedByName?: StringNullableFilter<"DiscountRequest"> | string | null
+    managerNotes?: StringNullableFilter<"DiscountRequest"> | string | null
+    reviewedAt?: DateTimeNullableFilter<"DiscountRequest"> | Date | string | null
+    createdAt?: DateTimeFilter<"DiscountRequest"> | Date | string
+    updatedAt?: DateTimeFilter<"DiscountRequest"> | Date | string
+  }
+
   export type BranchCreateWithoutUsersInput = {
     id?: string
     name: string
@@ -40529,6 +42854,7 @@ export namespace Prisma {
     phone: string
     whatsapp?: string | null
     googleMapsUrl?: string | null
+    discountCode?: string
     isActive?: boolean
     createdAt?: Date | string
     specialists?: SpecialistCreateNestedManyWithoutBranchInput
@@ -40545,6 +42871,7 @@ export namespace Prisma {
     consumptionLogs?: MaterialConsumptionLogCreateNestedManyWithoutBranchInput
     cameras?: SecurityCameraCreateNestedManyWithoutBranchInput
     staffDossiers?: StaffDossierCreateNestedManyWithoutBranchInput
+    discountRequests?: DiscountRequestCreateNestedManyWithoutBranchInput
   }
 
   export type BranchUncheckedCreateWithoutUsersInput = {
@@ -40555,6 +42882,7 @@ export namespace Prisma {
     phone: string
     whatsapp?: string | null
     googleMapsUrl?: string | null
+    discountCode?: string
     isActive?: boolean
     createdAt?: Date | string
     specialists?: SpecialistUncheckedCreateNestedManyWithoutBranchInput
@@ -40571,6 +42899,7 @@ export namespace Prisma {
     consumptionLogs?: MaterialConsumptionLogUncheckedCreateNestedManyWithoutBranchInput
     cameras?: SecurityCameraUncheckedCreateNestedManyWithoutBranchInput
     staffDossiers?: StaffDossierUncheckedCreateNestedManyWithoutBranchInput
+    discountRequests?: DiscountRequestUncheckedCreateNestedManyWithoutBranchInput
   }
 
   export type BranchCreateOrConnectWithoutUsersInput = {
@@ -40591,6 +42920,8 @@ export namespace Prisma {
     payType?: string
     baseSalary?: number
     commissionRate?: number
+    roleCategory?: string
+    showOnLanding?: boolean
     isActive?: boolean
     createdAt?: Date | string
     branch: BranchCreateNestedOneWithoutSpecialistsInput
@@ -40613,6 +42944,8 @@ export namespace Prisma {
     payType?: string
     baseSalary?: number
     commissionRate?: number
+    roleCategory?: string
+    showOnLanding?: boolean
     isActive?: boolean
     createdAt?: Date | string
     bookings?: BookingUncheckedCreateNestedManyWithoutSpecialistInput
@@ -40680,6 +43013,7 @@ export namespace Prisma {
     phone?: StringFieldUpdateOperationsInput | string
     whatsapp?: NullableStringFieldUpdateOperationsInput | string | null
     googleMapsUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    discountCode?: StringFieldUpdateOperationsInput | string
     isActive?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     specialists?: SpecialistUpdateManyWithoutBranchNestedInput
@@ -40696,6 +43030,7 @@ export namespace Prisma {
     consumptionLogs?: MaterialConsumptionLogUpdateManyWithoutBranchNestedInput
     cameras?: SecurityCameraUpdateManyWithoutBranchNestedInput
     staffDossiers?: StaffDossierUpdateManyWithoutBranchNestedInput
+    discountRequests?: DiscountRequestUpdateManyWithoutBranchNestedInput
   }
 
   export type BranchUncheckedUpdateWithoutUsersInput = {
@@ -40706,6 +43041,7 @@ export namespace Prisma {
     phone?: StringFieldUpdateOperationsInput | string
     whatsapp?: NullableStringFieldUpdateOperationsInput | string | null
     googleMapsUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    discountCode?: StringFieldUpdateOperationsInput | string
     isActive?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     specialists?: SpecialistUncheckedUpdateManyWithoutBranchNestedInput
@@ -40722,6 +43058,7 @@ export namespace Prisma {
     consumptionLogs?: MaterialConsumptionLogUncheckedUpdateManyWithoutBranchNestedInput
     cameras?: SecurityCameraUncheckedUpdateManyWithoutBranchNestedInput
     staffDossiers?: StaffDossierUncheckedUpdateManyWithoutBranchNestedInput
+    discountRequests?: DiscountRequestUncheckedUpdateManyWithoutBranchNestedInput
   }
 
   export type SpecialistUpsertWithoutUserInput = {
@@ -40748,6 +43085,8 @@ export namespace Prisma {
     payType?: StringFieldUpdateOperationsInput | string
     baseSalary?: FloatFieldUpdateOperationsInput | number
     commissionRate?: FloatFieldUpdateOperationsInput | number
+    roleCategory?: StringFieldUpdateOperationsInput | string
+    showOnLanding?: BoolFieldUpdateOperationsInput | boolean
     isActive?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     branch?: BranchUpdateOneRequiredWithoutSpecialistsNestedInput
@@ -40770,6 +43109,8 @@ export namespace Prisma {
     payType?: StringFieldUpdateOperationsInput | string
     baseSalary?: FloatFieldUpdateOperationsInput | number
     commissionRate?: FloatFieldUpdateOperationsInput | number
+    roleCategory?: StringFieldUpdateOperationsInput | string
+    showOnLanding?: BoolFieldUpdateOperationsInput | boolean
     isActive?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     bookings?: BookingUncheckedUpdateManyWithoutSpecialistNestedInput
@@ -40836,6 +43177,7 @@ export namespace Prisma {
     phone: string
     whatsapp?: string | null
     googleMapsUrl?: string | null
+    discountCode?: string
     isActive?: boolean
     createdAt?: Date | string
     users?: UserCreateNestedManyWithoutBranchInput
@@ -40852,6 +43194,7 @@ export namespace Prisma {
     consumptionLogs?: MaterialConsumptionLogCreateNestedManyWithoutBranchInput
     cameras?: SecurityCameraCreateNestedManyWithoutBranchInput
     staffDossiers?: StaffDossierCreateNestedManyWithoutBranchInput
+    discountRequests?: DiscountRequestCreateNestedManyWithoutBranchInput
   }
 
   export type BranchUncheckedCreateWithoutSpecialistsInput = {
@@ -40862,6 +43205,7 @@ export namespace Prisma {
     phone: string
     whatsapp?: string | null
     googleMapsUrl?: string | null
+    discountCode?: string
     isActive?: boolean
     createdAt?: Date | string
     users?: UserUncheckedCreateNestedManyWithoutBranchInput
@@ -40878,6 +43222,7 @@ export namespace Prisma {
     consumptionLogs?: MaterialConsumptionLogUncheckedCreateNestedManyWithoutBranchInput
     cameras?: SecurityCameraUncheckedCreateNestedManyWithoutBranchInput
     staffDossiers?: StaffDossierUncheckedCreateNestedManyWithoutBranchInput
+    discountRequests?: DiscountRequestUncheckedCreateNestedManyWithoutBranchInput
   }
 
   export type BranchCreateOrConnectWithoutSpecialistsInput = {
@@ -40894,6 +43239,9 @@ export namespace Prisma {
     status?: string
     notes?: string | null
     totalAmount?: number
+    createdByUserId?: string | null
+    createdByName?: string | null
+    createdByRole?: string | null
     reminderSentAt?: Date | string | null
     overdueAlertSentAt?: Date | string | null
     createdAt?: Date | string
@@ -40913,6 +43261,9 @@ export namespace Prisma {
     status?: string
     notes?: string | null
     totalAmount?: number
+    createdByUserId?: string | null
+    createdByName?: string | null
+    createdByRole?: string | null
     reminderSentAt?: Date | string | null
     overdueAlertSentAt?: Date | string | null
     createdAt?: Date | string
@@ -40941,6 +43292,9 @@ export namespace Prisma {
     servicesTotal?: number
     retailTotal?: number
     discount?: number
+    discountPercent?: number
+    discountCodeUsed?: string | null
+    discountApprovedBy?: string | null
     tipAmount?: number
     finalAmount?: number
     paymentMethod?: string
@@ -40969,6 +43323,9 @@ export namespace Prisma {
     servicesTotal?: number
     retailTotal?: number
     discount?: number
+    discountPercent?: number
+    discountCodeUsed?: string | null
+    discountApprovedBy?: string | null
     tipAmount?: number
     finalAmount?: number
     paymentMethod?: string
@@ -41083,6 +43440,7 @@ export namespace Prisma {
     phone?: StringFieldUpdateOperationsInput | string
     whatsapp?: NullableStringFieldUpdateOperationsInput | string | null
     googleMapsUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    discountCode?: StringFieldUpdateOperationsInput | string
     isActive?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     users?: UserUpdateManyWithoutBranchNestedInput
@@ -41099,6 +43457,7 @@ export namespace Prisma {
     consumptionLogs?: MaterialConsumptionLogUpdateManyWithoutBranchNestedInput
     cameras?: SecurityCameraUpdateManyWithoutBranchNestedInput
     staffDossiers?: StaffDossierUpdateManyWithoutBranchNestedInput
+    discountRequests?: DiscountRequestUpdateManyWithoutBranchNestedInput
   }
 
   export type BranchUncheckedUpdateWithoutSpecialistsInput = {
@@ -41109,6 +43468,7 @@ export namespace Prisma {
     phone?: StringFieldUpdateOperationsInput | string
     whatsapp?: NullableStringFieldUpdateOperationsInput | string | null
     googleMapsUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    discountCode?: StringFieldUpdateOperationsInput | string
     isActive?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     users?: UserUncheckedUpdateManyWithoutBranchNestedInput
@@ -41125,6 +43485,7 @@ export namespace Prisma {
     consumptionLogs?: MaterialConsumptionLogUncheckedUpdateManyWithoutBranchNestedInput
     cameras?: SecurityCameraUncheckedUpdateManyWithoutBranchNestedInput
     staffDossiers?: StaffDossierUncheckedUpdateManyWithoutBranchNestedInput
+    discountRequests?: DiscountRequestUncheckedUpdateManyWithoutBranchNestedInput
   }
 
   export type BookingUpsertWithWhereUniqueWithoutSpecialistInput = {
@@ -41184,6 +43545,9 @@ export namespace Prisma {
     status?: string
     notes?: string | null
     totalAmount?: number
+    createdByUserId?: string | null
+    createdByName?: string | null
+    createdByRole?: string | null
     reminderSentAt?: Date | string | null
     overdueAlertSentAt?: Date | string | null
     createdAt?: Date | string
@@ -41203,6 +43567,9 @@ export namespace Prisma {
     status?: string
     notes?: string | null
     totalAmount?: number
+    createdByUserId?: string | null
+    createdByName?: string | null
+    createdByRole?: string | null
     reminderSentAt?: Date | string | null
     overdueAlertSentAt?: Date | string | null
     createdAt?: Date | string
@@ -41231,6 +43598,9 @@ export namespace Prisma {
     servicesTotal?: number
     retailTotal?: number
     discount?: number
+    discountPercent?: number
+    discountCodeUsed?: string | null
+    discountApprovedBy?: string | null
     tipAmount?: number
     finalAmount?: number
     paymentMethod?: string
@@ -41259,6 +43629,9 @@ export namespace Prisma {
     servicesTotal?: number
     retailTotal?: number
     discount?: number
+    discountPercent?: number
+    discountCodeUsed?: string | null
+    discountApprovedBy?: string | null
     tipAmount?: number
     finalAmount?: number
     paymentMethod?: string
@@ -41362,6 +43735,7 @@ export namespace Prisma {
     phone: string
     whatsapp?: string | null
     googleMapsUrl?: string | null
+    discountCode?: string
     isActive?: boolean
     createdAt?: Date | string
     users?: UserCreateNestedManyWithoutBranchInput
@@ -41378,6 +43752,7 @@ export namespace Prisma {
     consumptionLogs?: MaterialConsumptionLogCreateNestedManyWithoutBranchInput
     cameras?: SecurityCameraCreateNestedManyWithoutBranchInput
     staffDossiers?: StaffDossierCreateNestedManyWithoutBranchInput
+    discountRequests?: DiscountRequestCreateNestedManyWithoutBranchInput
   }
 
   export type BranchUncheckedCreateWithoutBookingsInput = {
@@ -41388,6 +43763,7 @@ export namespace Prisma {
     phone: string
     whatsapp?: string | null
     googleMapsUrl?: string | null
+    discountCode?: string
     isActive?: boolean
     createdAt?: Date | string
     users?: UserUncheckedCreateNestedManyWithoutBranchInput
@@ -41404,6 +43780,7 @@ export namespace Prisma {
     consumptionLogs?: MaterialConsumptionLogUncheckedCreateNestedManyWithoutBranchInput
     cameras?: SecurityCameraUncheckedCreateNestedManyWithoutBranchInput
     staffDossiers?: StaffDossierUncheckedCreateNestedManyWithoutBranchInput
+    discountRequests?: DiscountRequestUncheckedCreateNestedManyWithoutBranchInput
   }
 
   export type BranchCreateOrConnectWithoutBookingsInput = {
@@ -41424,6 +43801,8 @@ export namespace Prisma {
     payType?: string
     baseSalary?: number
     commissionRate?: number
+    roleCategory?: string
+    showOnLanding?: boolean
     isActive?: boolean
     createdAt?: Date | string
     user?: UserCreateNestedOneWithoutSpecialistProfileInput
@@ -41447,6 +43826,8 @@ export namespace Prisma {
     payType?: string
     baseSalary?: number
     commissionRate?: number
+    roleCategory?: string
+    showOnLanding?: boolean
     isActive?: boolean
     createdAt?: Date | string
     tickets?: TicketUncheckedCreateNestedManyWithoutSpecialistInput
@@ -41524,6 +43905,7 @@ export namespace Prisma {
     phone?: StringFieldUpdateOperationsInput | string
     whatsapp?: NullableStringFieldUpdateOperationsInput | string | null
     googleMapsUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    discountCode?: StringFieldUpdateOperationsInput | string
     isActive?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     users?: UserUpdateManyWithoutBranchNestedInput
@@ -41540,6 +43922,7 @@ export namespace Prisma {
     consumptionLogs?: MaterialConsumptionLogUpdateManyWithoutBranchNestedInput
     cameras?: SecurityCameraUpdateManyWithoutBranchNestedInput
     staffDossiers?: StaffDossierUpdateManyWithoutBranchNestedInput
+    discountRequests?: DiscountRequestUpdateManyWithoutBranchNestedInput
   }
 
   export type BranchUncheckedUpdateWithoutBookingsInput = {
@@ -41550,6 +43933,7 @@ export namespace Prisma {
     phone?: StringFieldUpdateOperationsInput | string
     whatsapp?: NullableStringFieldUpdateOperationsInput | string | null
     googleMapsUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    discountCode?: StringFieldUpdateOperationsInput | string
     isActive?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     users?: UserUncheckedUpdateManyWithoutBranchNestedInput
@@ -41566,6 +43950,7 @@ export namespace Prisma {
     consumptionLogs?: MaterialConsumptionLogUncheckedUpdateManyWithoutBranchNestedInput
     cameras?: SecurityCameraUncheckedUpdateManyWithoutBranchNestedInput
     staffDossiers?: StaffDossierUncheckedUpdateManyWithoutBranchNestedInput
+    discountRequests?: DiscountRequestUncheckedUpdateManyWithoutBranchNestedInput
   }
 
   export type SpecialistUpsertWithoutBookingsInput = {
@@ -41592,6 +43977,8 @@ export namespace Prisma {
     payType?: StringFieldUpdateOperationsInput | string
     baseSalary?: FloatFieldUpdateOperationsInput | number
     commissionRate?: FloatFieldUpdateOperationsInput | number
+    roleCategory?: StringFieldUpdateOperationsInput | string
+    showOnLanding?: BoolFieldUpdateOperationsInput | boolean
     isActive?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     user?: UserUpdateOneWithoutSpecialistProfileNestedInput
@@ -41615,6 +44002,8 @@ export namespace Prisma {
     payType?: StringFieldUpdateOperationsInput | string
     baseSalary?: FloatFieldUpdateOperationsInput | number
     commissionRate?: FloatFieldUpdateOperationsInput | number
+    roleCategory?: StringFieldUpdateOperationsInput | string
+    showOnLanding?: BoolFieldUpdateOperationsInput | boolean
     isActive?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     tickets?: TicketUncheckedUpdateManyWithoutSpecialistNestedInput
@@ -41629,6 +44018,7 @@ export namespace Prisma {
     phone: string
     whatsapp?: string | null
     googleMapsUrl?: string | null
+    discountCode?: string
     isActive?: boolean
     createdAt?: Date | string
     users?: UserCreateNestedManyWithoutBranchInput
@@ -41645,6 +44035,7 @@ export namespace Prisma {
     consumptionLogs?: MaterialConsumptionLogCreateNestedManyWithoutBranchInput
     cameras?: SecurityCameraCreateNestedManyWithoutBranchInput
     staffDossiers?: StaffDossierCreateNestedManyWithoutBranchInput
+    discountRequests?: DiscountRequestCreateNestedManyWithoutBranchInput
   }
 
   export type BranchUncheckedCreateWithoutTicketsInput = {
@@ -41655,6 +44046,7 @@ export namespace Prisma {
     phone: string
     whatsapp?: string | null
     googleMapsUrl?: string | null
+    discountCode?: string
     isActive?: boolean
     createdAt?: Date | string
     users?: UserUncheckedCreateNestedManyWithoutBranchInput
@@ -41671,6 +44063,7 @@ export namespace Prisma {
     consumptionLogs?: MaterialConsumptionLogUncheckedCreateNestedManyWithoutBranchInput
     cameras?: SecurityCameraUncheckedCreateNestedManyWithoutBranchInput
     staffDossiers?: StaffDossierUncheckedCreateNestedManyWithoutBranchInput
+    discountRequests?: DiscountRequestUncheckedCreateNestedManyWithoutBranchInput
   }
 
   export type BranchCreateOrConnectWithoutTicketsInput = {
@@ -41691,6 +44084,8 @@ export namespace Prisma {
     payType?: string
     baseSalary?: number
     commissionRate?: number
+    roleCategory?: string
+    showOnLanding?: boolean
     isActive?: boolean
     createdAt?: Date | string
     user?: UserCreateNestedOneWithoutSpecialistProfileInput
@@ -41714,6 +44109,8 @@ export namespace Prisma {
     payType?: string
     baseSalary?: number
     commissionRate?: number
+    roleCategory?: string
+    showOnLanding?: boolean
     isActive?: boolean
     createdAt?: Date | string
     bookings?: BookingUncheckedCreateNestedManyWithoutSpecialistInput
@@ -41785,6 +44182,7 @@ export namespace Prisma {
     phone?: StringFieldUpdateOperationsInput | string
     whatsapp?: NullableStringFieldUpdateOperationsInput | string | null
     googleMapsUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    discountCode?: StringFieldUpdateOperationsInput | string
     isActive?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     users?: UserUpdateManyWithoutBranchNestedInput
@@ -41801,6 +44199,7 @@ export namespace Prisma {
     consumptionLogs?: MaterialConsumptionLogUpdateManyWithoutBranchNestedInput
     cameras?: SecurityCameraUpdateManyWithoutBranchNestedInput
     staffDossiers?: StaffDossierUpdateManyWithoutBranchNestedInput
+    discountRequests?: DiscountRequestUpdateManyWithoutBranchNestedInput
   }
 
   export type BranchUncheckedUpdateWithoutTicketsInput = {
@@ -41811,6 +44210,7 @@ export namespace Prisma {
     phone?: StringFieldUpdateOperationsInput | string
     whatsapp?: NullableStringFieldUpdateOperationsInput | string | null
     googleMapsUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    discountCode?: StringFieldUpdateOperationsInput | string
     isActive?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     users?: UserUncheckedUpdateManyWithoutBranchNestedInput
@@ -41827,6 +44227,7 @@ export namespace Prisma {
     consumptionLogs?: MaterialConsumptionLogUncheckedUpdateManyWithoutBranchNestedInput
     cameras?: SecurityCameraUncheckedUpdateManyWithoutBranchNestedInput
     staffDossiers?: StaffDossierUncheckedUpdateManyWithoutBranchNestedInput
+    discountRequests?: DiscountRequestUncheckedUpdateManyWithoutBranchNestedInput
   }
 
   export type SpecialistUpsertWithoutTicketsInput = {
@@ -41853,6 +44254,8 @@ export namespace Prisma {
     payType?: StringFieldUpdateOperationsInput | string
     baseSalary?: FloatFieldUpdateOperationsInput | number
     commissionRate?: FloatFieldUpdateOperationsInput | number
+    roleCategory?: StringFieldUpdateOperationsInput | string
+    showOnLanding?: BoolFieldUpdateOperationsInput | boolean
     isActive?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     user?: UserUpdateOneWithoutSpecialistProfileNestedInput
@@ -41876,6 +44279,8 @@ export namespace Prisma {
     payType?: StringFieldUpdateOperationsInput | string
     baseSalary?: FloatFieldUpdateOperationsInput | number
     commissionRate?: FloatFieldUpdateOperationsInput | number
+    roleCategory?: StringFieldUpdateOperationsInput | string
+    showOnLanding?: BoolFieldUpdateOperationsInput | boolean
     isActive?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     bookings?: BookingUncheckedUpdateManyWithoutSpecialistNestedInput
@@ -41937,6 +44342,7 @@ export namespace Prisma {
     phone: string
     whatsapp?: string | null
     googleMapsUrl?: string | null
+    discountCode?: string
     isActive?: boolean
     createdAt?: Date | string
     users?: UserCreateNestedManyWithoutBranchInput
@@ -41953,6 +44359,7 @@ export namespace Prisma {
     consumptionLogs?: MaterialConsumptionLogCreateNestedManyWithoutBranchInput
     cameras?: SecurityCameraCreateNestedManyWithoutBranchInput
     staffDossiers?: StaffDossierCreateNestedManyWithoutBranchInput
+    discountRequests?: DiscountRequestCreateNestedManyWithoutBranchInput
   }
 
   export type BranchUncheckedCreateWithoutProductsInput = {
@@ -41963,6 +44370,7 @@ export namespace Prisma {
     phone: string
     whatsapp?: string | null
     googleMapsUrl?: string | null
+    discountCode?: string
     isActive?: boolean
     createdAt?: Date | string
     users?: UserUncheckedCreateNestedManyWithoutBranchInput
@@ -41979,6 +44387,7 @@ export namespace Prisma {
     consumptionLogs?: MaterialConsumptionLogUncheckedCreateNestedManyWithoutBranchInput
     cameras?: SecurityCameraUncheckedCreateNestedManyWithoutBranchInput
     staffDossiers?: StaffDossierUncheckedCreateNestedManyWithoutBranchInput
+    discountRequests?: DiscountRequestUncheckedCreateNestedManyWithoutBranchInput
   }
 
   export type BranchCreateOrConnectWithoutProductsInput = {
@@ -42117,6 +44526,7 @@ export namespace Prisma {
     phone?: StringFieldUpdateOperationsInput | string
     whatsapp?: NullableStringFieldUpdateOperationsInput | string | null
     googleMapsUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    discountCode?: StringFieldUpdateOperationsInput | string
     isActive?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     users?: UserUpdateManyWithoutBranchNestedInput
@@ -42133,6 +44543,7 @@ export namespace Prisma {
     consumptionLogs?: MaterialConsumptionLogUpdateManyWithoutBranchNestedInput
     cameras?: SecurityCameraUpdateManyWithoutBranchNestedInput
     staffDossiers?: StaffDossierUpdateManyWithoutBranchNestedInput
+    discountRequests?: DiscountRequestUpdateManyWithoutBranchNestedInput
   }
 
   export type BranchUncheckedUpdateWithoutProductsInput = {
@@ -42143,6 +44554,7 @@ export namespace Prisma {
     phone?: StringFieldUpdateOperationsInput | string
     whatsapp?: NullableStringFieldUpdateOperationsInput | string | null
     googleMapsUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    discountCode?: StringFieldUpdateOperationsInput | string
     isActive?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     users?: UserUncheckedUpdateManyWithoutBranchNestedInput
@@ -42159,6 +44571,7 @@ export namespace Prisma {
     consumptionLogs?: MaterialConsumptionLogUncheckedUpdateManyWithoutBranchNestedInput
     cameras?: SecurityCameraUncheckedUpdateManyWithoutBranchNestedInput
     staffDossiers?: StaffDossierUncheckedUpdateManyWithoutBranchNestedInput
+    discountRequests?: DiscountRequestUncheckedUpdateManyWithoutBranchNestedInput
   }
 
   export type StockPurchaseUpsertWithWhereUniqueWithoutProductInput = {
@@ -42240,6 +44653,8 @@ export namespace Prisma {
     payType?: string
     baseSalary?: number
     commissionRate?: number
+    roleCategory?: string
+    showOnLanding?: boolean
     isActive?: boolean
     createdAt?: Date | string
     user?: UserCreateNestedOneWithoutSpecialistProfileInput
@@ -42263,6 +44678,8 @@ export namespace Prisma {
     payType?: string
     baseSalary?: number
     commissionRate?: number
+    roleCategory?: string
+    showOnLanding?: boolean
     isActive?: boolean
     createdAt?: Date | string
     bookings?: BookingUncheckedCreateNestedManyWithoutSpecialistInput
@@ -42282,6 +44699,7 @@ export namespace Prisma {
     phone: string
     whatsapp?: string | null
     googleMapsUrl?: string | null
+    discountCode?: string
     isActive?: boolean
     createdAt?: Date | string
     users?: UserCreateNestedManyWithoutBranchInput
@@ -42298,6 +44716,7 @@ export namespace Prisma {
     consumptionLogs?: MaterialConsumptionLogCreateNestedManyWithoutBranchInput
     cameras?: SecurityCameraCreateNestedManyWithoutBranchInput
     staffDossiers?: StaffDossierCreateNestedManyWithoutBranchInput
+    discountRequests?: DiscountRequestCreateNestedManyWithoutBranchInput
   }
 
   export type BranchUncheckedCreateWithoutLedgersInput = {
@@ -42308,6 +44727,7 @@ export namespace Prisma {
     phone: string
     whatsapp?: string | null
     googleMapsUrl?: string | null
+    discountCode?: string
     isActive?: boolean
     createdAt?: Date | string
     users?: UserUncheckedCreateNestedManyWithoutBranchInput
@@ -42324,6 +44744,7 @@ export namespace Prisma {
     consumptionLogs?: MaterialConsumptionLogUncheckedCreateNestedManyWithoutBranchInput
     cameras?: SecurityCameraUncheckedCreateNestedManyWithoutBranchInput
     staffDossiers?: StaffDossierUncheckedCreateNestedManyWithoutBranchInput
+    discountRequests?: DiscountRequestUncheckedCreateNestedManyWithoutBranchInput
   }
 
   export type BranchCreateOrConnectWithoutLedgersInput = {
@@ -42355,6 +44776,8 @@ export namespace Prisma {
     payType?: StringFieldUpdateOperationsInput | string
     baseSalary?: FloatFieldUpdateOperationsInput | number
     commissionRate?: FloatFieldUpdateOperationsInput | number
+    roleCategory?: StringFieldUpdateOperationsInput | string
+    showOnLanding?: BoolFieldUpdateOperationsInput | boolean
     isActive?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     user?: UserUpdateOneWithoutSpecialistProfileNestedInput
@@ -42378,6 +44801,8 @@ export namespace Prisma {
     payType?: StringFieldUpdateOperationsInput | string
     baseSalary?: FloatFieldUpdateOperationsInput | number
     commissionRate?: FloatFieldUpdateOperationsInput | number
+    roleCategory?: StringFieldUpdateOperationsInput | string
+    showOnLanding?: BoolFieldUpdateOperationsInput | boolean
     isActive?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     bookings?: BookingUncheckedUpdateManyWithoutSpecialistNestedInput
@@ -42403,6 +44828,7 @@ export namespace Prisma {
     phone?: StringFieldUpdateOperationsInput | string
     whatsapp?: NullableStringFieldUpdateOperationsInput | string | null
     googleMapsUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    discountCode?: StringFieldUpdateOperationsInput | string
     isActive?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     users?: UserUpdateManyWithoutBranchNestedInput
@@ -42419,6 +44845,7 @@ export namespace Prisma {
     consumptionLogs?: MaterialConsumptionLogUpdateManyWithoutBranchNestedInput
     cameras?: SecurityCameraUpdateManyWithoutBranchNestedInput
     staffDossiers?: StaffDossierUpdateManyWithoutBranchNestedInput
+    discountRequests?: DiscountRequestUpdateManyWithoutBranchNestedInput
   }
 
   export type BranchUncheckedUpdateWithoutLedgersInput = {
@@ -42429,6 +44856,7 @@ export namespace Prisma {
     phone?: StringFieldUpdateOperationsInput | string
     whatsapp?: NullableStringFieldUpdateOperationsInput | string | null
     googleMapsUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    discountCode?: StringFieldUpdateOperationsInput | string
     isActive?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     users?: UserUncheckedUpdateManyWithoutBranchNestedInput
@@ -42445,6 +44873,7 @@ export namespace Prisma {
     consumptionLogs?: MaterialConsumptionLogUncheckedUpdateManyWithoutBranchNestedInput
     cameras?: SecurityCameraUncheckedUpdateManyWithoutBranchNestedInput
     staffDossiers?: StaffDossierUncheckedUpdateManyWithoutBranchNestedInput
+    discountRequests?: DiscountRequestUncheckedUpdateManyWithoutBranchNestedInput
   }
 
   export type BranchCreateWithoutOffersInput = {
@@ -42455,6 +44884,7 @@ export namespace Prisma {
     phone: string
     whatsapp?: string | null
     googleMapsUrl?: string | null
+    discountCode?: string
     isActive?: boolean
     createdAt?: Date | string
     users?: UserCreateNestedManyWithoutBranchInput
@@ -42471,6 +44901,7 @@ export namespace Prisma {
     consumptionLogs?: MaterialConsumptionLogCreateNestedManyWithoutBranchInput
     cameras?: SecurityCameraCreateNestedManyWithoutBranchInput
     staffDossiers?: StaffDossierCreateNestedManyWithoutBranchInput
+    discountRequests?: DiscountRequestCreateNestedManyWithoutBranchInput
   }
 
   export type BranchUncheckedCreateWithoutOffersInput = {
@@ -42481,6 +44912,7 @@ export namespace Prisma {
     phone: string
     whatsapp?: string | null
     googleMapsUrl?: string | null
+    discountCode?: string
     isActive?: boolean
     createdAt?: Date | string
     users?: UserUncheckedCreateNestedManyWithoutBranchInput
@@ -42497,6 +44929,7 @@ export namespace Prisma {
     consumptionLogs?: MaterialConsumptionLogUncheckedCreateNestedManyWithoutBranchInput
     cameras?: SecurityCameraUncheckedCreateNestedManyWithoutBranchInput
     staffDossiers?: StaffDossierUncheckedCreateNestedManyWithoutBranchInput
+    discountRequests?: DiscountRequestUncheckedCreateNestedManyWithoutBranchInput
   }
 
   export type BranchCreateOrConnectWithoutOffersInput = {
@@ -42523,6 +44956,7 @@ export namespace Prisma {
     phone?: StringFieldUpdateOperationsInput | string
     whatsapp?: NullableStringFieldUpdateOperationsInput | string | null
     googleMapsUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    discountCode?: StringFieldUpdateOperationsInput | string
     isActive?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     users?: UserUpdateManyWithoutBranchNestedInput
@@ -42539,6 +44973,7 @@ export namespace Prisma {
     consumptionLogs?: MaterialConsumptionLogUpdateManyWithoutBranchNestedInput
     cameras?: SecurityCameraUpdateManyWithoutBranchNestedInput
     staffDossiers?: StaffDossierUpdateManyWithoutBranchNestedInput
+    discountRequests?: DiscountRequestUpdateManyWithoutBranchNestedInput
   }
 
   export type BranchUncheckedUpdateWithoutOffersInput = {
@@ -42549,6 +44984,7 @@ export namespace Prisma {
     phone?: StringFieldUpdateOperationsInput | string
     whatsapp?: NullableStringFieldUpdateOperationsInput | string | null
     googleMapsUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    discountCode?: StringFieldUpdateOperationsInput | string
     isActive?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     users?: UserUncheckedUpdateManyWithoutBranchNestedInput
@@ -42565,6 +45001,7 @@ export namespace Prisma {
     consumptionLogs?: MaterialConsumptionLogUncheckedUpdateManyWithoutBranchNestedInput
     cameras?: SecurityCameraUncheckedUpdateManyWithoutBranchNestedInput
     staffDossiers?: StaffDossierUncheckedUpdateManyWithoutBranchNestedInput
+    discountRequests?: DiscountRequestUncheckedUpdateManyWithoutBranchNestedInput
   }
 
   export type BranchCreateWithoutChatMessagesInput = {
@@ -42575,6 +45012,7 @@ export namespace Prisma {
     phone: string
     whatsapp?: string | null
     googleMapsUrl?: string | null
+    discountCode?: string
     isActive?: boolean
     createdAt?: Date | string
     users?: UserCreateNestedManyWithoutBranchInput
@@ -42591,6 +45029,7 @@ export namespace Prisma {
     consumptionLogs?: MaterialConsumptionLogCreateNestedManyWithoutBranchInput
     cameras?: SecurityCameraCreateNestedManyWithoutBranchInput
     staffDossiers?: StaffDossierCreateNestedManyWithoutBranchInput
+    discountRequests?: DiscountRequestCreateNestedManyWithoutBranchInput
   }
 
   export type BranchUncheckedCreateWithoutChatMessagesInput = {
@@ -42601,6 +45040,7 @@ export namespace Prisma {
     phone: string
     whatsapp?: string | null
     googleMapsUrl?: string | null
+    discountCode?: string
     isActive?: boolean
     createdAt?: Date | string
     users?: UserUncheckedCreateNestedManyWithoutBranchInput
@@ -42617,6 +45057,7 @@ export namespace Prisma {
     consumptionLogs?: MaterialConsumptionLogUncheckedCreateNestedManyWithoutBranchInput
     cameras?: SecurityCameraUncheckedCreateNestedManyWithoutBranchInput
     staffDossiers?: StaffDossierUncheckedCreateNestedManyWithoutBranchInput
+    discountRequests?: DiscountRequestUncheckedCreateNestedManyWithoutBranchInput
   }
 
   export type BranchCreateOrConnectWithoutChatMessagesInput = {
@@ -42643,6 +45084,7 @@ export namespace Prisma {
     phone?: StringFieldUpdateOperationsInput | string
     whatsapp?: NullableStringFieldUpdateOperationsInput | string | null
     googleMapsUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    discountCode?: StringFieldUpdateOperationsInput | string
     isActive?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     users?: UserUpdateManyWithoutBranchNestedInput
@@ -42659,6 +45101,7 @@ export namespace Prisma {
     consumptionLogs?: MaterialConsumptionLogUpdateManyWithoutBranchNestedInput
     cameras?: SecurityCameraUpdateManyWithoutBranchNestedInput
     staffDossiers?: StaffDossierUpdateManyWithoutBranchNestedInput
+    discountRequests?: DiscountRequestUpdateManyWithoutBranchNestedInput
   }
 
   export type BranchUncheckedUpdateWithoutChatMessagesInput = {
@@ -42669,6 +45112,7 @@ export namespace Prisma {
     phone?: StringFieldUpdateOperationsInput | string
     whatsapp?: NullableStringFieldUpdateOperationsInput | string | null
     googleMapsUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    discountCode?: StringFieldUpdateOperationsInput | string
     isActive?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     users?: UserUncheckedUpdateManyWithoutBranchNestedInput
@@ -42685,6 +45129,7 @@ export namespace Prisma {
     consumptionLogs?: MaterialConsumptionLogUncheckedUpdateManyWithoutBranchNestedInput
     cameras?: SecurityCameraUncheckedUpdateManyWithoutBranchNestedInput
     staffDossiers?: StaffDossierUncheckedUpdateManyWithoutBranchNestedInput
+    discountRequests?: DiscountRequestUncheckedUpdateManyWithoutBranchNestedInput
   }
 
   export type BranchCreateWithoutShiftsInput = {
@@ -42695,6 +45140,7 @@ export namespace Prisma {
     phone: string
     whatsapp?: string | null
     googleMapsUrl?: string | null
+    discountCode?: string
     isActive?: boolean
     createdAt?: Date | string
     users?: UserCreateNestedManyWithoutBranchInput
@@ -42711,6 +45157,7 @@ export namespace Prisma {
     consumptionLogs?: MaterialConsumptionLogCreateNestedManyWithoutBranchInput
     cameras?: SecurityCameraCreateNestedManyWithoutBranchInput
     staffDossiers?: StaffDossierCreateNestedManyWithoutBranchInput
+    discountRequests?: DiscountRequestCreateNestedManyWithoutBranchInput
   }
 
   export type BranchUncheckedCreateWithoutShiftsInput = {
@@ -42721,6 +45168,7 @@ export namespace Prisma {
     phone: string
     whatsapp?: string | null
     googleMapsUrl?: string | null
+    discountCode?: string
     isActive?: boolean
     createdAt?: Date | string
     users?: UserUncheckedCreateNestedManyWithoutBranchInput
@@ -42737,6 +45185,7 @@ export namespace Prisma {
     consumptionLogs?: MaterialConsumptionLogUncheckedCreateNestedManyWithoutBranchInput
     cameras?: SecurityCameraUncheckedCreateNestedManyWithoutBranchInput
     staffDossiers?: StaffDossierUncheckedCreateNestedManyWithoutBranchInput
+    discountRequests?: DiscountRequestUncheckedCreateNestedManyWithoutBranchInput
   }
 
   export type BranchCreateOrConnectWithoutShiftsInput = {
@@ -42763,6 +45212,7 @@ export namespace Prisma {
     phone?: StringFieldUpdateOperationsInput | string
     whatsapp?: NullableStringFieldUpdateOperationsInput | string | null
     googleMapsUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    discountCode?: StringFieldUpdateOperationsInput | string
     isActive?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     users?: UserUpdateManyWithoutBranchNestedInput
@@ -42779,6 +45229,7 @@ export namespace Prisma {
     consumptionLogs?: MaterialConsumptionLogUpdateManyWithoutBranchNestedInput
     cameras?: SecurityCameraUpdateManyWithoutBranchNestedInput
     staffDossiers?: StaffDossierUpdateManyWithoutBranchNestedInput
+    discountRequests?: DiscountRequestUpdateManyWithoutBranchNestedInput
   }
 
   export type BranchUncheckedUpdateWithoutShiftsInput = {
@@ -42789,6 +45240,7 @@ export namespace Prisma {
     phone?: StringFieldUpdateOperationsInput | string
     whatsapp?: NullableStringFieldUpdateOperationsInput | string | null
     googleMapsUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    discountCode?: StringFieldUpdateOperationsInput | string
     isActive?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     users?: UserUncheckedUpdateManyWithoutBranchNestedInput
@@ -42805,6 +45257,7 @@ export namespace Prisma {
     consumptionLogs?: MaterialConsumptionLogUncheckedUpdateManyWithoutBranchNestedInput
     cameras?: SecurityCameraUncheckedUpdateManyWithoutBranchNestedInput
     staffDossiers?: StaffDossierUncheckedUpdateManyWithoutBranchNestedInput
+    discountRequests?: DiscountRequestUncheckedUpdateManyWithoutBranchNestedInput
   }
 
   export type BranchCreateWithoutExpensesInput = {
@@ -42815,6 +45268,7 @@ export namespace Prisma {
     phone: string
     whatsapp?: string | null
     googleMapsUrl?: string | null
+    discountCode?: string
     isActive?: boolean
     createdAt?: Date | string
     users?: UserCreateNestedManyWithoutBranchInput
@@ -42831,6 +45285,7 @@ export namespace Prisma {
     consumptionLogs?: MaterialConsumptionLogCreateNestedManyWithoutBranchInput
     cameras?: SecurityCameraCreateNestedManyWithoutBranchInput
     staffDossiers?: StaffDossierCreateNestedManyWithoutBranchInput
+    discountRequests?: DiscountRequestCreateNestedManyWithoutBranchInput
   }
 
   export type BranchUncheckedCreateWithoutExpensesInput = {
@@ -42841,6 +45296,7 @@ export namespace Prisma {
     phone: string
     whatsapp?: string | null
     googleMapsUrl?: string | null
+    discountCode?: string
     isActive?: boolean
     createdAt?: Date | string
     users?: UserUncheckedCreateNestedManyWithoutBranchInput
@@ -42857,6 +45313,7 @@ export namespace Prisma {
     consumptionLogs?: MaterialConsumptionLogUncheckedCreateNestedManyWithoutBranchInput
     cameras?: SecurityCameraUncheckedCreateNestedManyWithoutBranchInput
     staffDossiers?: StaffDossierUncheckedCreateNestedManyWithoutBranchInput
+    discountRequests?: DiscountRequestUncheckedCreateNestedManyWithoutBranchInput
   }
 
   export type BranchCreateOrConnectWithoutExpensesInput = {
@@ -42883,6 +45340,7 @@ export namespace Prisma {
     phone?: StringFieldUpdateOperationsInput | string
     whatsapp?: NullableStringFieldUpdateOperationsInput | string | null
     googleMapsUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    discountCode?: StringFieldUpdateOperationsInput | string
     isActive?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     users?: UserUpdateManyWithoutBranchNestedInput
@@ -42899,6 +45357,7 @@ export namespace Prisma {
     consumptionLogs?: MaterialConsumptionLogUpdateManyWithoutBranchNestedInput
     cameras?: SecurityCameraUpdateManyWithoutBranchNestedInput
     staffDossiers?: StaffDossierUpdateManyWithoutBranchNestedInput
+    discountRequests?: DiscountRequestUpdateManyWithoutBranchNestedInput
   }
 
   export type BranchUncheckedUpdateWithoutExpensesInput = {
@@ -42909,6 +45368,7 @@ export namespace Prisma {
     phone?: StringFieldUpdateOperationsInput | string
     whatsapp?: NullableStringFieldUpdateOperationsInput | string | null
     googleMapsUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    discountCode?: StringFieldUpdateOperationsInput | string
     isActive?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     users?: UserUncheckedUpdateManyWithoutBranchNestedInput
@@ -42925,6 +45385,7 @@ export namespace Prisma {
     consumptionLogs?: MaterialConsumptionLogUncheckedUpdateManyWithoutBranchNestedInput
     cameras?: SecurityCameraUncheckedUpdateManyWithoutBranchNestedInput
     staffDossiers?: StaffDossierUncheckedUpdateManyWithoutBranchNestedInput
+    discountRequests?: DiscountRequestUncheckedUpdateManyWithoutBranchNestedInput
   }
 
   export type UserCreateWithoutAttendancesInput = {
@@ -42970,6 +45431,7 @@ export namespace Prisma {
     phone: string
     whatsapp?: string | null
     googleMapsUrl?: string | null
+    discountCode?: string
     isActive?: boolean
     createdAt?: Date | string
     users?: UserCreateNestedManyWithoutBranchInput
@@ -42986,6 +45448,7 @@ export namespace Prisma {
     consumptionLogs?: MaterialConsumptionLogCreateNestedManyWithoutBranchInput
     cameras?: SecurityCameraCreateNestedManyWithoutBranchInput
     staffDossiers?: StaffDossierCreateNestedManyWithoutBranchInput
+    discountRequests?: DiscountRequestCreateNestedManyWithoutBranchInput
   }
 
   export type BranchUncheckedCreateWithoutAttendancesInput = {
@@ -42996,6 +45459,7 @@ export namespace Prisma {
     phone: string
     whatsapp?: string | null
     googleMapsUrl?: string | null
+    discountCode?: string
     isActive?: boolean
     createdAt?: Date | string
     users?: UserUncheckedCreateNestedManyWithoutBranchInput
@@ -43012,6 +45476,7 @@ export namespace Prisma {
     consumptionLogs?: MaterialConsumptionLogUncheckedCreateNestedManyWithoutBranchInput
     cameras?: SecurityCameraUncheckedCreateNestedManyWithoutBranchInput
     staffDossiers?: StaffDossierUncheckedCreateNestedManyWithoutBranchInput
+    discountRequests?: DiscountRequestUncheckedCreateNestedManyWithoutBranchInput
   }
 
   export type BranchCreateOrConnectWithoutAttendancesInput = {
@@ -43079,6 +45544,7 @@ export namespace Prisma {
     phone?: StringFieldUpdateOperationsInput | string
     whatsapp?: NullableStringFieldUpdateOperationsInput | string | null
     googleMapsUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    discountCode?: StringFieldUpdateOperationsInput | string
     isActive?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     users?: UserUpdateManyWithoutBranchNestedInput
@@ -43095,6 +45561,7 @@ export namespace Prisma {
     consumptionLogs?: MaterialConsumptionLogUpdateManyWithoutBranchNestedInput
     cameras?: SecurityCameraUpdateManyWithoutBranchNestedInput
     staffDossiers?: StaffDossierUpdateManyWithoutBranchNestedInput
+    discountRequests?: DiscountRequestUpdateManyWithoutBranchNestedInput
   }
 
   export type BranchUncheckedUpdateWithoutAttendancesInput = {
@@ -43105,6 +45572,7 @@ export namespace Prisma {
     phone?: StringFieldUpdateOperationsInput | string
     whatsapp?: NullableStringFieldUpdateOperationsInput | string | null
     googleMapsUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    discountCode?: StringFieldUpdateOperationsInput | string
     isActive?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     users?: UserUncheckedUpdateManyWithoutBranchNestedInput
@@ -43121,6 +45589,7 @@ export namespace Prisma {
     consumptionLogs?: MaterialConsumptionLogUncheckedUpdateManyWithoutBranchNestedInput
     cameras?: SecurityCameraUncheckedUpdateManyWithoutBranchNestedInput
     staffDossiers?: StaffDossierUncheckedUpdateManyWithoutBranchNestedInput
+    discountRequests?: DiscountRequestUncheckedUpdateManyWithoutBranchNestedInput
   }
 
   export type ProductCreateWithoutPurchasesInput = {
@@ -43302,6 +45771,7 @@ export namespace Prisma {
     phone: string
     whatsapp?: string | null
     googleMapsUrl?: string | null
+    discountCode?: string
     isActive?: boolean
     createdAt?: Date | string
     users?: UserCreateNestedManyWithoutBranchInput
@@ -43318,6 +45788,7 @@ export namespace Prisma {
     consumptionLogs?: MaterialConsumptionLogCreateNestedManyWithoutBranchInput
     cameras?: SecurityCameraCreateNestedManyWithoutBranchInput
     staffDossiers?: StaffDossierCreateNestedManyWithoutBranchInput
+    discountRequests?: DiscountRequestCreateNestedManyWithoutBranchInput
   }
 
   export type BranchUncheckedCreateWithoutTransfersInput = {
@@ -43328,6 +45799,7 @@ export namespace Prisma {
     phone: string
     whatsapp?: string | null
     googleMapsUrl?: string | null
+    discountCode?: string
     isActive?: boolean
     createdAt?: Date | string
     users?: UserUncheckedCreateNestedManyWithoutBranchInput
@@ -43344,6 +45816,7 @@ export namespace Prisma {
     consumptionLogs?: MaterialConsumptionLogUncheckedCreateNestedManyWithoutBranchInput
     cameras?: SecurityCameraUncheckedCreateNestedManyWithoutBranchInput
     staffDossiers?: StaffDossierUncheckedCreateNestedManyWithoutBranchInput
+    discountRequests?: DiscountRequestUncheckedCreateNestedManyWithoutBranchInput
   }
 
   export type BranchCreateOrConnectWithoutTransfersInput = {
@@ -43431,6 +45904,7 @@ export namespace Prisma {
     phone?: StringFieldUpdateOperationsInput | string
     whatsapp?: NullableStringFieldUpdateOperationsInput | string | null
     googleMapsUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    discountCode?: StringFieldUpdateOperationsInput | string
     isActive?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     users?: UserUpdateManyWithoutBranchNestedInput
@@ -43447,6 +45921,7 @@ export namespace Prisma {
     consumptionLogs?: MaterialConsumptionLogUpdateManyWithoutBranchNestedInput
     cameras?: SecurityCameraUpdateManyWithoutBranchNestedInput
     staffDossiers?: StaffDossierUpdateManyWithoutBranchNestedInput
+    discountRequests?: DiscountRequestUpdateManyWithoutBranchNestedInput
   }
 
   export type BranchUncheckedUpdateWithoutTransfersInput = {
@@ -43457,6 +45932,7 @@ export namespace Prisma {
     phone?: StringFieldUpdateOperationsInput | string
     whatsapp?: NullableStringFieldUpdateOperationsInput | string | null
     googleMapsUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    discountCode?: StringFieldUpdateOperationsInput | string
     isActive?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     users?: UserUncheckedUpdateManyWithoutBranchNestedInput
@@ -43473,6 +45949,7 @@ export namespace Prisma {
     consumptionLogs?: MaterialConsumptionLogUncheckedUpdateManyWithoutBranchNestedInput
     cameras?: SecurityCameraUncheckedUpdateManyWithoutBranchNestedInput
     staffDossiers?: StaffDossierUncheckedUpdateManyWithoutBranchNestedInput
+    discountRequests?: DiscountRequestUncheckedUpdateManyWithoutBranchNestedInput
   }
 
   export type ProductCreateWithoutConsumptionLogsInput = {
@@ -43538,6 +46015,7 @@ export namespace Prisma {
     phone: string
     whatsapp?: string | null
     googleMapsUrl?: string | null
+    discountCode?: string
     isActive?: boolean
     createdAt?: Date | string
     users?: UserCreateNestedManyWithoutBranchInput
@@ -43554,6 +46032,7 @@ export namespace Prisma {
     transfers?: StockTransferCreateNestedManyWithoutToBranchInput
     cameras?: SecurityCameraCreateNestedManyWithoutBranchInput
     staffDossiers?: StaffDossierCreateNestedManyWithoutBranchInput
+    discountRequests?: DiscountRequestCreateNestedManyWithoutBranchInput
   }
 
   export type BranchUncheckedCreateWithoutConsumptionLogsInput = {
@@ -43564,6 +46043,7 @@ export namespace Prisma {
     phone: string
     whatsapp?: string | null
     googleMapsUrl?: string | null
+    discountCode?: string
     isActive?: boolean
     createdAt?: Date | string
     users?: UserUncheckedCreateNestedManyWithoutBranchInput
@@ -43580,6 +46060,7 @@ export namespace Prisma {
     transfers?: StockTransferUncheckedCreateNestedManyWithoutToBranchInput
     cameras?: SecurityCameraUncheckedCreateNestedManyWithoutBranchInput
     staffDossiers?: StaffDossierUncheckedCreateNestedManyWithoutBranchInput
+    discountRequests?: DiscountRequestUncheckedCreateNestedManyWithoutBranchInput
   }
 
   export type BranchCreateOrConnectWithoutConsumptionLogsInput = {
@@ -43667,6 +46148,7 @@ export namespace Prisma {
     phone?: StringFieldUpdateOperationsInput | string
     whatsapp?: NullableStringFieldUpdateOperationsInput | string | null
     googleMapsUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    discountCode?: StringFieldUpdateOperationsInput | string
     isActive?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     users?: UserUpdateManyWithoutBranchNestedInput
@@ -43683,6 +46165,7 @@ export namespace Prisma {
     transfers?: StockTransferUpdateManyWithoutToBranchNestedInput
     cameras?: SecurityCameraUpdateManyWithoutBranchNestedInput
     staffDossiers?: StaffDossierUpdateManyWithoutBranchNestedInput
+    discountRequests?: DiscountRequestUpdateManyWithoutBranchNestedInput
   }
 
   export type BranchUncheckedUpdateWithoutConsumptionLogsInput = {
@@ -43693,6 +46176,7 @@ export namespace Prisma {
     phone?: StringFieldUpdateOperationsInput | string
     whatsapp?: NullableStringFieldUpdateOperationsInput | string | null
     googleMapsUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    discountCode?: StringFieldUpdateOperationsInput | string
     isActive?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     users?: UserUncheckedUpdateManyWithoutBranchNestedInput
@@ -43709,6 +46193,7 @@ export namespace Prisma {
     transfers?: StockTransferUncheckedUpdateManyWithoutToBranchNestedInput
     cameras?: SecurityCameraUncheckedUpdateManyWithoutBranchNestedInput
     staffDossiers?: StaffDossierUncheckedUpdateManyWithoutBranchNestedInput
+    discountRequests?: DiscountRequestUncheckedUpdateManyWithoutBranchNestedInput
   }
 
   export type BranchCreateWithoutCamerasInput = {
@@ -43719,6 +46204,7 @@ export namespace Prisma {
     phone: string
     whatsapp?: string | null
     googleMapsUrl?: string | null
+    discountCode?: string
     isActive?: boolean
     createdAt?: Date | string
     users?: UserCreateNestedManyWithoutBranchInput
@@ -43735,6 +46221,7 @@ export namespace Prisma {
     transfers?: StockTransferCreateNestedManyWithoutToBranchInput
     consumptionLogs?: MaterialConsumptionLogCreateNestedManyWithoutBranchInput
     staffDossiers?: StaffDossierCreateNestedManyWithoutBranchInput
+    discountRequests?: DiscountRequestCreateNestedManyWithoutBranchInput
   }
 
   export type BranchUncheckedCreateWithoutCamerasInput = {
@@ -43745,6 +46232,7 @@ export namespace Prisma {
     phone: string
     whatsapp?: string | null
     googleMapsUrl?: string | null
+    discountCode?: string
     isActive?: boolean
     createdAt?: Date | string
     users?: UserUncheckedCreateNestedManyWithoutBranchInput
@@ -43761,6 +46249,7 @@ export namespace Prisma {
     transfers?: StockTransferUncheckedCreateNestedManyWithoutToBranchInput
     consumptionLogs?: MaterialConsumptionLogUncheckedCreateNestedManyWithoutBranchInput
     staffDossiers?: StaffDossierUncheckedCreateNestedManyWithoutBranchInput
+    discountRequests?: DiscountRequestUncheckedCreateNestedManyWithoutBranchInput
   }
 
   export type BranchCreateOrConnectWithoutCamerasInput = {
@@ -43787,6 +46276,7 @@ export namespace Prisma {
     phone?: StringFieldUpdateOperationsInput | string
     whatsapp?: NullableStringFieldUpdateOperationsInput | string | null
     googleMapsUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    discountCode?: StringFieldUpdateOperationsInput | string
     isActive?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     users?: UserUpdateManyWithoutBranchNestedInput
@@ -43803,6 +46293,7 @@ export namespace Prisma {
     transfers?: StockTransferUpdateManyWithoutToBranchNestedInput
     consumptionLogs?: MaterialConsumptionLogUpdateManyWithoutBranchNestedInput
     staffDossiers?: StaffDossierUpdateManyWithoutBranchNestedInput
+    discountRequests?: DiscountRequestUpdateManyWithoutBranchNestedInput
   }
 
   export type BranchUncheckedUpdateWithoutCamerasInput = {
@@ -43813,6 +46304,7 @@ export namespace Prisma {
     phone?: StringFieldUpdateOperationsInput | string
     whatsapp?: NullableStringFieldUpdateOperationsInput | string | null
     googleMapsUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    discountCode?: StringFieldUpdateOperationsInput | string
     isActive?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     users?: UserUncheckedUpdateManyWithoutBranchNestedInput
@@ -43829,6 +46321,7 @@ export namespace Prisma {
     transfers?: StockTransferUncheckedUpdateManyWithoutToBranchNestedInput
     consumptionLogs?: MaterialConsumptionLogUncheckedUpdateManyWithoutBranchNestedInput
     staffDossiers?: StaffDossierUncheckedUpdateManyWithoutBranchNestedInput
+    discountRequests?: DiscountRequestUncheckedUpdateManyWithoutBranchNestedInput
   }
 
   export type BranchCreateWithoutStaffDossiersInput = {
@@ -43839,6 +46332,7 @@ export namespace Prisma {
     phone: string
     whatsapp?: string | null
     googleMapsUrl?: string | null
+    discountCode?: string
     isActive?: boolean
     createdAt?: Date | string
     users?: UserCreateNestedManyWithoutBranchInput
@@ -43855,6 +46349,7 @@ export namespace Prisma {
     transfers?: StockTransferCreateNestedManyWithoutToBranchInput
     consumptionLogs?: MaterialConsumptionLogCreateNestedManyWithoutBranchInput
     cameras?: SecurityCameraCreateNestedManyWithoutBranchInput
+    discountRequests?: DiscountRequestCreateNestedManyWithoutBranchInput
   }
 
   export type BranchUncheckedCreateWithoutStaffDossiersInput = {
@@ -43865,6 +46360,7 @@ export namespace Prisma {
     phone: string
     whatsapp?: string | null
     googleMapsUrl?: string | null
+    discountCode?: string
     isActive?: boolean
     createdAt?: Date | string
     users?: UserUncheckedCreateNestedManyWithoutBranchInput
@@ -43881,6 +46377,7 @@ export namespace Prisma {
     transfers?: StockTransferUncheckedCreateNestedManyWithoutToBranchInput
     consumptionLogs?: MaterialConsumptionLogUncheckedCreateNestedManyWithoutBranchInput
     cameras?: SecurityCameraUncheckedCreateNestedManyWithoutBranchInput
+    discountRequests?: DiscountRequestUncheckedCreateNestedManyWithoutBranchInput
   }
 
   export type BranchCreateOrConnectWithoutStaffDossiersInput = {
@@ -43907,6 +46404,7 @@ export namespace Prisma {
     phone?: StringFieldUpdateOperationsInput | string
     whatsapp?: NullableStringFieldUpdateOperationsInput | string | null
     googleMapsUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    discountCode?: StringFieldUpdateOperationsInput | string
     isActive?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     users?: UserUpdateManyWithoutBranchNestedInput
@@ -43923,6 +46421,7 @@ export namespace Prisma {
     transfers?: StockTransferUpdateManyWithoutToBranchNestedInput
     consumptionLogs?: MaterialConsumptionLogUpdateManyWithoutBranchNestedInput
     cameras?: SecurityCameraUpdateManyWithoutBranchNestedInput
+    discountRequests?: DiscountRequestUpdateManyWithoutBranchNestedInput
   }
 
   export type BranchUncheckedUpdateWithoutStaffDossiersInput = {
@@ -43933,6 +46432,7 @@ export namespace Prisma {
     phone?: StringFieldUpdateOperationsInput | string
     whatsapp?: NullableStringFieldUpdateOperationsInput | string | null
     googleMapsUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    discountCode?: StringFieldUpdateOperationsInput | string
     isActive?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     users?: UserUncheckedUpdateManyWithoutBranchNestedInput
@@ -43949,6 +46449,135 @@ export namespace Prisma {
     transfers?: StockTransferUncheckedUpdateManyWithoutToBranchNestedInput
     consumptionLogs?: MaterialConsumptionLogUncheckedUpdateManyWithoutBranchNestedInput
     cameras?: SecurityCameraUncheckedUpdateManyWithoutBranchNestedInput
+    discountRequests?: DiscountRequestUncheckedUpdateManyWithoutBranchNestedInput
+  }
+
+  export type BranchCreateWithoutDiscountRequestsInput = {
+    id?: string
+    name: string
+    code: string
+    address: string
+    phone: string
+    whatsapp?: string | null
+    googleMapsUrl?: string | null
+    discountCode?: string
+    isActive?: boolean
+    createdAt?: Date | string
+    users?: UserCreateNestedManyWithoutBranchInput
+    specialists?: SpecialistCreateNestedManyWithoutBranchInput
+    bookings?: BookingCreateNestedManyWithoutBranchInput
+    tickets?: TicketCreateNestedManyWithoutBranchInput
+    products?: ProductCreateNestedManyWithoutBranchInput
+    ledgers?: SpecialistLedgerCreateNestedManyWithoutBranchInput
+    offers?: OfferCreateNestedManyWithoutBranchInput
+    chatMessages?: ChatMessageCreateNestedManyWithoutBranchInput
+    shifts?: CashShiftCreateNestedManyWithoutBranchInput
+    expenses?: TreasuryExpenseCreateNestedManyWithoutBranchInput
+    attendances?: AttendanceRecordCreateNestedManyWithoutBranchInput
+    transfers?: StockTransferCreateNestedManyWithoutToBranchInput
+    consumptionLogs?: MaterialConsumptionLogCreateNestedManyWithoutBranchInput
+    cameras?: SecurityCameraCreateNestedManyWithoutBranchInput
+    staffDossiers?: StaffDossierCreateNestedManyWithoutBranchInput
+  }
+
+  export type BranchUncheckedCreateWithoutDiscountRequestsInput = {
+    id?: string
+    name: string
+    code: string
+    address: string
+    phone: string
+    whatsapp?: string | null
+    googleMapsUrl?: string | null
+    discountCode?: string
+    isActive?: boolean
+    createdAt?: Date | string
+    users?: UserUncheckedCreateNestedManyWithoutBranchInput
+    specialists?: SpecialistUncheckedCreateNestedManyWithoutBranchInput
+    bookings?: BookingUncheckedCreateNestedManyWithoutBranchInput
+    tickets?: TicketUncheckedCreateNestedManyWithoutBranchInput
+    products?: ProductUncheckedCreateNestedManyWithoutBranchInput
+    ledgers?: SpecialistLedgerUncheckedCreateNestedManyWithoutBranchInput
+    offers?: OfferUncheckedCreateNestedManyWithoutBranchInput
+    chatMessages?: ChatMessageUncheckedCreateNestedManyWithoutBranchInput
+    shifts?: CashShiftUncheckedCreateNestedManyWithoutBranchInput
+    expenses?: TreasuryExpenseUncheckedCreateNestedManyWithoutBranchInput
+    attendances?: AttendanceRecordUncheckedCreateNestedManyWithoutBranchInput
+    transfers?: StockTransferUncheckedCreateNestedManyWithoutToBranchInput
+    consumptionLogs?: MaterialConsumptionLogUncheckedCreateNestedManyWithoutBranchInput
+    cameras?: SecurityCameraUncheckedCreateNestedManyWithoutBranchInput
+    staffDossiers?: StaffDossierUncheckedCreateNestedManyWithoutBranchInput
+  }
+
+  export type BranchCreateOrConnectWithoutDiscountRequestsInput = {
+    where: BranchWhereUniqueInput
+    create: XOR<BranchCreateWithoutDiscountRequestsInput, BranchUncheckedCreateWithoutDiscountRequestsInput>
+  }
+
+  export type BranchUpsertWithoutDiscountRequestsInput = {
+    update: XOR<BranchUpdateWithoutDiscountRequestsInput, BranchUncheckedUpdateWithoutDiscountRequestsInput>
+    create: XOR<BranchCreateWithoutDiscountRequestsInput, BranchUncheckedCreateWithoutDiscountRequestsInput>
+    where?: BranchWhereInput
+  }
+
+  export type BranchUpdateToOneWithWhereWithoutDiscountRequestsInput = {
+    where?: BranchWhereInput
+    data: XOR<BranchUpdateWithoutDiscountRequestsInput, BranchUncheckedUpdateWithoutDiscountRequestsInput>
+  }
+
+  export type BranchUpdateWithoutDiscountRequestsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    code?: StringFieldUpdateOperationsInput | string
+    address?: StringFieldUpdateOperationsInput | string
+    phone?: StringFieldUpdateOperationsInput | string
+    whatsapp?: NullableStringFieldUpdateOperationsInput | string | null
+    googleMapsUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    discountCode?: StringFieldUpdateOperationsInput | string
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    users?: UserUpdateManyWithoutBranchNestedInput
+    specialists?: SpecialistUpdateManyWithoutBranchNestedInput
+    bookings?: BookingUpdateManyWithoutBranchNestedInput
+    tickets?: TicketUpdateManyWithoutBranchNestedInput
+    products?: ProductUpdateManyWithoutBranchNestedInput
+    ledgers?: SpecialistLedgerUpdateManyWithoutBranchNestedInput
+    offers?: OfferUpdateManyWithoutBranchNestedInput
+    chatMessages?: ChatMessageUpdateManyWithoutBranchNestedInput
+    shifts?: CashShiftUpdateManyWithoutBranchNestedInput
+    expenses?: TreasuryExpenseUpdateManyWithoutBranchNestedInput
+    attendances?: AttendanceRecordUpdateManyWithoutBranchNestedInput
+    transfers?: StockTransferUpdateManyWithoutToBranchNestedInput
+    consumptionLogs?: MaterialConsumptionLogUpdateManyWithoutBranchNestedInput
+    cameras?: SecurityCameraUpdateManyWithoutBranchNestedInput
+    staffDossiers?: StaffDossierUpdateManyWithoutBranchNestedInput
+  }
+
+  export type BranchUncheckedUpdateWithoutDiscountRequestsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    code?: StringFieldUpdateOperationsInput | string
+    address?: StringFieldUpdateOperationsInput | string
+    phone?: StringFieldUpdateOperationsInput | string
+    whatsapp?: NullableStringFieldUpdateOperationsInput | string | null
+    googleMapsUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    discountCode?: StringFieldUpdateOperationsInput | string
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    users?: UserUncheckedUpdateManyWithoutBranchNestedInput
+    specialists?: SpecialistUncheckedUpdateManyWithoutBranchNestedInput
+    bookings?: BookingUncheckedUpdateManyWithoutBranchNestedInput
+    tickets?: TicketUncheckedUpdateManyWithoutBranchNestedInput
+    products?: ProductUncheckedUpdateManyWithoutBranchNestedInput
+    ledgers?: SpecialistLedgerUncheckedUpdateManyWithoutBranchNestedInput
+    offers?: OfferUncheckedUpdateManyWithoutBranchNestedInput
+    chatMessages?: ChatMessageUncheckedUpdateManyWithoutBranchNestedInput
+    shifts?: CashShiftUncheckedUpdateManyWithoutBranchNestedInput
+    expenses?: TreasuryExpenseUncheckedUpdateManyWithoutBranchNestedInput
+    attendances?: AttendanceRecordUncheckedUpdateManyWithoutBranchNestedInput
+    transfers?: StockTransferUncheckedUpdateManyWithoutToBranchNestedInput
+    consumptionLogs?: MaterialConsumptionLogUncheckedUpdateManyWithoutBranchNestedInput
+    cameras?: SecurityCameraUncheckedUpdateManyWithoutBranchNestedInput
+    staffDossiers?: StaffDossierUncheckedUpdateManyWithoutBranchNestedInput
   }
 
   export type UserCreateManyBranchInput = {
@@ -43978,6 +46607,8 @@ export namespace Prisma {
     payType?: string
     baseSalary?: number
     commissionRate?: number
+    roleCategory?: string
+    showOnLanding?: boolean
     isActive?: boolean
     createdAt?: Date | string
   }
@@ -43993,6 +46624,9 @@ export namespace Prisma {
     status?: string
     notes?: string | null
     totalAmount?: number
+    createdByUserId?: string | null
+    createdByName?: string | null
+    createdByRole?: string | null
     reminderSentAt?: Date | string | null
     overdueAlertSentAt?: Date | string | null
     createdAt?: Date | string
@@ -44013,6 +46647,9 @@ export namespace Prisma {
     servicesTotal?: number
     retailTotal?: number
     discount?: number
+    discountPercent?: number
+    discountCodeUsed?: string | null
+    discountApprovedBy?: string | null
     tipAmount?: number
     finalAmount?: number
     paymentMethod?: string
@@ -44223,6 +46860,29 @@ export namespace Prisma {
     updatedAt?: Date | string
   }
 
+  export type DiscountRequestCreateManyBranchInput = {
+    id?: string
+    ticketId: string
+    ticketNumber: string
+    cashierId?: string | null
+    cashierName: string
+    customerName: string
+    customerPhone?: string | null
+    originalAmount: number
+    requestedPercent: number
+    approvedPercent?: number | null
+    discountAmount?: number
+    discountCodeUsed: string
+    itemsSummary?: string
+    status?: string
+    reviewedByUserId?: string | null
+    reviewedByName?: string | null
+    managerNotes?: string | null
+    reviewedAt?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
   export type UserUpdateWithoutBranchInput = {
     id?: StringFieldUpdateOperationsInput | string
     name?: StringFieldUpdateOperationsInput | string
@@ -44279,6 +46939,8 @@ export namespace Prisma {
     payType?: StringFieldUpdateOperationsInput | string
     baseSalary?: FloatFieldUpdateOperationsInput | number
     commissionRate?: FloatFieldUpdateOperationsInput | number
+    roleCategory?: StringFieldUpdateOperationsInput | string
+    showOnLanding?: BoolFieldUpdateOperationsInput | boolean
     isActive?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     user?: UserUpdateOneWithoutSpecialistProfileNestedInput
@@ -44301,6 +46963,8 @@ export namespace Prisma {
     payType?: StringFieldUpdateOperationsInput | string
     baseSalary?: FloatFieldUpdateOperationsInput | number
     commissionRate?: FloatFieldUpdateOperationsInput | number
+    roleCategory?: StringFieldUpdateOperationsInput | string
+    showOnLanding?: BoolFieldUpdateOperationsInput | boolean
     isActive?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     bookings?: BookingUncheckedUpdateManyWithoutSpecialistNestedInput
@@ -44322,6 +46986,8 @@ export namespace Prisma {
     payType?: StringFieldUpdateOperationsInput | string
     baseSalary?: FloatFieldUpdateOperationsInput | number
     commissionRate?: FloatFieldUpdateOperationsInput | number
+    roleCategory?: StringFieldUpdateOperationsInput | string
+    showOnLanding?: BoolFieldUpdateOperationsInput | boolean
     isActive?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -44335,6 +47001,9 @@ export namespace Prisma {
     status?: StringFieldUpdateOperationsInput | string
     notes?: NullableStringFieldUpdateOperationsInput | string | null
     totalAmount?: FloatFieldUpdateOperationsInput | number
+    createdByUserId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdByName?: NullableStringFieldUpdateOperationsInput | string | null
+    createdByRole?: NullableStringFieldUpdateOperationsInput | string | null
     reminderSentAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     overdueAlertSentAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -44354,6 +47023,9 @@ export namespace Prisma {
     status?: StringFieldUpdateOperationsInput | string
     notes?: NullableStringFieldUpdateOperationsInput | string | null
     totalAmount?: FloatFieldUpdateOperationsInput | number
+    createdByUserId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdByName?: NullableStringFieldUpdateOperationsInput | string | null
+    createdByRole?: NullableStringFieldUpdateOperationsInput | string | null
     reminderSentAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     overdueAlertSentAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -44371,6 +47043,9 @@ export namespace Prisma {
     status?: StringFieldUpdateOperationsInput | string
     notes?: NullableStringFieldUpdateOperationsInput | string | null
     totalAmount?: FloatFieldUpdateOperationsInput | number
+    createdByUserId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdByName?: NullableStringFieldUpdateOperationsInput | string | null
+    createdByRole?: NullableStringFieldUpdateOperationsInput | string | null
     reminderSentAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     overdueAlertSentAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -44389,6 +47064,9 @@ export namespace Prisma {
     servicesTotal?: FloatFieldUpdateOperationsInput | number
     retailTotal?: FloatFieldUpdateOperationsInput | number
     discount?: FloatFieldUpdateOperationsInput | number
+    discountPercent?: FloatFieldUpdateOperationsInput | number
+    discountCodeUsed?: NullableStringFieldUpdateOperationsInput | string | null
+    discountApprovedBy?: NullableStringFieldUpdateOperationsInput | string | null
     tipAmount?: FloatFieldUpdateOperationsInput | number
     finalAmount?: FloatFieldUpdateOperationsInput | number
     paymentMethod?: StringFieldUpdateOperationsInput | string
@@ -44417,6 +47095,9 @@ export namespace Prisma {
     servicesTotal?: FloatFieldUpdateOperationsInput | number
     retailTotal?: FloatFieldUpdateOperationsInput | number
     discount?: FloatFieldUpdateOperationsInput | number
+    discountPercent?: FloatFieldUpdateOperationsInput | number
+    discountCodeUsed?: NullableStringFieldUpdateOperationsInput | string | null
+    discountApprovedBy?: NullableStringFieldUpdateOperationsInput | string | null
     tipAmount?: FloatFieldUpdateOperationsInput | number
     finalAmount?: FloatFieldUpdateOperationsInput | number
     paymentMethod?: StringFieldUpdateOperationsInput | string
@@ -44443,6 +47124,9 @@ export namespace Prisma {
     servicesTotal?: FloatFieldUpdateOperationsInput | number
     retailTotal?: FloatFieldUpdateOperationsInput | number
     discount?: FloatFieldUpdateOperationsInput | number
+    discountPercent?: FloatFieldUpdateOperationsInput | number
+    discountCodeUsed?: NullableStringFieldUpdateOperationsInput | string | null
+    discountApprovedBy?: NullableStringFieldUpdateOperationsInput | string | null
     tipAmount?: FloatFieldUpdateOperationsInput | number
     finalAmount?: FloatFieldUpdateOperationsInput | number
     paymentMethod?: StringFieldUpdateOperationsInput | string
@@ -45055,6 +47739,75 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
+  export type DiscountRequestUpdateWithoutBranchInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    ticketId?: StringFieldUpdateOperationsInput | string
+    ticketNumber?: StringFieldUpdateOperationsInput | string
+    cashierId?: NullableStringFieldUpdateOperationsInput | string | null
+    cashierName?: StringFieldUpdateOperationsInput | string
+    customerName?: StringFieldUpdateOperationsInput | string
+    customerPhone?: NullableStringFieldUpdateOperationsInput | string | null
+    originalAmount?: FloatFieldUpdateOperationsInput | number
+    requestedPercent?: FloatFieldUpdateOperationsInput | number
+    approvedPercent?: NullableFloatFieldUpdateOperationsInput | number | null
+    discountAmount?: FloatFieldUpdateOperationsInput | number
+    discountCodeUsed?: StringFieldUpdateOperationsInput | string
+    itemsSummary?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
+    reviewedByUserId?: NullableStringFieldUpdateOperationsInput | string | null
+    reviewedByName?: NullableStringFieldUpdateOperationsInput | string | null
+    managerNotes?: NullableStringFieldUpdateOperationsInput | string | null
+    reviewedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type DiscountRequestUncheckedUpdateWithoutBranchInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    ticketId?: StringFieldUpdateOperationsInput | string
+    ticketNumber?: StringFieldUpdateOperationsInput | string
+    cashierId?: NullableStringFieldUpdateOperationsInput | string | null
+    cashierName?: StringFieldUpdateOperationsInput | string
+    customerName?: StringFieldUpdateOperationsInput | string
+    customerPhone?: NullableStringFieldUpdateOperationsInput | string | null
+    originalAmount?: FloatFieldUpdateOperationsInput | number
+    requestedPercent?: FloatFieldUpdateOperationsInput | number
+    approvedPercent?: NullableFloatFieldUpdateOperationsInput | number | null
+    discountAmount?: FloatFieldUpdateOperationsInput | number
+    discountCodeUsed?: StringFieldUpdateOperationsInput | string
+    itemsSummary?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
+    reviewedByUserId?: NullableStringFieldUpdateOperationsInput | string | null
+    reviewedByName?: NullableStringFieldUpdateOperationsInput | string | null
+    managerNotes?: NullableStringFieldUpdateOperationsInput | string | null
+    reviewedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type DiscountRequestUncheckedUpdateManyWithoutBranchInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    ticketId?: StringFieldUpdateOperationsInput | string
+    ticketNumber?: StringFieldUpdateOperationsInput | string
+    cashierId?: NullableStringFieldUpdateOperationsInput | string | null
+    cashierName?: StringFieldUpdateOperationsInput | string
+    customerName?: StringFieldUpdateOperationsInput | string
+    customerPhone?: NullableStringFieldUpdateOperationsInput | string | null
+    originalAmount?: FloatFieldUpdateOperationsInput | number
+    requestedPercent?: FloatFieldUpdateOperationsInput | number
+    approvedPercent?: NullableFloatFieldUpdateOperationsInput | number | null
+    discountAmount?: FloatFieldUpdateOperationsInput | number
+    discountCodeUsed?: StringFieldUpdateOperationsInput | string
+    itemsSummary?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
+    reviewedByUserId?: NullableStringFieldUpdateOperationsInput | string | null
+    reviewedByName?: NullableStringFieldUpdateOperationsInput | string | null
+    managerNotes?: NullableStringFieldUpdateOperationsInput | string | null
+    reviewedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
   export type AttendanceRecordCreateManyUserInput = {
     id?: string
     branchId: string
@@ -45118,6 +47871,9 @@ export namespace Prisma {
     status?: string
     notes?: string | null
     totalAmount?: number
+    createdByUserId?: string | null
+    createdByName?: string | null
+    createdByRole?: string | null
     reminderSentAt?: Date | string | null
     overdueAlertSentAt?: Date | string | null
     createdAt?: Date | string
@@ -45138,6 +47894,9 @@ export namespace Prisma {
     servicesTotal?: number
     retailTotal?: number
     discount?: number
+    discountPercent?: number
+    discountCodeUsed?: string | null
+    discountApprovedBy?: string | null
     tipAmount?: number
     finalAmount?: number
     paymentMethod?: string
@@ -45170,6 +47929,9 @@ export namespace Prisma {
     status?: StringFieldUpdateOperationsInput | string
     notes?: NullableStringFieldUpdateOperationsInput | string | null
     totalAmount?: FloatFieldUpdateOperationsInput | number
+    createdByUserId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdByName?: NullableStringFieldUpdateOperationsInput | string | null
+    createdByRole?: NullableStringFieldUpdateOperationsInput | string | null
     reminderSentAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     overdueAlertSentAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -45189,6 +47951,9 @@ export namespace Prisma {
     status?: StringFieldUpdateOperationsInput | string
     notes?: NullableStringFieldUpdateOperationsInput | string | null
     totalAmount?: FloatFieldUpdateOperationsInput | number
+    createdByUserId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdByName?: NullableStringFieldUpdateOperationsInput | string | null
+    createdByRole?: NullableStringFieldUpdateOperationsInput | string | null
     reminderSentAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     overdueAlertSentAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -45206,6 +47971,9 @@ export namespace Prisma {
     status?: StringFieldUpdateOperationsInput | string
     notes?: NullableStringFieldUpdateOperationsInput | string | null
     totalAmount?: FloatFieldUpdateOperationsInput | number
+    createdByUserId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdByName?: NullableStringFieldUpdateOperationsInput | string | null
+    createdByRole?: NullableStringFieldUpdateOperationsInput | string | null
     reminderSentAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     overdueAlertSentAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -45224,6 +47992,9 @@ export namespace Prisma {
     servicesTotal?: FloatFieldUpdateOperationsInput | number
     retailTotal?: FloatFieldUpdateOperationsInput | number
     discount?: FloatFieldUpdateOperationsInput | number
+    discountPercent?: FloatFieldUpdateOperationsInput | number
+    discountCodeUsed?: NullableStringFieldUpdateOperationsInput | string | null
+    discountApprovedBy?: NullableStringFieldUpdateOperationsInput | string | null
     tipAmount?: FloatFieldUpdateOperationsInput | number
     finalAmount?: FloatFieldUpdateOperationsInput | number
     paymentMethod?: StringFieldUpdateOperationsInput | string
@@ -45252,6 +48023,9 @@ export namespace Prisma {
     servicesTotal?: FloatFieldUpdateOperationsInput | number
     retailTotal?: FloatFieldUpdateOperationsInput | number
     discount?: FloatFieldUpdateOperationsInput | number
+    discountPercent?: FloatFieldUpdateOperationsInput | number
+    discountCodeUsed?: NullableStringFieldUpdateOperationsInput | string | null
+    discountApprovedBy?: NullableStringFieldUpdateOperationsInput | string | null
     tipAmount?: FloatFieldUpdateOperationsInput | number
     finalAmount?: FloatFieldUpdateOperationsInput | number
     paymentMethod?: StringFieldUpdateOperationsInput | string
@@ -45278,6 +48052,9 @@ export namespace Prisma {
     servicesTotal?: FloatFieldUpdateOperationsInput | number
     retailTotal?: FloatFieldUpdateOperationsInput | number
     discount?: FloatFieldUpdateOperationsInput | number
+    discountPercent?: FloatFieldUpdateOperationsInput | number
+    discountCodeUsed?: NullableStringFieldUpdateOperationsInput | string | null
+    discountApprovedBy?: NullableStringFieldUpdateOperationsInput | string | null
     tipAmount?: FloatFieldUpdateOperationsInput | number
     finalAmount?: FloatFieldUpdateOperationsInput | number
     paymentMethod?: StringFieldUpdateOperationsInput | string
@@ -45334,6 +48111,9 @@ export namespace Prisma {
     status?: string
     notes?: string | null
     totalAmount?: number
+    createdByUserId?: string | null
+    createdByName?: string | null
+    createdByRole?: string | null
     reminderSentAt?: Date | string | null
     overdueAlertSentAt?: Date | string | null
     createdAt?: Date | string
@@ -45354,6 +48134,9 @@ export namespace Prisma {
     servicesTotal?: number
     retailTotal?: number
     discount?: number
+    discountPercent?: number
+    discountCodeUsed?: string | null
+    discountApprovedBy?: string | null
     tipAmount?: number
     finalAmount?: number
     paymentMethod?: string
@@ -45375,6 +48158,9 @@ export namespace Prisma {
     status?: StringFieldUpdateOperationsInput | string
     notes?: NullableStringFieldUpdateOperationsInput | string | null
     totalAmount?: FloatFieldUpdateOperationsInput | number
+    createdByUserId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdByName?: NullableStringFieldUpdateOperationsInput | string | null
+    createdByRole?: NullableStringFieldUpdateOperationsInput | string | null
     reminderSentAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     overdueAlertSentAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -45394,6 +48180,9 @@ export namespace Prisma {
     status?: StringFieldUpdateOperationsInput | string
     notes?: NullableStringFieldUpdateOperationsInput | string | null
     totalAmount?: FloatFieldUpdateOperationsInput | number
+    createdByUserId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdByName?: NullableStringFieldUpdateOperationsInput | string | null
+    createdByRole?: NullableStringFieldUpdateOperationsInput | string | null
     reminderSentAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     overdueAlertSentAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -45411,6 +48200,9 @@ export namespace Prisma {
     status?: StringFieldUpdateOperationsInput | string
     notes?: NullableStringFieldUpdateOperationsInput | string | null
     totalAmount?: FloatFieldUpdateOperationsInput | number
+    createdByUserId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdByName?: NullableStringFieldUpdateOperationsInput | string | null
+    createdByRole?: NullableStringFieldUpdateOperationsInput | string | null
     reminderSentAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     overdueAlertSentAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -45429,6 +48221,9 @@ export namespace Prisma {
     servicesTotal?: FloatFieldUpdateOperationsInput | number
     retailTotal?: FloatFieldUpdateOperationsInput | number
     discount?: FloatFieldUpdateOperationsInput | number
+    discountPercent?: FloatFieldUpdateOperationsInput | number
+    discountCodeUsed?: NullableStringFieldUpdateOperationsInput | string | null
+    discountApprovedBy?: NullableStringFieldUpdateOperationsInput | string | null
     tipAmount?: FloatFieldUpdateOperationsInput | number
     finalAmount?: FloatFieldUpdateOperationsInput | number
     paymentMethod?: StringFieldUpdateOperationsInput | string
@@ -45457,6 +48252,9 @@ export namespace Prisma {
     servicesTotal?: FloatFieldUpdateOperationsInput | number
     retailTotal?: FloatFieldUpdateOperationsInput | number
     discount?: FloatFieldUpdateOperationsInput | number
+    discountPercent?: FloatFieldUpdateOperationsInput | number
+    discountCodeUsed?: NullableStringFieldUpdateOperationsInput | string | null
+    discountApprovedBy?: NullableStringFieldUpdateOperationsInput | string | null
     tipAmount?: FloatFieldUpdateOperationsInput | number
     finalAmount?: FloatFieldUpdateOperationsInput | number
     paymentMethod?: StringFieldUpdateOperationsInput | string
@@ -45483,6 +48281,9 @@ export namespace Prisma {
     servicesTotal?: FloatFieldUpdateOperationsInput | number
     retailTotal?: FloatFieldUpdateOperationsInput | number
     discount?: FloatFieldUpdateOperationsInput | number
+    discountPercent?: FloatFieldUpdateOperationsInput | number
+    discountCodeUsed?: NullableStringFieldUpdateOperationsInput | string | null
+    discountApprovedBy?: NullableStringFieldUpdateOperationsInput | string | null
     tipAmount?: FloatFieldUpdateOperationsInput | number
     finalAmount?: FloatFieldUpdateOperationsInput | number
     paymentMethod?: StringFieldUpdateOperationsInput | string

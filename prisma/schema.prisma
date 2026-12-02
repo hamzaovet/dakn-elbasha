@@ -18,6 +18,7 @@ model Branch {
   phone           String
   whatsapp        String?
   googleMapsUrl   String?
+  discountCode    String             @default("BASHA10")
   isActive        Boolean            @default(true)
   createdAt       DateTime           @default(now())
   users           User[]
@@ -35,6 +36,7 @@ model Branch {
   consumptionLogs MaterialConsumptionLog[]
   cameras         SecurityCamera[]
   staffDossiers   StaffDossier[]
+  discountRequests DiscountRequest[]
 }
 
 // ----------------------------------------------------
@@ -79,7 +81,8 @@ model Specialist {
   payType         String             @default("SALARY_PLUS_COMMISSION") // DAILY, WEEKLY, MONTHLY, COMMISSION_ONLY, SALARY_PLUS_COMMISSION
   baseSalary      Float              @default(0)
   commissionRate  Float              @default(20) // %
-  
+  roleCategory    String             @default("STYLIST") // STYLIST, MANICURIST, BUFFET, LASER
+  showOnLanding   Boolean            @default(true)
   isActive        Boolean            @default(true)
   createdAt       DateTime           @default(now())
 
@@ -146,6 +149,9 @@ model Booking {
   status          String             @default("CONFIRMED") // PENDING, CONFIRMED, IN_CHAIR, COMPLETED, CANCELLED, NO_SHOW
   notes           String?
   totalAmount     Float              @default(0)
+  createdByUserId String?
+  createdByName   String?
+  createdByRole   String?
   reminderSentAt  DateTime?
   overdueAlertSentAt DateTime?
   createdAt       DateTime           @default(now())
@@ -175,6 +181,9 @@ model Ticket {
   servicesTotal   Float              @default(0)
   retailTotal     Float              @default(0)
   discount        Float              @default(0)
+  discountPercent Float              @default(0)
+  discountCodeUsed String?
+  discountApprovedBy String?
   tipAmount       Float              @default(0)
   finalAmount     Float              @default(0)
   paymentMethod   String             @default("CASH") // CASH, CARD, INSTAPAY, VODAFONE_CASH
@@ -538,6 +547,34 @@ model JobApplication {
   dossierId          String?   // معرّف ملف الموظف في حال القبول والتعيين
   createdAt          DateTime  @default(now())
   updatedAt          DateTime  @updatedAt
+}
+
+// ----------------------------------------------------
+// 22. CASHIER PERCENTAGE DISCOUNT APPROVALS (موافقات الخصم اللحظية)
+// ----------------------------------------------------
+model DiscountRequest {
+  id                String    @id @default(cuid())
+  ticketId          String
+  ticketNumber      String
+  branchId          String
+  branch            Branch    @relation(fields: [branchId], references: [id], onDelete: Cascade)
+  cashierId         String?
+  cashierName       String
+  customerName      String
+  customerPhone     String?
+  originalAmount    Float
+  requestedPercent  Float     // 10, 20, or 30
+  approvedPercent   Float?
+  discountAmount    Float     @default(0)
+  discountCodeUsed  String
+  itemsSummary      String    @default("[]")
+  status            String    @default("PENDING") // PENDING, APPROVED, MODIFIED, REJECTED
+  reviewedByUserId  String?
+  reviewedByName    String?
+  managerNotes      String?
+  reviewedAt        DateTime?
+  createdAt         DateTime  @default(now())
+  updatedAt         DateTime  @updatedAt
 }
 
 

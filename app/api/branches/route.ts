@@ -26,7 +26,7 @@ export async function GET() {
 export async function POST(req: Request) {
   try {
     const body = await req.json();
-    const { name, code, address, phone, whatsapp, googleMapsUrl } = body;
+    const { name, code, address, phone, whatsapp, googleMapsUrl, discountCode } = body;
 
     if (!name || !code || !address || !phone) {
       return NextResponse.json(
@@ -43,6 +43,7 @@ export async function POST(req: Request) {
         phone: phone.trim(),
         whatsapp: whatsapp?.trim() || null,
         googleMapsUrl: googleMapsUrl?.trim() || null,
+        discountCode: (discountCode?.trim() || "BASHA10").toUpperCase(),
         isActive: true,
       },
     });
@@ -56,7 +57,7 @@ export async function POST(req: Request) {
 export async function PATCH(req: Request) {
   try {
     const body = await req.json();
-    const { id, name, address, phone, whatsapp, googleMapsUrl, isActive } = body;
+    const { id, name, address, phone, whatsapp, googleMapsUrl, discountCode, isActive } = body;
 
     if (!id) {
       return NextResponse.json({ success: false, error: "معرف الفرع مطلوب" }, { status: 400 });
@@ -70,6 +71,7 @@ export async function PATCH(req: Request) {
         ...(phone && { phone: phone.trim() }),
         ...(whatsapp !== undefined && { whatsapp: whatsapp?.trim() || null }),
         ...(googleMapsUrl !== undefined && { googleMapsUrl: googleMapsUrl?.trim() || null }),
+        ...(discountCode && { discountCode: discountCode.trim().toUpperCase() }),
         ...(isActive !== undefined && { isActive: Boolean(isActive) }),
       },
     });

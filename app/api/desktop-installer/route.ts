@@ -39,11 +39,14 @@ try {
     try { Invoke-WebRequest -Uri "${cleanOrigin}/favicon.ico" -OutFile $icoApp -UseBasicParsing -TimeoutSec 5 } catch {}
 }
 
+$posProfileDir = Join-Path $dirApp "PosProfile"
+if (-not (Test-Path $posProfileDir)) { New-Item -ItemType Directory -Force -Path $posProfileDir | Out-Null }
+
 $apps = @(
     @{ name = "Dakn El Basha VIP.lnk"; url = "${cleanOrigin}/"; desc = "Dakn El Basha VIP Salon & Spa"; args = "" },
-    @{ name = "Dakn El Basha POS (Direct Print).lnk"; url = "${cleanOrigin}/pos"; desc = "Cashier POS with Silent Instant 80mm Printing"; args = " --kiosk-printing" },
-    @{ name = "Dakn El Basha Admin.lnk"; url = "${cleanOrigin}/login"; desc = "Dakn El Basha Admin"; args = " --kiosk-printing" },
-    @{ name = "Dakn El Basha Coordinator.lnk"; url = "${cleanOrigin}/coordinator"; desc = "Dakn El Basha Coordinator"; args = " --kiosk-printing" }
+    @{ name = "Dakn El Basha POS (Direct Print).lnk"; url = "${cleanOrigin}/pos"; desc = "Cashier POS with Silent Instant 80mm Printing"; args = " --kiosk-printing --user-data-dir=\`"$posProfileDir\`"" },
+    @{ name = "Dakn El Basha Admin.lnk"; url = "${cleanOrigin}/login"; desc = "Dakn El Basha Admin"; args = " --kiosk-printing --user-data-dir=\`"$posProfileDir\`"" },
+    @{ name = "Dakn El Basha Coordinator.lnk"; url = "${cleanOrigin}/coordinator"; desc = "Dakn El Basha Coordinator"; args = " --kiosk-printing --user-data-dir=\`"$posProfileDir\`"" }
 )
 
 foreach ($app in $apps) {
@@ -69,7 +72,7 @@ Write-Host "==========================================================" -Foregro
 Write-Host ""
 
 if ($browser) {
-    Start-Process $browser -ArgumentList ("--app=${cleanOrigin}/pos --start-maximized --kiosk-printing")
+    Start-Process $browser -ArgumentList ("--app=${cleanOrigin}/pos --start-maximized --kiosk-printing --user-data-dir=\`"$posProfileDir\`"")
 }
 `;
 

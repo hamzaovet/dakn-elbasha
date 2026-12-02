@@ -8,9 +8,11 @@ export async function GET(req: Request) {
     const { searchParams } = new URL(req.url);
     const branchId = searchParams.get("branchId");
     const activeOnly = searchParams.get("activeOnly") !== "false";
+    const landingOnly = searchParams.get("landingOnly") === "true";
 
     const where: any = {};
     if (activeOnly) where.isActive = true;
+    if (landingOnly) where.showOnLanding = true;
     if (branchId && branchId !== "ALL") where.branchId = branchId;
 
     const specialists = await prisma.specialist.findMany({

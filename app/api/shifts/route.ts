@@ -116,12 +116,27 @@ export async function GET(req: Request) {
 
     const expectedCash = cashCollected - advancesPayouts - expensesTotal;
 
+    const approvedDiscounts = completedTickets
+      .filter((t) => Number(t.discount || 0) > 0)
+      .map((t) => ({
+        id: t.id,
+        ticketNumber: t.ticketNumber,
+        customerName: t.customerName,
+        cashierName: t.cashierName || "كاشير",
+        discount: t.discount,
+        discountPercent: (t as any).discountPercent || 0,
+        discountCodeUsed: (t as any).discountCodeUsed || "-",
+        discountApprovedBy: (t as any).discountApprovedBy || "مباشر",
+        finalAmount: t.finalAmount,
+      }));
+
     const liveStats = {
       ticketsCount: completedTickets.length,
       servicesTotal,
       retailTotal,
       tipsTotal,
       discountsTotal,
+      approvedDiscounts,
       totalRevenue: servicesTotal + retailTotal - discountsTotal + tipsTotal,
       cashCollected,
       visaCollected,

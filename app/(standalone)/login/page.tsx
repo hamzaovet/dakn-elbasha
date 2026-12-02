@@ -55,18 +55,20 @@ export default function StaffLoginPage() {
         if (
           data.user.role === "owner" ||
           data.user.role === "general_manager" ||
+          data.user.role === "operations_manager" ||
           data.user.role === "manager"
         ) {
           router.push("/admin");
         } else if (data.user.role === "cashier") {
           router.push("/pos");
         } else if (
+          data.user.role === "sales" ||
           data.user.role === "booking_dispatcher" ||
           data.user.role === "coordinator" ||
           data.user.role === "receptionist"
         ) {
           router.push("/coordinator");
-        } else if (data.user.role === "specialist") {
+        } else if (data.user.role === "specialist" || data.user.role === "buffet") {
           router.push("/chair");
         } else {
           router.push("/admin");
