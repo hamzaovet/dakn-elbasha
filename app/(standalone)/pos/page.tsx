@@ -116,6 +116,66 @@ export default function CashierPosPage() {
     }, 4500);
   };
 
+  // Single source of truth for Receipt Header, Branch Naming, Phones, Logo & Dynamic Settings Footer
+  const getReceiptMeta = (ticket: any) => {
+    const branchNameRaw = ticket?.branch?.name || "";
+    const servicesStr = typeof ticket?.services === "string" ? ticket.services : JSON.stringify(ticket?.services || "");
+    const isHammam = branchNameRaw.includes("حمام") || isWomenTheme;
+    const isNewSkin =
+      branchNameRaw.includes("Skin") ||
+      branchNameRaw.includes("سكين") ||
+      servicesStr.includes("ليزر") ||
+      servicesStr.includes("بشرة") ||
+      isNewSkinTheme;
+
+    const brandName = isNewSkin ? "نيو سكين" : isHammam ? "حمام الباشا" : "صالون دقن الباشا";
+    const brandSub = isNewSkin ? "NEW SKIN CLINIC" : isHammam ? "HAMMAM EL BASHA" : "DAKN EL BASHA";
+
+    // Strictly honor exact branch name without invented words like "الملكي"
+    const cleanBranchName = (branchNameRaw || "فرع حدائق القبة")
+      .replace(/\s*الملكي\s*/g, " ")
+      .replace(/\s+/g, " ")
+      .trim();
+
+    const logoPath = isNewSkin
+      ? "/newskin-logo.jpg"
+      : isHammam
+      ? "/hammam-logo.jpg"
+      : settings?.logoUrl || "/dakn-logo.jpg";
+
+    const originPrefix = typeof window !== "undefined" ? window.location.origin : "";
+    const logoFullUrl = logoPath.startsWith("http")
+      ? logoPath
+      : `${originPrefix}${logoPath.startsWith("/") ? logoPath : `/${logoPath}`}`;
+
+    const branchAddress =
+      ticket?.branch?.address ||
+      (isHammam ? "84 ترعة الجبل - كينج بارك مول" : "73 ترعة الجبل، أمام مستشفى سان بول");
+
+    const primaryPhone = settings?.hotline || settings?.hadayekPhone || ticket?.branch?.phone || "01210103025";
+    const secondaryPhone =
+      settings?.nasrCityPhone && settings.nasrCityPhone !== primaryPhone ? settings.nasrCityPhone : null;
+    const contactPhones = [primaryPhone, secondaryPhone].filter(Boolean).join(" - ");
+
+    const rawFooter = (settings?.receiptFooterNotes || "").trim();
+    const isLegacyDefault =
+      rawFooter.includes("تجربة ملوكية استثنائية") || rawFooter.includes("تجربة ملكية استثنائية");
+    const footerNote = !rawFooter || isLegacyDefault ? "سعدنا بخدمتكم في صالون دقن الباشا" : rawFooter;
+
+    return {
+      isHammam,
+      isNewSkin,
+      brandName,
+      brandSub,
+      cleanBranchName,
+      logoPath,
+      logoFullUrl,
+      branchAddress,
+      contactPhones,
+      footerNote,
+    };
+  };
+
   // Shift Close Modal State
   const [showCloseShiftModal, setShowCloseShiftModal] = useState<boolean>(false);
   const [shiftStats, setShiftStats] = useState<any>(null);
@@ -827,24 +887,15 @@ export default function CashierPosPage() {
       fontSize: 10,
     });
 
-    const isHammam = ticket.branch?.name?.includes("حمام") || isWomenTheme;
-    const isNewSkin =
-      ticket.branch?.name?.includes("Skin") ||
-      ticket.services?.includes("ليزر") ||
-      ticket.services?.includes("بشرة") ||
-      isNewSkinTheme;
-
-    const brandName = isNewSkin
-      ? "عيادة نيو سكين VIP (جلدية وليزر)"
-      : isHammam
-      ? "حمام وسبا الباشا VIP (حريمي)"
-      : "صالون دقن الباشا VIP (رجالي)";
-
-    const brandSub = isNewSkin
-      ? "NEW SKIN CLINIC & LASER VIP"
-      : isHammam
-      ? "HAMMAM EL BASHA - LUXURY WOMEN SPA"
-      : "DAKN EL BASHA - VIP MEN SALON";
+    const {
+      brandName,
+      brandSub,
+      cleanBranchName,
+      logoFullUrl,
+      branchAddress,
+      contactPhones,
+      footerNote,
+    } = getReceiptMeta(ticket);
 
     const printWin = window.open("", "_blank", "width=420,height=620");
     if (!printWin) {
@@ -891,17 +942,24 @@ export default function CashierPosPage() {
         <style>
           @page {
             size: 80mm auto;
-            margin: 0;
+            margin: 0mm;
           }
-          * { box-sizing: border-box; margin: 0; padding: 0; }
-          body {
+          * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            overflow-wrap: anywhere;
+            word-break: break-word;
+          }
+          html, body {
             font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Tahoma, Arial, sans-serif;
-            width: 76mm;
+            width: 67mm;
+            max-width: 67mm;
             margin: 0 auto;
-            padding: 3mm 2mm;
+            padding: 2.5mm 2.5mm 6mm 4mm;
             color: #000;
             background: #fff;
-            font-size: 11px;
+            font-size: 10.5px;
             line-height: 1.35;
           }
           .text-center { text-align: center; }
@@ -966,14 +1024,18 @@ export default function CashierPosPage() {
         </style>
       </head>
       <body>
-        <div class="text-center">
-          <div style="font-size: 22px; line-height: 1;">👑</div>
-          <div class="black" style="font-size: 14px; margin-top: 2px;">مجموعة صالونات وسبا الباشا VIP</div>
-          <div class="bold" style="font-size: 12px; margin-top: 1px;">${brandName}</div>
-          <div style="font-size: 9px; font-weight: 700; letter-spacing: 0.5px; margin-top: 1px;">${brandSub}</div>
-          <div style="font-size: 9.5px; margin-top: 2px;">${ticket.branch?.name || "فرع حدائق القبة الملكي"}</div>
-          <div style="font-size: 9px; color: #333;">73 ترعة الجبل، أمام مستشفى سان بول</div>
-          <div style="font-size: 9.5px; font-weight: bold; margin-top: 1px;">الخط الساخن: 01210103025 - 01556782015</div>
+        <div class="text-center" style="margin-bottom: 4px;">
+          <img
+            src="${logoFullUrl}"
+            alt="${brandName}"
+            onerror="this.style.display='none'"
+            style="width: 58px; height: 58px; border-radius: 50%; object-fit: cover; border: 2px solid #000; display: block; margin: 0 auto 5px auto;"
+          />
+          <div class="black" style="font-size: 14px; margin-top: 2px;">${brandName}</div>
+          <div style="font-size: 8.5px; font-weight: 700; letter-spacing: 0.5px; margin-top: 1px;">${brandSub}</div>
+          <div style="font-size: 9.5px; font-weight: bold; margin-top: 2px;">${cleanBranchName}</div>
+          <div style="font-size: 8.5px; color: #333;">${branchAddress}</div>
+          <div style="font-size: 9px; font-weight: bold; margin-top: 2px;">للاتصال والشكاوى: ${contactPhones}</div>
         </div>
 
         <div class="dashed-line"></div>
@@ -1079,10 +1141,8 @@ export default function CashierPosPage() {
 
         <div class="dashed-line"></div>
 
-        <div class="text-center" style="font-size: 9.5px; color: #222;">
-          <div class="bold">سعدنا بخدمتكم • دي هيبة الباشا تليق بكم 👑</div>
-          <div style="font-size: 8.5px; color: #555; margin-top: 2px;">الأسعار شاملة ضريبة القيمة المضافة • يُرجى الاحتفاظ بالإيصال</div>
-          <div style="font-size: 8px; color: #777; margin-top: 2px;">تطوير شركة أوركا للحلول البرمجية (Orca Tech) 🐬</div>
+        <div class="text-center" style="font-size: 9.5px; color: #111; margin-top: 4px;">
+          <div class="bold">${footerNote}</div>
         </div>
 
         <div class="cut-line">- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -</div>
@@ -1114,18 +1174,14 @@ export default function CashierPosPage() {
       retailItems = typeof ticket.retailItems === "string" ? JSON.parse(ticket.retailItems) : ticket.retailItems || [];
     } catch {}
 
-    const isHammam = ticket.branch?.name?.includes("حمام") || isWomenTheme;
-    const isNewSkin =
-      ticket.branch?.name?.includes("Skin") ||
-      ticket.services?.includes("ليزر") ||
-      ticket.services?.includes("بشرة") ||
-      isNewSkinTheme;
-
-    const brandName = isNewSkin
-      ? "عيادة نيو سكين VIP (جلدية وليزر)"
-      : isHammam
-      ? "حمام وسبا الباشا VIP (حريمي)"
-      : "صالون دقن الباشا VIP (رجالي)";
+    const {
+      brandName,
+      cleanBranchName,
+      logoFullUrl,
+      branchAddress,
+      contactPhones,
+      footerNote,
+    } = getReceiptMeta(ticket);
 
     const barcodeSvg = generateCode128Svg(ticket.ticketNumber || "CHK-IN-0000", {
       height: 44,
@@ -1288,13 +1344,20 @@ export default function CashierPosPage() {
       </head>
       <body>
         <div class="header-box">
-          <div>
-            <div style="font-size: 26px; line-height: 1;">👑</div>
-            <h1 class="brand-title">مجموعة صالونات وسبا الباشا VIP</h1>
-            <h2 class="brand-sub">${brandName}</h2>
-            <p style="font-size: 11px; color: #555; margin-top: 3px;">
-              فرع: ${ticket.branch?.name || "حدائق القبة"} • الخط الساخن: 01210103025 - 01556782015
-            </p>
+          <div style="display: flex; align-items: center; gap: 14px;">
+            <img
+              src="${logoFullUrl}"
+              alt="${brandName}"
+              onerror="this.style.display='none'"
+              style="width: 68px; height: 68px; border-radius: 50%; object-fit: cover; border: 2px solid #d4af37;"
+            />
+            <div>
+              <h1 class="brand-title">${brandName}</h1>
+              <h2 class="brand-sub">${cleanBranchName}</h2>
+              <p style="font-size: 11px; color: #555; margin-top: 3px;">
+                ${branchAddress} • للاتصال والشكاوى: ${contactPhones}
+              </p>
+            </div>
           </div>
           <div class="invoice-badge">
             <div style="font-size: 11px; font-weight: bold;">فاتورة مبيعات وخدمات رسمية</div>
@@ -1316,7 +1379,7 @@ export default function CashierPosPage() {
             <h4>بيانات مقدم الخدمة والفرع:</h4>
             <div><strong>المتخصص المسئول:</strong> ${ticket.specialist?.name || "كابتن الباشا"}</div>
             <div><strong>رقم الكرسي / الجناح:</strong> كرسي #${ticket.chairNumber || 1}</div>
-            <div><strong>الفرع:</strong> ${ticket.branch?.name || "فرع حدائق القبة"} (73 شارع ترعة الجبل)</div>
+            <div><strong>الفرع:</strong> ${cleanBranchName} (${branchAddress})</div>
             <div><strong>التوقيت:</strong> ${new Date().toLocaleTimeString("ar-EG", { hour: "2-digit", minute: "2-digit" })}</div>
           </div>
         </div>
@@ -1397,8 +1460,11 @@ export default function CashierPosPage() {
           </div>
           <div class="stamp-box">
             <div>خاتم الإدارة والاعتماد</div>
-            <div class="stamp-placeholder">خاتم مجموعة الباشا VIP 👑</div>
+            <div class="stamp-placeholder">${brandName}</div>
           </div>
+        </div>
+        <div style="text-align: center; font-size: 11px; font-weight: bold; color: #333; margin-top: 14px;">
+          ${footerNote}
         </div>
 
         <script>
@@ -3359,34 +3425,32 @@ ${servicesText ? `*الخدمات:* \n${servicesText}\n` : ""}${productsText ? `
       {/* ─────────────────────────────────────────────────────────────
           3. PROFESSIONAL RECEIPT PRINT TEMPLATES & PREVIEW MODAL
          ───────────────────────────────────────────────────────────── */}
-      {lastPrintedTicket && (
+      {lastPrintedTicket && (() => {
+        const meta = getReceiptMeta(lastPrintedTicket);
+        return (
         <>
           {/* Printable Thermal 80mm element (Used if native window.print() is invoked) */}
           <div id="thermal-receipt" className="hidden print:block text-black font-sans" dir="rtl">
             <div className="text-center space-y-1 border-b-2 border-black pb-2 mb-2">
-              <div className="text-2xl leading-none">👑</div>
+              <img
+                src={meta.logoPath}
+                alt={meta.brandName}
+                className="w-14 h-14 rounded-full object-cover border-2 border-black mx-auto mb-1"
+              />
               <h2 className="text-base font-black tracking-wider">
-                مجموعة صالونات وسبا الباشا VIP
+                {meta.brandName}
               </h2>
-              <p className="text-xs font-black">
-                {lastPrintedTicket.branch?.name?.includes("Skin") || lastPrintedTicket.services?.includes("ليزر")
-                  ? "عيادة نيو سكين VIP (جلدية وليزر)"
-                  : lastPrintedTicket.branch?.name?.includes("حمام") || isWomenTheme
-                  ? "حمام وسبا الباشا VIP (حريمي)"
-                  : "صالون دقن الباشا VIP (رجالي)"}
-              </p>
               <p className="text-[10px] font-mono font-bold tracking-tight text-gray-700">
-                {lastPrintedTicket.branch?.name?.includes("Skin") || lastPrintedTicket.services?.includes("ليزر")
-                  ? "NEW SKIN CLINIC & LASER VIP"
-                  : lastPrintedTicket.branch?.name?.includes("حمام") || isWomenTheme
-                  ? "HAMMAM EL BASHA - LUXURY WOMEN SPA"
-                  : "DAKN EL BASHA - VIP MEN SALON"}
+                {meta.brandSub}
               </p>
               <p className="text-[10px] font-bold">
-                {lastPrintedTicket.branch?.name || "فرع حدائق القبة الملكي"}
+                {meta.cleanBranchName}
               </p>
               <p className="text-[9px] text-gray-600">
-                73 ترعة الجبل، أمام مستشفى سان بول • ت: 01210103025
+                {meta.branchAddress}
+              </p>
+              <p className="text-[9.5px] font-bold">
+                للاتصال والشكاوى: {meta.contactPhones}
               </p>
             </div>
 
@@ -3535,18 +3599,9 @@ ${servicesText ? `*الخدمات:* \n${servicesText}\n` : ""}${productsText ? `
               )}
             </div>
 
-            {/* Royal Footer */}
+            {/* Receipt Footer */}
             <div className="text-center text-[10px] space-y-1 pt-1.5 border-t border-black">
-              <p className="font-bold">{settings?.receiptFooterNotes || "شكراً لزيارتكم مجموعة صالونات وسبا الباشا VIP 👑"}</p>
-              <p className="font-mono font-black text-[10px]">
-                خدمة العملاء والحجز: 01210103025 - 01556782015
-              </p>
-              <p className="text-[8.5px] text-gray-700">
-                📍 دقن الباشا: 73 ترعة الجبل • 📍 حمام الباشا: 84 ترعة الجبل كينج بارك مول
-              </p>
-              <p className="text-[7.5px] text-gray-500 pt-0.5">
-                تطوير شركة أوركا للحلول البرمجية (Orca Tech) 🐬
-              </p>
+              <p className="font-bold">{meta.footerNote}</p>
             </div>
           </div>
 
@@ -3621,17 +3676,17 @@ ${servicesText ? `*الخدمات:* \n${servicesText}\n` : ""}${productsText ? `
                     /* Thermal 80mm Preview Card */
                     <div className="w-[300px] bg-white text-black p-4 rounded-xl shadow-2xl font-sans text-xs space-y-2 border border-slate-300">
                       <div className="text-center space-y-1 border-b border-black pb-2">
-                        <div className="text-xl">👑</div>
-                        <h4 className="font-black text-sm">مجموعة صالونات وسبا الباشا VIP</h4>
+                        <img
+                          src={meta.logoPath}
+                          alt={meta.brandName}
+                          className="w-12 h-12 rounded-full object-cover border-2 border-black mx-auto mb-1"
+                        />
+                        <h4 className="font-black text-sm">{meta.brandName}</h4>
                         <p className="text-[10px] font-bold text-gray-700">
-                          {lastPrintedTicket.branch?.name?.includes("Skin") || lastPrintedTicket.services?.includes("ليزر")
-                            ? "عيادة نيو سكين VIP (جلدية وليزر)"
-                            : lastPrintedTicket.branch?.name?.includes("حمام") || isWomenTheme
-                            ? "حمام وسبا الباشا VIP (حريمي)"
-                            : "صالون دقن الباشا VIP (رجالي)"}
+                          {meta.cleanBranchName}
                         </p>
-                        <p className="text-[9px] font-mono text-gray-500 font-semibold">
-                          {lastPrintedTicket.branch?.name || "فرع حدائق القبة الملكي"}
+                        <p className="text-[9px] text-gray-500 font-semibold">
+                          للاتصال والشكاوى: {meta.contactPhones}
                         </p>
                       </div>
 
@@ -3714,8 +3769,8 @@ ${servicesText ? `*الخدمات:* \n${servicesText}\n` : ""}${productsText ? `
                         )}
                       </div>
 
-                      <div className="text-center text-[8.5px] text-gray-500 pt-1 border-t border-gray-200">
-                        شكراً لزيارتكم • دي هيبة الباشا تليق بكم 👑
+                      <div className="text-center text-[9px] font-bold text-gray-700 pt-1 border-t border-gray-200">
+                        {meta.footerNote}
                       </div>
                     </div>
                   ) : (
@@ -3723,11 +3778,15 @@ ${servicesText ? `*الخدمات:* \n${servicesText}\n` : ""}${productsText ? `
                     <div className="w-full max-w-[420px] bg-white text-black p-5 rounded-xl shadow-2xl font-sans text-[11px] space-y-3 border-2 border-amber-600/30">
                       <div className="flex justify-between items-center border-b-2 border-amber-600/40 pb-3">
                         <div>
-                          <h4 className="font-black text-sm text-slate-900">مجموعة صالونات وسبا الباشا VIP</h4>
+                          <h4 className="font-black text-sm text-slate-900">{meta.brandName}</h4>
                           <p className="text-[10px] text-amber-700 font-bold">فاتورة ضريبية رسمية (TAX INVOICE)</p>
-                          <p className="text-[9px] text-gray-500">{lastPrintedTicket.branch?.name || "فرع حدائق القبة"}</p>
+                          <p className="text-[9px] text-gray-500">{meta.cleanBranchName}</p>
                         </div>
-                        <div className="text-2xl">👑</div>
+                        <img
+                          src={meta.logoPath}
+                          alt={meta.brandName}
+                          className="w-11 h-11 rounded-full object-cover border border-amber-600"
+                        />
                       </div>
 
                       <div className="grid grid-cols-2 gap-2 p-2 bg-gray-50 rounded border border-gray-200 text-[10px]">
@@ -3788,8 +3847,11 @@ ${servicesText ? `*الخدمات:* \n${servicesText}\n` : ""}${productsText ? `
                         {receiptQrDataUrl && <img src={receiptQrDataUrl} alt="QR" className="w-14 h-14" />}
                         <div className="text-center border border-dashed border-gray-400 p-2 rounded">
                           <div>ختم الإدارة والاعتماد</div>
-                          <div className="font-bold text-amber-800 pt-0.5">مجموعة الباشا VIP 👑</div>
+                          <div className="font-bold text-amber-800 pt-0.5">{meta.brandName}</div>
                         </div>
+                      </div>
+                      <div className="text-center text-[9px] font-bold text-gray-700 pt-1 border-t border-gray-200">
+                        {meta.footerNote}
                       </div>
                     </div>
                   )}
@@ -3841,7 +3903,8 @@ ${servicesText ? `*الخدمات:* \n${servicesText}\n` : ""}${productsText ? `
             </div>
           )}
         </>
-      )}
+        );
+      })()}
       {/* ─────────────────────────────────────────────────────────────
           4. POS CLOSE SHIFT MODAL (إقفال وتسليم الوردية)
          ───────────────────────────────────────────────────────────── */}

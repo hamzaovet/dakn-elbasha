@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
+import { sendPushNotifications } from "@/lib/push";
 
 export async function GET(req: Request) {
   try {
@@ -100,6 +101,34 @@ export async function POST(req: Request) {
         isRead: sender === "SALON", // Messages from salon are already read
       },
     });
+
+    // Push real-time alert for customer <-> salon messages
+    try {
+      if (chatMsg.sender === "CUSTOMER") {
+        await sendPushNotifications(
+          {
+            roles: ["COORDINATOR", "ADMIN", "OWNER"],
+            ...(chatMsg.branchId ? { branchId: chatMsg.branchId } : {}),
+          },
+          {
+            title: `💬 رسالة / إشعار من العميل: ${chatMsg.customerName || "عميل"}`,
+            body: chatMsg.message.slice(0, 140),
+            url: "/admin",
+            tag: `basha-chat-cust-${chatMsg.id}`,
+          }
+        );
+      } else if (chatMsg.sender === "SALON" && chatMsg.customerPhone) {
+        await sendPushNotifications(
+          { customerPhone: chatMsg.customerPhone },
+          {
+            title: `📢 رسالة من ${chatMsg.senderName}`,
+            body: chatMsg.message.slice(0, 140),
+            url: "/",
+            tag: `basha-chat-salon-${chatMsg.id}`,
+          }
+        );
+      }
+    } catch {}
 
     return NextResponse.json({ success: true, chatMessage: chatMsg });
   } catch (error: any) {

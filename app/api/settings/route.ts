@@ -10,8 +10,8 @@ export async function GET() {
       settings = await prisma.systemSettings.create({
         data: {
           id: "default-settings",
-          salonNameAr: "مجموعة صالونات وسبا الباشا VIP (دقن الباشا & حمام الباشا)",
-          salonNameEn: "EL BASHA LUXURY SALON & SPA",
+          salonNameAr: "صالون دقن الباشا & حمام الباشا",
+          salonNameEn: "EL BASHA SALON & SPA",
           logoUrl: "/dakn-logo.jpg",
           hadayekPhone: "01210103025",
           nasrCityPhone: "01556782015",
@@ -19,7 +19,17 @@ export async function GET() {
           whatsappNumber: "01210103025",
           facebookUrl: "https://www.facebook.com/DaknElbashaSalon",
           instagramUrl: "https://www.facebook.com/hammam.elbasha1/",
+          receiptFooterNotes: "سعدنا بخدمتكم في صالون دقن الباشا",
         },
+      });
+    } else if (
+      settings.receiptFooterNotes?.includes("تجربة ملوكية استثنائية") ||
+      settings.receiptFooterNotes?.includes("تجربة ملكية استثنائية")
+    ) {
+      // Upgrade legacy hardcoded default once so the receipt & settings match immediately
+      settings = await prisma.systemSettings.update({
+        where: { id: settings.id },
+        data: { receiptFooterNotes: "سعدنا بخدمتكم في صالون دقن الباشا" },
       });
     }
     return NextResponse.json({ success: true, settings });
@@ -52,13 +62,14 @@ export async function PATCH(req: Request) {
         ...(body.dayOffMessage && { dayOffMessage: body.dayOffMessage }),
         ...(body.bookingSlotInterval && { bookingSlotInterval: Number(body.bookingSlotInterval) }),
         ...(body.reminderMinutesBefore && { reminderMinutesBefore: Number(body.reminderMinutesBefore) }),
-        ...(body.receiptFooterNotes && { receiptFooterNotes: body.receiptFooterNotes }),
+        ...(body.receiptFooterNotes !== undefined && { receiptFooterNotes: body.receiptFooterNotes }),
       },
       create: {
         id: "default-settings",
-        salonNameAr: body.salonNameAr || "مجموعة صالونات وسبا الباشا VIP (دقن الباشا & حمام الباشا)",
-        salonNameEn: body.salonNameEn || "EL BASHA LUXURY SALON & SPA",
+        salonNameAr: body.salonNameAr || "صالون دقن الباشا & حمام الباشا",
+        salonNameEn: body.salonNameEn || "EL BASHA SALON & SPA",
         logoUrl: body.logoUrl || "/dakn-logo.jpg",
+        receiptFooterNotes: body.receiptFooterNotes || "سعدنا بخدمتكم في صالون دقن الباشا",
         systemLocked: Boolean(body.systemLocked),
         lockMessage: body.lockMessage || "النظام مغلق مؤقتاً لأعمال الصيانة والتطوير الدوري.",
         weeklyDayOff: body.weeklyDayOff || "MONDAY",

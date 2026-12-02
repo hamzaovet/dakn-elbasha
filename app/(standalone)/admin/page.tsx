@@ -64,6 +64,7 @@ import {
   Receipt,
   Wallet,
 } from "lucide-react";
+import { computeBookingTiming } from "@/lib/booking-time";
 
 export default function AdminPage() {
   const router = useRouter();
@@ -230,11 +231,33 @@ export default function AdminPage() {
     dayOffMessage: "عفواً، صالونات وسبا الباشا في عطلة أسبوعية يوم الإثنين - نتشرف بحجز موعدكم طوال باقي أيام الأسبوع ✂️",
     bookingSlotInterval: 30,
     reminderMinutesBefore: 15,
-    receiptFooterNotes: "شكراً لزيارتكم مجموعة صالونات وسبا الباشا VIP 👑 تجربة ملكية استثنائية",
+    receiptFooterNotes: "سعدنا بخدمتكم في صالون دقن الباشا",
     systemLocked: false,
     lockMessage: "النظام مغلق مؤقتاً لأعمال الصيانة والتطوير الدوري.",
   });
   const [savingSettings, setSavingSettings] = useState(false);
+
+  // Booking Details Modal & Watchdog Alerts State
+  const [selectedBookingDetails, setSelectedBookingDetails] = useState<any>(null);
+  const [watchdogAlerts, setWatchdogAlerts] = useState<{
+    upcomingAlerts: any[];
+    overdueAlerts: any[];
+    reminderLeadMinutes: number;
+  }>({
+    upcomingAlerts: [],
+    overdueAlerts: [],
+    reminderLeadMinutes: 15,
+  });
+  const prevAdminWatchdogRef = useRef<number>(-1);
+
+  const parseBookingServices = (raw: any): any[] => {
+    try {
+      const parsed = typeof raw === "string" ? JSON.parse(raw || "[]") : raw;
+      return Array.isArray(parsed) ? parsed : [];
+    } catch {
+      return [];
+    }
+  };
 
   // Reschedule Booking Modal State
   const [showRescheduleModal, setShowRescheduleModal] = useState<boolean>(false);
@@ -509,6 +532,27 @@ export default function AdminPage() {
     setAlarmBooking(null);
   };
 
+  const playWatchdogChime = () => {
+    try {
+      const Ctx = (window as any).AudioContext || (window as any).webkitAudioContext;
+      if (!Ctx) return;
+      const ctx = new Ctx();
+      [660, 880, 1046].forEach((freq, i) => {
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = "triangle";
+        osc.frequency.setValueAtTime(freq, ctx.currentTime + i * 0.12);
+        gain.gain.setValueAtTime(0.001, ctx.currentTime + i * 0.12);
+        gain.gain.exponentialRampToValueAtTime(0.22, ctx.currentTime + i * 0.12 + 0.03);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + i * 0.12 + 0.25);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(ctx.currentTime + i * 0.12);
+        osc.stop(ctx.currentTime + i * 0.12 + 0.28);
+      });
+    } catch {}
+  };
+
   // Load All Admin Data
   const loadAllData = async () => {
     try {
@@ -528,6 +572,7 @@ export default function AdminPage() {
         resChat,
         resTreasury,
         resShifts,
+        resWatchdog,
       ] = await Promise.all([
         fetch("/api/settings"),
         fetch("/api/branches"),
@@ -543,6 +588,7 @@ export default function AdminPage() {
         fetch("/api/chat?limit=50"),
         fetch(`/api/treasury?period=${treasuryPeriod}&branchId=${activeBranchId}`),
         fetch(`/api/shifts?branchId=${activeBranchId}`),
+        fetch(`/api/bookings/watchdog?branchId=${activeBranchId}`),
       ]);
 
       const [
@@ -560,6 +606,7 @@ export default function AdminPage() {
         dataChat,
         dataTreasury,
         dataShifts,
+        dataWatchdog,
       ] = await Promise.all([
         resSet.json(),
         resB.json(),
@@ -575,6 +622,7 @@ export default function AdminPage() {
         resChat.json(),
         resTreasury.json(),
         resShifts.json(),
+        resWatchdog.json().catch(() => ({ success: false })),
       ]);
 
       if (dataSet.success && dataSet.settings) {
@@ -635,6 +683,22 @@ export default function AdminPage() {
           setAlarmBooking(newest);
           startAlarmSound();
         }
+      }
+
+      // Booking Watchdog Alerts (Upcoming 15m + Late/Overdue)
+      if (dataWatchdog?.success) {
+        const upcomingAlerts = dataWatchdog.upcomingAlerts || [];
+        const overdueAlerts = dataWatchdog.overdueAlerts || [];
+        setWatchdogAlerts({
+          upcomingAlerts,
+          overdueAlerts,
+          reminderLeadMinutes: dataWatchdog.reminderLeadMinutes || 15,
+        });
+        const totalAlerts = upcomingAlerts.length + overdueAlerts.length;
+        if (prevAdminWatchdogRef.current !== -1 && totalAlerts > prevAdminWatchdogRef.current) {
+          playWatchdogChime();
+        }
+        prevAdminWatchdogRef.current = totalAlerts;
       }
 
       // Chat Data
@@ -854,9 +918,54 @@ export default function AdminPage() {
         setBookings((prev) =>
           prev.map((b) => (b.id === bookingId ? { ...b, status: newStatus } : b))
         );
+        if (selectedBookingDetails?.id === bookingId) {
+          setSelectedBookingDetails((prev: any) => (prev ? { ...prev, status: newStatus } : prev));
+        }
+        const statusMsg: Record<string, string> = {
+          CONFIRMED: "تم تأكيد الحجز وإشعار العميل ✅",
+          IN_CHAIR: "تم إجلاس العميل على الكرسي 💺",
+          COMPLETED: "تم إتمام الحجز بنجاح 🏆",
+          CANCELLED: "تم إلغاء الحجز وإرسال إشعار فوري للعميل ❌",
+        };
+        showToast("success", statusMsg[newStatus] || "تم تحديث حالة الحجز ✅");
+        loadAllData();
+      } else {
+        showToast("error", data.error || "تعذر تحديث حالة الحجز");
       }
     } catch (e) {
       console.error(e);
+      showToast("error", "تعذر الاتصال بالخادم");
+    }
+  };
+
+  // Notify Late Customer or Route +5m Late Booking to First Available Chair
+  const handleSpecialBookingAction = async (
+    bookingId: string,
+    action: "NOTIFY_LATE" | "LATE_FIRST_AVAILABLE"
+  ) => {
+    try {
+      const res = await fetch("/api/bookings", {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ id: bookingId, action }),
+      });
+      const data = await res.json();
+      if (data.success) {
+        showToast(
+          "success",
+          action === "NOTIFY_LATE"
+            ? "تم إرسال تنبيه تأخر للعميل (إشعار + شات) ⏳"
+            : "تم ترحيل الحجز لأول كرسي متاح وإشعار العميل ⚡"
+        );
+        if (data.booking && selectedBookingDetails?.id === bookingId) {
+          setSelectedBookingDetails(data.booking);
+        }
+        await loadAllData();
+      } else {
+        showToast("error", data.error || "فشل تنفيذ الإجراء");
+      }
+    } catch {
+      showToast("error", "تعذر الاتصال بالخادم");
     }
   };
 
@@ -1949,6 +2058,30 @@ export default function AdminPage() {
       )}
 
       {/* ─────────────────────────────────────────────────────────────
+          1.5 URGENT LATE / UPCOMING BOOKING WATCHDOG STRIP
+         ───────────────────────────────────────────────────────────── */}
+      {(watchdogAlerts.overdueAlerts.length > 0 || watchdogAlerts.upcomingAlerts.length > 0) &&
+        activeTab !== "bookings" && (
+          <div className="bg-gradient-to-r from-rose-950/95 via-amber-950/90 to-rose-950/95 text-white px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 z-40 border-b border-rose-500/40 shadow-lg text-xs">
+            <div className="flex items-center gap-2 font-black">
+              <AlertTriangle className="w-4 h-4 text-amber-400 animate-bounce shrink-0" />
+              <span>
+                🚨 تنبيه المواعيد: {watchdogAlerts.overdueAlerts.length > 0 ? `${watchdogAlerts.overdueAlerts.length} عميل متأخر / موعد فائت` : ""}
+                {watchdogAlerts.overdueAlerts.length > 0 && watchdogAlerts.upcomingAlerts.length > 0 ? " • " : ""}
+                {watchdogAlerts.upcomingAlerts.length > 0 ? `${watchdogAlerts.upcomingAlerts.length} موعد يقترب خلال ${watchdogAlerts.reminderLeadMinutes} د` : ""}
+              </span>
+            </div>
+            <button
+              type="button"
+              onClick={() => setActiveTab("bookings")}
+              className="py-1 px-3 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-black text-[11px] cursor-pointer transition"
+            >
+              فتح الحجوزات واتخاذ إجراء 🔍
+            </button>
+          </div>
+        )}
+
+      {/* ─────────────────────────────────────────────────────────────
           2. TOP HEADER
          ───────────────────────────────────────────────────────────── */}
       <header
@@ -2781,6 +2914,119 @@ export default function AdminPage() {
               </div>
             </div>
 
+            {/* Booking Watchdog Radar (Upcoming & Overdue Alerts) */}
+            {(watchdogAlerts.upcomingAlerts.length > 0 || watchdogAlerts.overdueAlerts.length > 0) && (
+              <div className="p-4 rounded-3xl bg-gradient-to-r from-rose-500/15 via-amber-500/10 to-rose-500/15 border-2 border-rose-500/45 shadow-lg space-y-3">
+                <div className="flex items-center justify-between gap-2 flex-wrap">
+                  <div className="flex items-center gap-2 text-xs font-black text-rose-300">
+                    <Bell className="w-4 h-4 animate-bounce text-amber-400" />
+                    <span>
+                      🚨 رادار المواعيد والتنبيهات ({watchdogAlerts.upcomingAlerts.length} قادم خلال{" "}
+                      {watchdogAlerts.reminderLeadMinutes}د • {watchdogAlerts.overdueAlerts.length} متأخر / فائت)
+                    </span>
+                  </div>
+                </div>
+                <div className="grid grid-cols-1 lg:grid-cols-2 gap-2.5">
+                  {watchdogAlerts.upcomingAlerts.map((al) => (
+                    <div
+                      key={`adm-up-${al.id}`}
+                      className="p-3 rounded-2xl bg-amber-500/15 border border-amber-500/40 flex flex-wrap items-center justify-between gap-2 text-xs"
+                    >
+                      <div>
+                        <span className="font-black text-amber-300 block">
+                          ⏰ يقترب خلال {al.diffMinutes ?? 15} دقيقة • #{al.bookingNumber}
+                        </span>
+                        <span className="text-white font-bold block">
+                          {al.customerName} ({al.customerPhone}) — {al.timeSlot}
+                          {al.specialistName ? ` • ✂️ ${al.specialistName}` : " • ⚡ أول كرسي"}
+                        </span>
+                      </div>
+                      <div className="flex items-center gap-1.5 flex-wrap">
+                        {al.customerPhone && (
+                          <a
+                            href={`tel:${al.customerPhone}`}
+                            className="py-1 px-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-white font-bold text-[11px]"
+                          >
+                            📞 اتصال
+                          </a>
+                        )}
+                        <button
+                          type="button"
+                          onClick={() => {
+                            const found = bookings.find((b) => b.id === al.id) || al;
+                            setSelectedBookingDetails(found);
+                          }}
+                          className="py-1 px-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-black text-[11px] cursor-pointer"
+                        >
+                          التفاصيل 🔍
+                        </button>
+                      </div>
+                    </div>
+                  ))}
+
+                  {watchdogAlerts.overdueAlerts.map((al) => (
+                    <div
+                      key={`adm-ov-${al.id}`}
+                      className="p-3 rounded-2xl bg-rose-500/15 border border-rose-500/45 flex flex-wrap items-center justify-between gap-2 text-xs"
+                    >
+                      <div>
+                        <span className="font-black text-rose-300 block">
+                          {al.isPastDay
+                            ? `⚠️ موعد فائت من يوم (${al.bookingDate}) لم يُغلق`
+                            : `⏳ تأخر +5د عن موعد (${al.timeSlot})${al.chairsBusy ? " • الكراسي مشغولة" : ""}`}
+                          {" "}• #{al.bookingNumber}
+                        </span>
+                        <span className="text-white font-bold block">
+                          {al.customerName} ({al.customerPhone}) — {al.branchName}
+                        </span>
+                      </div>
+                      <div className="flex items-center gap-1.5 flex-wrap">
+                        {al.customerPhone && (
+                          <a
+                            href={`tel:${al.customerPhone}`}
+                            className="py-1 px-2 rounded-xl bg-white/10 hover:bg-white/20 text-white font-bold text-[11px]"
+                          >
+                            📞 اتصال
+                          </a>
+                        )}
+                        <button
+                          type="button"
+                          onClick={() => handleSpecialBookingAction(al.id, "NOTIFY_LATE")}
+                          className="py-1 px-2.5 rounded-xl bg-rose-500 hover:bg-rose-400 text-white font-black text-[11px] cursor-pointer"
+                        >
+                          ⏳ تنبيه العميل
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => handleSpecialBookingAction(al.id, "LATE_FIRST_AVAILABLE")}
+                          className="py-1 px-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-black text-[11px] cursor-pointer"
+                        >
+                          ⚡ ترحيل لأول كرسي
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => {
+                            const found = bookings.find((b) => b.id === al.id);
+                            if (found) handleOpenRescheduleModal(found);
+                          }}
+                          className="py-1 px-2 rounded-xl bg-sky-500/20 hover:bg-sky-500/30 text-sky-300 font-bold text-[11px] cursor-pointer"
+                        >
+                          ⏱️ تأجيل
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => handleUpdateBookingStatus(al.id, "CANCELLED")}
+                          className="py-1 px-2 rounded-xl bg-rose-900/60 hover:bg-rose-800 text-rose-100 font-bold text-[11px] cursor-pointer"
+                        >
+                          إلغاء ❌
+                        </button>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
+
             <div className="overflow-x-auto rounded-3xl border border-white/10 bg-[#14141e]">
               <table className="w-full text-right text-xs">
                 <thead>
@@ -2788,6 +3034,7 @@ export default function AdminPage() {
                     <th className="p-3.5">رقم الحجز</th>
                     <th className="p-3.5">العميل</th>
                     <th className="p-3.5">الفرع</th>
+                    <th className="p-3.5">الخدمات المطلوبة</th>
                     <th className="p-3.5">المتخصص</th>
                     <th className="p-3.5">التاريخ والوقت</th>
                     <th className="p-3.5">المبلغ</th>
@@ -2796,10 +3043,39 @@ export default function AdminPage() {
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-white/5">
-                  {filteredBookings.map((bk) => (
-                    <tr key={bk.id} className="hover:bg-white/5 transition">
-                      <td className="p-3.5 font-mono font-black text-amber-400">
-                        #{bk.bookingNumber}
+                  {filteredBookings.map((bk) => {
+                    const bkServices = parseBookingServices(bk.serviceIds);
+                    const timing = computeBookingTiming(
+                      bk.bookingDate,
+                      bk.timeSlot,
+                      watchdogAlerts.reminderLeadMinutes || 15
+                    );
+                    const isOverdueRow =
+                      (bk.status === "PENDING" || bk.status === "CONFIRMED") && timing.isOverdue;
+                    const isUpcomingRow =
+                      (bk.status === "PENDING" || bk.status === "CONFIRMED") &&
+                      timing.isUpcoming15Min &&
+                      !isOverdueRow;
+                    return (
+                    <tr
+                      key={bk.id}
+                      onClick={() => setSelectedBookingDetails(bk)}
+                      className={`hover:bg-white/5 transition cursor-pointer ${
+                        isOverdueRow ? "bg-rose-500/10" : isUpcomingRow ? "bg-amber-500/5" : ""
+                      }`}
+                    >
+                      <td className="p-3.5 font-mono font-black text-amber-400 whitespace-nowrap">
+                        <div>#{bk.bookingNumber}</div>
+                        {isOverdueRow && (
+                          <span className="mt-1 inline-block py-0.5 px-1.5 rounded-md bg-rose-600 text-white text-[9px] font-sans font-black">
+                            {timing.isPastDay ? "⚠️ فائت" : "⏳ متأخر +5د"}
+                          </span>
+                        )}
+                        {isUpcomingRow && (
+                          <span className="mt-1 inline-block py-0.5 px-1.5 rounded-md bg-amber-500 text-slate-950 text-[9px] font-sans font-black">
+                            ⏰ بعد {timing.diffMinutes ?? 15} د
+                          </span>
+                        )}
                       </td>
                       <td className="p-3.5 font-bold text-white">
                         {bk.customer?.name}
@@ -2808,22 +3084,50 @@ export default function AdminPage() {
                         </span>
                       </td>
                       <td className="p-3.5">{bk.branch?.name}</td>
+                      <td className="p-3.5 max-w-[220px]">
+                        {bkServices.length > 0 ? (
+                          <div className="flex flex-wrap gap-1">
+                            {bkServices.slice(0, 2).map((s: any, idx: number) => (
+                              <span
+                                key={`${bk.id}-svc-${idx}`}
+                                className="py-0.5 px-2 rounded-lg bg-amber-500/10 border border-amber-500/25 text-amber-200 text-[10px] font-bold"
+                              >
+                                {s.nameAr || s.name || "خدمة"}
+                              </span>
+                            ))}
+                            {bkServices.length > 2 && (
+                              <span className="py-0.5 px-1.5 rounded-lg bg-white/10 text-slate-300 text-[10px] font-bold">
+                                +{bkServices.length - 2} أخرى
+                              </span>
+                            )}
+                          </div>
+                        ) : (
+                          <span className="text-[11px] text-slate-500">خدمة عامة</span>
+                        )}
+                        {bk.notes && (
+                          <span className="block text-[10px] text-slate-400 truncate mt-0.5">
+                            📝 {bk.notes}
+                          </span>
+                        )}
+                      </td>
                       <td className="p-3.5 text-amber-300 font-bold">
                         {bk.specialist?.name || "أي متخصص متاح"}
                       </td>
-                      <td className="p-3.5 font-mono">
+                      <td className="p-3.5 font-mono whitespace-nowrap">
                         {bk.bookingDate} • {bk.timeSlot}
                       </td>
-                      <td className="p-3.5 font-mono font-bold text-white">{bk.totalAmount} ج</td>
+                      <td className="p-3.5 font-mono font-bold text-white whitespace-nowrap">{bk.totalAmount} ج</td>
                       <td className="p-3.5">
                         <span
-                          className={`py-0.5 px-2.5 rounded-full text-[10px] font-black border ${
+                          className={`py-0.5 px-2.5 rounded-full text-[10px] font-black border whitespace-nowrap ${
                             bk.status === "PENDING"
                               ? "bg-rose-500/20 text-rose-300 border-rose-500/40 animate-pulse"
                               : bk.status === "CONFIRMED"
                               ? "bg-emerald-500/20 text-emerald-300 border-emerald-500/40"
                               : bk.status === "IN_CHAIR"
                               ? "bg-amber-500/20 text-amber-300 border-amber-500/40"
+                              : bk.status === "WAITING_LOUNGE"
+                              ? "bg-sky-500/20 text-sky-300 border-sky-500/40"
                               : bk.status === "COMPLETED"
                               ? "bg-blue-500/20 text-blue-300 border-blue-500/40"
                               : "bg-slate-500/20 text-slate-400 border-slate-500/40"
@@ -2832,12 +3136,34 @@ export default function AdminPage() {
                           {bk.status === "PENDING" && "بانتظار التأكيد 🔔"}
                           {bk.status === "CONFIRMED" && "مؤكد ✅"}
                           {bk.status === "IN_CHAIR" && "على الكرسي 💺"}
+                          {bk.status === "WAITING_LOUNGE" && "صالة الانتظار 🛋️"}
                           {bk.status === "COMPLETED" && "مكتمل 🏆"}
                           {bk.status === "CANCELLED" && "ملغي ❌"}
+                          {bk.status === "NO_SHOW" && "لم يحضر ⚠️"}
                         </span>
                       </td>
-                      <td className="p-3.5">
+                      <td className="p-3.5" onClick={(e) => e.stopPropagation()}>
                         <div className="flex items-center justify-center gap-1.5 flex-wrap">
+                          <button
+                            type="button"
+                            onClick={() => setSelectedBookingDetails(bk)}
+                            className="py-1 px-2.5 rounded-lg bg-white/10 hover:bg-amber-500/20 text-white hover:text-amber-300 border border-white/15 text-[10px] font-black transition flex items-center gap-1 cursor-pointer"
+                            title="عرض كافة تفاصيل الحجز والخدمات والإشعارات"
+                          >
+                            <Eye className="w-3 h-3" />
+                            <span>التفاصيل</span>
+                          </button>
+
+                          {isOverdueRow && (
+                            <button
+                              type="button"
+                              onClick={() => handleSpecialBookingAction(bk.id, "NOTIFY_LATE")}
+                              className="py-1 px-2 rounded-lg bg-rose-500/20 hover:bg-rose-500/35 text-rose-200 border border-rose-500/40 text-[10px] font-black transition cursor-pointer"
+                              title="إرسال تنبيه تأخر للعميل (إشعار + شات)"
+                            >
+                              ⏳ تنبيه تأخر
+                            </button>
+                          )}
                           {bk.status === "PENDING" && (
                             <>
                               <button
@@ -2908,7 +3234,8 @@ export default function AdminPage() {
                         </div>
                       </td>
                     </tr>
-                  ))}
+                    );
+                  })}
                 </tbody>
               </table>
             </div>
@@ -5139,11 +5466,11 @@ export default function AdminPage() {
                       onChange={(e) =>
                         setSettingsForm({ ...settingsForm, receiptFooterNotes: e.target.value })
                       }
-                      placeholder="شكراً لزيارتكم مجموعة صالونات وسبا الباشا VIP 👑 تجربة ملكية استثنائية"
+                      placeholder="سعدنا بخدمتكم في صالون دقن الباشا"
                       className="w-full py-2 px-3 rounded-xl bg-black/60 border border-white/10 text-amber-300 text-xs focus:border-amber-400 leading-relaxed"
                     />
                     <p className="text-[10px] text-slate-500">
-                      ملاحظة: الفاتورة تطبع تلقائياً اسم المتخصص، رقم الكرسي، اسم العميل، عنوان الفرع، والخط الساخن.
+                      ملاحظة: الفاتورة تطبع تلقائياً اسم المتخصص، رقم الكرسي، اسم العميل، عنوان الفرع، وأرقام الاتصال والشكاوى، وتأخذ التذييل أعلاه مباشرة.
                     </p>
                   </div>
 
@@ -6841,6 +7168,264 @@ export default function AdminPage() {
           </div>
         </div>
       )}
+
+      {/* ─────────────────────────────────────────────────────────────
+          6.5 BOOKING FULL DETAILS & SERVICES MODAL
+         ───────────────────────────────────────────────────────────── */}
+      {selectedBookingDetails && (() => {
+        const bk = selectedBookingDetails;
+        const bkServices = parseBookingServices(bk.serviceIds);
+        const timing = computeBookingTiming(
+          bk.bookingDate,
+          bk.timeSlot,
+          watchdogAlerts.reminderLeadMinutes || 15
+        );
+        const isOverdue = (bk.status === "PENDING" || bk.status === "CONFIRMED") && timing.isOverdue;
+        const isUpcoming =
+          (bk.status === "PENDING" || bk.status === "CONFIRMED") && timing.isUpcoming15Min && !isOverdue;
+
+        return (
+          <div
+            className="fixed inset-0 z-50 overflow-y-auto bg-black/85 backdrop-blur-md flex items-center justify-center p-4 font-sans animate-fade-in"
+            dir="rtl"
+          >
+            <div className="relative w-full max-w-2xl bg-gradient-to-b from-[#161622] via-[#12121a] to-[#0e0e14] border-2 border-amber-500/50 rounded-3xl p-5 sm:p-6 shadow-2xl space-y-4">
+              {/* Header */}
+              <div className="flex items-start justify-between border-b border-white/10 pb-3 gap-3">
+                <div className="space-y-1">
+                  <div className="flex items-center gap-2 flex-wrap">
+                    <span className="font-mono font-black text-amber-400 text-base">
+                      حجز #{bk.bookingNumber}
+                    </span>
+                    <span className="py-0.5 px-2.5 rounded-full text-[10px] font-black bg-white/10 text-white border border-white/15">
+                      {bk.status === "PENDING"
+                        ? "بانتظار التأكيد 🔔"
+                        : bk.status === "CONFIRMED"
+                        ? "مؤكد ✅"
+                        : bk.status === "IN_CHAIR"
+                        ? "على الكرسي 💺"
+                        : bk.status === "WAITING_LOUNGE"
+                        ? "صالة الانتظار 🛋️"
+                        : bk.status === "COMPLETED"
+                        ? "مكتمل 🏆"
+                        : bk.status === "CANCELLED"
+                        ? "ملغي ❌"
+                        : bk.status}
+                    </span>
+                    {isOverdue && (
+                      <span className="py-0.5 px-2.5 rounded-full text-[10px] font-black bg-rose-600 text-white animate-pulse">
+                        {timing.isPastDay ? "⚠️ موعد فائت" : "⏳ العميل متأخر +5د"}
+                      </span>
+                    )}
+                    {isUpcoming && (
+                      <span className="py-0.5 px-2.5 rounded-full text-[10px] font-black bg-amber-500 text-slate-950">
+                        ⏰ يقترب خلال {timing.diffMinutes ?? 15} د
+                      </span>
+                    )}
+                  </div>
+                  <p className="text-[11px] text-slate-400">
+                    تم الحجز بتاريخ:{" "}
+                    {bk.createdAt
+                      ? new Date(bk.createdAt).toLocaleString("ar-EG")
+                      : bk.bookingDate}
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setSelectedBookingDetails(null)}
+                  className="text-slate-400 hover:text-white p-1.5 rounded-lg bg-white/5 cursor-pointer"
+                >
+                  <X className="w-4 h-4" />
+                </button>
+              </div>
+
+              {/* Customer & Appointment Cards */}
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+                <div className="p-3.5 rounded-2xl bg-black/45 border border-white/10 space-y-1.5">
+                  <div className="text-[11px] font-black text-amber-400 mb-1">👤 بيانات العميل</div>
+                  <div className="font-bold text-white text-sm">
+                    {bk.customer?.name || bk.customerName || "عميل VIP"}
+                  </div>
+                  <div className="font-mono text-slate-300">
+                    {bk.customer?.phone || bk.customerPhone || "بدون رقم"}
+                  </div>
+                  {(bk.customer?.phone || bk.customerPhone) && (
+                    <div className="flex items-center gap-2 pt-1">
+                      <a
+                        href={`tel:${bk.customer?.phone || bk.customerPhone}`}
+                        className="py-1 px-2.5 rounded-lg bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-300 font-bold text-[11px]"
+                      >
+                        📞 اتصال مباشر
+                      </a>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setSelectedBookingDetails(null);
+                          handleOpenChatFromBooking(bk);
+                        }}
+                        className="py-1 px-2.5 rounded-lg bg-amber-500/20 hover:bg-amber-500/30 text-amber-300 font-bold text-[11px] cursor-pointer"
+                      >
+                        💬 فتح الشات
+                      </button>
+                    </div>
+                  )}
+                </div>
+
+                <div className="p-3.5 rounded-2xl bg-black/45 border border-white/10 space-y-1.5">
+                  <div className="text-[11px] font-black text-amber-400 mb-1">📅 تفاصيل الموعد والفرع</div>
+                  <div>
+                    <span className="text-slate-400">الفرع: </span>
+                    <strong className="text-white">{bk.branch?.name || "غير محدد"}</strong>
+                  </div>
+                  <div>
+                    <span className="text-slate-400">الموعد: </span>
+                    <strong className="text-amber-300 font-mono">
+                      {bk.bookingDate} • {bk.timeSlot}
+                    </strong>
+                  </div>
+                  <div>
+                    <span className="text-slate-400">المتخصص: </span>
+                    <strong className="text-white">
+                      {bk.specialist?.name
+                        ? `${bk.specialist.name}${bk.specialist.chairNumber ? ` (كرسي #${bk.specialist.chairNumber})` : ""}`
+                        : "أي متخصص متاح"}
+                    </strong>
+                  </div>
+                </div>
+              </div>
+
+              {/* Requested Services Breakdown */}
+              <div className="p-3.5 rounded-2xl bg-black/45 border border-white/10 space-y-2 text-xs">
+                <div className="flex items-center justify-between">
+                  <span className="font-black text-amber-400">✂️ الخدمات المطلوبة ({bkServices.length})</span>
+                  <span className="font-mono font-black text-emerald-400 text-sm">
+                    الإجمالي: {bk.totalAmount} ج.م
+                  </span>
+                </div>
+                {bkServices.length > 0 ? (
+                  <div className="divide-y divide-white/5 border border-white/10 rounded-xl overflow-hidden">
+                    {bkServices.map((srv: any, i: number) => (
+                      <div
+                        key={`det-srv-${i}`}
+                        className="p-2.5 bg-white/[0.02] flex items-center justify-between gap-2"
+                      >
+                        <div>
+                          <span className="font-bold text-white block">{srv.nameAr || srv.name || "خدمة"}</span>
+                          {srv.durationMinutes && (
+                            <span className="text-[10px] text-slate-400">
+                              المدة التقديرية: {srv.durationMinutes} دقيقة
+                            </span>
+                          )}
+                        </div>
+                        <span className="font-mono font-black text-amber-300">
+                          {srv.price || 0} ج.م
+                        </span>
+                      </div>
+                    ))}
+                  </div>
+                ) : (
+                  <p className="text-slate-400 text-[11px]">لم يتم تسجيل تفاصيل خدمات محددة.</p>
+                )}
+
+                {bk.notes && (
+                  <div className="p-2.5 rounded-xl bg-amber-500/10 border border-amber-500/20 text-amber-200 text-[11px]">
+                    <strong>📝 ملاحظات / تحديثات الحجز:</strong> {bk.notes}
+                  </div>
+                )}
+              </div>
+
+              {/* Automated Notifications Log */}
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-[11px]">
+                <div className="p-2.5 rounded-xl bg-white/5 border border-white/10 flex items-center justify-between">
+                  <span className="text-slate-300 font-bold">⏰ تذكير ما قبل الموعد:</span>
+                  <span className={bk.reminderSentAt ? "text-emerald-400 font-mono font-bold" : "text-slate-500"}>
+                    {bk.reminderSentAt
+                      ? `أُرسل ${new Date(bk.reminderSentAt).toLocaleTimeString("ar-EG", { hour: "2-digit", minute: "2-digit" })}`
+                      : "لم يُرسل بعد"}
+                  </span>
+                </div>
+                <div className="p-2.5 rounded-xl bg-white/5 border border-white/10 flex items-center justify-between">
+                  <span className="text-slate-300 font-bold">⏳ تنبيه التأخر عن الموعد:</span>
+                  <span className={bk.overdueAlertSentAt ? "text-rose-300 font-mono font-bold" : "text-slate-500"}>
+                    {bk.overdueAlertSentAt
+                      ? `أُرسل ${new Date(bk.overdueAlertSentAt).toLocaleTimeString("ar-EG", { hour: "2-digit", minute: "2-digit" })}`
+                      : "لم يُرسل بعد"}
+                  </span>
+                </div>
+              </div>
+
+              {/* Actions Footer */}
+              <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-white/10 text-xs">
+                <div className="flex flex-wrap items-center gap-1.5">
+                  {bk.status === "PENDING" && (
+                    <button
+                      type="button"
+                      onClick={() => handleUpdateBookingStatus(bk.id, "CONFIRMED")}
+                      className="py-2 px-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black cursor-pointer"
+                    >
+                      تأكيد الموعد ✅
+                    </button>
+                  )}
+                  {bk.status === "CONFIRMED" && (
+                    <button
+                      type="button"
+                      onClick={() => handleUpdateBookingStatus(bk.id, "IN_CHAIR")}
+                      className="py-2 px-3 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-black cursor-pointer"
+                    >
+                      بدء بالكرسي 💺
+                    </button>
+                  )}
+                  {(bk.status === "PENDING" || bk.status === "CONFIRMED") && (
+                    <>
+                      <button
+                        type="button"
+                        onClick={() => handleSpecialBookingAction(bk.id, "NOTIFY_LATE")}
+                        className="py-2 px-3 rounded-xl bg-rose-500/20 hover:bg-rose-500/35 text-rose-200 border border-rose-500/40 font-black cursor-pointer"
+                      >
+                        ⏳ إرسال تنبيه تأخر للعميل
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => handleSpecialBookingAction(bk.id, "LATE_FIRST_AVAILABLE")}
+                        className="py-2 px-3 rounded-xl bg-amber-500/20 hover:bg-amber-500/30 text-amber-300 border border-amber-500/40 font-bold cursor-pointer"
+                      >
+                        ⚡ ترحيل لأول كرسي
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setSelectedBookingDetails(null);
+                          handleOpenRescheduleModal(bk);
+                        }}
+                        className="py-2 px-3 rounded-xl bg-sky-500/20 hover:bg-sky-500/30 text-sky-300 border border-sky-500/40 font-bold cursor-pointer"
+                      >
+                        ⏱️ تعديل / تأجيل الموعد
+                      </button>
+                    </>
+                  )}
+                  {bk.status !== "CANCELLED" && bk.status !== "COMPLETED" && (
+                    <button
+                      type="button"
+                      onClick={() => handleUpdateBookingStatus(bk.id, "CANCELLED")}
+                      className="py-2 px-3 rounded-xl bg-rose-600/20 hover:bg-rose-600/35 text-rose-300 border border-rose-500/30 font-bold cursor-pointer"
+                    >
+                      إلغاء وإشعار العميل ❌
+                    </button>
+                  )}
+                </div>
+
+                <button
+                  type="button"
+                  onClick={() => setSelectedBookingDetails(null)}
+                  className="py-2 px-4 rounded-xl bg-white/5 hover:bg-white/10 text-slate-300 font-bold cursor-pointer"
+                >
+                  إغلاق
+                </button>
+              </div>
+            </div>
+          </div>
+        );
+      })()}
 
       {/* ─────────────────────────────────────────────────────────────
           7. LUXURY VIP ADMIN TOAST NOTIFICATION (NO WINDOWS ALERTS!)

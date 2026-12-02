@@ -88,6 +88,8 @@ async function runWatchdog(branchFilter?: string | null) {
         specialistName: bk.specialist?.name || null,
         bookingDate: bk.bookingDate,
         timeSlot: bk.timeSlot,
+        serviceIds: bk.serviceIds,
+        notes: bk.notes,
         totalAmount: bk.totalAmount,
         diffMinutes: timing.diffMinutes,
         status: bk.status,
@@ -106,11 +108,25 @@ async function runWatchdog(branchFilter?: string | null) {
             : "حان موعدك الآن";
 
         if (bk.customer?.phone) {
+          const customerReminderMsg = `⏰ تذكير بموعدك (#${bk.bookingNumber}): ${minsText} على موعدك الساعة ${bk.timeSlot} في ${bk.branch?.name || "الصالون"}${bk.specialist ? ` مع ${bk.specialist.name}` : ""}. نتشرف بحضورك في الموعد المحدد!`;
+
+          await prisma.chatMessage.create({
+            data: {
+              sender: "SALON",
+              senderName: "نظام المواعيد — دقن الباشا ⏰",
+              customerPhone: bk.customer.phone,
+              customerName: bk.customer.name,
+              branchId: bk.branchId,
+              bookingId: bk.id,
+              message: customerReminderMsg,
+            },
+          });
+
           await sendPushNotifications(
             { customerPhone: bk.customer.phone },
             {
-              title: `⏰ تذكير موعدك في صالونات وسبا الباشا (#${bk.bookingNumber})`,
-              body: `${minsText} على حجزك الساعة ${bk.timeSlot} بفرع ${bk.branch?.name || "صالونات الباشا"}${bk.specialist ? ` مع ${bk.specialist.name}` : ""}. في انتظار تشريفك 👑`,
+              title: `⏰ تذكير بموعدك (#${bk.bookingNumber})`,
+              body: customerReminderMsg,
               url: "/",
               tag: `basha-reminder-${bk.id}`,
               requireInteraction: true,
@@ -123,7 +139,7 @@ async function runWatchdog(branchFilter?: string | null) {
           {
             title: `🔔 موعد يقترب (${bk.timeSlot}) • #${bk.bookingNumber}`,
             body: `العميل ${bk.customer?.name || "VIP"} (${bk.customer?.phone || ""}) باقي ${timing.diffMinutes ?? 15} د في ${bk.branch?.name || ""}`,
-            url: "/coordinator",
+            url: "/admin",
             tag: `basha-staff-reminder-${bk.id}`,
             requireInteraction: true,
           }
@@ -149,6 +165,8 @@ async function runWatchdog(branchFilter?: string | null) {
         specialistName: bk.specialist?.name || null,
         bookingDate: bk.bookingDate,
         timeSlot: bk.timeSlot,
+        serviceIds: bk.serviceIds,
+        notes: bk.notes,
         totalAmount: bk.totalAmount,
         diffMinutes: timing.diffMinutes,
         isPastDay: timing.isPastDay,
@@ -169,18 +187,51 @@ async function runWatchdog(branchFilter?: string | null) {
           data: { overdueAlertSentAt: new Date() },
         });
 
+        // 1) Notify Salon Staff (Coordinator, Admin, Owner)
         await sendPushNotifications(
           { roles: ["COORDINATOR", "ADMIN", "OWNER"], branchId: bk.branchId },
           {
             title: timing.isPastDay
               ? `⚠️ حجز فائت من يوم (${bk.bookingDate}) لم يُغلق`
               : `⏳ تأخر عميل +5 دقائق عن موعد (${bk.timeSlot})`,
-            body: `${bk.customer?.name || "العميل"} (${bk.customer?.phone || ""}) • #${bk.bookingNumber}. تواصل معه للتأكيد أو التأجيل ⚡`,
-            url: "/coordinator",
+            body: `${bk.customer?.name || "العميل"} (${bk.customer?.phone || ""}) • #${bk.bookingNumber}. تواصل معه لاتخاذ إجراء ⚡`,
+            url: "/admin",
             tag: `basha-overdue-${bk.id}`,
             requireInteraction: true,
           }
         );
+
+        // 2) Notify Customer directly (Web Push + In-App Chat Message)
+        if (bk.customer?.phone) {
+          const lateCustomerMsg = timing.isPastDay
+            ? `⚠️ تنبيه موعد فائت (#${bk.bookingNumber}): موعدك بتاريخ (${bk.bookingDate} • ${bk.timeSlot}) في ${bk.branch?.name || "الفرع"} قد مر دون تسجيل حضور. يرجى التواصل معنا لتأجيل الموعد أو إعادة الحجز.`
+            : `⏳ تنبيه تأخر عن الموعد (#${bk.bookingNumber}): عميلنا العزيز ${bk.customer?.name || ""}، لقد تأخرت عن موعدك (${bk.timeSlot}) في ${bk.branch?.name || "الفرع"}. يرجى التوجه للفرع الآن أو إبلاغنا بتأخيرك لضمان ترتيب دورك!`;
+
+          await prisma.chatMessage.create({
+            data: {
+              sender: "SALON",
+              senderName: "منسق المواعيد — تنبيه تأخر ⏳",
+              customerPhone: bk.customer.phone,
+              customerName: bk.customer.name,
+              branchId: bk.branchId,
+              bookingId: bk.id,
+              message: lateCustomerMsg,
+            },
+          });
+
+          await sendPushNotifications(
+            { customerPhone: bk.customer.phone },
+            {
+              title: timing.isPastDay
+                ? `⚠️ مر موعد حجزك (#${bk.bookingNumber})`
+                : `⏳ تنبيه تأخر عن موعدك (#${bk.bookingNumber})`,
+              body: lateCustomerMsg,
+              url: "/",
+              tag: `basha-cust-overdue-${bk.id}`,
+              requireInteraction: true,
+            }
+          );
+        }
       }
     }
   }

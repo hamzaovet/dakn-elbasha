@@ -211,10 +211,10 @@ export default function PrinterDiagnosticsTool({
     const isClinic = selectedBranchForReceipt === "NEWSKIN";
 
     const title = isMen
-      ? "صالون دقن الباشا الملكي VIP"
+      ? "صالون دقن الباشا"
       : isWomen
-      ? "حمام الباشا الملكي وسبا VIP"
-      : "عيادات نيو سكين VIP";
+      ? "حمام الباشا"
+      : "عيادات نيو سكين";
 
     const subtitle = isMen
       ? "DAKN EL BASHA - THERMAL PRINTER TEST"
@@ -222,11 +222,12 @@ export default function PrinterDiagnosticsTool({
       ? "HAMMAM EL BASHA - THERMAL PRINTER TEST"
       : "NEW SKIN CLINIC - THERMAL PRINTER TEST";
 
-    const logo = isMen
+    const rawLogo = isMen
       ? "/dakn-logo.jpg"
       : isWomen
       ? "/hammam-logo.jpg"
       : "/newskin-logo.jpg";
+    const logo = typeof window !== "undefined" ? `${window.location.origin}${rawLogo}` : rawLogo;
 
     const printWin = window.open("", "_blank", "width=420,height=650");
     if (!printWin) {
@@ -251,9 +252,10 @@ export default function PrinterDiagnosticsTool({
               margin: 0;
             }
             body {
-              width: 72mm;
+              width: 67mm;
+              max-width: 67mm;
               margin: 0 auto;
-              padding: 4mm 2mm 10mm 2mm;
+              padding: 3mm 2.5mm 8mm 4mm;
               font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
               color: #000;
               background: #fff;
@@ -263,12 +265,13 @@ export default function PrinterDiagnosticsTool({
               box-sizing: border-box;
             }
             .header-logo {
-              width: 48px;
-              height: 48px;
+              width: 56px;
+              height: 56px;
               object-fit: cover;
               border-radius: 50%;
-              border: 1px solid #000;
-              margin-bottom: 4px;
+              border: 2px solid #000;
+              display: block;
+              margin: 0 auto 5px auto;
             }
             .title {
               font-size: 13px;
@@ -368,8 +371,8 @@ export default function PrinterDiagnosticsTool({
               <td class="val">متصل ومفعل 100%</td>
             </tr>
             <tr>
-              <td>الخط الساخن للمجموعة:</td>
-              <td class="val">01121537537</td>
+              <td>للاتصال والشكاوى:</td>
+              <td class="val">01210103025</td>
             </tr>
           </table>
 

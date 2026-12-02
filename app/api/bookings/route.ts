@@ -287,6 +287,40 @@ export async function PATCH(req: Request) {
       return NextResponse.json({ success: true, booking: updatedBooking, ticket });
     }
 
+    // Special Action: Staff manually sends Late / Reminder Notification to Customer
+    if (action === "NOTIFY_LATE") {
+      const existing = await prisma.booking.update({
+        where: { id },
+        data: { overdueAlertSentAt: new Date() },
+        include: { customer: true, branch: true, specialist: true },
+      });
+      if (existing.customer?.phone) {
+        const msgText = `⏳ تنبيه تأخر عن الموعد (#${existing.bookingNumber}): عميلنا العزيز ${existing.customer.name || ""}، فريق ${existing.branch?.name || "الفرع"} بانتظارك لموعد الساعة (${existing.timeSlot}) بتاريخ (${existing.bookingDate}). يرجى تأكيد الحضور الآن أو التواصل للتأجيل!`;
+        await prisma.chatMessage.create({
+          data: {
+            sender: "SALON",
+            senderName: "إدارة المواعيد — تنبيه حضور ⏳",
+            customerPhone: existing.customer.phone,
+            customerName: existing.customer.name,
+            branchId: existing.branchId,
+            bookingId: existing.id,
+            message: msgText,
+          },
+        });
+        await sendPushNotifications(
+          { customerPhone: existing.customer.phone },
+          {
+            title: `⏳ تنبيه موعد وحضور (#${existing.bookingNumber})`,
+            body: msgText,
+            url: "/",
+            tag: `basha-manual-late-${existing.id}`,
+            requireInteraction: true,
+          }
+        );
+      }
+      return NextResponse.json({ success: true, booking: existing });
+    }
+
     const updateData: any = {};
     if (status) updateData.status = status;
     if (notes !== undefined) updateData.notes = notes;
@@ -345,22 +379,59 @@ export async function PATCH(req: Request) {
         }
       );
     } else if (status && booking.customer?.phone) {
-      const statusLabels: Record<string, string> = {
-        CONFIRMED: "✅ تم تأكيد موعد حجزك",
-        IN_CHAIR: "💈 حان دورك الآن على الكرسي الملكي",
-        WAITING_LOUNGE: "🛋️ أنت الآن في صالة الانتظار الملكية",
-        COMPLETED: "👑 نورتنا في صالونات وسبا الباشا VIP! نتمنى لك إطلالة رائعة",
-        CANCELLED: "❌ تم إلغاء الحجز",
+      const statusMap: Record<string, { title: string; chat: string; urgent?: boolean }> = {
+        CONFIRMED: {
+          title: "✅ تم تأكيد موعد حجزك",
+          chat: `✅ تم تأكيد حجزك (#${booking.bookingNumber}) في ${booking.branch?.name || "الفرع"} يوم (${booking.bookingDate}) الساعة (${booking.timeSlot})${booking.specialist ? ` مع ${booking.specialist.name}` : ""}. نتشرف بحضورك!`,
+          urgent: true,
+        },
+        IN_CHAIR: {
+          title: "💈 حان دورك الآن على الكرسي",
+          chat: `💈 حان دورك الآن لحجز (#${booking.bookingNumber}) بفرع ${booking.branch?.name || "الفرع"}!`,
+        },
+        WAITING_LOUNGE: {
+          title: "🛋️ أنت الآن في صالة الانتظار",
+          chat: `🛋️ تم تسجيل وصولك بصالة الانتظار لحجز (#${booking.bookingNumber}) في ${booking.branch?.name || "الفرع"}.`,
+        },
+        COMPLETED: {
+          title: "✨ نورتنا! سعدنا بخدمتك",
+          chat: `✨ تم إتمام حجزك (#${booking.bookingNumber}) بنجاح في ${booking.branch?.name || "الفرع"}. سعدنا بزيارتك!`,
+        },
+        CANCELLED: {
+          title: "❌ تم إلغاء الحجز",
+          chat: `❌ عفواً، تم إلغاء حجزك رقم (#${booking.bookingNumber}) بفرع (${booking.branch?.name || "الفرع"}) موعد (${booking.bookingDate} • ${booking.timeSlot}).${notes ? ` السبب: ${notes}.` : ""} يمكنك حجز موعد بديل في أي وقت.`,
+          urgent: true,
+        },
+        NO_SHOW: {
+          title: "⚠️ تم تسجيل عدم حضور للموعد",
+          chat: `⚠️ لم يتم تسجيل حضورك لموعد (#${booking.bookingNumber}) يوم (${booking.bookingDate} • ${booking.timeSlot}) في ${booking.branch?.name || "الفرع"}. يمكنك الحجز مجدداً في أي وقت.`,
+          urgent: true,
+        },
       };
-      const pushTitle = statusLabels[status];
-      if (pushTitle) {
+
+      const cfg = statusMap[status];
+      if (cfg) {
+        if (["CONFIRMED", "CANCELLED", "NO_SHOW", "WAITING_LOUNGE"].includes(status)) {
+          await prisma.chatMessage.create({
+            data: {
+              sender: "SALON",
+              senderName: "إدارة المواعيد — إشعار الحجز 📢",
+              customerPhone: booking.customer.phone,
+              customerName: booking.customer.name,
+              branchId: booking.branchId,
+              bookingId: booking.id,
+              message: cfg.chat,
+            },
+          });
+        }
         await sendPushNotifications(
           { customerPhone: booking.customer.phone },
           {
-            title: `${pushTitle} (#${booking.bookingNumber})`,
-            body: `فرع ${booking.branch?.name || "صالونات وسبا الباشا VIP"} • ${booking.bookingDate} الساعة ${booking.timeSlot}`,
+            title: `${cfg.title} (#${booking.bookingNumber})`,
+            body: cfg.chat,
             url: "/",
             tag: `basha-booking-status-${booking.id}`,
+            ...(cfg.urgent ? { requireInteraction: true } : {}),
           }
         );
       }

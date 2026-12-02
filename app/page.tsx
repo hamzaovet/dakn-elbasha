@@ -270,50 +270,91 @@ export default function HomePage() {
     "01:00 AM",
   ];
 
-  // 15-Minute Reminder Polling
+  // Upcoming, Late/Overdue & Cancelled Appointment Alert Polling
   useEffect(() => {
     if (!customer?.id) return;
 
-    const checkUpcomingAppointment = async () => {
+    const checkCustomerAppointments = async () => {
       try {
-        const res = await fetch(`/api/bookings?customerId=${customer.id}&status=CONFIRMED`);
+        const res = await fetch(`/api/bookings?customerId=${customer.id}`, { cache: "no-store" });
         const data = await res.json();
-        if (data.success && data.bookings && data.bookings.length > 0) {
-          const today = new Date().toISOString().split("T")[0];
-          const todayBookings = data.bookings.filter((b: any) => b.bookingDate === today);
-          if (todayBookings.length > 0) {
-            const b = todayBookings[0];
-            const ackKey = `basha_ack_reminder_${b.id}`;
-            if (sessionStorage.getItem(ackKey)) {
-              return;
-            }
+        if (!data.success || !data.bookings?.length) return;
 
-            const parts = (b.timeSlot || "").trim().split(" ");
-            if (parts.length === 2) {
-              let [h, m] = parts[0].split(":").map(Number);
-              const period = parts[1];
-              if (period === "PM" && h < 12) h += 12;
-              if (period === "AM" && h === 12) h = 0;
-              const slotMin = h * 60 + m;
-              const nowMin = new Date().getHours() * 60 + new Date().getMinutes();
-              const diff = slotMin - nowMin;
-              const reminderLead = settings?.reminderMinutesBefore || 15;
-              if (diff >= -15 && diff <= reminderLead + 10) {
-                setActiveAppointmentReminder({ ...b, diffMinutes: diff });
-                const remindedKey = `basha_reminded_${b.id}`;
-                if (!sessionStorage.getItem(remindedKey)) {
-                  sessionStorage.setItem(remindedKey, "1");
-                  playCustomerReminderChime();
-                }
-              }
+        const now = new Date();
+        const today = new Intl.DateTimeFormat("en-CA", { timeZone: "Africa/Cairo" }).format(now);
+        const nowParts = new Intl.DateTimeFormat("en-GB", {
+          timeZone: "Africa/Cairo",
+          hour: "2-digit",
+          minute: "2-digit",
+          hour12: false,
+        }).formatToParts(now);
+        const cairoH = Number(nowParts.find((p) => p.type === "hour")?.value || 0) % 24;
+        const cairoM = Number(nowParts.find((p) => p.type === "minute")?.value || 0);
+        const nowMin = cairoH * 60 + cairoM;
+        const reminderLead = settings?.reminderMinutesBefore || 15;
+
+        // Priority 1: Today's active booking (upcoming or late/overdue)
+        const activeToday = data.bookings.find((b: any) => {
+          if (b.bookingDate !== today) return false;
+          if (b.status !== "CONFIRMED" && b.status !== "PENDING") return false;
+          return !sessionStorage.getItem(`basha_ack_reminder_${b.id}`);
+        });
+
+        if (activeToday) {
+          const parts = (activeToday.timeSlot || "").trim().split(" ");
+          let diff: number | null = null;
+          if (parts.length === 2) {
+            let [h, m] = parts[0].split(":").map(Number);
+            const period = parts[1].toUpperCase();
+            if (period === "PM" && h < 12) h += 12;
+            if (period === "AM" && h === 12) h = 0;
+            diff = h * 60 + m - nowMin;
+          }
+
+          const isOverdue = diff !== null && diff < -5;
+          const isUpcoming = diff !== null && diff <= reminderLead + 10 && diff >= -5;
+
+          if (isOverdue || isUpcoming || activeToday.overdueAlertSentAt) {
+            const alertKind = isOverdue ? "OVERDUE" : "UPCOMING";
+            setActiveAppointmentReminder({
+              ...activeToday,
+              diffMinutes: diff ?? 0,
+              alertKind,
+            });
+            const soundKey = `basha_reminded_${activeToday.id}_${alertKind}`;
+            if (!sessionStorage.getItem(soundKey)) {
+              sessionStorage.setItem(soundKey, "1");
+              playCustomerReminderChime();
             }
+            return;
+          }
+        }
+
+        // Priority 2: Recently cancelled booking (within 24h) not dismissed
+        const cancelledBooking = data.bookings.find((b: any) => {
+          if (b.status !== "CANCELLED") return false;
+          if (localStorage.getItem(`basha_ack_cancel_${b.id}`)) return false;
+          const updatedAt = b.updatedAt ? new Date(b.updatedAt).getTime() : 0;
+          return Date.now() - updatedAt < 24 * 60 * 60 * 1000;
+        });
+
+        if (cancelledBooking) {
+          setActiveAppointmentReminder({
+            ...cancelledBooking,
+            diffMinutes: 0,
+            alertKind: "CANCELLED",
+          });
+          const soundKey = `basha_reminded_${cancelledBooking.id}_CANCELLED`;
+          if (!sessionStorage.getItem(soundKey)) {
+            sessionStorage.setItem(soundKey, "1");
+            playCustomerReminderChime();
           }
         }
       } catch {}
     };
 
-    checkUpcomingAppointment();
-    const interval = setInterval(checkUpcomingAppointment, 60000);
+    checkCustomerAppointments();
+    const interval = setInterval(checkCustomerAppointments, 30000);
     return () => clearInterval(interval);
   }, [customer, settings]);
 
@@ -323,8 +364,11 @@ export default function HomePage() {
     if (!activeAppointmentReminder) return;
     const targetBooking = activeAppointmentReminder;
     const bId = targetBooking.id;
-    const ackKey = `basha_ack_reminder_${bId}`;
-    sessionStorage.setItem(ackKey, actionType);
+    if (targetBooking.alertKind === "CANCELLED") {
+      localStorage.setItem(`basha_ack_cancel_${bId}`, "1");
+    } else {
+      sessionStorage.setItem(`basha_ack_reminder_${bId}`, actionType);
+    }
     setActiveAppointmentReminder(null);
 
     let messageText = "";
@@ -873,69 +917,122 @@ export default function HomePage() {
   return (
     <div className={`min-h-screen ${themePageBg} text-slate-100 flex flex-col font-sans transition-colors duration-500`} dir="rtl">
       {/* ─────────────────────────────────────────────────────────────
-          0. UPCOMING APPOINTMENT 15-MINUTE REMINDER BANNER
+          0. UPCOMING / LATE / CANCELLED APPOINTMENT ALERT BANNER
          ───────────────────────────────────────────────────────────── */}
       {activeAppointmentReminder && (
         <aside
-          className={`sticky top-0 z-50 ${isWomen ? "bg-gradient-to-r from-rose-950 via-[#260515] to-rose-950 border-rose-400" : "bg-gradient-to-r from-amber-950 via-[#261505] to-amber-950 border-amber-400"} border-b-2 p-3 sm:px-8 text-white font-sans shadow-2xl animate-fade-in`}
+          className={`sticky top-0 z-50 ${
+            activeAppointmentReminder.alertKind === "CANCELLED" ||
+            activeAppointmentReminder.alertKind === "OVERDUE"
+              ? "bg-gradient-to-r from-rose-950 via-[#350814] to-rose-950 border-rose-400"
+              : isWomen
+              ? "bg-gradient-to-r from-rose-950 via-[#260515] to-rose-950 border-rose-400"
+              : "bg-gradient-to-r from-amber-950 via-[#261505] to-amber-950 border-amber-400"
+          } border-b-2 p-3 sm:px-8 text-white font-sans shadow-2xl animate-fade-in`}
           dir="rtl"
         >
           <div className="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3 text-xs">
             <div className="flex items-center gap-3">
-              <div className={`w-9 h-9 rounded-2xl ${isWomen ? "bg-rose-500" : "bg-amber-500"} text-slate-950 flex items-center justify-center font-black text-base shadow-lg animate-bounce shrink-0`}>
-                👑
+              <div
+                className={`w-9 h-9 rounded-2xl ${
+                  activeAppointmentReminder.alertKind === "CANCELLED" ||
+                  activeAppointmentReminder.alertKind === "OVERDUE"
+                    ? "bg-rose-500 text-white"
+                    : isWomen
+                    ? "bg-rose-500 text-white"
+                    : "bg-amber-500 text-slate-950"
+                } flex items-center justify-center font-black text-base shadow-lg animate-bounce shrink-0`}
+              >
+                {activeAppointmentReminder.alertKind === "CANCELLED"
+                  ? "❌"
+                  : activeAppointmentReminder.alertKind === "OVERDUE"
+                  ? "⏳"
+                  : "⏰"}
               </div>
               <div>
-                <div className="flex items-center gap-2">
-                  <span className={`font-black ${isWomen ? "text-rose-300" : "text-amber-300"} text-sm`}>
-                    تذكير بموعدك الملكي في مجموعة الباشا
+                <div className="flex items-center gap-2 flex-wrap">
+                  <span
+                    className={`font-black ${
+                      activeAppointmentReminder.alertKind === "CANCELLED" ||
+                      activeAppointmentReminder.alertKind === "OVERDUE"
+                        ? "text-rose-200"
+                        : isWomen
+                        ? "text-rose-300"
+                        : "text-amber-300"
+                    } text-sm`}
+                  >
+                    {activeAppointmentReminder.alertKind === "CANCELLED"
+                      ? "تنبيه: تم إلغاء موعد حجزك"
+                      : activeAppointmentReminder.alertKind === "OVERDUE"
+                      ? "تنبيه: لقد تأخرت عن موعدك المحدد"
+                      : "تذكير باقتراب موعد حجزك"}
                   </span>
-                  <span className={`py-0.5 px-2 rounded-full ${isWomen ? "bg-rose-500/20 text-rose-300 border-rose-500/30" : "bg-amber-500/20 text-amber-300 border-amber-500/30"} border text-[10px] font-mono font-bold`}>
+                  <span
+                    className={`py-0.5 px-2 rounded-full ${
+                      isWomen ? "bg-rose-500/20 text-rose-300 border-rose-500/30" : "bg-amber-500/20 text-amber-300 border-amber-500/30"
+                    } border text-[10px] font-mono font-bold`}
+                  >
                     حجز #{activeAppointmentReminder.bookingNumber}
                   </span>
                 </div>
-                <p className="text-slate-200 text-[11px] leading-relaxed pt-0.5">
-                  موعدك اليوم في تمام الساعة{" "}
-                  <strong className="text-white font-mono font-bold text-xs">
-                    {activeAppointmentReminder.timeSlot}
-                  </strong>{" "}
-                  بفرع{" "}
-                  <strong className={isWomen ? "text-rose-300" : "text-amber-300"}>
-                    {activeAppointmentReminder.branch?.name || "مجموعة الباشا VIP"}
-                  </strong>
-                  {activeAppointmentReminder.diffMinutes > 0
-                    ? ` (متبقي حوالي ${activeAppointmentReminder.diffMinutes} دقيقة على موعدك)`
-                    : " (حان موعدك الآن بالفرع)"}
-                  {activeAppointmentReminder.specialist
-                    ? ` • مع ${activeAppointmentReminder.specialist.name}`
-                    : ""}{" "}
-                  — طاقم العمل بانتظار تشريفك لتقديم أرقى خدمة وأعلى درجات الفخامة! 👑✨
-                </p>
+                {activeAppointmentReminder.alertKind === "CANCELLED" ? (
+                  <p className="text-slate-200 text-[11px] leading-relaxed pt-0.5">
+                    تم إلغاء حجزك بتاريخ ({activeAppointmentReminder.bookingDate} •{" "}
+                    {activeAppointmentReminder.timeSlot}) في{" "}
+                    <strong>{activeAppointmentReminder.branch?.name || "الصالون"}</strong>.
+                    {activeAppointmentReminder.notes
+                      ? ` السبب: ${activeAppointmentReminder.notes}`
+                      : " يمكنك اختيار موعد بديل الآن."}
+                  </p>
+                ) : (
+                  <p className="text-slate-200 text-[11px] leading-relaxed pt-0.5">
+                    موعدك اليوم الساعة{" "}
+                    <strong className="text-white font-mono font-bold text-xs">
+                      {activeAppointmentReminder.timeSlot}
+                    </strong>{" "}
+                    في{" "}
+                    <strong className={isWomen ? "text-rose-300" : "text-amber-300"}>
+                      {activeAppointmentReminder.branch?.name || "الصالون"}
+                    </strong>
+                    {activeAppointmentReminder.alertKind === "OVERDUE"
+                      ? ` (تجاوزت الموعد بـ ${Math.abs(activeAppointmentReminder.diffMinutes || 5)} دقيقة — أخبرنا بوضعك حتى نحافظ على دورك!)`
+                      : activeAppointmentReminder.diffMinutes > 0
+                      ? ` (متبقي حوالي ${activeAppointmentReminder.diffMinutes} دقيقة على موعدك)`
+                      : " (حان موعدك الآن بالفرع)"}
+                    {activeAppointmentReminder.specialist
+                      ? ` • مع ${activeAppointmentReminder.specialist.name}`
+                      : ""}
+                  </p>
+                )}
               </div>
             </div>
 
             <div className="flex flex-wrap items-center gap-1.5 shrink-0">
-              <button
-                type="button"
-                onClick={() => handleAcknowledgeReminder("ON_THE_WAY")}
-                className={`py-1.5 px-3 rounded-xl ${isWomen ? "bg-rose-500 text-white" : "bg-amber-500 text-slate-950"} font-black text-[11px] transition shadow-md flex items-center gap-1 cursor-pointer active:scale-95`}
-              >
-                <span>أنا في الطريق 🚗</span>
-              </button>
-              <button
-                type="button"
-                onClick={() => handleAcknowledgeReminder("ARRIVED")}
-                className="py-1.5 px-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-[11px] transition shadow-md flex items-center gap-1 cursor-pointer active:scale-95"
-              >
-                <span>متواجد بالفرع 📍</span>
-              </button>
-              <button
-                type="button"
-                onClick={() => handleAcknowledgeReminder("DELAYED_5")}
-                className={`py-1.5 px-2.5 rounded-xl bg-white/10 hover:bg-white/15 ${isWomen ? "text-rose-200 border-rose-500/30" : "text-amber-200 border-amber-500/30"} border font-bold text-[11px] transition flex items-center gap-1 cursor-pointer`}
-              >
-                <span>سأتأخر 5-10 د ⏳</span>
-              </button>
+              {activeAppointmentReminder.alertKind !== "CANCELLED" && (
+                <>
+                  <button
+                    type="button"
+                    onClick={() => handleAcknowledgeReminder("ON_THE_WAY")}
+                    className={`py-1.5 px-3 rounded-xl ${isWomen ? "bg-rose-500 text-white" : "bg-amber-500 text-slate-950"} font-black text-[11px] transition shadow-md flex items-center gap-1 cursor-pointer active:scale-95`}
+                  >
+                    <span>أنا في الطريق 🚗</span>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => handleAcknowledgeReminder("ARRIVED")}
+                    className="py-1.5 px-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-[11px] transition shadow-md flex items-center gap-1 cursor-pointer active:scale-95"
+                  >
+                    <span>متواجد بالفرع 📍</span>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => handleAcknowledgeReminder("DELAYED_5")}
+                    className={`py-1.5 px-2.5 rounded-xl bg-white/10 hover:bg-white/15 ${isWomen ? "text-rose-200 border-rose-500/30" : "text-amber-200 border-amber-500/30"} border font-bold text-[11px] transition flex items-center gap-1 cursor-pointer`}
+                  >
+                    <span>سأتأخر قليلاً ⏳</span>
+                  </button>
+                </>
+              )}
               <button
                 type="button"
                 onClick={() => handleAcknowledgeReminder("DISMISS")}
