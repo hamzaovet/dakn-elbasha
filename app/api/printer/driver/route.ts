@@ -14,10 +14,11 @@ const DRIVER_CATALOG = [
   {
     id: "xprinter",
     name: "تعريف طابعات إكس برنتر الرسمية (Xprinter Official Windows Driver)",
-    vendor: "Xprinter Technology / Seagull Scientific",
-    version: "v8.0 / 2023.1",
+    vendor: "Xprinter Technology (Official Package)",
+    version: "2025.10.22.01",
     compatibility: "Windows 7, 8, 10, 11 (32-bit & 64-bit)",
     supportedModels: [
+      "XP-Q808K",
       "XP-80C",
       "XP-N160M",
       "XP-Q800",
@@ -28,65 +29,65 @@ const DRIVER_CATALOG = [
       "XP-58IIH",
       "All POS-80 & POS-58 series",
     ],
-    recommendedFor: "طابعات الفواتير والبصمة والباركود الحرارية الأكثر انتشاراً في مصر والوطن العربي",
-    downloadUrl: "https://seagullscientific.azureedge.net/drivers/seagull/2023-1/Xprinter_2023.1.exe",
-    fallbackUrl: "https://xprinter.net/download/XP_Windows_Driver_v8.0.exe",
+    recommendedFor: "التعريف الرسمي المعتمد لطابعة XP-Q808K وطابعات الفواتير 80mm والباركود",
+    downloadUrl: "/drivers/Xprinter_POS80_Windows_Driver.zip",
+    fallbackUrl: "https://www.xprintertech.com/blog/xprinter-receipt-pos-thermal-printer-downloads",
+    isDirectDownload: true,
     instructions: [
-      "قم بتنزيل ملف التعريف وتشغيله كمسؤول (Run as Administrator).",
-      "اختر موديل الطابعة: (POS-80C) لطابعات الإيصالات مقاس 80 مم، أو (XP-365B) لطابعات الباركود.",
-      "حدد نوع المنفذ (Port): اختر USB واضغط على (Check USB Port) ليحدد المنفذ تلقائياً (مثلاً USB001).",
-      "فعّل خيار (Set as Default Printer) ثم اضغط Install.",
-      "بعد التثبيت، اضغط (Print Test Page) للتأكد من خروج ورقة الاختبار بنجاح.",
+      "اضغط على زر التحميل لتنزيل الحزمة الرسمية (Xprinter_POS80_Windows_Driver.zip) وفك الضغط عنها.",
+      "شغّل ملف التثبيت (Xprinter.receipt.driver.2025.10.22.01.exe) كمسؤول (Run as Administrator).",
+      "اختر نوع المنفذ USB ثم اختر موديل الطابعة (XP-80C أو POS-80 للطابعة XP-Q808K).",
+      "فعّل خيار (Set as Default Printer) واضغط Install ثم Test Page للتأكد من خروج الورقة.",
     ],
   },
   {
     id: "rongta",
     name: "تعريف طابعات رونجتا الحرارية (Rongta Thermal POS Driver)",
     vendor: "Rongta Technology Co.",
-    version: "v7.17",
+    version: "Official Portal",
     compatibility: "Windows 7, 8, 10, 11 (32/64-bit)",
     supportedModels: ["RP326", "RP80", "RP58", "RP328", "Rongta 80mm Series"],
     recommendedFor: "طابعات الكاشير رونجتا الشائعة في الفروع",
-    downloadUrl: "http://www.rongtatech.com/upload/driver/Rongta_Receipt_Printer_Driver.exe",
-    fallbackUrl: "https://www.rongtatech.com/downloads.html",
+    downloadUrl: "https://www.rongtaglobal.com/",
+    fallbackUrl: "https://www.rongtatech.com/",
+    isDirectDownload: false,
     instructions: [
-      "شغل ملف التثبيت واختر اللغة English.",
-      "حدد طراز الطابعة (POS 80mm Series).",
-      "اختر منفذ USB الموصل به الطابعة.",
-      "اضغط Install وانتظر ثوانٍ معدودة حتى تكتمل الرسالة بنجاح.",
+      "افتح بوابة رونجتا الرسمية وانتقل إلى قسم Support ➔ Driver Download.",
+      "اختر طراز الطابعة (80mm Receipt Printer Driver) وحمّل حزمة الويندوز.",
+      "اختر منفذ USB الموصل به الطابعة واضغط Install.",
     ],
   },
   {
     id: "epson",
-    name: "تعريف إبسون الرسمي (Epson Advanced Printer Driver APD)",
+    name: "تعريف إبسون الرسمي (Epson Thermal POS Support)",
     vendor: "Seiko Epson Corp.",
-    version: "APD v6.04",
+    version: "APD Official Portal",
     compatibility: "Windows 8, 10, 11 (32/64-bit)",
     supportedModels: ["TM-T20", "TM-T20II", "TM-T20III", "TM-T88V", "TM-T82", "TM-m30"],
     recommendedFor: "طابعات إبسون الأصلية عالية الاعتمادية",
-    downloadUrl: "https://download.epson-biz.com/modules/pos/index.php?page=single_soft&cid=7016&scat=31&pcat=3",
+    downloadUrl: "https://epson.com/Support/Point-of-Sale/Thermal-Printers/sh/s2",
     fallbackUrl: "https://epson.com",
+    isDirectDownload: false,
     instructions: [
-      "قم بتحميل وتثبيت حزمة Epson APD.",
-      "اختر موديل TM-T20 أو TM-T88 واختر منفذ USB.",
-      "اضغط Next لإنهاء التثبيت وفتح شاشة الخصائص.",
+      "اختر موديل طابعة إبسون من صفحة الدعم الرسمية وحمّل حزمة Epson APD.",
+      "اختر موديل TM-T20 أو TM-T88 وحدد منفذ USB أثناء التثبيت.",
+      "اضغط Next لإنهاء التثبيت واختبار الطباعة.",
     ],
   },
   {
     id: "zadig",
-    name: "أداة زاديج لمعالجة منافذ الـ USB (Zadig USB Virtual COM / WinUSB)",
-    vendor: "Akeo Consulting / libusb",
-    version: "v2.8",
+    name: "أداة زاديج لمعالجة منافذ الـ USB (Zadig USB Driver Tool)",
+    vendor: "Akeo Consulting / libwdi",
+    version: "v2.9",
     compatibility: "Windows 7, 8, 10, 11",
-    supportedModels: ["جميع طابعات USB التي لا تظهر في الويندوز أو يظهر عليها رمز تعجب أصفر"],
-    recommendedFor: "حل مشاكل (Device Descriptor Request Failed) والمنافذ الافتراضية",
-    downloadUrl: "https://github.com/pbatard/libwdi/releases/download/b730/zadig-2.8.exe",
+    supportedModels: ["للمتخصصين: إصلاح تعارضات USB غير المعروفة / WinUSB"],
+    recommendedFor: "تُستخدم فقط إذا ظهر علامة تعجب صفراء في Device Manager (لا تستبدل تعريف POS-80 لو ظاهر طبيعي)",
+    downloadUrl: "https://github.com/pbatard/libwdi/releases/download/v1.5.1/zadig-2.9.exe",
     fallbackUrl: "https://zadig.akeo.ie/",
+    isDirectDownload: true,
     instructions: [
-      "شغل برنامج Zadig واضغط على قائمة (Options) ثم اختر (List All Devices).",
-      "اختر اسم طابعة الكاشير أو جهاز USB غير المعروف من القائمة المنسدلة.",
-      "اختر التعريف المستهدف (WinUSB أو USB Serial).",
-      "اضغط على (Install Driver) أو (Replace Driver) وانتظر حتى ينتهي.",
+      "افتح الأداة واضغط Options ➔ List All Devices فقط عند وجود خطأ تعريف.",
+      "تُستخدم لإصلاح تعريفات USB المفقودة أو تمكين اتصال WebUSB المباشر عند الحاجة.",
     ],
   },
 ];
@@ -106,8 +107,10 @@ export async function GET(req: NextRequest) {
     }
 
     if (shouldDownload) {
-      // Redirect directly to the official driver binary
-      return NextResponse.redirect(driver.downloadUrl, { headers: corsHeaders });
+      const target = driver.downloadUrl.startsWith("/")
+        ? new URL(driver.downloadUrl, req.url).toString()
+        : driver.downloadUrl;
+      return NextResponse.redirect(target, { headers: corsHeaders });
     }
 
     return NextResponse.json({ success: true, driver }, { headers: corsHeaders });
@@ -118,7 +121,7 @@ export async function GET(req: NextRequest) {
       success: true,
       catalog: DRIVER_CATALOG,
       totalDrivers: DRIVER_CATALOG.length,
-      note: "يمكن تنزيل التعريف مباشرة بطلب /api/printer/driver?type=xprinter&download=true",
+      note: "يمكن تنزيل تعريف Xprinter الرسمي مباشرة من /drivers/Xprinter_POS80_Windows_Driver.zip",
     },
     { headers: corsHeaders }
   );

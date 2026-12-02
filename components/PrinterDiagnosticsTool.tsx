@@ -44,6 +44,7 @@ export default function PrinterDiagnosticsTool({
   const [actionLoading, setActionLoading] = useState<string | null>(null);
   const [diagData, setDiagData] = useState<any>(null);
   const [driverCatalog, setDriverCatalog] = useState<any[]>([]);
+  const [webUsbDevice, setWebUsbDevice] = useState<{ name: string; vendorId: string; productId: string; printed?: boolean } | null>(null);
   const [selectedBranchForReceipt, setSelectedBranchForReceipt] = useState<string>(defaultBranch);
   const [toastMessage, setToastMessage] = useState<{
     type: "success" | "error" | "info";
@@ -142,6 +143,61 @@ export default function PrinterDiagnosticsTool({
       showToast("error", "تعذر إرسال الأمر لمحرك الطباعة");
     } finally {
       setActionLoading(null);
+    }
+  };
+
+  const inspectWebUsbPrinter = async () => {
+    try {
+      const usb = (navigator as any).usb;
+      if (!usb) {
+        showToast("error", "المتصفح الحالي لا يدعم فحص WebUSB — استخدم Google Chrome أو Microsoft Edge.");
+        return;
+      }
+      const device = await usb.requestDevice({ filters: [] });
+      const vid = "0x" + device.vendorId.toString(16).padStart(4, "0");
+      const pid = "0x" + device.productId.toString(16).padStart(4, "0");
+      const name = device.productName || device.manufacturerName || "USB Thermal Printer";
+      let printed = false;
+
+      // Attempt direct ESC/POS test ping if endpoint permits browser USB access
+      try {
+        await device.open();
+        if (device.configuration === null) {
+          await device.selectConfiguration(1);
+        }
+        const iface = device.configuration?.interfaces?.[0];
+        if (iface) {
+          await device.claimInterface(iface.interfaceNumber);
+          const epOut = iface.alternate?.endpoints?.find((ep: any) => ep.direction === "out");
+          if (epOut) {
+            const escInit = new Uint8Array([0x1b, 0x40]);
+            const enc = new TextEncoder().encode(
+              "\n================================\n  DAKN EL BASHA - USB TEST OK\n  Xprinter XP-Q808K Ready!\n================================\n\n\n\n"
+            );
+            const cut = new Uint8Array([0x1d, 0x56, 0x00]);
+            const packet = new Uint8Array(escInit.length + enc.length + cut.length);
+            packet.set(escInit, 0);
+            packet.set(enc, escInit.length);
+            packet.set(cut, escInit.length + enc.length);
+            await device.transferOut(epOut.endpointNumber, packet);
+            printed = true;
+          }
+          await device.releaseInterface(iface.interfaceNumber);
+        }
+        await device.close();
+      } catch {}
+
+      setWebUsbDevice({ name, vendorId: vid, productId: pid, printed });
+      showToast(
+        "success",
+        printed
+          ? `✅ تم رصد الطابعة (${name}) وإرسال بون اختبار USB مباشر!`
+          : `✅ كابل الـ USB موصل والطابعة ظاهرة (${name} • ${vid}:${pid})! ثبّت تعريف الويندوز للطباعة عبر المتصفح.`
+      );
+    } catch (err: any) {
+      if (err?.name !== "NotFoundError") {
+        showToast("info", "تم إلغاء اختيار منفذ USB أو يحتاج المتصفح إذن الوصول.");
+      }
     }
   };
 
@@ -437,6 +493,8 @@ export default function PrinterDiagnosticsTool({
             className={`p-4 rounded-2xl border flex flex-col justify-between ${
               health.status === "EXCELLENT"
                 ? "bg-emerald-950/20 border-emerald-500/40 text-emerald-300"
+                : health.status === "CLOUD_MODE"
+                ? "bg-sky-950/25 border-sky-500/40 text-sky-300"
                 : health.status === "WARNING"
                 ? "bg-amber-950/20 border-amber-500/40 text-amber-300"
                 : "bg-rose-950/20 border-rose-500/40 text-rose-300"
@@ -453,6 +511,12 @@ export default function PrinterDiagnosticsTool({
                 <>
                   <CheckCircle2 className="w-5 h-5 text-emerald-400" />
                   <span>جاهزة لطباعة الفواتير 🟢</span>
+                </>
+              )}
+              {health.status === "CLOUD_MODE" && (
+                <>
+                  <CheckCircle2 className="w-5 h-5 text-sky-400" />
+                  <span>اتصال سحابي جاهز للطباعة ☁️</span>
                 </>
               )}
               {health.status === "WARNING" && (
@@ -734,6 +798,70 @@ export default function PrinterDiagnosticsTool({
                   );
                 })}
               </div>
+            ) : diagData?.isCloud ? (
+              <div className="p-6 rounded-2xl bg-[#141420] border border-sky-500/30 space-y-4">
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                  <div className="space-y-1">
+                    <h4 className="font-black text-white text-sm flex items-center gap-2">
+                      <Printer className="w-5 h-5 text-sky-400" />
+                      <span>أدوات تشغيل وفحص طابعة Xprinter XP-Q808K من السحابة</span>
+                    </h4>
+                    <p className="text-slate-300 text-xs leading-relaxed">
+                      بسبب أمان المتصفحات، خادم Vercel السحابي لا يستطيع قراءة قائمة طابعات الويندوز بالخلفية — ولكن يمكنك فوراً فحص كابل USB مباشرة، تنزيل التعريف الرسمي المدمج (2025)، أو إرسال بون اختبار 80mm لطابعتك!
+                    </p>
+                  </div>
+                </div>
+
+                {webUsbDevice && (
+                  <div className="p-3.5 rounded-xl bg-emerald-950/35 border border-emerald-500/40 flex flex-wrap items-center justify-between gap-2 text-xs">
+                    <div className="flex items-center gap-2 text-emerald-300 font-black">
+                      <CheckCircle2 className="w-4 h-4" />
+                      <span>تم رصد الجهاز عبر USB: {webUsbDevice.name}</span>
+                    </div>
+                    <span className="font-mono text-emerald-200 bg-black/40 px-2.5 py-0.5 rounded-lg">
+                      VID {webUsbDevice.vendorId} • PID {webUsbDevice.productId} {webUsbDevice.printed ? "• تم إرسال اختبار الطباعة ✅" : ""}
+                    </span>
+                  </div>
+                )}
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5">
+                  <a
+                    href="/drivers/Xprinter_POS80_Windows_Driver.zip"
+                    download="Xprinter_POS80_Windows_Driver.zip"
+                    className="py-2.5 px-3 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-black text-xs transition flex items-center justify-center gap-1.5 shadow-lg shadow-amber-500/20"
+                  >
+                    <Download className="w-4 h-4" />
+                    <span>تعريف XP-Q808K الرسمي 📦</span>
+                  </a>
+
+                  <button
+                    type="button"
+                    onClick={inspectWebUsbPrinter}
+                    className="py-2.5 px-3 rounded-xl bg-sky-500/20 hover:bg-sky-500/30 text-sky-200 border border-sky-500/40 font-black text-xs transition flex items-center justify-center gap-1.5 cursor-pointer"
+                  >
+                    <Cpu className="w-4 h-4" />
+                    <span>فحص كابل USB مباشرة 🔌</span>
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={executeThermalTestReceipt}
+                    className="py-2.5 px-3 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-200 border border-emerald-500/40 font-black text-xs transition flex items-center justify-center gap-1.5 cursor-pointer"
+                  >
+                    <Zap className="w-4 h-4" />
+                    <span>اختبار بون 80mm الآن 🧾</span>
+                  </button>
+
+                  <a
+                    href="/tools/diagnose_xprinter.bat"
+                    download="diagnose_xprinter.bat"
+                    className="py-2.5 px-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 border border-white/15 font-bold text-xs transition flex items-center justify-center gap-1.5"
+                  >
+                    <Wrench className="w-4 h-4 text-amber-400" />
+                    <span>أداة فحص ويندوز (.bat) 🛠️</span>
+                  </a>
+                </div>
+              </div>
             ) : (
               <div className="p-8 text-center rounded-2xl bg-[#141420] border border-amber-500/30 space-y-3">
                 <AlertTriangle className="w-10 h-10 text-amber-400 mx-auto" />
@@ -841,12 +969,13 @@ export default function PrinterDiagnosticsTool({
                   <div className="pt-3 border-t border-white/10 flex items-center gap-2">
                     <a
                       href={driver.downloadUrl}
-                      target="_blank"
-                      rel="noreferrer"
+                      download={driver.downloadUrl.startsWith("/") ? "" : undefined}
+                      target={driver.downloadUrl.startsWith("/") ? undefined : "_blank"}
+                      rel={driver.downloadUrl.startsWith("/") ? undefined : "noreferrer"}
                       className="flex-1 py-2 px-4 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-black text-xs transition flex items-center justify-center gap-1.5 shadow-lg shadow-amber-500/20"
                     >
                       <Download className="w-4 h-4" />
-                      <span>تحميل التعريف المعتمد (سريع) 📥</span>
+                      <span>{driver.isDirectDownload ? "تحميل التعريف المباشر (سريع) 📥" : "فتح صفحة التحميل الرسمية 🌐"}</span>
                     </a>
                     {driver.fallbackUrl && (
                       <a
