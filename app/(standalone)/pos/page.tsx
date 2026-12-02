@@ -530,10 +530,7 @@ export default function CashierPosPage() {
   // Admit customer to chair or waiting lounge
   const handleAdmitCustomerToChair = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!admitCustomerName.trim()) {
-      showToast("error", "يرجى إدخال اسم العميل");
-      return;
-    }
+    const resolvedName = admitCustomerName.trim() || (isWomenTheme ? "عميلة VIP" : "عميل صالون");
 
     const isFirstAvailable = admitSpecialistId === "FIRST_AVAILABLE" || !admitSpecialistId;
     const targetSpecId = isFirstAvailable
@@ -557,7 +554,7 @@ export default function CashierPosPage() {
         body: JSON.stringify({
           specialistId: targetSpecId,
           branchId: chosenSpec?.branchId || (selectedBranchId !== "ALL" ? selectedBranchId : branches[0]?.id),
-          customerName: admitCustomerName.trim(),
+          customerName: resolvedName,
           customerPhone: admitCustomerPhone.trim() || null,
           status: finalMode,
           initialServices: admitSelectedServices,
@@ -573,9 +570,9 @@ export default function CashierPosPage() {
       const data = await res.json();
       if (data.success) {
         if (finalMode === "WAITING") {
-          showToast("info", `تم تسجيل (${admitCustomerName}) في "صالة الاستراحة وقائمة الانتظار" 🛋️`);
+          showToast("info", `تم تسجيل (${resolvedName}) في "صالة الاستراحة وقائمة الانتظار" 🛋️`);
         } else {
-          showToast("success", `تم إجلاس العميل (${admitCustomerName}) على كرسي كابتن (${chosenSpec?.name}) 💺`);
+          showToast("success", `تم إجلاس العميل (${resolvedName}) على كرسي كابتن (${chosenSpec?.name}) 💺`);
         }
         setShowAdmitModal(false);
         setAdmitCustomerName("");
@@ -3044,10 +3041,9 @@ ${servicesText ? `*الخدمات:* \n${servicesText}\n` : ""}${productsText ? `
                   </h4>
 
                   <div>
-                    <label className="text-slate-300 font-bold block mb-1">اسم العميل *:</label>
+                    <label className="text-slate-300 font-bold block mb-1">اسم العميل (اختياري):</label>
                     <input
                       type="text"
-                      required
                       value={admitCustomerName}
                       onChange={(e) => setAdmitCustomerName(e.target.value)}
                       placeholder="مثال: محمد مصطفى"

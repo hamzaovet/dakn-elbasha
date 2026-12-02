@@ -627,8 +627,8 @@ export default function HomePage() {
   // Submit Register / Send OTP via Gmail
   const handleStartAuth = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!regForm.name.trim() || !regForm.phone.trim()) {
-      setAuthError("الاسم ورقم الهاتف مطلوبان");
+    if (!regForm.phone.trim()) {
+      setAuthError("رقم الهاتف مطلوب");
       return;
     }
     if (!regForm.email.trim()) {
@@ -644,7 +644,7 @@ export default function HomePage() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           action: "REGISTER",
-          name: regForm.name.trim(),
+          name: regForm.name.trim() || "عميل الباشا VIP",
           phone: regForm.phone.trim(),
           email: regForm.email.trim(),
         }),
@@ -1070,7 +1070,7 @@ export default function HomePage() {
           <div className="fixed inset-0 bg-gradient-to-b from-[#07070a]/95 via-[#0a0a10]/90 to-[#07070a]/98 pointer-events-none" />
 
           {/* Gateway Top Bar */}
-          <div className="relative z-10 max-w-6xl w-full mx-auto px-4 sm:px-8 pt-4 sm:pt-6 flex items-center justify-between gap-3">
+          <div className="relative z-30 max-w-6xl w-full mx-auto px-4 sm:px-8 pt-4 sm:pt-6 flex items-center justify-between gap-3">
             <div className="inline-flex items-center gap-2 py-1.5 px-3.5 rounded-full bg-amber-500/10 border border-amber-400/35 text-amber-300 text-xs font-black">
               <Crown className="w-4 h-4 text-amber-400 animate-pulse" />
               <span>منظومة الباشا الملكية VIP • اختر القسم للدخول</span>
@@ -1172,7 +1172,7 @@ export default function HomePage() {
 
                 <div className="space-y-4">
                   <div className="text-right pb-1 border-b border-rose-500/10">
-                    <h3 className="font-black text-lg sm:text-xl text-rose-300 leading-tight">حمام الباشا الملكي</h3>
+                    <h3 className="font-black text-lg sm:text-xl text-rose-300 leading-tight">حمام الباشا</h3>
                     <p className="text-xs text-slate-400 mt-0.5">84 ترعة الجبل، كينج بارك مول</p>
                   </div>
                   <p className="text-xs text-slate-300 leading-relaxed">
@@ -2678,10 +2678,9 @@ export default function HomePage() {
             {authStep === "INPUT" ? (
               <form onSubmit={handleStartAuth} className="space-y-3.5">
                 <div className="space-y-1">
-                  <label className="text-xs font-bold text-slate-300">الاسم ثلاثي:</label>
+                  <label className="text-xs font-bold text-slate-300">الاسم (اختياري):</label>
                   <input
                     type="text"
-                    required
                     value={regForm.name}
                     onChange={(e) => setRegForm({ ...regForm, name: e.target.value })}
                     placeholder="مثال: أحمد سامي أو ميار السيد"

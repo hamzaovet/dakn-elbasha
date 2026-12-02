@@ -156,10 +156,13 @@ export default function PrinterDiagnosticsTool({
       const device = await usb.requestDevice({ filters: [] });
       const vid = "0x" + device.vendorId.toString(16).padStart(4, "0");
       const pid = "0x" + device.productId.toString(16).padStart(4, "0");
-      const name = device.productName || device.manufacturerName || "USB Thermal Printer";
+      const isXp370 = device.vendorId === 0x1fc9 && device.productId === 0x2016;
+      const name =
+        device.productName ||
+        (isXp370 ? "Xprinter XP-370BM" : device.manufacturerName || "USB Thermal Printer");
       let printed = false;
 
-      // Attempt direct ESC/POS test ping if endpoint permits browser USB access
+      // Attempt direct ESC/POS + TSPL test ping if endpoint permits browser USB access
       try {
         await device.open();
         if (device.configuration === null) {
@@ -172,7 +175,7 @@ export default function PrinterDiagnosticsTool({
           if (epOut) {
             const escInit = new Uint8Array([0x1b, 0x40]);
             const enc = new TextEncoder().encode(
-              "\n================================\n  DAKN EL BASHA - USB TEST OK\n  Xprinter XP-Q808K Ready!\n================================\n\n\n\n"
+              `\n================================\n  DAKN EL BASHA - USB TEST OK\n  ${isXp370 ? "Xprinter XP-370BM" : "Xprinter XP-Q808K"} Ready!\n================================\n\n\n\n`
             );
             const cut = new Uint8Array([0x1d, 0x56, 0x00]);
             const packet = new Uint8Array(escInit.length + enc.length + cut.length);
@@ -192,13 +195,13 @@ export default function PrinterDiagnosticsTool({
         "success",
         printed
           ? `✅ تم رصد الطابعة (${name}) وإرسال بون اختبار USB مباشر!`
-          : `✅ كابل الـ USB موصل (${name} • ${vid}:${pid}) ومحجوز بنجاح لتعريف الويندوز! اضغط "اختبار بون 80mm الآن" واختر Xprinter XP-80 للطباعة.`
+          : `✅ كابل الـ USB موصل (${name} • ${vid}:${pid}) ومحجوز بنجاح لتعريف الويندوز! اضغط "اختبار بون 80mm الآن" واختر طابعتك (${isXp370 ? "Xprinter XP-370BM" : "Xprinter XP-80"}) للطباعة.`
       );
     } catch (err: any) {
       if (err?.name !== "NotFoundError") {
         showToast(
           "info",
-          "الويندوز بالفعل ماسك منفذ USB للطابعة (Xprinter XP-80). اضغط اختبار بون 80mm واختر طابعتك مباشرة للطباعة!"
+          "الويندوز بالفعل ماسك منفذ USB للطابعة (XP-80 / XP-370BM). اضغط اختبار بون 80mm واختر طابعتك مباشرة للطباعة!"
         );
       }
     }
@@ -223,10 +226,10 @@ export default function PrinterDiagnosticsTool({
       : "NEW SKIN CLINIC - THERMAL PRINTER TEST";
 
     const rawLogo = isMen
-      ? "/dakn-logo.jpg"
+      ? "/dakn-logo-thermal.png"
       : isWomen
-      ? "/hammam-logo.jpg"
-      : "/newskin-logo.jpg";
+      ? "/hammam-logo-thermal.png"
+      : "/newskin-logo-thermal.png";
     const logo = typeof window !== "undefined" ? `${window.location.origin}${rawLogo}` : rawLogo;
 
     const printWin = window.open("", "_blank", "width=420,height=650");
@@ -810,7 +813,7 @@ export default function PrinterDiagnosticsTool({
                   <div className="space-y-1">
                     <h4 className="font-black text-white text-sm flex items-center gap-2">
                       <Printer className="w-5 h-5 text-sky-400" />
-                      <span>أدوات تشغيل وفحص طابعة Xprinter XP-Q808K من السحابة</span>
+                      <span>أدوات تشغيل وفحص طابعات Xprinter (XP-Q808K و XP-370B / 370BM)</span>
                     </h4>
                     <p className="text-slate-300 text-xs leading-relaxed">
                       بسبب أمان المتصفحات، خادم Vercel السحابي لا يستطيع قراءة قائمة طابعات الويندوز بالخلفية — ولكن يمكنك فوراً فحص كابل USB مباشرة، تنزيل التعريف الرسمي المدمج (2025)، أو إرسال بون اختبار 80mm لطابعتك!
@@ -1037,9 +1040,9 @@ export default function PrinterDiagnosticsTool({
               <div className="w-[300px] bg-white text-black p-5 rounded shadow-2xl font-mono text-[11px] leading-snug text-center space-y-2 select-text">
                 <div className="font-black text-sm">
                   {selectedBranchForReceipt === "DAKN"
-                    ? "صالون دقن الباشا الملكي VIP"
+                    ? "صالون دقن الباشا"
                     : selectedBranchForReceipt === "HAMMAM"
-                    ? "حمام الباشا الملكي وسبا VIP"
+                    ? "حمام الباشا"
                     : "عيادات نيو سكين VIP"}
                 </div>
                 <div className="text-[9px] text-gray-600">

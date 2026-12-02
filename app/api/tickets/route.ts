@@ -56,10 +56,16 @@ export async function POST(req: Request) {
     } = body;
 
     const directSale = Boolean(isDirectRetail) || (!specialistId && requestedStatus === "READY_FOR_CASHIER");
+    const resolvedCustomerName =
+      typeof customerName === "string" && customerName.trim().length > 0
+        ? customerName.trim()
+        : directSale
+        ? "عميل شراء مباشر"
+        : "عميل صالون";
 
-    if (!branchId || !customerName || (!directSale && !specialistId)) {
+    if (!branchId || (!directSale && !specialistId)) {
       return NextResponse.json(
-        { success: false, error: "بيانات الفرع واسم العميل مطلوبة" },
+        { success: false, error: "بيانات الفرع والمتخصص مطلوبة" },
         { status: 400 }
       );
     }
@@ -101,7 +107,7 @@ export async function POST(req: Request) {
         specialistId: directSale ? null : specialistId,
         chairNumber: directSale ? 0 : specialist?.chairNumber || 1,
         customerId: customerId || null,
-        customerName: customerName.trim(),
+        customerName: resolvedCustomerName,
         customerPhone: customerPhone?.trim() || null,
         status: resolvedStatus,
         services: JSON.stringify(servicesList),

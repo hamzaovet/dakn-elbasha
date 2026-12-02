@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
+import { createPortal } from "react-dom";
 import QRCode from "qrcode";
 import {
   Download,
@@ -16,7 +17,15 @@ import {
   Share2,
   PlusSquare,
   Printer,
+  Copy,
+  Check,
 } from "lucide-react";
+
+declare global {
+  interface Window {
+    __bashaDeferredPrompt?: any;
+  }
+}
 
 interface PwaInstallButtonProps {
   className?: string;
@@ -36,9 +45,13 @@ export default function PwaInstallButton({
   const [qrCodeUrl, setQrCodeUrl] = useState<string>("");
   const [isAppleDevice, setIsAppleDevice] = useState<boolean>(false);
   const [isAndroidDevice, setIsAndroidDevice] = useState<boolean>(false);
+  const [mounted, setMounted] = useState<boolean>(false);
+  const [promptFeedback, setPromptFeedback] = useState<string>("");
+  const [copiedUrl, setCopiedUrl] = useState<boolean>(false);
 
   useEffect(() => {
     if (typeof window === "undefined") return;
+    setMounted(true);
 
     const targetUrl = `${window.location.origin}/?source=basha_app_install`;
     QRCode.toDataURL(targetUrl, {
@@ -77,14 +90,21 @@ export default function PwaInstallButton({
       setActiveTab("WINDOWS");
     }
 
+    if (window.__bashaDeferredPrompt) {
+      setDeferredPrompt(window.__bashaDeferredPrompt);
+    }
+
     const handleBeforeInstallPrompt = (e: Event) => {
       e.preventDefault();
+      window.__bashaDeferredPrompt = e;
       setDeferredPrompt(e);
     };
 
     const handleAppInstalled = () => {
       setIsInstalled(true);
       setInstallSuccess(true);
+      setShowHelpModal(false);
+      window.__bashaDeferredPrompt = null;
       setDeferredPrompt(null);
       setTimeout(() => setInstallSuccess(false), 5000);
     };
@@ -99,18 +119,27 @@ export default function PwaInstallButton({
   }, []);
 
   const handleMobileInstall = async () => {
-    if (deferredPrompt) {
+    const promptObj = deferredPrompt || (typeof window !== "undefined" ? window.__bashaDeferredPrompt : null);
+    if (promptObj) {
       try {
-        deferredPrompt.prompt();
-        const { outcome } = await deferredPrompt.userChoice;
+        promptObj.prompt();
+        const { outcome } = await promptObj.userChoice;
         if (outcome === "accepted") {
           setIsInstalled(true);
           setInstallSuccess(true);
           setShowHelpModal(false);
+          window.__bashaDeferredPrompt = null;
+          setDeferredPrompt(null);
+        } else {
+          setPromptFeedback("لم يكتمل التثبيت التلقائي — اتبع الخطوة اليدوية بالأسفل من قائمة (⋮) في Chrome وستظهر الأيقونة فوراً.");
+          setActiveTab("MOBILE");
+          setShowHelpModal(true);
         }
-        setDeferredPrompt(null);
       } catch (err) {
         console.error("Install prompt error:", err);
+        setPromptFeedback("متصفح الجهاز يمنع التثبيت التلقائي هنا — استخدم قائمة المتصفح (⋮) ⬅ تثبيت التطبيق / إضافة للشاشة الرئيسية.");
+        setActiveTab("MOBILE");
+        setShowHelpModal(true);
       }
     } else {
       setActiveTab("MOBILE");
@@ -118,7 +147,17 @@ export default function PwaInstallButton({
     }
   };
 
+  const copyInstallLink = () => {
+    if (typeof window === "undefined") return;
+    try {
+      navigator.clipboard.writeText(window.location.origin);
+      setCopiedUrl(true);
+      setTimeout(() => setCopiedUrl(false), 2500);
+    } catch {}
+  };
+
   const openModal = (tab: "MOBILE" | "WINDOWS" = "MOBILE") => {
+    setPromptFeedback("");
     setActiveTab(tab);
     setShowHelpModal(true);
   };
@@ -134,7 +173,7 @@ export default function PwaInstallButton({
         <div className={`flex items-center gap-1.5 flex-wrap ${className}`}>
           <button
             type="button"
-            onClick={() => (deferredPrompt && isAndroidDevice ? handleMobileInstall() : openModal("MOBILE"))}
+            onClick={() => openModal("MOBILE")}
             className="px-2.5 sm:px-3 py-1.5 rounded-xl bg-gradient-to-r from-emerald-500 to-emerald-600 hover:from-emerald-400 hover:to-emerald-500 text-black font-black text-[11px] sm:text-xs flex items-center gap-1.5 shadow-md shadow-emerald-500/20 active:scale-95 transition-all cursor-pointer whitespace-nowrap"
             title="تثبيت التطبيق على التابلت والموبايل (أندرويد، آيباد، وآيفون)"
           >
@@ -216,26 +255,34 @@ export default function PwaInstallButton({
         </div>
       )}
 
-      {/* Success Toast */}
-      {installSuccess && (
-        <div className="fixed bottom-5 right-5 z-[99999] p-4 rounded-2xl bg-emerald-950/95 border border-emerald-500 text-white flex items-center gap-3 shadow-2xl">
-          <CheckCircle className="text-emerald-400" size={20} />
-          <div>
-            <div className="text-xs font-black text-white">تم تثبيت التطبيق بنجاح! 🎉</div>
-            <div className="text-[10px] text-white/70">
-              أصبحت أيقونة التطبيق متوفرة الآن على شاشتك الرئيسية.
+      {/* Success Toast & Multi-Platform Install Modal rendered via Portal to avoid stacking-context clipping */}
+      {mounted &&
+        installSuccess &&
+        createPortal(
+          <div className="fixed bottom-5 right-5 z-[99999] p-4 rounded-2xl bg-emerald-950/95 border border-emerald-500 text-white flex items-center gap-3 shadow-2xl" dir="rtl">
+            <CheckCircle className="text-emerald-400" size={20} />
+            <div>
+              <div className="text-xs font-black text-white">تم تثبيت التطبيق بنجاح! 🎉</div>
+              <div className="text-[10px] text-white/70">
+                أصبحت أيقونة التطبيق متوفرة الآن على شاشتك الرئيسية.
+              </div>
             </div>
-          </div>
-        </div>
-      )}
+          </div>,
+          document.body
+        )}
 
       {/* Multi-Platform Install Modal (Tablet, Android, iPhone/iPad, Windows) */}
-      {showHelpModal && (
-        <div
-          className="fixed inset-0 z-[99999] bg-black/85 backdrop-blur-md flex items-center justify-center p-4"
-          dir="rtl"
-        >
-          <div className="bg-[#12121a] border border-amber-500/40 rounded-3xl w-full max-w-lg p-5 sm:p-6 shadow-2xl text-white relative space-y-4 text-right max-h-[90vh] overflow-y-auto">
+      {mounted &&
+        showHelpModal &&
+        createPortal(
+          <div
+            className="fixed inset-0 z-[99999] bg-black/90 backdrop-blur-md flex items-center justify-center p-3 sm:p-4"
+            dir="rtl"
+            onClick={(e) => {
+              if (e.target === e.currentTarget) setShowHelpModal(false);
+            }}
+          >
+            <div className="bg-[#12121a] border-2 border-amber-500/50 rounded-3xl w-full max-w-lg p-4 sm:p-6 shadow-2xl text-white relative space-y-4 text-right max-h-[90dvh] overflow-y-auto">
             {/* Modal Header */}
             <div className="flex items-center justify-between pb-3 border-b border-white/10">
               <div className="flex items-center gap-2.5">
@@ -291,33 +338,50 @@ export default function PwaInstallButton({
             {/* Tab 1: TABLET / MOBILE / iPHONE / iPAD */}
             {activeTab === "MOBILE" && (
               <div className="space-y-3.5 text-xs text-white/80">
-                {/* 1. Android Tablet & Phone One-Click Install */}
-                <div className="p-3.5 rounded-2xl bg-emerald-500/10 border border-emerald-500/30 space-y-2">
+                {/* 1. Android Tablet & Phone Install (Samsung, Lenovo, Xiaomi, Oppo, CCIT) */}
+                <div className="p-3.5 rounded-2xl bg-emerald-500/10 border border-emerald-500/35 space-y-2.5">
                   <div className="font-black text-emerald-400 flex items-center gap-2">
                     <Tablet size={16} />
-                    <span>لأجهزة تابلت وموبايل أندرويد (Samsung, Lenovo, Xiaomi, Oppo):</span>
+                    <span>لأجهزة تابلت وموبايل أندرويد (CCIT / Samsung / Lenovo / Xiaomi):</span>
                   </div>
-                  {deferredPrompt ? (
-                    <>
-                      <p className="text-[11px] text-white/75">
-                        المتصفح جاهز للتثبيت الآن بضغطة زر واحدة بدون متجر جوجل:
-                      </p>
-                      <button
-                        type="button"
-                        onClick={handleMobileInstall}
-                        className="w-full py-2.5 px-3 rounded-xl bg-gradient-to-r from-emerald-500 to-emerald-600 hover:brightness-110 text-black font-black text-xs flex items-center justify-center gap-2 shadow-lg shadow-emerald-500/20 active:scale-95 transition-all cursor-pointer animate-pulse"
-                      >
-                        <Download size={15} />
-                        <span>تثبيت التطبيق الآن بضغطة واحدة 📱</span>
-                      </button>
-                    </>
-                  ) : (
-                    <ol className="list-decimal list-inside space-y-1 text-[11px] text-white/75 pr-1">
-                      <li>افتح الرابط في متصفح <strong>Google Chrome</strong> (وليس متصفح واتساب/فيسبوك).</li>
-                      <li>اضغط على قائمة <strong>(⋮)</strong> أعلى يمين/يسار المتصفح.</li>
-                      <li>اضغط على <strong>&quot;تثبيت التطبيق&quot; (Install app)</strong> أو <strong>&quot;إضافة للشاشة الرئيسية&quot;</strong>.</li>
-                    </ol>
+
+                  {promptFeedback && (
+                    <div className="p-2.5 rounded-xl bg-amber-500/15 border border-amber-400/40 text-amber-200 text-[11px] font-bold">
+                      {promptFeedback}
+                    </div>
                   )}
+
+                  {deferredPrompt ? (
+                    <button
+                      type="button"
+                      onClick={handleMobileInstall}
+                      className="w-full py-3 px-3 rounded-xl bg-gradient-to-r from-emerald-500 to-emerald-600 hover:brightness-110 text-black font-black text-xs flex items-center justify-center gap-2 shadow-lg shadow-emerald-500/20 active:scale-95 transition-all cursor-pointer"
+                    >
+                      <Download size={15} />
+                      <span>تثبيت التطبيق الآن بضغطة واحدة 📱</span>
+                    </button>
+                  ) : null}
+
+                  <ol className="list-decimal list-inside space-y-1.5 text-[11px] text-white/85 pr-1 leading-relaxed">
+                    <li>
+                      تأكد من فتح الرابط في متصفح <strong>Google Chrome</strong> (بعض برامج الـ QR على التابلت تفتح داخل متصفح داخلي لا يدعم التثبيت — انسخ الرابط بالأسفل وافتحه في Chrome).
+                    </li>
+                    <li>
+                      اضغط على قائمة الثلاث نقاط <strong>(⋮)</strong> أعلى يمين/يسار متصفح كروم.
+                    </li>
+                    <li>
+                      اختر <strong>&quot;إضافة إلى الشاشة الرئيسية&quot; (Add to Home screen)</strong> أو <strong>&quot;تثبيت التطبيق&quot; (Install app)</strong>.
+                    </li>
+                  </ol>
+
+                  <button
+                    type="button"
+                    onClick={copyInstallLink}
+                    className="w-full py-2 px-3 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 text-slate-200 font-bold text-[11px] flex items-center justify-center gap-2 cursor-pointer transition"
+                  >
+                    {copiedUrl ? <Check size={14} className="text-emerald-400" /> : <Copy size={14} className="text-emerald-400" />}
+                    <span>{copiedUrl ? "تم نسخ رابط التطبيق بنجاح! الصقه في Google Chrome ✅" : "نسخ رابط التطبيق لفتحه في متصفح Google Chrome"}</span>
+                  </button>
                 </div>
 
                 {/* 2. iPhone & iPad Safari Visual Guide */}
@@ -420,7 +484,8 @@ export default function PwaInstallButton({
               إغلاق النافذة
             </button>
           </div>
-        </div>
+        </div>,
+        document.body
       )}
     </>
   );

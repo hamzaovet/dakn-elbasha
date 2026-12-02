@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import PwaInstallButton from "@/components/PwaInstallButton";
@@ -24,6 +24,13 @@ export default function StaffLoginPage() {
   const [pin, setPin] = useState("");
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
+
+  useEffect(() => {
+    // Strictly prevent any browser or cache autofill on mount
+    setUsername("");
+    setPassword("");
+    setPin("");
+  }, []);
 
   const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -96,17 +103,13 @@ export default function StaffLoginPage() {
         {/* Triple Logos and Brand Header */}
         <div className="text-center space-y-3">
           <div className="flex items-center justify-center gap-3.5">
-            <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl overflow-hidden border-2 border-amber-400/80 bg-black shadow-xl shadow-amber-500/25 p-0.5 hover:scale-105 transition" title="صالون دقن الباشا (رجالي VIP)">
+            <div className="w-20 h-16 sm:w-24 sm:h-20 rounded-2xl overflow-hidden border-2 border-amber-400/80 bg-[#181715] shadow-xl shadow-amber-500/25 p-1 hover:scale-105 transition" title="صالون دقن الباشا (رجالي VIP)">
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/dakn-logo.jpg" alt="دقن الباشا" className="w-full h-full object-cover rounded-xl" />
+              <img src="/dakn-login-logo.jpg" alt="دقن الباشا" className="w-full h-full object-contain rounded-xl" />
             </div>
-            <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl overflow-hidden border-2 border-rose-400/80 bg-black shadow-xl shadow-rose-500/25 p-0.5 hover:scale-105 transition" title="حمام وسبا الباشا (حريمي VIP)">
+            <div className="w-20 h-16 sm:w-24 sm:h-20 rounded-2xl overflow-hidden border-2 border-rose-400/80 bg-[#181715] shadow-xl shadow-rose-500/25 p-1 hover:scale-105 transition" title="حمام الباشا (حريمي وسبا)">
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/hammam-logo.jpg" alt="حمام الباشا" className="w-full h-full object-cover rounded-xl" />
-            </div>
-            <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl overflow-hidden border-2 border-amber-200/80 bg-black shadow-xl shadow-pink-500/25 p-0.5 hover:scale-105 transition" title="عيادة نيو سكين VIP (New Skin Clinic)">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/newskin-logo.jpg" alt="نيو سكين New Skin VIP" className="w-full h-full object-cover rounded-xl" />
+              <img src="/hammam-login-logo.jpg" alt="حمام الباشا" className="w-full h-full object-contain rounded-xl" />
             </div>
           </div>
 
@@ -140,8 +143,13 @@ export default function StaffLoginPage() {
             </label>
             <input
               type="text"
-              name="fake_user_field"
-              autoComplete="new-password"
+              name="basha_staff_usr_x"
+              autoComplete="off"
+              autoCorrect="off"
+              autoCapitalize="none"
+              spellCheck={false}
+              data-lpignore="true"
+              data-form-type="other"
               readOnly
               onFocus={(e) => e.target.removeAttribute("readonly")}
               required
@@ -159,8 +167,10 @@ export default function StaffLoginPage() {
             </label>
             <input
               type="password"
-              name="fake_pass_field"
+              name="basha_staff_pwd_x"
               autoComplete="new-password"
+              data-lpignore="true"
+              data-form-type="other"
               readOnly
               onFocus={(e) => e.target.removeAttribute("readonly")}
               required

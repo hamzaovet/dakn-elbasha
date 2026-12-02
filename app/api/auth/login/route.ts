@@ -21,26 +21,15 @@ export async function POST(req: Request) {
     // Flexible username alias resolution
     const aliasMap: Record<string, string[]> = {
       hossam: ["hossam", "spec-hossam"],
-      "spec-hossam": ["hossam", "spec-hossam"],
-      ahmed: ["ahmed", "manager-dakn", "supervisor-ahmed", "ahmed-bibo", "bibo", "bebo"],
-      bibo: ["ahmed", "ahmed-bibo", "bibo"],
-      bebo: ["ahmed", "ahmed-bibo", "bebo"],
-      "ahmed-bibo": ["ahmed", "ahmed-bibo"],
+      bibo: ["ahmed-bibo", "bibo", "bebo"],
+      bebo: ["ahmed-bibo", "bebo", "bibo"],
+      "ahmed-bibo": ["ahmed-bibo"],
       shimaa: ["shimaa", "madam-shimaa"],
-      "manager-dakn": ["ahmed", "manager-dakn"],
-      nada: ["cashier-hammam", "nada", "manager-hammam"],
-      "manager-hammam": ["nada", "manager-hammam"],
-      saja: ["cashier-dakn", "saja"],
+      nada: ["nada"],
+      saja: ["saja"],
       samah: ["samah"],
-      sales: ["booking", "sales1", "sales"],
-      sales1: ["booking", "sales1"],
+      sales1: ["sales1"],
       sales2: ["sales2"],
-      sara: ["sara", "manager-newskin"],
-      "manager-newskin": ["sara", "manager-newskin"],
-      marketing: ["marketing", "social-media", "offers-mgr"],
-      "cashier-dakn": ["cashier-dakn", "cashier1", "saja"],
-      "cashier-hammam": ["cashier-hammam", "cashier2", "nada"],
-      "cashier-newskin": ["cashier-newskin", "cashier3"],
     };
 
     const searchUsernames = aliasMap[cleanUsername] || [cleanUsername];
@@ -61,20 +50,24 @@ export async function POST(req: Request) {
       );
     }
 
-    // Password Check - Flexible for staff
-    const validPasswords = [user.passwordHash, "password123", "123456789"];
-    if (!validPasswords.includes(password.trim())) {
+    // Strict Unique Password Check
+    if (!user.passwordHash || user.passwordHash !== password.trim()) {
       return NextResponse.json(
         { success: false, error: "اسم المستخدم أو كلمة المرور غير صحيحة" },
         { status: 401 }
       );
     }
 
-    // PIN Check if provided or required
-    const validPins = [user.pin, "157230", "1234"];
-    if (pin && !validPins.includes(pin.trim())) {
+    // Strict Unique PIN Check
+    if (user.pin && pin && user.pin !== pin.trim()) {
       return NextResponse.json(
         { success: false, error: "رمز الـ PIN السري غير صحيح" },
+        { status: 401 }
+      );
+    }
+    if (user.pin && !pin?.trim()) {
+      return NextResponse.json(
+        { success: false, error: "يرجى إدخال رمز الـ PIN السري الخاص بحسابك" },
         { status: 401 }
       );
     }

@@ -128,8 +128,8 @@ export default function MobilePwaPrompt() {
         if (choiceResult?.outcome === "accepted") {
           setInstalledSuccess(true);
           setShowPrompt(false);
+          setDeferredPrompt(null);
         }
-        setDeferredPrompt(null);
       } catch (err) {
         console.warn("[Basha PWA] Install error:", err);
       }
@@ -183,7 +183,7 @@ export default function MobilePwaPrompt() {
               <div className="flex items-center gap-3">
                 <div className="w-14 h-14 rounded-2xl overflow-hidden border-2 border-amber-400 bg-black shadow-lg shadow-amber-500/30 shrink-0 p-0.5">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src="/dakn-logo.jpg" alt="الباشا VIP" className="w-full h-full object-contain rounded-xl" />
+                  <img src="/icon-192.png" alt="حمام ودقن الباشا VIP" className="w-full h-full object-cover rounded-xl" />
                 </div>
                 <div>
                   <h3 className="font-black text-white text-base">تطبيق صالونات وسبا الباشا VIP 👑</h3>
@@ -317,8 +317,8 @@ export default function MobilePwaPrompt() {
               </button>
             </div>
 
-            {/* 3. Android Chrome Step-by-Step Guide (Fallback if native prompt not ready) */}
-            {isAndroid && !deferredPrompt && (
+            {/* 3. Android Chrome Step-by-Step Guide (Always visible on Android Tablets/Phones including CCIT) */}
+            {isAndroid && (
               <div className="p-3.5 rounded-2xl bg-amber-500/10 border border-amber-500/30 space-y-2.5 text-xs text-amber-200">
                 <p className="font-black text-amber-300 flex items-center gap-2 text-sm">
                   <span>🤖 خطوات تثبيت التطبيق على تابلت وهاتف الأندرويد:</span>
@@ -328,13 +328,13 @@ export default function MobilePwaPrompt() {
                     <span className="w-6 h-6 rounded-full bg-amber-500 text-slate-950 font-black flex items-center justify-center text-xs shrink-0">
                       1
                     </span>
-                    <span>اضغط على الثلاث نقاط أعلى الشاشة في متصفح كروم (⋮).</span>
+                    <span>افتح الرابط في متصفح <strong>Google Chrome</strong> ثم اضغط على الثلاث نقاط أعلى الشاشة (⋮).</span>
                   </div>
                   <div className="flex items-center gap-2.5 bg-black/40 p-2 rounded-xl border border-white/5">
                     <span className="w-6 h-6 rounded-full bg-amber-500 text-slate-950 font-black flex items-center justify-center text-xs shrink-0">
                       2
                     </span>
-                    <span>اختر من القائمة <strong>&quot;تثبيت التطبيق&quot;</strong> أو <strong>&quot;إضافة إلى الشاشة الرئيسية 📲&quot;</strong>.</span>
+                    <span>اختر من القائمة <strong>&quot;تثبيت التطبيق&quot; (Install app)</strong> أو <strong>&quot;إضافة إلى الشاشة الرئيسية 📲&quot;</strong>.</span>
                   </div>
                 </div>
               </div>

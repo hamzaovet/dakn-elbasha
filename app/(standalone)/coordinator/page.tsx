@@ -667,10 +667,11 @@ export default function CoordinatorControlPage() {
   // Start direct Walk-in inside an opened Available Chair
   const handleStartWalkInOnOpenedChair = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!openedSpecialist || !chairWalkInName.trim()) {
-      notify("error", "يرجى إدخال اسم العميل");
+    if (!openedSpecialist) {
+      notify("error", "يرجى اختيار المتخصص أولاً");
       return;
     }
+    const resolvedChairName = chairWalkInName.trim() || "عميل صالون";
     try {
       setActionLoading(true);
       const res = await fetch("/api/tickets", {
@@ -679,7 +680,7 @@ export default function CoordinatorControlPage() {
         body: JSON.stringify({
           specialistId: openedSpecialist.id,
           branchId: openedSpecialist.branchId,
-          customerName: chairWalkInName.trim(),
+          customerName: resolvedChairName,
           customerPhone: chairWalkInPhone.trim() || null,
           initialServices: chairWalkInServices.map((s) => ({
             id: s.id,
@@ -709,10 +710,7 @@ export default function CoordinatorControlPage() {
 
   // Global Walk-in Router Modal Submit
   const handleSubmitWalkInRouter = async (mode: "IN_CHAIR" | "WAITING") => {
-    if (!walkInName.trim()) {
-      notify("error", "يرجى إدخال اسم العميل");
-      return;
-    }
+    const resolvedWalkInName = walkInName.trim() || "عميل صالون";
     const isBranchLocked = Boolean(
       currentUser?.branchId &&
         currentUser?.role !== "owner" &&
@@ -761,7 +759,7 @@ export default function CoordinatorControlPage() {
         body: JSON.stringify({
           specialistId: chosenSpec.id,
           branchId: targetBranchId,
-          customerName: walkInName.trim(),
+          customerName: resolvedWalkInName,
           customerPhone: walkInPhone.trim() || null,
           initialServices: preparedServices,
           status: finalStatus,
@@ -1066,10 +1064,11 @@ export default function CoordinatorControlPage() {
 
   const handleCreateSalesBooking = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!salesBookingForm.branchId || !salesBookingForm.customerName.trim() || !salesBookingForm.customerPhone.trim()) {
-      notify("error", "يرجى إدخال الفرع واسم العميل ورقم الموبايل");
+    if (!salesBookingForm.branchId || !salesBookingForm.customerPhone.trim()) {
+      notify("error", "يرجى إدخال الفرع ورقم الموبايل");
       return;
     }
+    const resolvedSalesName = salesBookingForm.customerName.trim() || "عميل حجز VIP";
     try {
       setActionLoading(true);
       const res = await fetch("/api/bookings", {
@@ -1077,7 +1076,7 @@ export default function CoordinatorControlPage() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           branchId: salesBookingForm.branchId,
-          customerName: salesBookingForm.customerName.trim(),
+          customerName: resolvedSalesName,
           customerPhone: salesBookingForm.customerPhone.trim(),
           specialistId: salesBookingForm.specialistId || null,
           serviceIds: salesSelectedServices,
@@ -2742,10 +2741,9 @@ export default function CoordinatorControlPage() {
                   <form onSubmit={handleStartWalkInOnOpenedChair} className="space-y-3 text-xs">
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                       <div>
-                        <label className="text-slate-300 font-bold block mb-1">اسم العميل *:</label>
+                        <label className="text-slate-300 font-bold block mb-1">اسم العميل (اختياري):</label>
                         <input
                           type="text"
-                          required
                           value={chairWalkInName}
                           onChange={(e) => setChairWalkInName(e.target.value)}
                           placeholder="مثال: أحمد محمود"
@@ -2891,7 +2889,7 @@ export default function CoordinatorControlPage() {
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
-                  <label className="text-slate-300 font-bold block mb-1">اسم الزبون *:</label>
+                  <label className="text-slate-300 font-bold block mb-1">اسم الزبون (اختياري):</label>
                   <input
                     type="text"
                     value={walkInName}
@@ -3488,10 +3486,9 @@ export default function CoordinatorControlPage() {
                   </select>
                 </div>
                 <div>
-                  <label className="text-slate-300 font-bold block mb-1">اسم العميل *:</label>
+                  <label className="text-slate-300 font-bold block mb-1">اسم العميل (اختياري):</label>
                   <input
                     type="text"
-                    required
                     value={salesBookingForm.customerName}
                     onChange={(e) => setSalesBookingForm({ ...salesBookingForm, customerName: e.target.value })}
                     placeholder="مثال: أ. كريم"
