@@ -1782,205 +1782,211 @@ ${servicesText ? `*الخدمات:* \n${servicesText}\n` : ""}${productsText ? `
       )}
 
       {/* ─────────────────────────────────────────────────────────────
-          1. POS HEADER
+          1. POS HEADER (CLEAN 2-TIER RESPONSIVE COMMAND BAR)
          ───────────────────────────────────────────────────────────── */}
       <header
-        className={`sticky top-0 z-40 backdrop-blur-md px-4 sm:px-8 py-3.5 flex items-center justify-between shadow-lg no-print transition-colors duration-300 ${
+        className={`sticky top-0 z-40 backdrop-blur-md px-4 sm:px-6 py-3 shadow-lg no-print transition-colors duration-300 ${
           isWomenTheme
             ? "bg-[#150612]/95 border-b border-rose-500/35 shadow-rose-950/20"
             : "bg-[#0f0f15]/95 border-b border-amber-500/25 shadow-black/40"
         }`}
       >
-        <div className="flex items-center gap-3">
-          <div
-            className={`w-11 h-11 rounded-2xl overflow-hidden border-2 bg-black shrink-0 shadow-md ${
-              isWomenTheme ? "border-rose-400 shadow-rose-500/20" : "border-amber-400 shadow-amber-500/20"
-            }`}
-          >
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src={isWomenTheme ? "/hammam-logo.jpg" : "/dakn-logo.jpg"}
-              alt="Logo"
-              className="w-full h-full object-cover"
-            />
-          </div>
-          <div>
-            <div className="flex items-center gap-2">
-              <h2 className={`text-base sm:text-lg font-black ${isWomenTheme ? "text-rose-300" : "text-amber-400"}`}>
-                {isWomenTheme
-                  ? "كاشير حمام الباشا VIP (نقطة البيع والسبا) 🧖‍♀️✨"
-                  : isMenTheme
-                  ? "كاشير صالون دقن الباشا VIP (نقطة البيع POS) 💈👑"
-                  : "كاشير مجموعة الباشا VIP (نقطة البيع POS)"}
-              </h2>
-              <span
-                className={`py-0.5 px-2 rounded-lg text-[10px] font-black border ${
-                  isWomenTheme
-                    ? "bg-rose-500/20 text-rose-300 border-rose-500/40"
-                    : "bg-emerald-500/20 text-emerald-300 border-emerald-500/30"
+        <div className="max-w-7xl mx-auto space-y-2.5">
+          {/* Tier 1: Brand Identity, Branch Switcher & System Navigation */}
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <div className="flex items-center gap-3 min-w-0 shrink-0">
+              <div
+                className={`w-11 h-11 rounded-2xl overflow-hidden border-2 bg-black shrink-0 shadow-md ${
+                  isWomenTheme ? "border-rose-400 shadow-rose-500/20" : "border-amber-400 shadow-amber-500/20"
                 }`}
               >
-                نشط 🟢
-              </span>
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src={isWomenTheme ? "/hammam-logo.jpg" : "/dakn-logo.jpg"}
+                  alt="Logo"
+                  className="w-full h-full object-cover"
+                />
+              </div>
+              <div className="min-w-0">
+                <div className="flex flex-wrap items-center gap-2">
+                  <h2 className={`text-sm sm:text-base font-black whitespace-nowrap ${isWomenTheme ? "text-rose-300" : "text-amber-400"}`}>
+                    {isWomenTheme
+                      ? "كاشير حمام الباشا VIP (نقطة البيع) 🧖‍♀️✨"
+                      : isMenTheme
+                      ? "كاشير صالون دقن الباشا VIP (نقطة البيع POS) 💈👑"
+                      : "كاشير مجموعة الباشا VIP (نقطة البيع POS)"}
+                  </h2>
+                  <span
+                    className={`py-0.5 px-2 rounded-lg text-[10px] font-black border shrink-0 whitespace-nowrap ${
+                      isWomenTheme
+                        ? "bg-rose-500/20 text-rose-300 border-rose-500/40"
+                        : "bg-emerald-500/20 text-emerald-300 border-emerald-500/30"
+                    }`}
+                  >
+                    نشط 🟢
+                  </span>
+                </div>
+                <p className="text-xs text-slate-400 font-bold truncate">
+                  الكاشير: {currentUser?.name}
+                </p>
+              </div>
             </div>
-            <p className="text-xs text-slate-400 font-bold">
-              الكاشير: {currentUser?.name}
-            </p>
+
+            <div className="flex flex-wrap items-center gap-2">
+              {isOwnerOrGM ? (
+                <select
+                  value={activeBranchId}
+                  onChange={(e) => setSelectedBranchId(e.target.value)}
+                  className={`py-1.5 px-3 rounded-xl bg-[#181822] border text-xs font-bold focus:outline-none transition whitespace-nowrap ${
+                    isWomenTheme
+                      ? "border-rose-500/40 text-rose-300 focus:border-rose-400"
+                      : "border-amber-500/30 text-amber-300 focus:border-amber-400"
+                  }`}
+                >
+                  <option value="ALL">جميع الفروع (المركزية)</option>
+                  {branches.map((b) => (
+                    <option key={b.id} value={b.id}>
+                      {b.name}
+                    </option>
+                  ))}
+                </select>
+              ) : (
+                <div
+                  className={`py-1.5 px-3 rounded-xl border text-xs font-black flex items-center gap-1.5 shadow-md whitespace-nowrap ${
+                    isWomenTheme
+                      ? "bg-rose-500/15 border-rose-500/40 text-rose-300 shadow-rose-950/30"
+                      : "bg-amber-500/15 border-amber-500/40 text-amber-300 shadow-amber-950/30"
+                  }`}
+                  title="فرعك المصرح به حصرياً - غير متاح تبديل الفرع"
+                >
+                  <Lock className={`w-3.5 h-3.5 ${isWomenTheme ? "text-rose-400" : "text-amber-400"}`} />
+                  <span>{branches.find((b) => b.id === activeBranchId)?.name || currentUser?.branch?.name || "فرعك المعتمد"}</span>
+                  <span className="text-[10px] opacity-75">(فرعك 🔒)</span>
+                </div>
+              )}
+
+              <button
+                onClick={fetchPosData}
+                className="p-2 rounded-xl bg-white/5 hover:bg-white/10 text-slate-300 transition cursor-pointer shrink-0"
+                title="تحديث"
+              >
+                <RefreshCw className="w-4 h-4" />
+              </button>
+
+              <Link
+                href="/admin"
+                className="py-1.5 px-3 rounded-xl bg-amber-500/10 hover:bg-amber-500/20 border border-amber-500/30 text-amber-400 text-xs font-bold transition whitespace-nowrap shrink-0"
+              >
+                لوحة الإدارة ⚙️
+              </Link>
+
+              <button
+                onClick={handleLogout}
+                className="p-2 rounded-xl bg-rose-500/10 hover:bg-rose-500/20 text-rose-300 border border-rose-500/30 transition text-xs font-bold cursor-pointer shrink-0"
+                title="خروج"
+              >
+                <LogOut className="w-4 h-4" />
+              </button>
+            </div>
           </div>
-        </div>
 
-        {/* Branch Switcher & Actions */}
-        <div className="flex items-center gap-2 sm:gap-3">
-          {isOwnerOrGM ? (
-            <select
-              value={activeBranchId}
-              onChange={(e) => setSelectedBranchId(e.target.value)}
-              className={`py-1.5 px-3 rounded-xl bg-[#181822] border text-xs font-bold focus:outline-none transition ${
-                isWomenTheme
-                  ? "border-rose-500/40 text-rose-300 focus:border-rose-400"
-                  : "border-amber-500/30 text-amber-300 focus:border-amber-400"
-              }`}
-            >
-              <option value="ALL">جميع الفروع (المركزية)</option>
-              {branches.map((b) => (
-                <option key={b.id} value={b.id}>
-                  {b.name}
-                </option>
-              ))}
-            </select>
-          ) : (
-            <div
-              className={`py-1.5 px-3 rounded-xl border text-xs font-black flex items-center gap-1.5 shadow-md ${
-                isWomenTheme
-                  ? "bg-rose-500/15 border-rose-500/40 text-rose-300 shadow-rose-950/30"
-                  : "bg-amber-500/15 border-amber-500/40 text-amber-300 shadow-amber-950/30"
-              }`}
-              title="فرعك المصرح به حصرياً - غير متاح تبديل الفرع"
-            >
-              <Lock className={`w-3.5 h-3.5 ${isWomenTheme ? "text-rose-400" : "text-amber-400"}`} />
-              <span>{branches.find((b) => b.id === activeBranchId)?.name || currentUser?.branch?.name || "فرعك المعتمد"}</span>
-              <span className="text-[10px] opacity-75">(فرعك المصرح به 🔒)</span>
-            </div>
-          )}
-
-          {lastPrintedTicket && (
+          {/* Tier 2: Quick Cashier Operations Toolbar */}
+          <div className="flex flex-wrap items-center gap-2 pt-2.5 border-t border-white/10">
             <button
-              onClick={() => setShowReceiptModal(true)}
-              className="py-1.5 px-3 rounded-xl bg-purple-500/20 hover:bg-purple-500/30 border border-purple-500/40 text-purple-300 text-xs font-black transition flex items-center gap-1.5 shadow-sm cursor-pointer"
-              title="معاينة وطباعة آخر إيصال أو إرساله واتساب"
+              onClick={() => {
+                setAdmitCustomerName("");
+                setAdmitCustomerPhone("");
+                setAdmitSpecialistId(filteredSpecialists[0]?.id || "");
+                setShowAdmitModal(true);
+              }}
+              className={`py-1.5 px-3.5 rounded-xl text-xs font-black transition flex items-center gap-1.5 shadow-md whitespace-nowrap shrink-0 cursor-pointer ${
+                isWomenTheme
+                  ? "bg-gradient-to-r from-rose-500 to-pink-500 hover:from-rose-400 hover:to-pink-400 text-white shadow-rose-500/20"
+                  : "bg-amber-500 hover:bg-amber-400 text-slate-950 shadow-amber-500/20"
+              }`}
             >
-              <Printer className="w-3.5 h-3.5" />
-              <span>آخر إيصال #{lastPrintedTicket.ticketNumber} 🧾</span>
+              <Plus className="w-3.5 h-3.5" />
+              <span>{isWomenTheme ? "إجلاس عميلة 🧖‍♀️" : "إجلاس زبون 💺"}</span>
             </button>
-          )}
 
-          <button
-            onClick={() => {
-              setAdmitCustomerName("");
-              setAdmitCustomerPhone("");
-              setAdmitSpecialistId(filteredSpecialists[0]?.id || "");
-              setShowAdmitModal(true);
-            }}
-            className={`py-1.5 px-3 rounded-xl text-xs font-black transition flex items-center gap-1.5 shadow-md shrink-0 cursor-pointer ${
-              isWomenTheme
-                ? "bg-gradient-to-r from-rose-500 to-pink-500 hover:from-rose-400 hover:to-pink-400 text-white shadow-rose-500/20"
-                : "bg-amber-500 hover:bg-amber-400 text-slate-950 shadow-amber-500/20"
-            }`}
-          >
-            <Plus className="w-3.5 h-3.5" />
-            <span>{isWomenTheme ? "إجلاس عميلة 🧖‍♀️" : "إجلاس زبون 💺"}</span>
-          </button>
+            {lastPrintedTicket && (
+              <button
+                onClick={() => setShowReceiptModal(true)}
+                className="py-1.5 px-3 rounded-xl bg-purple-500/20 hover:bg-purple-500/30 border border-purple-500/40 text-purple-300 text-xs font-black transition flex items-center gap-1.5 shadow-sm whitespace-nowrap shrink-0 cursor-pointer"
+                title="معاينة وطباعة آخر إيصال أو إرساله واتساب"
+              >
+                <Printer className="w-3.5 h-3.5" />
+                <span>آخر إيصال #{lastPrintedTicket.ticketNumber} 🧾</span>
+              </button>
+            )}
 
-          <button
-            onClick={() => {
-              setAdvanceSpecId(specialists[0]?.id || "");
-              setShowAdvanceModal(true);
-            }}
-            className="py-1.5 px-3 rounded-xl bg-sky-500/10 hover:bg-sky-500/20 border border-sky-500/30 text-sky-300 text-xs font-bold transition flex items-center gap-1.5 shadow-sm cursor-pointer"
-            title="صرف سلفة نقدية فورية لمختص على الكرسي"
-          >
-            <Wallet className="w-3.5 h-3.5" />
-            <span>سلفة كاش 💸</span>
-          </button>
+            <button
+              onClick={() => {
+                setAdvanceSpecId(specialists[0]?.id || "");
+                setShowAdvanceModal(true);
+              }}
+              className="py-1.5 px-3 rounded-xl bg-sky-500/10 hover:bg-sky-500/20 border border-sky-500/30 text-sky-300 text-xs font-bold transition flex items-center gap-1.5 shadow-sm whitespace-nowrap shrink-0 cursor-pointer"
+              title="صرف سلفة نقدية فورية لمختص على الكرسي"
+            >
+              <Wallet className="w-3.5 h-3.5" />
+              <span>سلفة كاش 💸</span>
+            </button>
 
-          <button
-            onClick={handleOpenTreasuryModal}
-            className="py-1.5 px-3 rounded-xl bg-emerald-500/10 hover:bg-emerald-500/20 border border-emerald-500/30 text-emerald-300 text-xs font-bold transition flex items-center gap-1.5 shadow-sm cursor-pointer"
-            title="عرض إيراد اليوم والخزنة والدرج"
-          >
-            <Receipt className="w-3.5 h-3.5" />
-            <span>الخزنة واليومية 💰</span>
-          </button>
+            <button
+              onClick={handleOpenTreasuryModal}
+              className="py-1.5 px-3 rounded-xl bg-emerald-500/10 hover:bg-emerald-500/20 border border-emerald-500/30 text-emerald-300 text-xs font-bold transition flex items-center gap-1.5 shadow-sm whitespace-nowrap shrink-0 cursor-pointer"
+              title="عرض إيراد اليوم والخزنة والدرج"
+            >
+              <Receipt className="w-3.5 h-3.5" />
+              <span>الخزنة واليومية 💰</span>
+            </button>
 
-          <button
-            onClick={handleOpenCloseShiftModal}
-            className="py-1.5 px-3 rounded-xl bg-amber-500/20 hover:bg-amber-500/30 border border-amber-500/40 text-amber-300 text-xs font-black transition flex items-center gap-1.5 shadow-sm cursor-pointer"
-            title="إقفال وردية الكاشير وتسليم النقدية للمالك"
-          >
-            <Lock className="w-3.5 h-3.5 text-amber-400" />
-            <span>إقفال وتسليم الوردية 🔒</span>
-          </button>
+            <button
+              onClick={() => handlePunchAttendance(isCheckedIn ? "CHECK_OUT" : "CHECK_IN")}
+              disabled={punchingAttendance}
+              className={`py-1.5 px-3 rounded-xl text-xs font-black transition flex items-center gap-1.5 border shadow-sm whitespace-nowrap shrink-0 cursor-pointer ${
+                isCheckedIn
+                  ? "bg-emerald-500/15 text-emerald-300 border-emerald-500/40 hover:bg-emerald-500/25"
+                  : "bg-rose-500/15 text-rose-300 border-rose-500/40 hover:bg-rose-500/25 animate-pulse"
+              }`}
+              title={isCheckedIn ? "أنت مسجل حضور - انقر لتسجيل الانصراف" : "انقر لتسجيل بصمة حضورك للوردية"}
+            >
+              <Clock className="w-3.5 h-3.5" />
+              <span>
+                {punchingAttendance
+                  ? "جاري..."
+                  : isCheckedIn
+                  ? "حاضر 🟢 (انصراف 🚪)"
+                  : "بصمة حضور ⏰"}
+              </span>
+            </button>
 
-          {/* Digital Attendance Punch for Cashier */}
-          <button
-            onClick={() => handlePunchAttendance(isCheckedIn ? "CHECK_OUT" : "CHECK_IN")}
-            disabled={punchingAttendance}
-            className={`py-1.5 px-3 rounded-xl text-xs font-black transition flex items-center gap-1.5 border shadow-sm cursor-pointer ${
-              isCheckedIn
-                ? "bg-emerald-500/15 text-emerald-300 border-emerald-500/40 hover:bg-emerald-500/25"
-                : "bg-rose-500/15 text-rose-300 border-rose-500/40 hover:bg-rose-500/25 animate-pulse"
-            }`}
-            title={isCheckedIn ? "أنت مسجل حضور - انقر لتسجيل الانصراف" : "انقر لتسجيل بصمة حضورك للوردية"}
-          >
-            <Clock className="w-3.5 h-3.5" />
-            <span>
-              {punchingAttendance
-                ? "جاري..."
-                : isCheckedIn
-                ? "حاضر 🟢 (انصراف 🚪)"
-                : "بصمة حضور ⏰"}
-            </span>
-          </button>
+            <button
+              onClick={() => setShowShiftModal(true)}
+              className="py-1.5 px-3 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-slate-300 text-xs font-bold transition flex items-center gap-1.5 shadow-sm whitespace-nowrap shrink-0 cursor-pointer"
+            >
+              <Users className="w-3.5 h-3.5 text-amber-400" />
+              <span>حضور المختصين 💈</span>
+            </button>
 
-          <button
-            onClick={() => setShowShiftModal(true)}
-            className="py-1.5 px-2.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-slate-300 text-xs font-bold transition flex items-center gap-1 shadow-sm cursor-pointer"
-          >
-            <Users className="w-3.5 h-3.5 text-amber-400" />
-            <span>حضور المختصين 💈</span>
-          </button>
+            <button
+              onClick={() => setShowPrinterModal(true)}
+              className="py-1.5 px-3 rounded-xl bg-slate-800 hover:bg-slate-700 border border-amber-500/35 text-amber-300 text-xs font-bold transition flex items-center gap-1.5 shadow-sm whitespace-nowrap shrink-0 cursor-pointer"
+              title="مركز الفحص الذكي وإدارة طابعات الفواتير وإصلاح الأعطال"
+            >
+              <Printer className="w-3.5 h-3.5 text-amber-400" />
+              <span>فاحص الطابعة 🖨️</span>
+            </button>
 
-          <button
-            onClick={fetchPosData}
-            className="p-2 rounded-xl bg-white/5 hover:bg-white/10 text-slate-300 transition"
-            title="تحديث"
-          >
-            <RefreshCw className="w-4 h-4" />
-          </button>
-
-          <button
-            onClick={() => setShowPrinterModal(true)}
-            className="py-1.5 px-3 rounded-xl bg-slate-800 hover:bg-slate-700 border border-amber-500/35 text-amber-300 text-xs font-bold transition flex items-center gap-1.5 shadow-sm cursor-pointer"
-            title="مركز الفحص الذكي وإدارة طابعات الفواتير وإصلاح الأعطال"
-          >
-            <Printer className="w-3.5 h-3.5 text-amber-400" />
-            <span className="hidden sm:inline">فاحص الطابعة 🖨️</span>
-          </button>
-
-          <Link
-            href="/admin"
-            className="py-1.5 px-3 rounded-xl bg-amber-500/10 hover:bg-amber-500/20 border border-amber-500/30 text-amber-400 text-xs font-bold transition hidden sm:inline"
-          >
-            لوحة الإدارة ⚙️
-          </Link>
-
-          <button
-            onClick={handleLogout}
-            className="p-2 rounded-xl bg-rose-500/10 hover:bg-rose-500/20 text-rose-300 border border-rose-500/30 transition text-xs font-bold"
-            title="خروج"
-          >
-            <LogOut className="w-4 h-4" />
-          </button>
+            <button
+              onClick={handleOpenCloseShiftModal}
+              className="py-1.5 px-3 rounded-xl bg-amber-500/20 hover:bg-amber-500/30 border border-amber-500/40 text-amber-300 text-xs font-black transition flex items-center gap-1.5 shadow-sm whitespace-nowrap shrink-0 cursor-pointer mr-auto"
+              title="إقفال وردية الكاشير وتسليم النقدية للمالك"
+            >
+              <Lock className="w-3.5 h-3.5 text-amber-400" />
+              <span>إقفال وتسليم الوردية 🔒</span>
+            </button>
+          </div>
         </div>
       </header>
 

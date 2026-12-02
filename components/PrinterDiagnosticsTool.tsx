@@ -192,11 +192,14 @@ export default function PrinterDiagnosticsTool({
         "success",
         printed
           ? `✅ تم رصد الطابعة (${name}) وإرسال بون اختبار USB مباشر!`
-          : `✅ كابل الـ USB موصل والطابعة ظاهرة (${name} • ${vid}:${pid})! ثبّت تعريف الويندوز للطباعة عبر المتصفح.`
+          : `✅ كابل الـ USB موصل (${name} • ${vid}:${pid}) ومحجوز بنجاح لتعريف الويندوز! اضغط "اختبار بون 80mm الآن" واختر Xprinter XP-80 للطباعة.`
       );
     } catch (err: any) {
       if (err?.name !== "NotFoundError") {
-        showToast("info", "تم إلغاء اختيار منفذ USB أو يحتاج المتصفح إذن الوصول.");
+        showToast(
+          "info",
+          "الويندوز بالفعل ماسك منفذ USB للطابعة (Xprinter XP-80). اضغط اختبار بون 80mm واختر طابعتك مباشرة للطباعة!"
+        );
       }
     }
   };
