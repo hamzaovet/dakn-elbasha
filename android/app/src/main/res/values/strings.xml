@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">الباشا VIP</string>
+    <string name="title_activity_main">الباشا VIP</string>
+    <string name="package_name">com.bashasalon.vip</string>
+    <string name="custom_url_scheme">com.bashasalon.vip</string>
+</resources>

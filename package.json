@@ -12,6 +12,9 @@
     "db:seed": "npx tsx scripts/seed.ts"
   },
   "dependencies": {
+    "@capacitor/android": "^9.0.0",
+    "@capacitor/cli": "^7.6.11",
+    "@capacitor/core": "^9.0.0",
     "@prisma/adapter-pg": "^7.10.1",
     "@prisma/client": "^7.10.1",
     "@tailwindcss/postcss": "^4",

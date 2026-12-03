@@ -228,15 +228,27 @@ export default function MobilePwaPrompt() {
               </div>
             )}
 
-            {/* 1. Android One-Click Native Install Button */}
+            {/* 1. Direct Android APK Download (Works on ALL Android tablets/phones) */}
+            {(isAndroid || !isIos) && (
+              <a
+                href="https://github.com/hamzaovet/dakn-elbasha/releases/latest/download/albasha-vip.apk"
+                download="AlBasha-VIP.apk"
+                className="w-full py-3.5 px-4 rounded-2xl bg-gradient-to-r from-emerald-500 to-emerald-600 hover:from-emerald-400 hover:to-emerald-500 text-slate-950 font-black text-sm transition shadow-xl shadow-emerald-500/30 flex items-center justify-center gap-2 cursor-pointer active:scale-95"
+              >
+                <Download className="w-5 h-5" />
+                <span>⬇️ تحميل وتثبيت تطبيق الأندرويد (APK) 📱</span>
+              </a>
+            )}
+
+            {/* 1b. Android One-Click Native Browser Install Button */}
             {deferredPrompt && (
               <button
                 type="button"
                 onClick={handleInstallClick}
-                className="w-full py-3.5 px-4 rounded-2xl bg-gradient-to-r from-amber-500 via-amber-400 to-yellow-400 hover:from-amber-400 hover:to-amber-300 text-slate-950 font-black text-sm transition shadow-xl shadow-amber-500/30 flex items-center justify-center gap-2 cursor-pointer active:scale-95 animate-pulse"
+                className="w-full py-3 px-4 rounded-2xl bg-gradient-to-r from-amber-500 via-amber-400 to-yellow-400 hover:from-amber-400 hover:to-amber-300 text-slate-950 font-black text-xs transition shadow-xl shadow-amber-500/25 flex items-center justify-center gap-2 cursor-pointer active:scale-95"
               >
-                <Download className="w-5 h-5" />
-                <span>📱 تثبيت التطبيق على الهاتف الآن (بنقرة واحدة)</span>
+                <Sparkles className="w-4 h-4" />
+                <span>⚡ أو تثبيت سريع عبر المتصفح</span>
               </button>
             )}
 

@@ -1,0 +1,13 @@
+{
+  "appId": "com.bashasalon.vip",
+  "appName": "الباشا VIP",
+  "webDir": "capacitor-web",
+  "server": {
+    "url": "https://dakn-elbasha.vercel.app",
+    "cleartext": true
+  },
+  "android": {
+    "allowMixedContent": true,
+    "backgroundColor": "#0a0a0e"
+  }
+}

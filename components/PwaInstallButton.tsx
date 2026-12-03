@@ -336,19 +336,19 @@ export default function PwaInstallButton({
               </button>
             </div>
 
-            {/* Platform Tabs */}
+            {/* Platform Tabs (Neutral selector style so users don't confuse tabs with the install button) */}
             <div className="grid grid-cols-2 gap-2 bg-black/50 p-1.5 rounded-2xl border border-white/10">
               <button
                 type="button"
                 onClick={() => setActiveTab("MOBILE")}
                 className={`py-2 px-3 rounded-xl text-xs font-black flex items-center justify-center gap-2 transition-all cursor-pointer ${
                   activeTab === "MOBILE"
-                    ? "bg-emerald-500 text-black shadow-md shadow-emerald-500/20"
-                    : "text-white/70 hover:text-white"
+                    ? "bg-white/15 text-amber-300 border border-amber-400/50 shadow-md"
+                    : "text-white/60 hover:text-white"
                 }`}
               >
                 <Tablet size={16} />
-                <span>📱 التابلت والموبايل (iOS / Android)</span>
+                <span>📱 التابلت والموبايل</span>
               </button>
 
               <button
@@ -356,24 +356,38 @@ export default function PwaInstallButton({
                 onClick={() => setActiveTab("WINDOWS")}
                 className={`py-2 px-3 rounded-xl text-xs font-black flex items-center justify-center gap-2 transition-all cursor-pointer ${
                   activeTab === "WINDOWS"
-                    ? "bg-amber-500 text-black shadow-md shadow-amber-500/20"
-                    : "text-white/70 hover:text-white"
+                    ? "bg-white/15 text-amber-300 border border-amber-400/50 shadow-md"
+                    : "text-white/60 hover:text-white"
                 }`}
               >
                 <Monitor size={16} />
-                <span>💻 ويندوز (طباعة صامتة)</span>
+                <span>💻 ويندوز (كاشير)</span>
               </button>
             </div>
 
             {/* Tab 1: TABLET / MOBILE / iPHONE / iPAD */}
             {activeTab === "MOBILE" && (
               <div className="space-y-3.5 text-xs text-white/80">
-                {/* 1. Android Tablet & Phone Install (Samsung, Lenovo, Xiaomi, Oppo, CCIT) */}
+                {/* 1. Android Tablet & Phone Direct APK + PWA Install */}
                 <div className="p-3.5 rounded-2xl bg-emerald-500/10 border border-emerald-500/35 space-y-2.5">
                   <div className="font-black text-emerald-400 flex items-center gap-2">
                     <Tablet size={16} />
-                    <span>لأجهزة تابلت وموبايل أندرويد (CCIT / Samsung / Lenovo / Xiaomi):</span>
+                    <span>تثبيت تطبيق الأندرويد والتابلت (CCIT / Samsung / Lenovo):</span>
                   </div>
+
+                  {/* Primary Real APK Install Button — Works on ALL Android Tablets even without Play Store/Chrome WebAPK */}
+                  <a
+                    href="https://github.com/hamzaovet/dakn-elbasha/releases/latest/download/albasha-vip.apk"
+                    download="AlBasha-VIP.apk"
+                    className="touch-manipulation w-full py-3.5 px-4 rounded-xl bg-gradient-to-r from-emerald-500 to-emerald-600 hover:from-emerald-400 hover:to-emerald-500 text-black font-black text-xs sm:text-sm flex items-center justify-center gap-2 shadow-xl shadow-emerald-500/25 active:scale-95 transition-all cursor-pointer"
+                  >
+                    <Download size={18} />
+                    <span>⬇️ تحميل وتثبيت تطبيق التابلت والموبايل (APK) 📱</span>
+                  </a>
+
+                  <p className="text-[11px] text-emerald-200/90 font-bold leading-relaxed text-center">
+                    بعد انتهاء التنزيل افتح الملف واضغط <strong className="text-white">&quot;تثبيت / Install&quot;</strong> (وإذا طلب السماح من المتصفح فعّل &quot;السماح من هذا المصدر&quot;).
+                  </p>
 
                   {promptFeedback && (
                     <div className="p-2.5 rounded-xl bg-amber-500/15 border border-amber-400/40 text-amber-200 text-[11px] font-bold">
@@ -386,34 +400,12 @@ export default function PwaInstallButton({
                       type="button"
                       disabled={installingNow}
                       onClick={handleMobileInstall}
-                      className="touch-manipulation w-full py-3 px-3 rounded-xl bg-gradient-to-r from-emerald-500 to-emerald-600 hover:brightness-110 text-black font-black text-xs flex items-center justify-center gap-2 shadow-lg shadow-emerald-500/20 active:scale-95 transition-all cursor-pointer disabled:opacity-70"
+                      className="touch-manipulation w-full py-2.5 px-3 rounded-xl bg-amber-500/20 hover:bg-amber-500/30 border border-amber-400/50 text-amber-200 font-black text-xs flex items-center justify-center gap-2 active:scale-95 transition-all cursor-pointer disabled:opacity-70"
                     >
-                      <Download size={15} />
-                      <span>{installingNow ? "جاري التثبيت..." : "تثبيت التطبيق الآن بضغطة واحدة 📱"}</span>
+                      <Sparkles size={15} />
+                      <span>{installingNow ? "جاري التثبيت..." : "أو التثبيت السريع عبر Chrome مباشرة ⚡"}</span>
                     </button>
                   ) : null}
-
-                  {isAndroidDevice && currentOrigin ? (
-                    <a
-                      href={`intent://${currentOrigin.replace(/^https?:\/\//, "")}/?source=basha_app_install#Intent;scheme=https;package=com.android.chrome;end`}
-                      className="touch-manipulation w-full py-2.5 px-3 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-black text-xs flex items-center justify-center gap-2 shadow-md transition-all"
-                    >
-                      <Smartphone size={15} />
-                      <span>فتح في Google Chrome الرسمي لتثبيت التطبيق 🌐</span>
-                    </a>
-                  ) : null}
-
-                  <ol className="list-decimal list-inside space-y-1.5 text-[11px] text-white/85 pr-1 leading-relaxed">
-                    <li>
-                      تأكد من فتح الرابط في متصفح <strong>Google Chrome</strong> (بعض برامج الـ QR على التابلت تفتح داخل متصفح داخلي لا يدعم التثبيت — اضغط الزر الأزرق بالأعلى أو انسخ الرابط).
-                    </li>
-                    <li>
-                      اضغط على قائمة الثلاث نقاط <strong>(⋮)</strong> أعلى يمين/يسار متصفح كروم.
-                    </li>
-                    <li>
-                      اختر <strong>&quot;إضافة إلى الشاشة الرئيسية&quot; (Add to Home screen)</strong> أو <strong>&quot;تثبيت التطبيق&quot; (Install app)</strong>.
-                    </li>
-                  </ol>
 
                   <button
                     type="button"
@@ -421,7 +413,7 @@ export default function PwaInstallButton({
                     className="touch-manipulation w-full py-2 px-3 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 text-slate-200 font-bold text-[11px] flex items-center justify-center gap-2 cursor-pointer transition"
                   >
                     {copiedUrl ? <Check size={14} className="text-emerald-400" /> : <Copy size={14} className="text-emerald-400" />}
-                    <span>{copiedUrl ? "تم نسخ رابط التطبيق بنجاح! الصقه في Google Chrome ✅" : "نسخ رابط التطبيق لفتحه في متصفح Google Chrome"}</span>
+                    <span>{copiedUrl ? "تم نسخ رابط التطبيق ✅" : "نسخ رابط المنظومة للمتصفح"}</span>
                   </button>
                 </div>
 
