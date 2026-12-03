@@ -4,6 +4,7 @@ import React, { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import PwaInstallButton from "@/components/PwaInstallButton";
+import { getDefaultRouteForRole, saveStaffSession } from "@/lib/staff-session";
 import {
   Lock,
   User,
@@ -69,31 +70,8 @@ export default function StaffLoginPage() {
 
       const data = await res.json();
       if (data.success && data.user) {
-        localStorage.setItem("basha_staff_user", JSON.stringify(data.user));
-        localStorage.setItem("saddam_staff_user", JSON.stringify(data.user));
-
-        // Route based on role
-        if (
-          data.user.role === "owner" ||
-          data.user.role === "general_manager" ||
-          data.user.role === "operations_manager" ||
-          data.user.role === "manager"
-        ) {
-          router.push("/admin");
-        } else if (data.user.role === "cashier") {
-          router.push("/pos");
-        } else if (
-          data.user.role === "sales" ||
-          data.user.role === "booking_dispatcher" ||
-          data.user.role === "coordinator" ||
-          data.user.role === "receptionist"
-        ) {
-          router.push("/coordinator");
-        } else if (data.user.role === "specialist" || data.user.role === "buffet") {
-          router.push("/chair");
-        } else {
-          router.push("/admin");
-        }
+        saveStaffSession(data.user);
+        router.push(getDefaultRouteForRole(data.user.role));
       } else {
         setError(data.error || "بيانات الدخول غير صحيحة");
       }

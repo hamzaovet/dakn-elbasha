@@ -6,6 +6,7 @@ import Link from "next/link";
 import { PushOptInButton } from "@/components/PwaBootAndPushButton";
 import PwaInstallButton from "@/components/PwaInstallButton";
 import { computeBookingTiming, getCairoNow } from "@/lib/booking-time";
+import { clearStaffSession, readStaffSession } from "@/lib/staff-session";
 import {
   Scissors,
   Clock,
@@ -227,12 +228,11 @@ export default function CoordinatorControlPage() {
   // Auth Guard
   useEffect(() => {
     try {
-      const saved = localStorage.getItem("basha_staff_user") || localStorage.getItem("saddam_staff_user");
-      if (!saved) {
+      const user = readStaffSession();
+      if (!user) {
         router.push("/login");
         return;
       }
-      const user = JSON.parse(saved);
       if (
         user.role !== "sales" &&
         user.role !== "booking_dispatcher" &&
@@ -243,11 +243,6 @@ export default function CoordinatorControlPage() {
         user.role !== "general_manager" &&
         user.role !== "owner"
       ) {
-        router.push("/login");
-        return;
-      }
-      // منسق الفرع القديم مربوط بفرع، أما مسئول الحجوزات العام والمالك والمدير العام فيتحكمون في كل الفروع
-      if (user.role === "coordinator" && !user.branchId) {
         router.push("/login");
         return;
       }
@@ -1038,7 +1033,7 @@ export default function CoordinatorControlPage() {
   };
 
   const handleLogout = () => {
-    localStorage.removeItem("saddam_staff_user");
+    clearStaffSession();
     router.push("/login");
   };
 

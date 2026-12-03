@@ -3,6 +3,7 @@
 import React, { useState, useEffect, useRef } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
+import { clearStaffSession, readStaffSession } from "@/lib/staff-session";
 import {
   Scissors,
   Printer,
@@ -307,12 +308,11 @@ export default function CashierPosPage() {
   // Check Auth
   useEffect(() => {
     try {
-      const saved = localStorage.getItem("basha_staff_user") || localStorage.getItem("saddam_staff_user");
-      if (!saved) {
+      const user = readStaffSession();
+      if (!user) {
         router.push("/login");
         return;
       }
-      const user = JSON.parse(saved);
       if (
         user.role !== "cashier" &&
         user.role !== "manager" &&
@@ -2092,8 +2092,7 @@ ${servicesText ? `*الخدمات:* \n${servicesText}\n` : ""}${productsText ? `
   };
 
   const handleLogout = () => {
-    localStorage.removeItem("basha_staff_user");
-    localStorage.removeItem("saddam_staff_user");
+    clearStaffSession();
     router.push("/login");
   };
 

@@ -11,6 +11,7 @@ import StaffArchiveManagementTab from "@/components/StaffArchiveManagementTab";
 import PrinterDiagnosticsTool from "@/components/PrinterDiagnosticsTool";
 import PwaInstallButton from "@/components/PwaInstallButton";
 import StaffReportsTab from "@/components/StaffReportsTab";
+import { clearStaffSession, readStaffSession } from "@/lib/staff-session";
 import {
   FolderArchive,
   Video,
@@ -76,11 +77,8 @@ export default function AdminPage() {
   const [selectedBranchId, setSelectedBranchId] = useState<string>(() => {
     if (typeof window !== "undefined") {
       try {
-        const saved = localStorage.getItem("basha_staff_user") || localStorage.getItem("saddam_staff_user");
-        if (saved) {
-          const u = JSON.parse(saved);
-          if (u.role === "manager" && u.branchId) return u.branchId;
-        }
+        const u = readStaffSession();
+        if (u && u.role === "manager" && u.branchId) return u.branchId;
       } catch {}
     }
     return "ALL";
@@ -424,15 +422,15 @@ export default function AdminPage() {
   // Check Auth
   useEffect(() => {
     try {
-      const saved = localStorage.getItem("basha_staff_user") || localStorage.getItem("saddam_staff_user");
-      if (!saved) {
+      const user = readStaffSession();
+      if (!user) {
         router.push("/login");
         return;
       }
-      const user = JSON.parse(saved);
       if (
         user.role !== "owner" &&
         user.role !== "general_manager" &&
+        user.role !== "operations_manager" &&
         user.role !== "manager" &&
         user.role !== "warehouse_manager" &&
         user.role !== "booking_dispatcher" &&
@@ -1842,8 +1840,7 @@ export default function AdminPage() {
   };
 
   const handleLogout = () => {
-    localStorage.removeItem("basha_staff_user");
-    localStorage.removeItem("saddam_staff_user");
+    clearStaffSession();
     router.push("/login");
   };
 

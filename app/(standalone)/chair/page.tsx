@@ -3,6 +3,7 @@
 import React, { useState, useEffect, useRef } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
+import { clearStaffSession, readStaffSession } from "@/lib/staff-session";
 import {
   Scissors,
   CheckCircle2,
@@ -76,12 +77,11 @@ export default function SpecialistChairPage() {
   // Check Auth on Mount
   useEffect(() => {
     try {
-      const saved = localStorage.getItem("basha_staff_user") || localStorage.getItem("saddam_staff_user");
-      if (!saved) {
+      const user = readStaffSession();
+      if (!user) {
         router.push("/login");
         return;
       }
-      const user = JSON.parse(saved);
       if (
         user.role !== "specialist" &&
         user.role !== "buffet" &&
@@ -497,8 +497,7 @@ export default function SpecialistChairPage() {
   };
 
   const handleLogout = () => {
-    localStorage.removeItem("basha_staff_user");
-    localStorage.removeItem("saddam_staff_user");
+    clearStaffSession();
     router.push("/login");
   };
 
