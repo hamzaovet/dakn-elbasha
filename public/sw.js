@@ -1,4 +1,4 @@
-/* Basha Salon VIP - Service Worker (Background Web Push + App Shell Caching) */
+/* Basha Salon VIP - Service Worker v2.1 (Network-First + Web Push + App Shell) */
 
 self.addEventListener("install", (event) => {
   self.skipWaiting();

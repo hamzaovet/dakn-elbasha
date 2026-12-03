@@ -553,7 +553,7 @@ export default function StaffArchiveManagementTab({
                 <option value="ALL">كافة الأقسام والكيانات</option>
                 <option value="DAKN">💈 صالون دقن الباشا (رجالي)</option>
                 <option value="HAMMAM">🧖‍♀️ حمام وسبا الباشا (حريمي)</option>
-                <option value="NEWSKIN">✨ عيادة نيو سكين (New Skin VIP)</option>
+                <option value="NEWSKIN">✨ عيادة كير إن كيف (Care in Cave)</option>
                 <option value="MANAGEMENT">👑 إدارة وحسابات</option>
               </select>
 
@@ -1121,7 +1121,7 @@ export default function StaffArchiveManagementTab({
               </div>
               <div className="w-12 h-12 rounded-2xl overflow-hidden border-2 border-teal-400 bg-black shadow-lg">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src="/newskin-logo.jpg" alt="نيو سكين" className="w-full h-full object-cover" />
+                <img src="/careincave-logo.jpg" alt="كير إن كيف Care in Cave" className="w-full h-full object-cover" />
               </div>
             </div>
 
@@ -1134,7 +1134,7 @@ export default function StaffArchiveManagementTab({
                 انضم إلى نخبة خبراء مجموعة الباشا الملكية
               </h2>
               <p className="text-xs text-slate-300 font-bold">
-                دقن الباشا (رجالي) • حمام وسبا الباشا (حريمي) • عيادة نيو سكين VIP
+                دقن الباشا (رجالي) • حمام وسبا الباشا (حريمي) • عيادة كير إن كيف (Care in Cave)
               </p>
             </div>
 

@@ -159,10 +159,10 @@ export default function PrinterDiagnosticsTool({
       const isXp370 = device.vendorId === 0x1fc9 && device.productId === 0x2016;
       const name =
         device.productName ||
-        (isXp370 ? "Xprinter XP-370BM" : device.manufacturerName || "USB Thermal Printer");
+        (isXp370 ? "Xprinter XP-370B" : device.manufacturerName || "USB Thermal Printer");
       let printed = false;
 
-      // Attempt direct ESC/POS + TSPL test ping if endpoint permits browser USB access
+      // Attempt direct ESC/POS or TSPL2 test ping if endpoint permits browser USB access
       try {
         await device.open();
         if (device.configuration === null) {
@@ -173,17 +173,25 @@ export default function PrinterDiagnosticsTool({
           await device.claimInterface(iface.interfaceNumber);
           const epOut = iface.alternate?.endpoints?.find((ep: any) => ep.direction === "out");
           if (epOut) {
-            const escInit = new Uint8Array([0x1b, 0x40]);
-            const enc = new TextEncoder().encode(
-              `\n================================\n  DAKN EL BASHA - USB TEST OK\n  ${isXp370 ? "Xprinter XP-370BM" : "Xprinter XP-Q808K"} Ready!\n================================\n\n\n\n`
-            );
-            const cut = new Uint8Array([0x1d, 0x56, 0x00]);
-            const packet = new Uint8Array(escInit.length + enc.length + cut.length);
-            packet.set(escInit, 0);
-            packet.set(enc, escInit.length);
-            packet.set(cut, escInit.length + enc.length);
-            await device.transferOut(epOut.endpointNumber, packet);
-            printed = true;
+            if (isXp370) {
+              const tspl = new TextEncoder().encode(
+                'SIZE 70 mm, 35 mm\r\nGAP 2 mm, 0 mm\r\nCLS\r\nTEXT 24,24,"3",0,1,1,"DAKN EL BASHA - XP-370B OK"\r\nTEXT 24,72,"2",0,1,1,"USB TSPL2 READY!"\r\nPRINT 1,1\r\n'
+              );
+              await device.transferOut(epOut.endpointNumber, tspl);
+              printed = true;
+            } else {
+              const escInit = new Uint8Array([0x1b, 0x40]);
+              const enc = new TextEncoder().encode(
+                "\n================================\n  DAKN EL BASHA - USB TEST OK\n  Xprinter XP-Q808K Ready!\n================================\n\n\n\n"
+              );
+              const cut = new Uint8Array([0x1d, 0x56, 0x00]);
+              const packet = new Uint8Array(escInit.length + enc.length + cut.length);
+              packet.set(escInit, 0);
+              packet.set(enc, escInit.length);
+              packet.set(cut, escInit.length + enc.length);
+              await device.transferOut(epOut.endpointNumber, packet);
+              printed = true;
+            }
           }
           await device.releaseInterface(iface.interfaceNumber);
         }
@@ -194,8 +202,8 @@ export default function PrinterDiagnosticsTool({
       showToast(
         "success",
         printed
-          ? `✅ تم رصد الطابعة (${name}) وإرسال بون اختبار USB مباشر!`
-          : `✅ كابل الـ USB موصل (${name} • ${vid}:${pid}) ومحجوز بنجاح لتعريف الويندوز! اضغط "اختبار بون 80mm الآن" واختر طابعتك (${isXp370 ? "Xprinter XP-370BM" : "Xprinter XP-80"}) للطباعة.`
+          ? `✅ تم رصد الطابعة (${name}) وإرسال اختبار طباعة مباشر بنجاح!`
+          : `✅ كابل الـ USB موصل (${name} • ${vid}:${pid}) ومحجوز لتعريف الويندوز! (${isXp370 ? "ملاحظة: XP-370B يعمل بوضع TSPL2 — شغل أداة تثبيت XP-370B أو حوله لوضع ESC/POS لطباعة الفواتير" : "اضغط اختبار بون 80mm واختر Xprinter XP-80 للطباعة"}).`
       );
     } catch (err: any) {
       if (err?.name !== "NotFoundError") {
@@ -217,19 +225,19 @@ export default function PrinterDiagnosticsTool({
       ? "صالون دقن الباشا"
       : isWomen
       ? "حمام الباشا"
-      : "عيادات نيو سكين";
+      : "عيادات كير إن كيف (Care in Cave)";
 
     const subtitle = isMen
       ? "DAKN EL BASHA - THERMAL PRINTER TEST"
       : isWomen
       ? "HAMMAM EL BASHA - THERMAL PRINTER TEST"
-      : "NEW SKIN CLINIC - THERMAL PRINTER TEST";
+      : "CARE IN CAVE - THERMAL PRINTER TEST";
 
     const rawLogo = isMen
       ? "/dakn-logo-thermal.png"
       : isWomen
       ? "/hammam-logo-thermal.png"
-      : "/newskin-logo-thermal.png";
+      : "/careincave-logo-thermal.png";
     const logo = typeof window !== "undefined" ? `${window.location.origin}${rawLogo}` : rawLogo;
 
     const printWin = window.open("", "_blank", "width=420,height=650");
@@ -1030,7 +1038,7 @@ export default function PrinterDiagnosticsTool({
                 >
                   <option value="DAKN">دقن الباشا (رجالي 💈)</option>
                   <option value="HAMMAM">حمام الباشا (حريمي وسبا 🌸)</option>
-                  <option value="NEWSKIN">نيو سكين (عيادات VIP ✨)</option>
+                  <option value="NEWSKIN">كير إن كيف Care in Cave 💎</option>
                 </select>
               </div>
             </div>
@@ -1043,14 +1051,14 @@ export default function PrinterDiagnosticsTool({
                     ? "صالون دقن الباشا"
                     : selectedBranchForReceipt === "HAMMAM"
                     ? "حمام الباشا"
-                    : "عيادات نيو سكين VIP"}
+                    : "كير إن كيف Care in Cave"}
                 </div>
                 <div className="text-[9px] text-gray-600">
                   {selectedBranchForReceipt === "DAKN"
                     ? "DAKN EL BASHA - THERMAL 80MM"
                     : selectedBranchForReceipt === "HAMMAM"
                     ? "HAMMAM EL BASHA - THERMAL 80MM"
-                    : "NEW SKIN CLINIC - THERMAL 80MM"}
+                    : "CARE IN CAVE - THERMAL 80MM"}
                 </div>
                 <div className="border-t border-dashed border-black my-2"></div>
                 <div className="text-[10px] text-right space-y-1">

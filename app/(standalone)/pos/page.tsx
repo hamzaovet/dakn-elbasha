@@ -129,30 +129,33 @@ export default function CashierPosPage() {
     const servicesStr = typeof ticket?.services === "string" ? ticket.services : JSON.stringify(ticket?.services || "");
     const isHammam = branchNameRaw.includes("حمام") || isWomenTheme;
     const isNewSkin =
+      branchNameRaw.includes("Care") ||
+      branchNameRaw.includes("كيف") ||
       branchNameRaw.includes("Skin") ||
       branchNameRaw.includes("سكين") ||
       servicesStr.includes("ليزر") ||
       servicesStr.includes("بشرة") ||
       isNewSkinTheme;
 
-    const brandName = isNewSkin ? "نيو سكين" : isHammam ? "حمام الباشا" : "صالون دقن الباشا";
-    const brandSub = isNewSkin ? "NEW SKIN CLINIC" : isHammam ? "HAMMAM EL BASHA" : "DAKN EL BASHA";
+    const brandName = isNewSkin ? "كير إن كيف" : isHammam ? "حمام الباشا" : "صالون دقن الباشا";
+    const brandSub = isNewSkin ? "CARE IN CAVE" : isHammam ? "HAMMAM EL BASHA" : "DAKN EL BASHA";
 
     // Strictly honor exact branch name without invented words like "الملكي"
     const cleanBranchName = (branchNameRaw || "فرع حدائق القبة")
+      .replace(/نيو سكين\s*\(?New Skin(?:\s*VIP)?\)?/gi, "كير إن كيف (Care in Cave VIP)")
       .replace(/\s*الملكي\s*/g, " ")
       .replace(/\s+/g, " ")
       .trim();
 
     const isNewSkinThemeImg = isNewSkin;
     const defaultThermalLogoPath = isNewSkinThemeImg
-      ? "/newskin-logo-thermal.png"
+      ? "/careincave-logo-thermal.png"
       : isHammam
       ? "/hammam-logo-thermal.png"
       : "/dakn-logo-thermal.png";
 
     const logoPath = isNewSkin
-      ? "/newskin-logo.jpg"
+      ? "/careincave-logo.jpg"
       : isHammam
       ? "/hammam-logo.jpg"
       : settings?.logoUrl || "/dakn-logo.jpg";
@@ -161,6 +164,7 @@ export default function CashierPosPage() {
     const isBuiltInLogo =
       logoPath === "/dakn-logo.jpg" ||
       logoPath === "/hammam-logo.jpg" ||
+      logoPath === "/careincave-logo.jpg" ||
       logoPath === "/newskin-logo.jpg";
     const thermalLogoPath = isBuiltInLogo
       ? defaultThermalLogoPath
@@ -1030,6 +1034,7 @@ export default function CashierPosPage() {
           cashierName: currentUser?.name || "كاشير مجموعة الباشا VIP",
           customerName: checkoutCustomerName.trim() || selectedTicket.customerName,
           customerPhone: checkoutCustomerPhone.trim() || selectedTicket.customerPhone,
+          specialistId: selectedTicket.specialistId || null,
         }),
       });
 
@@ -1087,7 +1092,8 @@ export default function CashierPosPage() {
       footerNote,
     } = getReceiptMeta(ticket);
 
-    const hasSpecialist = Boolean(ticket.specialistId && ticket.specialist?.name);
+    const hasSpecialist = Boolean(ticket.specialist?.name || ticket.specialistName);
+    const displaySpecialistName = ticket.specialist?.name || ticket.specialistName || "";
 
     const itemsRows = [
       ...services.map((it: any) => `
@@ -1127,7 +1133,7 @@ export default function CashierPosPage() {
         <title>إيصال #${ticket.ticketNumber}</title>
         <style>
           @page {
-            size: 80mm auto;
+            size: 72mm auto;
             margin: 0mm;
           }
           * {
@@ -1139,10 +1145,10 @@ export default function CashierPosPage() {
           }
           html, body {
             font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Tahoma, Arial, sans-serif;
-            width: 67mm;
-            max-width: 67mm;
-            margin: 0 auto;
-            padding: 2.5mm 2.5mm 6mm 4mm;
+            width: 68mm;
+            max-width: 68mm;
+            margin: 0;
+            padding: 2mm 4mm 6mm 5mm;
             color: #000;
             background: #fff;
             font-size: 10.5px;
@@ -1247,8 +1253,8 @@ export default function CashierPosPage() {
           ` : ""}
           ${hasSpecialist ? `
           <div style="display: flex; justify-content: space-between; margin-top: 2px;">
-            <span>المتخصص والكرسي:</span>
-            <span class="bold">${ticket.specialist.name} (كرسي #${ticket.chairNumber || 1})</span>
+            <span>المتخصص:</span>
+            <span class="bold">${displaySpecialistName}${ticket.chairNumber ? ` (كرسي #${ticket.chairNumber})` : ""}</span>
           </div>
           ` : ""}
           <div style="display: flex; justify-content: space-between; margin-top: 2px;">
@@ -2649,9 +2655,37 @@ ${servicesText ? `*الخدمات:* \n${servicesText}\n` : ""}${productsText ? `
                       </span>
                     </div>
                   ) : (
-                    <div className="flex justify-between">
-                      <span className="text-slate-400">نوع الفاتورة:</span>
-                      <span className="text-sky-300 font-bold">بيع مباشر — كاشير (بدون عمولة متخصص) 🛍️</span>
+                    <div className="space-y-1.5 pt-1">
+                      <div className="flex justify-between">
+                        <span className="text-slate-400">نوع الفاتورة:</span>
+                        <span className="text-sky-300 font-bold">بيع مباشر — كاشير 🛍️</span>
+                      </div>
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="text-[10px] text-slate-400 shrink-0">المختص / الصنايعي (إن وجد):</span>
+                        <select
+                          value={selectedTicket.specialistId || ""}
+                          onChange={(e) => {
+                            const sid = e.target.value || null;
+                            const sp = specialists.find((s) => s.id === sid) || null;
+                            setSelectedTicket({
+                              ...selectedTicket,
+                              specialistId: sid,
+                              specialist: sp,
+                              chairNumber: sp?.chairNumber || 0,
+                            });
+                          }}
+                          className="py-1 px-2 rounded-lg bg-black/70 border border-white/15 text-amber-300 text-[10px] font-bold max-w-[160px]"
+                        >
+                          <option value="">بدون (مبيعات كاشير فقط)</option>
+                          {specialists
+                            .filter((s) => !selectedTicket.branchId || s.branchId === selectedTicket.branchId)
+                            .map((s) => (
+                              <option key={s.id} value={s.id}>
+                                {s.name} (كرسي #{s.chairNumber})
+                              </option>
+                            ))}
+                        </select>
+                      </div>
                     </div>
                   )}
                 </div>
@@ -3997,10 +4031,10 @@ ${servicesText ? `*الخدمات:* \n${servicesText}\n` : ""}${productsText ? `
                 </div>
 
                 {/* Interactive Real Paper Preview Window */}
-                <div className="overflow-y-auto pr-1 flex-1 max-h-[50vh] rounded-2xl bg-slate-900/80 p-3 border border-white/10 flex justify-center">
+                <div className="overflow-y-auto pr-1 flex-1 max-h-[54vh] rounded-2xl bg-slate-900/80 p-3 sm:p-4 border border-white/10 flex items-start justify-center">
                   {receiptPrintMode === "THERMAL_80MM" ? (
                     /* Thermal 80mm Preview Card */
-                    <div className="w-[300px] bg-white text-black p-4 rounded-xl shadow-2xl font-sans text-xs space-y-2 border border-slate-300">
+                    <div className="w-[300px] h-fit shrink-0 bg-white text-black p-4 rounded-xl shadow-2xl font-sans text-xs space-y-2 border border-slate-300">
                       <div className="text-center space-y-1 border-b border-black pb-2">
                         <img
                           src={meta.thermalLogoPath}

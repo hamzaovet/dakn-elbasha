@@ -33,12 +33,12 @@ export default function CustomerChatWidget({
   const isNewSkin = activeMode === "NEWSKIN";
   const isWomen = activeMode === "WOMEN";
   const brandName = isNewSkin
-    ? "نيو سكين (New Skin VIP)"
+    ? "كير إن كيف (Care in Cave VIP)"
     : isWomen
     ? "حمام الباشا (حريمي وسبا VIP)"
     : "دقن الباشا (رجالي VIP)";
   const brandLogo = isNewSkin
-    ? "/newskin-logo.jpg"
+    ? "/careincave-logo.jpg"
     : isWomen
     ? "/hammam-logo.jpg"
     : "/dakn-logo.jpg";

@@ -190,9 +190,9 @@ export default function CareersApplicationPage() {
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src="/hammam-logo.jpg" alt="حمام الباشا" className="w-full h-full object-cover" />
             </div>
-            <div className="w-13 h-13 sm:w-15 sm:h-15 rounded-2xl overflow-hidden border-2 border-teal-400 bg-black shadow-lg shadow-teal-500/20" title="نيو سكين VIP">
+            <div className="w-13 h-13 sm:w-15 sm:h-15 rounded-2xl overflow-hidden border-2 border-teal-400 bg-black shadow-lg shadow-teal-500/20" title="كير إن كيف Care in Cave">
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/newskin-logo.jpg" alt="نيو سكين New Skin VIP" className="w-full h-full object-cover" />
+              <img src="/careincave-logo.jpg" alt="كير إن كيف Care in Cave" className="w-full h-full object-cover" />
             </div>
           </div>
 
@@ -205,7 +205,7 @@ export default function CareersApplicationPage() {
               طلب الالتحاق والعمل بمجموعة الباشا الملكية
             </h1>
             <p className="text-xs text-slate-400 max-w-md mx-auto mt-1 leading-relaxed">
-              دقن الباشا (رجالي) • حمام الباشا (حريمي وسبا) • عيادة نيو سكين (New Skin VIP). نبحث دائماً عن أمهر الكفاءات وأصحاب الخبرة.
+              دقن الباشا (رجالي) • حمام الباشا (حريمي وسبا) • عيادة كير إن كيف (Care in Cave). نبحث دائماً عن أمهر الكفاءات وأصحاب الخبرة.
             </p>
           </div>
         </div>

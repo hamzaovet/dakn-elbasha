@@ -1188,12 +1188,12 @@ export default function HomePage() {
                 </div>
               </div>
 
-              {/* Card 3: عيادة نيو سكين (New Skin VIP) */}
+              {/* Card 3: عيادة كير إن كيف (Care in Cave VIP) */}
               <div
                 onClick={() => {
                   handleSwitchMode("NEWSKIN");
                   setShowBranchGateway(false);
-                  showToast("success", "أهلاً بكِ في عيادة نيو سكين (New Skin VIP) 💎✨");
+                  showToast("success", "أهلاً بكِ في عيادة كير إن كيف (Care in Cave VIP) 💎✨");
                 }}
                 className="group relative rounded-3xl overflow-hidden border-2 border-teal-500/30 hover:border-teal-400 bg-gradient-to-b from-[#081e28] to-black p-5 sm:p-6 cursor-pointer transition-all duration-300 hover:scale-[1.02] hover:shadow-2xl hover:shadow-teal-500/20 flex flex-col justify-between"
               >
@@ -1201,8 +1201,8 @@ export default function HomePage() {
                 <div className="h-48 sm:h-56 w-full rounded-2xl overflow-hidden relative mb-4 bg-gradient-to-b from-[#081e28] to-black border border-teal-500/30 flex items-center justify-center p-2.5 shadow-inner">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
-                    src="/newskin-logo.jpg"
-                    alt="شعار عيادة نيو سكين"
+                    src="/careincave-logo.jpg"
+                    alt="شعار عيادة كير إن كيف Care in Cave"
                     className="w-full h-full object-contain group-hover:scale-105 transition duration-500 rounded-xl"
                   />
                   <div className="absolute top-3 right-3 flex items-center gap-1.5 bg-black/85 backdrop-blur-md px-3 py-1 rounded-full border border-teal-500/50 text-[11px] font-black text-teal-300 shadow-md">
@@ -1213,7 +1213,7 @@ export default function HomePage() {
 
                 <div className="space-y-4">
                   <div className="text-right pb-1 border-b border-teal-500/10">
-                    <h3 className="font-black text-lg sm:text-xl text-teal-300 leading-tight">نيو سكين New Skin</h3>
+                    <h3 className="font-black text-lg sm:text-xl text-teal-300 leading-tight">كير إن كيف Care in Cave</h3>
                     <p className="text-xs text-slate-400 mt-0.5">73 شارع ترعة الجبل، حدائق القبة</p>
                   </div>
                   <div className="p-2.5 rounded-2xl bg-black/50 border border-teal-500/20 text-xs text-slate-300 leading-relaxed space-y-1">
@@ -1230,7 +1230,7 @@ export default function HomePage() {
                     type="button"
                     className="w-full py-3 px-4 rounded-xl bg-gradient-to-r from-teal-500 via-cyan-500 to-sky-500 text-slate-950 font-black text-sm shadow-lg shadow-teal-500/20 group-hover:shadow-teal-500/40 transition flex items-center justify-center gap-2 cursor-pointer"
                   >
-                    <span>دخول عيادة نيو سكين VIP</span>
+                    <span>دخول عيادة Care in Cave VIP</span>
                     <ChevronLeft className="w-4 h-4 rtl:rotate-0 ltr:rotate-180" />
                   </button>
                 </div>
@@ -1250,7 +1250,7 @@ export default function HomePage() {
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src={themeBrandLogo}
-              alt={isNewSkin ? "نيو سكين" : isWomen ? "حمام الباشا" : "دقن الباشا"}
+              alt={isNewSkin ? "كير إن كيف" : isWomen ? "حمام الباشا" : "دقن الباشا"}
               className="w-full h-full object-cover"
             />
           </div>
@@ -1258,19 +1258,19 @@ export default function HomePage() {
             <div className="flex items-center gap-1.5">
               <h1 className={`text-sm sm:text-lg md:text-xl font-black ${themeAccentText} tracking-wide whitespace-nowrap`}>
                 {isNewSkin
-                  ? "عيادة نيو سكين"
+                  ? "عيادة كير إن كيف"
                   : isWomen
                   ? "حمام الباشا"
                   : "صالون دقن الباشا"}{" "}
                 <span className="hidden sm:inline">
-                  {isNewSkin ? "(ليزر وعناية VIP)" : isWomen ? "(حريمي وسبا VIP)" : "(رجالي VIP)"}
+                  {isNewSkin ? "(Care in Cave VIP)" : isWomen ? "(حريمي وسبا VIP)" : "(رجالي VIP)"}
                 </span>
               </h1>
               <Sparkles className={`w-3.5 h-3.5 ${themeAccentText} animate-pulse hidden sm:block`} />
             </div>
             <p className={`text-[9px] sm:text-xs ${themeSubText} font-mono font-bold tracking-widest uppercase hidden md:block`}>
               {isNewSkin
-                ? "NEW SKIN VIP • LASER & ADVANCED CLINIC"
+                ? "CARE IN CAVE VIP • LASER & ADVANCED CLINIC"
                 : isWomen
                 ? "HAMMAM EL BASHA • ROYAL SPA & BRIDAL"
                 : "DAKN EL BASHA • ROYAL MEN EXPERIENCE"}
@@ -1624,7 +1624,7 @@ export default function HomePage() {
             <div className={`inline-flex items-center gap-2 py-1 px-4 rounded-full ${isNewSkin ? "bg-teal-500/15 border-teal-400/40 text-teal-300" : isWomen ? "bg-rose-500/15 border-rose-400/40 text-rose-300" : "bg-amber-500/15 border-amber-400/40 text-amber-300"} border text-xs font-black shadow-lg`}>
               <span>
                 {isNewSkin
-                  ? "💎 NEW SKIN CLINIC • VIP LASER & ADVANCED SKINCARE 💎"
+                  ? "💎 CARE IN CAVE CLINIC • VIP LASER & ADVANCED SKINCARE 💎"
                   : isWomen
                   ? "👑 HAMMAM EL BASHA • ROYAL SPA & BRIDAL CARE 🌸"
                   : "👑 DAKN EL BASHA • VIP MEN ROYAL EXPERIENCE 👑"}
@@ -1636,7 +1636,7 @@ export default function HomePage() {
                 <>
                   جمال بشرتك بلمسة طبية ملكية ... <br className="hidden sm:inline" />
                   <span className="bg-gradient-to-r from-teal-300 via-cyan-400 to-sky-300 bg-clip-text text-transparent">
-                    عيادة نيو سكين وليزر VIP 💎
+                    عيادة كير إن كيف Care in Cave 💎
                   </span>
                 </>
               ) : isWomen ? (

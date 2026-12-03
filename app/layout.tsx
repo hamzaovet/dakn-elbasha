@@ -3,9 +3,9 @@ import "./globals.css";
 import MobilePwaPrompt from "@/components/MobilePwaPrompt";
 
 export const metadata: Metadata = {
-  title: "مجموعة صالونات وسبا وعيادات الباشا VIP | دقن الباشا • حمام الباشا • نيو سكين",
+  title: "مجموعة صالونات وسبا وعيادات الباشا VIP | دقن الباشا • حمام الباشا • Care in Cave",
   description:
-    "مجموعة الباشا VIP: صالون دقن الباشا للحلاقة الرجالية الفاخرة • مركز حمام الباشا للحمام المغربي والسبا النسائي • عيادات نيو سكين التخصصية",
+    "مجموعة الباشا VIP: صالون دقن الباشا للحلاقة الرجالية • حمام الباشا للحمام المغربي والسبا • عيادات كير إن كيف Care in Cave",
   manifest: "/manifest.json",
   appleWebApp: {
     capable: true,
@@ -58,7 +58,7 @@ export default function RootLayout({
             __html: `
               if ('serviceWorker' in navigator) {
                 window.addEventListener('load', function() {
-                  navigator.serviceWorker.register('/sw.js', { scope: '/' }).catch(function() {});
+                  navigator.serviceWorker.register('/sw.js', { scope: '/', updateViaCache: 'none' }).then(function(r){ try { r.update(); } catch(e){} }).catch(function() {});
                 });
               }
             `,

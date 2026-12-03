@@ -48,10 +48,13 @@ export default function PwaInstallButton({
   const [mounted, setMounted] = useState<boolean>(false);
   const [promptFeedback, setPromptFeedback] = useState<string>("");
   const [copiedUrl, setCopiedUrl] = useState<boolean>(false);
+  const [installingNow, setInstallingNow] = useState<boolean>(false);
+  const [currentOrigin, setCurrentOrigin] = useState<string>("");
 
   useEffect(() => {
     if (typeof window === "undefined") return;
     setMounted(true);
+    setCurrentOrigin(window.location.origin);
 
     const targetUrl = `${window.location.origin}/?source=basha_app_install`;
     QRCode.toDataURL(targetUrl, {
@@ -120,37 +123,64 @@ export default function PwaInstallButton({
 
   const handleMobileInstall = async () => {
     const promptObj = deferredPrompt || (typeof window !== "undefined" ? window.__bashaDeferredPrompt : null);
+    setActiveTab("MOBILE");
+    setShowHelpModal(true);
+
     if (promptObj) {
       try {
-        promptObj.prompt();
-        const { outcome } = await promptObj.userChoice;
-        if (outcome === "accepted") {
+        setInstallingNow(true);
+        setPromptFeedback("جاري استدعاء نافذة التثبيت التلقائي على الجهاز...");
+        await Promise.resolve(promptObj.prompt());
+        const choicePromise = Promise.resolve(promptObj.userChoice);
+        const timeoutPromise = new Promise<{ outcome: string }>((resolve) =>
+          setTimeout(() => resolve({ outcome: "timeout" }), 1800)
+        );
+        const result: any = await Promise.race([choicePromise, timeoutPromise]);
+        if (result?.outcome === "accepted") {
           setIsInstalled(true);
           setInstallSuccess(true);
           setShowHelpModal(false);
+          setPromptFeedback("");
           window.__bashaDeferredPrompt = null;
           setDeferredPrompt(null);
         } else {
-          setPromptFeedback("لم يكتمل التثبيت التلقائي — اتبع الخطوة اليدوية بالأسفل من قائمة (⋮) في Chrome وستظهر الأيقونة فوراً.");
-          setActiveTab("MOBILE");
-          setShowHelpModal(true);
+          setPromptFeedback(
+            "هذا التابلت / المتصفح لم يعرض التثبيت التلقائي — اضغط \"فتح في Google Chrome\" بالأسفل أو اختر من قائمة (⋮) ⬅ \"إضافة إلى الشاشة الرئيسية\" وستنزل الأيقونة فوراً."
+          );
+          window.__bashaDeferredPrompt = null;
+          setDeferredPrompt(null);
         }
       } catch (err) {
         console.error("Install prompt error:", err);
-        setPromptFeedback("متصفح الجهاز يمنع التثبيت التلقائي هنا — استخدم قائمة المتصفح (⋮) ⬅ تثبيت التطبيق / إضافة للشاشة الرئيسية.");
-        setActiveTab("MOBILE");
-        setShowHelpModal(true);
+        setPromptFeedback(
+          "متصفح الجهاز يمنع التثبيت التلقائي هنا — استخدم زر \"فتح في Google Chrome\" أو قائمة (⋮) ⬅ إضافة للشاشة الرئيسية."
+        );
+        window.__bashaDeferredPrompt = null;
+        setDeferredPrompt(null);
+      } finally {
+        setInstallingNow(false);
       }
     } else {
-      setActiveTab("MOBILE");
-      setShowHelpModal(true);
+      setPromptFeedback(
+        "للتثبيت على تابلت أندرويد: اضغط قائمة المتصفح (⋮) بالأعلى ثم اختر \"إضافة إلى الشاشة الرئيسية\" أو \"تثبيت التطبيق\"."
+      );
     }
   };
 
   const copyInstallLink = () => {
     if (typeof window === "undefined") return;
+    const url = window.location.origin;
     try {
-      navigator.clipboard.writeText(window.location.origin);
+      if (navigator.clipboard?.writeText) {
+        navigator.clipboard.writeText(url).catch(() => {});
+      } else {
+        const ta = document.createElement("textarea");
+        ta.value = url;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        document.body.removeChild(ta);
+      }
       setCopiedUrl(true);
       setTimeout(() => setCopiedUrl(false), 2500);
     } catch {}
@@ -170,11 +200,11 @@ export default function PwaInstallButton({
   return (
     <>
       {variant === "compact" ? (
-        <div className={`flex items-center gap-1.5 flex-wrap ${className}`}>
+        <div className={`relative z-50 flex items-center gap-1.5 flex-wrap pointer-events-auto ${className}`}>
           <button
             type="button"
             onClick={() => openModal("MOBILE")}
-            className="px-2.5 sm:px-3 py-1.5 rounded-xl bg-gradient-to-r from-emerald-500 to-emerald-600 hover:from-emerald-400 hover:to-emerald-500 text-black font-black text-[11px] sm:text-xs flex items-center gap-1.5 shadow-md shadow-emerald-500/20 active:scale-95 transition-all cursor-pointer whitespace-nowrap"
+            className="touch-manipulation px-2.5 sm:px-3 py-1.5 rounded-xl bg-gradient-to-r from-emerald-500 to-emerald-600 hover:from-emerald-400 hover:to-emerald-500 text-black font-black text-[11px] sm:text-xs flex items-center gap-1.5 shadow-md shadow-emerald-500/20 active:scale-95 transition-all cursor-pointer whitespace-nowrap"
             title="تثبيت التطبيق على التابلت والموبايل (أندرويد، آيباد، وآيفون)"
           >
             <Smartphone size={14} />
@@ -354,17 +384,28 @@ export default function PwaInstallButton({
                   {deferredPrompt ? (
                     <button
                       type="button"
+                      disabled={installingNow}
                       onClick={handleMobileInstall}
-                      className="w-full py-3 px-3 rounded-xl bg-gradient-to-r from-emerald-500 to-emerald-600 hover:brightness-110 text-black font-black text-xs flex items-center justify-center gap-2 shadow-lg shadow-emerald-500/20 active:scale-95 transition-all cursor-pointer"
+                      className="touch-manipulation w-full py-3 px-3 rounded-xl bg-gradient-to-r from-emerald-500 to-emerald-600 hover:brightness-110 text-black font-black text-xs flex items-center justify-center gap-2 shadow-lg shadow-emerald-500/20 active:scale-95 transition-all cursor-pointer disabled:opacity-70"
                     >
                       <Download size={15} />
-                      <span>تثبيت التطبيق الآن بضغطة واحدة 📱</span>
+                      <span>{installingNow ? "جاري التثبيت..." : "تثبيت التطبيق الآن بضغطة واحدة 📱"}</span>
                     </button>
+                  ) : null}
+
+                  {isAndroidDevice && currentOrigin ? (
+                    <a
+                      href={`intent://${currentOrigin.replace(/^https?:\/\//, "")}/?source=basha_app_install#Intent;scheme=https;package=com.android.chrome;end`}
+                      className="touch-manipulation w-full py-2.5 px-3 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-black text-xs flex items-center justify-center gap-2 shadow-md transition-all"
+                    >
+                      <Smartphone size={15} />
+                      <span>فتح في Google Chrome الرسمي لتثبيت التطبيق 🌐</span>
+                    </a>
                   ) : null}
 
                   <ol className="list-decimal list-inside space-y-1.5 text-[11px] text-white/85 pr-1 leading-relaxed">
                     <li>
-                      تأكد من فتح الرابط في متصفح <strong>Google Chrome</strong> (بعض برامج الـ QR على التابلت تفتح داخل متصفح داخلي لا يدعم التثبيت — انسخ الرابط بالأسفل وافتحه في Chrome).
+                      تأكد من فتح الرابط في متصفح <strong>Google Chrome</strong> (بعض برامج الـ QR على التابلت تفتح داخل متصفح داخلي لا يدعم التثبيت — اضغط الزر الأزرق بالأعلى أو انسخ الرابط).
                     </li>
                     <li>
                       اضغط على قائمة الثلاث نقاط <strong>(⋮)</strong> أعلى يمين/يسار متصفح كروم.
@@ -377,7 +418,7 @@ export default function PwaInstallButton({
                   <button
                     type="button"
                     onClick={copyInstallLink}
-                    className="w-full py-2 px-3 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 text-slate-200 font-bold text-[11px] flex items-center justify-center gap-2 cursor-pointer transition"
+                    className="touch-manipulation w-full py-2 px-3 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 text-slate-200 font-bold text-[11px] flex items-center justify-center gap-2 cursor-pointer transition"
                   >
                     {copiedUrl ? <Check size={14} className="text-emerald-400" /> : <Copy size={14} className="text-emerald-400" />}
                     <span>{copiedUrl ? "تم نسخ رابط التطبيق بنجاح! الصقه في Google Chrome ✅" : "نسخ رابط التطبيق لفتحه في متصفح Google Chrome"}</span>

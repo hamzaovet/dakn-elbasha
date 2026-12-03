@@ -72,6 +72,7 @@ export default function MobilePwaPrompt() {
     // 5. Capture Android Chrome beforeinstallprompt event
     const handleBeforeInstall = (e: Event) => {
       e.preventDefault();
+      (window as any).__bashaDeferredPrompt = e;
       setDeferredPrompt(e);
       if (isFromQr && !standalone) {
         setShowPrompt(true);
@@ -118,17 +119,22 @@ export default function MobilePwaPrompt() {
       window.removeEventListener("trigger-basha-pwa-install", handleCustomTrigger);
       document.removeEventListener("trigger-basha-pwa-install", handleCustomTrigger);
     };
-  }, [deferredPrompt]);
+  }, []);
 
   const handleInstallClick = async () => {
-    if (deferredPrompt) {
+    const p = deferredPrompt || (typeof window !== "undefined" ? (window as any).__bashaDeferredPrompt : null);
+    if (p) {
       try {
-        deferredPrompt.prompt();
-        const choiceResult = await deferredPrompt.userChoice;
+        await Promise.resolve(p.prompt());
+        const choiceResult: any = await Promise.race([
+          Promise.resolve(p.userChoice),
+          new Promise((res) => setTimeout(() => res({ outcome: "timeout" }), 1800)),
+        ]);
         if (choiceResult?.outcome === "accepted") {
           setInstalledSuccess(true);
           setShowPrompt(false);
           setDeferredPrompt(null);
+          (window as any).__bashaDeferredPrompt = null;
         }
       } catch (err) {
         console.warn("[Basha PWA] Install error:", err);

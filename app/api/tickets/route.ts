@@ -259,6 +259,13 @@ export async function PATCH(req: Request) {
           servicesTotal,
           finalAmount,
         },
+        include: {
+          specialist: {
+            select: { id: true, name: true, photo: true, chairNumber: true, status: true, commissionRate: true },
+          },
+          branch: { select: { id: true, name: true, code: true, address: true, phone: true } },
+          customer: { select: { id: true, name: true, phone: true } },
+        },
       });
 
       return NextResponse.json({ success: true, ticket: updated });
@@ -358,6 +365,13 @@ export async function PATCH(req: Request) {
           servicesTotal,
           finalAmount,
         },
+        include: {
+          specialist: {
+            select: { id: true, name: true, photo: true, chairNumber: true, status: true, commissionRate: true },
+          },
+          branch: { select: { id: true, name: true, code: true, address: true, phone: true } },
+          customer: { select: { id: true, name: true, phone: true } },
+        },
       });
 
       return NextResponse.json({ success: true, ticket: updated });
@@ -399,6 +413,13 @@ export async function PATCH(req: Request) {
           retailTotal,
           finalAmount,
         },
+        include: {
+          specialist: {
+            select: { id: true, name: true, photo: true, chairNumber: true, status: true, commissionRate: true },
+          },
+          branch: { select: { id: true, name: true, code: true, address: true, phone: true } },
+          customer: { select: { id: true, name: true, phone: true } },
+        },
       });
 
       return NextResponse.json({ success: true, ticket: updated });
@@ -417,6 +438,13 @@ export async function PATCH(req: Request) {
           endTime,
           durationMinutes,
         },
+        include: {
+          specialist: {
+            select: { id: true, name: true, photo: true, chairNumber: true, status: true, commissionRate: true },
+          },
+          branch: { select: { id: true, name: true, code: true, address: true, phone: true } },
+          customer: { select: { id: true, name: true, phone: true } },
+        },
       });
 
       // Free chair
@@ -432,7 +460,7 @@ export async function PATCH(req: Request) {
 
     // 5. SETTLE CASHIER (Cashier takes payment, prints thermal receipt)
     if (action === "SETTLE_CASHIER") {
-      const { paymentMethod, discount, tipAmount, cashierName, notes, customerName, customerPhone } = body;
+      const { paymentMethod, discount, tipAmount, cashierName, notes, customerName, customerPhone, specialistId } = body;
       const discountNum = Number(discount || 0);
       const tipNum = Number(tipAmount || 0);
       const finalTotal = Math.max(0, ticket.servicesTotal + ticket.retailTotal - discountNum + tipNum);
@@ -440,6 +468,8 @@ export async function PATCH(req: Request) {
       const endTime = ticket.endTime || new Date();
       const finalCustName = (customerName && customerName.trim()) || ticket.customerName;
       const finalCustPhone = (customerPhone && customerPhone.trim()) || ticket.customerPhone;
+      const resolvedSpecId =
+        specialistId !== undefined ? (specialistId || null) : ticket.specialistId;
 
       const updated = await prisma.ticket.update({
         where: { id: ticketId },
@@ -454,6 +484,7 @@ export async function PATCH(req: Request) {
           endTime,
           customerName: finalCustName,
           customerPhone: finalCustPhone,
+          specialistId: resolvedSpecId,
         },
         include: {
           specialist: {

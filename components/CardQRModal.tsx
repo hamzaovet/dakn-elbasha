@@ -161,13 +161,13 @@ export default function CardQRModal({
 
             <span className="text-sm font-black text-amber-400/60 font-mono">✦ VIP ✦</span>
 
-            {/* New Skin */}
+            {/* Care in Cave */}
             <div className="flex flex-col items-center gap-1">
               <div className="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl overflow-hidden border-2 border-teal-400 shadow-lg shadow-teal-500/20 bg-black">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src="/newskin-logo.jpg" alt="نيو سكين" className="w-full h-full object-cover" />
+                <img src="/careincave-logo.jpg" alt="كير إن كيف Care in Cave" className="w-full h-full object-cover" />
               </div>
-              <span className="text-[10px] font-black text-teal-300">نيو سكين (عيادة وليزر)</span>
+              <span className="text-[10px] font-black text-teal-300">كير إن كيف Care in Cave</span>
             </div>
           </div>
 
@@ -175,10 +175,10 @@ export default function CardQRModal({
             <h2 className="text-2xl sm:text-3xl font-black text-amber-400 tracking-wide">
               {activeView === "CAREERS"
                 ? "انضم إلى نخبة خبراء مجموعة الباشا الملكية"
-                : "مجموعة صالونات وسبا وعيادات الباشا VIP"}
+                : "دقن الباشا • حمام الباشا • كير إن كيف"}
             </h2>
             <p className="text-xs font-mono font-bold text-amber-200/70 tracking-widest uppercase mt-0.5">
-              DAKN EL BASHA • HAMMAM EL BASHA • NEW SKIN VIP
+              DAKN EL BASHA • HAMMAM EL BASHA • CARE IN CAVE
             </p>
           </div>
 

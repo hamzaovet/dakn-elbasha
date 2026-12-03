@@ -26,10 +26,24 @@ export default function StaffLoginPage() {
   const [error, setError] = useState("");
 
   useEffect(() => {
-    // Strictly prevent any browser or cache autofill on mount
+    // Strictly prevent any browser or cache autofill on mount and after async autofill
     setUsername("");
     setPassword("");
     setPin("");
+    const t1 = setTimeout(() => {
+      setUsername("");
+      setPassword("");
+      setPin("");
+    }, 150);
+    const t2 = setTimeout(() => {
+      setUsername("");
+      setPassword("");
+      setPin("");
+    }, 500);
+    return () => {
+      clearTimeout(t1);
+      clearTimeout(t2);
+    };
   }, []);
 
   const handleLogin = async (e: React.FormEvent) => {
@@ -102,14 +116,18 @@ export default function StaffLoginPage() {
       <div className="relative w-full max-w-md bg-[#12121a]/95 border-2 border-amber-500/30 rounded-3xl p-6 sm:p-8 shadow-2xl space-y-6">
         {/* Triple Logos and Brand Header */}
         <div className="text-center space-y-3">
-          <div className="flex items-center justify-center gap-3.5">
-            <div className="w-20 h-16 sm:w-24 sm:h-20 rounded-2xl overflow-hidden border-2 border-amber-400/80 bg-[#181715] shadow-xl shadow-amber-500/25 p-1 hover:scale-105 transition" title="صالون دقن الباشا (رجالي VIP)">
+          <div className="flex items-center justify-center gap-3">
+            <div className="w-20 h-16 sm:w-22 sm:h-18 rounded-2xl overflow-hidden border-2 border-amber-400/80 bg-[#181715] shadow-xl shadow-amber-500/25 p-1 hover:scale-105 transition" title="صالون دقن الباشا (رجالي VIP)">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src="/dakn-login-logo.jpg" alt="دقن الباشا" className="w-full h-full object-contain rounded-xl" />
             </div>
-            <div className="w-20 h-16 sm:w-24 sm:h-20 rounded-2xl overflow-hidden border-2 border-rose-400/80 bg-[#181715] shadow-xl shadow-rose-500/25 p-1 hover:scale-105 transition" title="حمام الباشا (حريمي وسبا)">
+            <div className="w-20 h-16 sm:w-22 sm:h-18 rounded-2xl overflow-hidden border-2 border-rose-400/80 bg-[#181715] shadow-xl shadow-rose-500/25 p-1 hover:scale-105 transition" title="حمام الباشا (حريمي وسبا)">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src="/hammam-login-logo.jpg" alt="حمام الباشا" className="w-full h-full object-contain rounded-xl" />
+            </div>
+            <div className="w-20 h-16 sm:w-22 sm:h-18 rounded-2xl overflow-hidden border-2 border-teal-400/80 bg-[#181715] shadow-xl shadow-teal-500/25 p-0.5 hover:scale-105 transition" title="عيادة كير إن كيف (Care in Cave)">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src="/careincave-login-logo.jpg" alt="كير إن كيف Care in Cave" className="w-full h-full object-cover rounded-xl" />
             </div>
           </div>
 
@@ -118,10 +136,10 @@ export default function StaffLoginPage() {
               بوابة طاقم العمل والإدارة VIP
             </h1>
             <p className="text-xs text-amber-300 font-bold mt-1">
-              مجموعة صالونات وسبا وعيادات الباشا VIP
+              دقن الباشا • حمام الباشا • كير إن كيف (Care in Cave)
             </p>
             <p className="text-[10px] text-slate-400 font-mono font-bold tracking-wider">
-              DAKN EL BASHA • HAMMAM EL BASHA • NEW SKIN VIP
+              DAKN EL BASHA • HAMMAM EL BASHA • CARE IN CAVE
             </p>
           </div>
         </div>
@@ -166,9 +184,12 @@ export default function StaffLoginPage() {
               <span>كلمة المرور:</span>
             </label>
             <input
-              type="password"
+              type="text"
               name="basha_staff_pwd_x"
-              autoComplete="new-password"
+              autoComplete="off"
+              autoCorrect="off"
+              autoCapitalize="none"
+              spellCheck={false}
               data-lpignore="true"
               data-form-type="other"
               readOnly
@@ -177,6 +198,7 @@ export default function StaffLoginPage() {
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               placeholder="•••••••••"
+              style={{ WebkitTextSecurity: "disc" } as React.CSSProperties}
               className="w-full py-2.5 px-3.5 rounded-xl bg-black/60 border border-amber-500/30 text-xs text-white font-mono font-bold focus:outline-none focus:border-amber-400"
             />
           </div>
@@ -187,15 +209,19 @@ export default function StaffLoginPage() {
               <span>رمز الـ PIN السري:</span>
             </label>
             <input
-              type="password"
-              name="fake_pin_field"
-              autoComplete="new-password"
+              type="text"
+              inputMode="numeric"
+              name="basha_staff_pin_x"
+              autoComplete="off"
+              data-lpignore="true"
+              data-form-type="other"
               readOnly
               onFocus={(e) => e.target.removeAttribute("readonly")}
               maxLength={6}
               value={pin}
               onChange={(e) => setPin(e.target.value)}
               placeholder="••••••"
+              style={{ WebkitTextSecurity: "disc" } as React.CSSProperties}
               className="w-full py-2.5 px-3.5 rounded-xl bg-black/60 border border-amber-500/30 text-center text-xs text-amber-400 font-mono font-black focus:outline-none focus:border-amber-400 tracking-widest"
             />
           </div>
