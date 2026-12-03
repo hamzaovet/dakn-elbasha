@@ -15,6 +15,7 @@ import {
   AlertCircle,
   Scissors,
   CheckCircle2,
+  Users,
 } from "lucide-react";
 
 export default function StaffLoginPage() {
@@ -213,6 +214,15 @@ export default function StaffLoginPage() {
             <span>{loading ? "جارٍ التحقق..." : "تسجيل الدخول للمنظومة 🔒"}</span>
           </button>
         </form>
+
+        {/* Shared Branch Tablet Kiosk Shortcut */}
+        <Link
+          href="/kiosk"
+          className="w-full py-3 px-4 rounded-2xl bg-emerald-500/10 hover:bg-emerald-500/20 border border-emerald-500/35 text-emerald-300 font-black text-xs transition flex items-center justify-center gap-2 text-center"
+        >
+          <Users className="w-4 h-4 shrink-0" />
+          <span>📱 شاشة المختصين للتابلت المشترك (فتح سريع بالـ PIN)</span>
+        </Link>
 
         {/* Quick Tablet / iPhone / Windows App Install */}
         <div className="pt-2 flex justify-center">

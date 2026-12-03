@@ -11,8 +11,19 @@ export interface StaffUserSession {
   permissions?: string[];
 }
 
+export interface KioskBranchBinding {
+  branchId: string;
+  branchName: string;
+  branchCode?: string | null;
+  boundBy?: string;
+  boundAt?: string;
+}
+
 const STORAGE_KEYS = ["basha_staff_user", "saddam_staff_user"] as const;
 const COOKIE_NAME = "basha_staff_session";
+const KIOSK_BRANCH_KEY = "basha_kiosk_branch";
+const KIOSK_BRANCH_COOKIE = "basha_kiosk_branch_cookie";
+const KIOSK_MODE_KEY = "basha_kiosk_mode_active";
 
 function readCookie(name: string): string | null {
   if (typeof document === "undefined") return null;
@@ -125,4 +136,72 @@ export function getDefaultRouteForRole(role: string): string {
     return "/chair";
   }
   return "/admin";
+}
+
+export function saveKioskBranchBinding(binding: KioskBranchBinding): void {
+  if (typeof window === "undefined") return;
+  const serialized = JSON.stringify(binding);
+  try {
+    window.localStorage.setItem(KIOSK_BRANCH_KEY, serialized);
+    window.localStorage.setItem(KIOSK_MODE_KEY, "1");
+  } catch {}
+  try {
+    document.cookie = `${KIOSK_BRANCH_COOKIE}=${encodeURIComponent(serialized)}; path=/; max-age=31536000; SameSite=Lax`;
+  } catch {}
+}
+
+export function readKioskBranchBinding(): KioskBranchBinding | null {
+  if (typeof window === "undefined") return null;
+  const sources: (string | null)[] = [];
+  try {
+    sources.push(window.localStorage.getItem(KIOSK_BRANCH_KEY));
+  } catch {}
+  try {
+    sources.push(readCookie(KIOSK_BRANCH_COOKIE));
+  } catch {}
+
+  for (const raw of sources) {
+    if (!raw) continue;
+    try {
+      const parsed = JSON.parse(raw) as KioskBranchBinding;
+      if (parsed && parsed.branchId && parsed.branchName) {
+        return parsed;
+      }
+    } catch {}
+  }
+  return null;
+}
+
+export function clearKioskBranchBinding(): void {
+  if (typeof window === "undefined") return;
+  try {
+    window.localStorage.removeItem(KIOSK_BRANCH_KEY);
+    window.localStorage.removeItem(KIOSK_MODE_KEY);
+  } catch {}
+  try {
+    document.cookie = `${KIOSK_BRANCH_COOKIE}=; path=/; max-age=0; SameSite=Lax`;
+  } catch {}
+}
+
+export function setKioskModeActive(active: boolean): void {
+  if (typeof window === "undefined") return;
+  try {
+    if (active) {
+      window.localStorage.setItem(KIOSK_MODE_KEY, "1");
+    } else {
+      window.localStorage.removeItem(KIOSK_MODE_KEY);
+    }
+  } catch {}
+}
+
+export function isKioskModeActive(): boolean {
+  if (typeof window === "undefined") return false;
+  try {
+    return (
+      window.localStorage.getItem(KIOSK_MODE_KEY) === "1" ||
+      Boolean(readKioskBranchBinding())
+    );
+  } catch {
+    return false;
+  }
 }

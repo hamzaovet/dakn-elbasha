@@ -3,7 +3,13 @@
 import React, { useState, useEffect, useRef } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
-import { clearStaffSession, readStaffSession } from "@/lib/staff-session";
+import {
+  clearStaffSession,
+  isKioskModeActive,
+  readKioskBranchBinding,
+  readStaffSession,
+  saveKioskBranchBinding,
+} from "@/lib/staff-session";
 import {
   Scissors,
   CheckCircle2,
@@ -22,6 +28,7 @@ import {
   ChevronRight,
   TrendingUp,
   AlertCircle,
+  Users,
 } from "lucide-react";
 import { playAttendanceChime } from "@/lib/attendance-sound";
 
@@ -74,12 +81,20 @@ export default function SpecialistChairPage() {
   // Action status
   const [actionLoading, setActionLoading] = useState(false);
 
+  // Shared Branch Tablet Kiosk Auto-Lock (2 minutes inactivity -> return to /kiosk)
+  const [kioskMode, setKioskMode] = useState(false);
+  const [idleSecondsLeft, setIdleSecondsLeft] = useState<number>(120);
+  const lastActivityRef = useRef<number>(Date.now());
+
   // Check Auth on Mount
   useEffect(() => {
     try {
+      const kioskActive = isKioskModeActive();
+      setKioskMode(kioskActive);
+
       const user = readStaffSession();
       if (!user) {
-        router.push("/login");
+        router.push(kioskActive || readKioskBranchBinding() ? "/kiosk" : "/login");
         return;
       }
       if (
@@ -94,11 +109,47 @@ export default function SpecialistChairPage() {
         return;
       }
       setCurrentUser(user);
+      lastActivityRef.current = Date.now();
       checkAttendanceStatus(user.id);
     } catch {
       router.push("/login");
     }
   }, [router]);
+
+  // 2-Minute Inactivity Countdown in Shared Tablet Kiosk Mode
+  useEffect(() => {
+    if (!kioskMode || !currentUser) return;
+
+    const resetIdleTimer = () => {
+      lastActivityRef.current = Date.now();
+      setIdleSecondsLeft(120);
+    };
+
+    const events: (keyof WindowEventMap)[] = [
+      "pointerdown",
+      "touchstart",
+      "mousedown",
+      "keydown",
+      "scroll",
+      "click",
+    ];
+    events.forEach((evt) => window.addEventListener(evt, resetIdleTimer, { passive: true }));
+
+    const ticker = setInterval(() => {
+      const elapsedSec = Math.floor((Date.now() - lastActivityRef.current) / 1000);
+      const remaining = Math.max(0, 120 - elapsedSec);
+      setIdleSecondsLeft(remaining);
+      if (remaining === 0) {
+        clearStaffSession();
+        router.push("/kiosk");
+      }
+    }, 1000);
+
+    return () => {
+      events.forEach((evt) => window.removeEventListener(evt, resetIdleTimer));
+      clearInterval(ticker);
+    };
+  }, [kioskMode, currentUser, router]);
 
   const checkAttendanceStatus = async (uid: string) => {
     try {
@@ -496,9 +547,27 @@ export default function SpecialistChairPage() {
     }
   };
 
-  const handleLogout = () => {
+  const handleSwitchSpecialist = () => {
+    if (!readKioskBranchBinding()) {
+      const bId = specialist?.branchId || currentUser?.branchId;
+      const bName = specialist?.branchName || currentUser?.branchName;
+      if (bId && bName) {
+        saveKioskBranchBinding({
+          branchId: bId,
+          branchName: bName,
+          boundBy: currentUser?.name,
+          boundAt: new Date().toISOString(),
+        });
+      }
+    }
     clearStaffSession();
-    router.push("/login");
+    router.push("/kiosk");
+  };
+
+  const handleLogout = () => {
+    const stayInKiosk = isKioskModeActive() || Boolean(readKioskBranchBinding());
+    clearStaffSession();
+    router.push(stayInKiosk ? "/kiosk" : "/login");
   };
 
   // Parse active ticket services
@@ -635,6 +704,30 @@ export default function SpecialistChairPage() {
             />
             <span>{activeTicket ? "على الكرسي 💺" : "الكرسي متاح 🟢"}</span>
           </span>
+
+          {kioskMode && (
+            <span
+              className={`py-1 px-2.5 rounded-xl text-[11px] font-mono font-black border ${
+                idleSecondsLeft <= 20
+                  ? "bg-rose-500/20 text-rose-300 border-rose-500/40 animate-pulse"
+                  : "bg-white/5 text-slate-300 border-white/10"
+              }`}
+              title="يرجع تلقائياً لشاشة المختصين بعد دقيقتين من عدم الحركة"
+            >
+              ⏱️ {String(Math.floor(idleSecondsLeft / 60)).padStart(2, "0")}:
+              {String(idleSecondsLeft % 60).padStart(2, "0")}
+            </span>
+          )}
+
+          <button
+            type="button"
+            onClick={handleSwitchSpecialist}
+            className="py-2 px-3 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 text-amber-300 border border-amber-500/35 transition text-xs font-black flex items-center gap-1.5 cursor-pointer"
+            title="الرجوع لشاشة المختصين للتبديل بين الحسابات"
+          >
+            <Users className="w-4 h-4" />
+            <span className="hidden sm:inline">تبديل المختص</span>
+          </button>
 
           <button
             onClick={fetchChairData}
