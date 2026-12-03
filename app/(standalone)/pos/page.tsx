@@ -706,10 +706,11 @@ export default function CashierPosPage() {
   // Execute Shift Close & Handover
   const handleExecuteCloseShift = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!openShift) {
-      showToast("error", "لا توجد وردية مفتوحة حالياً لإقفالها");
-      return;
-    }
+    const resolvedBranchId =
+      openShift?.branchId ||
+      (activeBranchId && activeBranchId !== "ALL" ? activeBranchId : branches[0]?.id) ||
+      null;
+
     try {
       setClosingShift(true);
       const res = await fetch("/api/shifts", {
@@ -717,7 +718,9 @@ export default function CashierPosPage() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           action: "CLOSE",
-          shiftId: openShift.id,
+          shiftId: openShift?.id || null,
+          branchId: resolvedBranchId,
+          cashierName: openShift?.cashierName || openShift?.openedBy || currentUser?.name || "كاشير الباشا",
           actualCash: Number(shiftForm.actualCash),
           handedTo: shiftForm.handedTo,
           notes: shiftForm.notes,
@@ -738,10 +741,10 @@ export default function CashierPosPage() {
         showToast("success", `تم إقفال الوردية بنجاح وتسليم النقدية إلى (${shiftForm.handedTo}) 🔒`);
         setLastClosedShift(data.shift);
         setShowCloseShiftModal(false);
-        // Print shift Z-Report
+        const closedStatsSnapshot = shiftStats;
         setTimeout(() => {
-          window.print();
-        }, 500);
+          executePrintShiftZReport(data.shift, closedStatsSnapshot);
+        }, 250);
         await fetchPosData();
       } else {
         showToast("error", data.error || "فشل إقفال الوردية");
@@ -1061,6 +1064,50 @@ export default function CashierPosPage() {
     }
   };
 
+  // Shared hidden-iframe print helper for instant 80mm thermal output (no popup flash)
+  const printHtmlViaHiddenFrame = (html: string) => {
+    try {
+      const prevFrame = document.getElementById("basha-thermal-print-frame");
+      if (prevFrame) prevFrame.remove();
+
+      const iframe = document.createElement("iframe");
+      iframe.id = "basha-thermal-print-frame";
+      iframe.style.position = "fixed";
+      iframe.style.width = "0";
+      iframe.style.height = "0";
+      iframe.style.border = "0";
+      iframe.style.visibility = "hidden";
+      document.body.appendChild(iframe);
+
+      const frameDoc = iframe.contentWindow?.document;
+      if (frameDoc) {
+        let printed = false;
+        const triggerPrint = () => {
+          if (printed) return;
+          printed = true;
+          try {
+            iframe.contentWindow?.focus();
+            iframe.contentWindow?.print();
+          } catch {}
+          setTimeout(() => {
+            try {
+              iframe.remove();
+            } catch {}
+          }, 2500);
+        };
+
+        iframe.onload = () => setTimeout(triggerPrint, 60);
+        frameDoc.open();
+        frameDoc.write(html);
+        frameDoc.close();
+        setTimeout(triggerPrint, 450);
+        return;
+      }
+    } catch {}
+
+    window.print();
+  };
+
   // 1. Direct Thermal Print (80mm / 76mm printable roll for Xprinter & POS)
   const executePrintThermal = (ticket: any) => {
     if (!ticket) return;
@@ -1345,46 +1392,7 @@ export default function CashierPosPage() {
     `;
 
     // Print via hidden in-page iframe (instant, zero extra popup window flash, works silently with --kiosk-printing)
-    try {
-      const prevFrame = document.getElementById("basha-thermal-print-frame");
-      if (prevFrame) prevFrame.remove();
-
-      const iframe = document.createElement("iframe");
-      iframe.id = "basha-thermal-print-frame";
-      iframe.style.position = "fixed";
-      iframe.style.width = "0";
-      iframe.style.height = "0";
-      iframe.style.border = "0";
-      iframe.style.visibility = "hidden";
-      document.body.appendChild(iframe);
-
-      const frameDoc = iframe.contentWindow?.document;
-      if (frameDoc) {
-        let printed = false;
-        const triggerPrint = () => {
-          if (printed) return;
-          printed = true;
-          try {
-            iframe.contentWindow?.focus();
-            iframe.contentWindow?.print();
-          } catch {}
-          setTimeout(() => {
-            try {
-              iframe.remove();
-            } catch {}
-          }, 2500);
-        };
-
-        iframe.onload = () => setTimeout(triggerPrint, 60);
-        frameDoc.open();
-        frameDoc.write(receiptHtml);
-        frameDoc.close();
-        setTimeout(triggerPrint, 450);
-        return;
-      }
-    } catch {}
-
-    window.print();
+    printHtmlViaHiddenFrame(receiptHtml);
   };
 
   // 2. Direct A4 Royal Invoice Print (Full-Page Corporate Tax Invoice)
@@ -1746,158 +1754,233 @@ ${servicesText ? `*الخدمات:* \n${servicesText}\n` : ""}${productsText ? `
     window.open(`https://wa.me/${cleanPhone}?text=${encodeURIComponent(message)}`, "_blank");
   };
 
+  // Shared normalizer for shift Z-Report & A4 audit reports (works even when no shift was pre-opened)
+  const resolveShiftReportContext = (shiftData: any, stats: any) => {
+    const fallbackBranchName = isWomenTheme
+      ? "حمام الباشا"
+      : isNewSkinTheme
+      ? "Care in Cave"
+      : "دقن الباشا";
+
+    const s = shiftData || openShift || {
+      shiftNumber: 1,
+      cashierName: currentUser?.name,
+      branch: {
+        name: currentUser?.branchName || fallbackBranchName,
+      },
+    };
+    const st = stats || shiftStats || {};
+
+    const branchName = s.branch?.name || currentUser?.branchName || fallbackBranchName;
+    const openTimeStr = s.openedAt ? new Date(s.openedAt).toLocaleString("ar-EG") : "بداية اليوم";
+    const closeTimeStr = s.closedAt
+      ? new Date(s.closedAt).toLocaleString("ar-EG")
+      : new Date().toLocaleString("ar-EG");
+    const cashierDisplay = s.cashierName || s.openedBy || currentUser?.name || "كاشير الباشا";
+
+    const servicesRev = s.servicesTotal ?? st.servicesTotal ?? 0;
+    const retailRev = s.retailTotal ?? st.retailTotal ?? 0;
+    const discountsVal = st.discountsTotal ?? st.discountTotal ?? 0;
+    const tipsVal = st.tipsTotal ?? st.tipTotal ?? 0;
+    const netVal = st.totalRevenue ?? st.netTotal ?? (servicesRev + retailRev - discountsVal + tipsVal);
+    const cashVal = s.cashCollected ?? st.cashCollected ?? st.cashRevenue ?? 0;
+    const visaVal = s.visaCollected ?? st.visaCollected ?? st.cardRevenue ?? 0;
+    const instapayVal = s.instapayCollected ?? st.instapayCollected ?? st.instapayRevenue ?? 0;
+    const vodafoneVal = s.vodafoneCollected ?? st.vodafoneCollected ?? st.vodafoneRevenue ?? 0;
+    const advancesVal = s.advancesPayouts ?? st.advancesPayouts ?? st.advancesTotal ?? 0;
+    const expensesVal = s.expensesTotal ?? st.expensesTotal ?? 0;
+    const expectedCashVal = s.expectedCash ?? st.expectedCash ?? 0;
+    const actualCashVal = s.actualCash ?? shiftForm.actualCash ?? expectedCashVal;
+    const handedToDisplay = s.handedTo || shiftForm.handedTo;
+
+    return {
+      s,
+      st,
+      branchName,
+      openTimeStr,
+      closeTimeStr,
+      cashierDisplay,
+      servicesRev,
+      retailRev,
+      discountsVal,
+      tipsVal,
+      netVal,
+      cashVal,
+      visaVal,
+      instapayVal,
+      vodafoneVal,
+      advancesVal,
+      expensesVal,
+      expectedCashVal,
+      actualCashVal,
+      handedToDisplay,
+    };
+  };
+
   // 4. Shift Handover Z-Report Thermal 80mm Print Engine (Xprinter)
   const executePrintShiftZReport = (shiftData: any, stats: any) => {
-    const s = shiftData || openShift;
-    const st = stats || shiftStats;
-    if (!s) return;
+    const {
+      s,
+      branchName,
+      openTimeStr,
+      closeTimeStr,
+      cashierDisplay,
+      servicesRev,
+      retailRev,
+      discountsVal,
+      tipsVal,
+      netVal,
+      cashVal,
+      visaVal,
+      instapayVal,
+      vodafoneVal,
+      advancesVal,
+      expensesVal,
+      actualCashVal,
+      handedToDisplay,
+    } = resolveShiftReportContext(shiftData, stats);
 
-    const printWin = window.open("", "_blank", "width=420,height=680");
-    if (!printWin) {
-      window.print();
-      return;
-    }
-
-    const branchName = s.branch?.name || currentUser?.branchName || (isWomenTheme ? "فرع حمام الباشا VIP" : "فرع صالون دقن الباشا VIP");
-    const openTimeStr = s.openedAt ? new Date(s.openedAt).toLocaleString("ar-EG") : "الآن";
-    const closeTimeStr = new Date().toLocaleString("ar-EG");
-
-    printWin.document.write(`
+    const zReportHtml = `
       <!DOCTYPE html>
       <html dir="rtl" lang="ar">
       <head>
         <meta charset="utf-8" />
         <title>تقرير إقفال الوردية Z-Report #${s.shiftNumber || 1}</title>
         <style>
-          @page { size: 80mm auto; margin: 0; }
-          * { box-sizing: border-box; margin: 0; padding: 0; }
-          body {
+          @page { size: 72mm auto; margin: 0mm; }
+          * { box-sizing: border-box; margin: 0; padding: 0; overflow-wrap: anywhere; word-break: break-word; }
+          html, body {
             font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Tahoma, Arial, sans-serif;
-            width: 76mm;
-            margin: 0 auto;
-            padding: 4mm 2.5mm;
+            width: 68mm;
+            max-width: 68mm;
+            margin: 0;
+            padding: 2mm 4mm 6mm 5mm;
             color: #000;
             background: #fff;
-            font-size: 11px;
+            font-size: 10.5px;
             line-height: 1.35;
           }
           .text-center { text-align: center; }
           .bold { font-weight: bold; }
           .black { font-weight: 900; }
           .dashed { border-bottom: 1.5px dashed #000; margin: 6px 0; }
-          .double { border-bottom: 2.5px double #000; margin: 6px 0; }
-          .row { display: flex; justify-content: space-between; margin: 2px 0; }
+          .row { display: flex; justify-content: space-between; gap: 4px; margin: 2px 0; }
           .box { border: 2px solid #000; padding: 6px; margin: 6px 0; background: #fafafa; font-weight: bold; }
-          table { width: 100%; border-collapse: collapse; font-size: 10.5px; }
-          th, td { padding: 3px 2px; }
         </style>
       </head>
       <body>
         <div class="text-center">
-          <div style="font-size: 22px;">👑</div>
-          <div class="black" style="font-size: 14px;">مجموعة صالونات وسبا الباشا VIP</div>
-          <div class="bold" style="font-size: 12px; margin-top: 1px;">تقرير تقفيل الوردية اليومي (Z-REPORT)</div>
+          <div style="font-size: 20px;">👑</div>
+          <div class="black" style="font-size: 13px;">مجموعة صالونات وسبا الباشا VIP</div>
+          <div class="bold" style="font-size: 11.5px; margin-top: 1px;">تقرير تقفيل الوردية اليومي (Z-REPORT)</div>
           <div style="font-size: 10px; margin-top: 2px;">${branchName}</div>
         </div>
 
         <div class="dashed"></div>
 
-        <div style="font-size: 10.5px;">
+        <div style="font-size: 10px;">
           <div class="row"><span>رقم الوردية:</span><span class="bold">#${s.shiftNumber || 1}</span></div>
-          <div class="row"><span>الكاشير المسئول:</span><span class="bold">${s.openedBy || currentUser?.name || "كاشير الباشا"}</span></div>
-          <div class="row"><span>المستلم المعتمد:</span><span>${shiftForm.handedTo}</span></div>
+          <div class="row"><span>الكاشير المسئول:</span><span class="bold">${cashierDisplay}</span></div>
+          <div class="row"><span>المستلم المعتمد:</span><span>${handedToDisplay}</span></div>
           <div class="row"><span>بدء الوردية:</span><span style="font-family: monospace;">${openTimeStr}</span></div>
           <div class="row"><span>إقفال الوردية:</span><span style="font-family: monospace;">${closeTimeStr}</span></div>
         </div>
 
         <div class="dashed"></div>
 
-        <div style="font-size: 11px;">
+        <div style="font-size: 10.5px;">
           <div class="bold" style="margin-bottom: 3px;">📊 تفصيل الإيرادات:</div>
-          <div class="row"><span>إيراد الخدمات والحلاقة:</span><span style="font-family: monospace;" class="bold">${st?.servicesTotal || 0} ج.م</span></div>
-          <div class="row"><span>إيراد مبيعات المنتجات:</span><span style="font-family: monospace;" class="bold">${st?.retailTotal || 0} ج.م</span></div>
-          <div class="row"><span>إجمالي الخصومات:</span><span style="font-family: monospace; color: #b00;">-${st?.discountTotal || 0} ج.م</span></div>
-          <div class="row"><span>إجمالي الإكرامية والخدمة:</span><span style="font-family: monospace;">+${st?.tipTotal || 0} ج.م</span></div>
+          <div class="row"><span>إيراد الخدمات والحلاقة:</span><span style="font-family: monospace;" class="bold">${servicesRev} ج.م</span></div>
+          <div class="row"><span>إيراد مبيعات المنتجات:</span><span style="font-family: monospace;" class="bold">${retailRev} ج.م</span></div>
+          <div class="row"><span>إجمالي الخصومات:</span><span style="font-family: monospace;">-${discountsVal} ج.م</span></div>
+          <div class="row"><span>إجمالي الإكرامية والخدمة:</span><span style="font-family: monospace;">+${tipsVal} ج.م</span></div>
         </div>
 
         <div class="box">
-          <div class="row" style="font-size: 13px;">
+          <div class="row" style="font-size: 12px;">
             <span>إجمالي الدخل الصافي:</span>
-            <span style="font-family: monospace; font-size: 14px;">${st?.netTotal || 0} ج.م</span>
+            <span style="font-family: monospace; font-size: 13px;">${netVal} ج.م</span>
           </div>
         </div>
 
         <div class="dashed"></div>
 
-        <div style="font-size: 10.5px;">
+        <div style="font-size: 10px;">
           <div class="bold" style="margin-bottom: 3px;">💳 تفقيط وسائل الدفع:</div>
-          <div class="row"><span>نقداً (كاش الدرج):</span><span class="bold" style="font-family: monospace;">${st?.cashRevenue || 0} ج.م</span></div>
-          <div class="row"><span>بطاقة بنكية (فيزا):</span><span style="font-family: monospace;">${st?.cardRevenue || 0} ج.م</span></div>
-          <div class="row"><span>انستاباي (InstaPay):</span><span style="font-family: monospace;">${st?.instapayRevenue || 0} ج.م</span></div>
-          <div class="row"><span>فودافون كاش / محافظ:</span><span style="font-family: monospace;">${st?.vodafoneRevenue || 0} ج.م</span></div>
+          <div class="row"><span>نقداً (كاش الدرج):</span><span class="bold" style="font-family: monospace;">${cashVal} ج.م</span></div>
+          <div class="row"><span>بطاقة بنكية (فيزا):</span><span style="font-family: monospace;">${visaVal} ج.م</span></div>
+          <div class="row"><span>انستاباي (InstaPay):</span><span style="font-family: monospace;">${instapayVal} ج.م</span></div>
+          <div class="row"><span>فودافون كاش / محافظ:</span><span style="font-family: monospace;">${vodafoneVal} ج.م</span></div>
         </div>
 
         <div class="dashed"></div>
 
-        <div style="font-size: 10.5px;">
+        <div style="font-size: 10px;">
           <div class="bold" style="margin-bottom: 3px;">💸 الخصومات النقدية من الدرج:</div>
-          <div class="row"><span>سلف الكباتن المصروفة:</span><span style="font-family: monospace;">-${st?.advancesTotal || 0} ج.م</span></div>
-          <div class="row"><span>مصروفات نثرية:</span><span style="font-family: monospace;">-${st?.expensesTotal || 0} ج.م</span></div>
+          <div class="row"><span>سلف المختصين المصروفة:</span><span style="font-family: monospace;">-${advancesVal} ج.م</span></div>
+          <div class="row"><span>مصروفات نثرية:</span><span style="font-family: monospace;">-${expensesVal} ج.م</span></div>
         </div>
 
-        <div class="box" style="background: #f0fff4; border-color: #000;">
-          <div class="row" style="font-size: 13px;">
-            <span>صافي النقدية المسلمة للعهدة:</span>
-            <span style="font-family: monospace; font-size: 15px;">${shiftForm.actualCash || (st?.expectedCash || 0)} ج.م</span>
+        <div class="box">
+          <div class="row" style="font-size: 12px;">
+            <span>صافي النقدية المسلمة:</span>
+            <span style="font-family: monospace; font-size: 14px;">${actualCashVal} ج.م</span>
           </div>
         </div>
 
         <div class="dashed"></div>
 
-        <div style="margin-top: 10px; font-size: 9.5px;">
+        <div style="margin-top: 8px; font-size: 9.5px;">
           <div class="row" style="margin-top: 6px;">
             <div style="width: 48%; text-align: center; border-top: 1px solid #000; padding-top: 4px;">
-              توقيع الكاشير المسلّم<br/>(${s.openedBy || currentUser?.name})
+              توقيع الكاشير المسلّم<br/>(${cashierDisplay})
             </div>
             <div style="width: 48%; text-align: center; border-top: 1px solid #000; padding-top: 4px;">
-              توقيع المستلم والاعتماد<br/>(${shiftForm.handedTo})
+              توقيع المستلم والاعتماد<br/>(${handedToDisplay})
             </div>
           </div>
         </div>
 
-        <div class="text-center" style="font-size: 8.5px; color: #555; margin-top: 10px;">
-          تم إقفال الوردية بنجاح • صالونات وسبا الباشا VIP 👑<br/>
-          تطوير شركة أوركا للحلول البرمجية (Orca Tech) 🐬
+        <div class="text-center" style="font-size: 9px; color: #222; margin-top: 10px;">
+          تم إقفال الوردية بنجاح • مجموعة الباشا VIP
         </div>
-
-        <script>
-          window.onload = function() {
-            window.focus();
-            window.print();
-            setTimeout(function() { window.close(); }, 1200);
-          };
-        </script>
       </body>
       </html>
-    `);
-    printWin.document.close();
+    `;
+
+    printHtmlViaHiddenFrame(zReportHtml);
   };
 
   // 5. Shift Handover A4 Full Corporate Audit Report
   const executePrintShiftA4Report = (shiftData: any, stats: any) => {
-    const s = shiftData || openShift;
-    const st = stats || shiftStats;
-    if (!s) return;
+    const {
+      s,
+      st,
+      branchName,
+      openTimeStr,
+      closeTimeStr,
+      cashierDisplay,
+      servicesRev,
+      retailRev,
+      discountsVal,
+      tipsVal,
+      netVal,
+      cashVal,
+      visaVal,
+      instapayVal,
+      vodafoneVal,
+      advancesVal,
+      expensesVal,
+      expectedCashVal,
+      actualCashVal,
+      handedToDisplay,
+    } = resolveShiftReportContext(shiftData, stats);
 
     const printWin = window.open("", "_blank", "width=850,height=950");
     if (!printWin) {
       window.print();
       return;
     }
-
-    const branchName = s.branch?.name || currentUser?.branchName || (isWomenTheme ? "فرع حمام الباشا VIP" : "فرع صالون دقن الباشا VIP");
-    const openTimeStr = s.openedAt ? new Date(s.openedAt).toLocaleString("ar-EG") : "الآن";
-    const closeTimeStr = new Date().toLocaleString("ar-EG");
 
     printWin.document.write(`
       <!DOCTYPE html>
@@ -1944,16 +2027,16 @@ ${servicesText ? `*الخدمات:* \n${servicesText}\n` : ""}${productsText ? `
         <div class="grid">
           <div class="card">
             <div style="font-weight: bold; margin-bottom: 6px; border-bottom: 1px solid #eee; padding-bottom: 4px;">بيانات الوردية والكاشير:</div>
-            <div>الكاشير المسئول: <strong>${s.openedBy || currentUser?.name}</strong></div>
-            <div>المشرف / الإدارة المستلمة: <strong>${shiftForm.handedTo}</strong></div>
+            <div>الكاشير المسئول: <strong>${cashierDisplay}</strong></div>
+            <div>المشرف / الإدارة المستلمة: <strong>${handedToDisplay}</strong></div>
             <div>توقيت بدء الوردية: <span style="font-family: monospace;">${openTimeStr}</span></div>
             <div>توقيت إقفال الوردية: <span style="font-family: monospace;">${closeTimeStr}</span></div>
           </div>
           <div class="card">
             <div style="font-weight: bold; margin-bottom: 6px; border-bottom: 1px solid #eee; padding-bottom: 4px;">ملخص الخزينة والنقدية:</div>
-            <div>إجمالي الدخل الصافي: <strong>${st?.netTotal || 0} ج.م</strong></div>
-            <div>نقدية الكاش المتوقعة بالدرج: <strong>${st?.expectedCash || 0} ج.م</strong></div>
-            <div>النقدية الفعلية المسلمة: <strong style="color: #008000; font-size: 15px;">${shiftForm.actualCash || (st?.expectedCash || 0)} ج.م</strong></div>
+            <div>إجمالي الدخل الصافي: <strong>${netVal} ج.م</strong></div>
+            <div>نقدية الكاش المتوقعة بالدرج: <strong>${expectedCashVal} ج.م</strong></div>
+            <div>النقدية الفعلية المسلمة: <strong style="color: #008000; font-size: 15px;">${actualCashVal} ج.م</strong></div>
             <div>ملاحظات التسليم: <em>${shiftForm.notes || "لا توجد ملاحظات"}</em></div>
           </div>
         </div>
@@ -1967,23 +2050,23 @@ ${servicesText ? `*الخدمات:* \n${servicesText}\n` : ""}${productsText ? `
             </tr>
           </thead>
           <tbody>
-            <tr><td>إجمالي خدمات الصالون والحلاقة والسبا</td><td style="text-align: center;">كافة الوسائل</td><td style="text-align: left; font-family: monospace; font-weight: bold;">${st?.servicesTotal || 0} ج.م</td></tr>
-            <tr><td>إجمالي مبيعات مستحضرات التجميل والمنتجات</td><td style="text-align: center;">كافة الوسائل</td><td style="text-align: left; font-family: monospace; font-weight: bold;">${st?.retailTotal || 0} ج.م</td></tr>
-            <tr><td>إجمالي الخصومات المصرح بها</td><td style="text-align: center;">خصم فواتير</td><td style="text-align: left; font-family: monospace; color: #b00;">-${st?.discountTotal || 0} ج.م</td></tr>
-            <tr><td>إجمالي الإكرامية وخدمة الصالون</td><td style="text-align: center;">إكراميات</td><td style="text-align: left; font-family: monospace;">+${st?.tipTotal || 0} ج.م</td></tr>
-            <tr style="background: #fdf6e2; font-weight: bold;"><td>صافي الإيراد المحقق</td><td style="text-align: center;">الإجمالي العام</td><td style="text-align: left; font-family: monospace; font-size: 14px;">${st?.netTotal || 0} ج.م</td></tr>
-            <tr><td>تحصيلات كاش نقدية بالدرج</td><td style="text-align: center;">نقداً (كاش)</td><td style="text-align: left; font-family: monospace;">${st?.cashRevenue || 0} ج.م</td></tr>
-            <tr><td>تحصيلات بطاقات ائتمان وفيزا</td><td style="text-align: center;">فيزا POS</td><td style="text-align: left; font-family: monospace;">${st?.cardRevenue || 0} ج.م</td></tr>
-            <tr><td>تحصيلات شبكة انستاباي InstaPay</td><td style="text-align: center;">انستاباي</td><td style="text-align: left; font-family: monospace;">${st?.instapayRevenue || 0} ج.م</td></tr>
-            <tr><td>تحصيلات فودافون كاش والمحافظ</td><td style="text-align: center;">محافظ إلكترونية</td><td style="text-align: left; font-family: monospace;">${st?.vodafoneRevenue || 0} ج.م</td></tr>
-            <tr><td>إجمالي سلف الكباتن والمصروفات المخصومة من الدرج</td><td style="text-align: center;">صرف فوري</td><td style="text-align: left; font-family: monospace; color: #b00;">-${(st?.advancesTotal || 0) + (st?.expensesTotal || 0)} ج.م</td></tr>
+            <tr><td>إجمالي خدمات الصالون والحلاقة والسبا</td><td style="text-align: center;">كافة الوسائل</td><td style="text-align: left; font-family: monospace; font-weight: bold;">${servicesRev} ج.م</td></tr>
+            <tr><td>إجمالي مبيعات مستحضرات التجميل والمنتجات</td><td style="text-align: center;">كافة الوسائل</td><td style="text-align: left; font-family: monospace; font-weight: bold;">${retailRev} ج.م</td></tr>
+            <tr><td>إجمالي الخصومات المصرح بها</td><td style="text-align: center;">خصم فواتير</td><td style="text-align: left; font-family: monospace; color: #b00;">-${discountsVal} ج.م</td></tr>
+            <tr><td>إجمالي الإكرامية وخدمة الصالون</td><td style="text-align: center;">إكراميات</td><td style="text-align: left; font-family: monospace;">+${tipsVal} ج.م</td></tr>
+            <tr style="background: #fdf6e2; font-weight: bold;"><td>صافي الإيراد المحقق</td><td style="text-align: center;">الإجمالي العام</td><td style="text-align: left; font-family: monospace; font-size: 14px;">${netVal} ج.م</td></tr>
+            <tr><td>تحصيلات كاش نقدية بالدرج</td><td style="text-align: center;">نقداً (كاش)</td><td style="text-align: left; font-family: monospace;">${cashVal} ج.م</td></tr>
+            <tr><td>تحصيلات بطاقات ائتمان وفيزا</td><td style="text-align: center;">فيزا POS</td><td style="text-align: left; font-family: monospace;">${visaVal} ج.م</td></tr>
+            <tr><td>تحصيلات شبكة انستاباي InstaPay</td><td style="text-align: center;">انستاباي</td><td style="text-align: left; font-family: monospace;">${instapayVal} ج.م</td></tr>
+            <tr><td>تحصيلات فودافون كاش والمحافظ</td><td style="text-align: center;">محافظ إلكترونية</td><td style="text-align: left; font-family: monospace;">${vodafoneVal} ج.م</td></tr>
+            <tr><td>إجمالي سلف الكباتن والمصروفات المخصومة من الدرج</td><td style="text-align: center;">صرف فوري</td><td style="text-align: left; font-family: monospace; color: #b00;">-${advancesVal + expensesVal} ج.م</td></tr>
           </tbody>
         </table>
 
         <div class="stamps">
           <div class="stamp-box">
             <div>توقيع الكاشير المسلّم</div>
-            <div style="margin-top: 30px; font-weight: bold;">${s.openedBy || currentUser?.name}</div>
+            <div style="margin-top: 30px; font-weight: bold;">${cashierDisplay}</div>
           </div>
           <div class="stamp-box">
             <div>توقيع المستلم المعتمد</div>
@@ -4317,7 +4400,7 @@ ${servicesText ? `*الخدمات:* \n${servicesText}\n` : ""}${productsText ? `
                 <div className="grid grid-cols-2 gap-2 pb-2 border-b border-white/10">
                   <div>
                     <span className="text-slate-400 block text-[10px]">الكاشير المسؤول:</span>
-                    <span className="text-white font-bold">{openShift?.openedBy || currentUser?.name}</span>
+                    <span className="text-white font-bold">{openShift?.cashierName || openShift?.openedBy || currentUser?.name}</span>
                   </div>
                   <div>
                     <span className="text-slate-400 block text-[10px]">بدء الوردية:</span>
@@ -4782,7 +4865,7 @@ ${servicesText ? `*الخدمات:* \n${servicesText}\n` : ""}${productsText ? `
             <p className="text-[11px] font-mono font-bold">تقرير إقفال وتسليم وردية الكاشير (Z-Report)</p>
             <p className="text-[10px]">{lastClosedShift.branch?.name || "فرع حدائق القبة"}</p>
             <p className="text-[11px] font-black font-mono">وردية رقم: #{lastClosedShift.shiftNumber}</p>
-            <p className="text-[10px]">الكاشير: {lastClosedShift.openedBy}</p>
+            <p className="text-[10px]">الكاشير: {lastClosedShift.cashierName || lastClosedShift.openedBy || currentUser?.name}</p>
             <p className="text-[10px] font-mono">
               تاريخ الإقفال: {new Date(lastClosedShift.closedAt || new Date()).toLocaleDateString("ar-EG")} •{" "}
               {new Date(lastClosedShift.closedAt || new Date()).toLocaleTimeString("ar-EG")}

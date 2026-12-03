@@ -1736,17 +1736,19 @@ export default function AdminPage() {
 
   const handleAdminExecuteCloseShift = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!adminOpenShift) {
-      showToast("error", "لا توجد وردية مفتوحة حالياً لهذا الفرع لتسليمها");
-      return;
-    }
+    const resolvedBranchId =
+      adminOpenShift?.branchId ||
+      (activeBranchId && activeBranchId !== "ALL" ? activeBranchId : branches[0]?.id) ||
+      null;
     try {
       const res = await fetch("/api/shifts", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           action: "CLOSE",
-          shiftId: adminOpenShift.id,
+          shiftId: adminOpenShift?.id || null,
+          branchId: resolvedBranchId,
+          cashierName: adminOpenShift?.cashierName || adminOpenShift?.openedBy || currentUser?.name || "الإدارة",
           actualCash: Number(adminShiftForm.actualCash),
           handedTo: adminShiftForm.handedTo,
           notes: adminShiftForm.notes,

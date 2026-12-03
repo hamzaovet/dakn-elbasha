@@ -33,11 +33,19 @@ export async function GET(req: Request) {
       },
     });
 
-    // 3. Compute live shift metrics since openedAt (or start of today)
+    // 3. Compute live shift metrics since openedAt (or last closed shift today, or start of today)
     const startOfToday = new Date();
     startOfToday.setHours(0, 0, 0, 0);
 
-    const shiftSince = openShift?.openedAt || startOfToday;
+    const lastClosedToday = !openShift
+      ? shifts.find(
+          (s) => s.status === "CLOSED" && s.closedAt && new Date(s.closedAt) >= startOfToday
+        )
+      : null;
+
+    const shiftSince =
+      openShift?.openedAt ||
+      (lastClosedToday?.closedAt ? new Date(lastClosedToday.closedAt) : startOfToday);
 
     const ticketsWhere: any = {
       status: "COMPLETED",
@@ -202,10 +210,12 @@ export async function POST(req: Request) {
       return NextResponse.json({ success: true, shift });
     }
 
-    // 2. CLOSE CURRENT SHIFT
+    // 2. CLOSE CURRENT SHIFT (auto-creates shift record if cashier didn't pre-open one)
     if (action === "CLOSE") {
       const {
         shiftId,
+        branchId,
+        cashierName,
         actualCash,
         handedTo,
         notes,
@@ -221,9 +231,9 @@ export async function POST(req: Request) {
         expensesTotal,
       } = body;
 
-      if (!shiftId || actualCash === undefined || !handedTo) {
+      if (actualCash === undefined || !handedTo) {
         return NextResponse.json(
-          { success: false, error: "معرف الوردية والنقدية الفعلية والشخص المستلم للفلوس مطلوبين" },
+          { success: false, error: "النقدية الفعلية واسم المستلم مطلوبان لإقفال الوردية" },
           { status: 400 }
         );
       }
@@ -232,30 +242,86 @@ export async function POST(req: Request) {
       const expectedCashNum = Number(expectedCash || 0);
       const difference = actualCashNum - expectedCashNum;
 
-      const closed = await prisma.cashShift.update({
-        where: { id: shiftId },
-        data: {
-          status: "CLOSED",
-          closedAt: new Date(),
-          ticketsCount: Number(ticketsCount || 0),
-          servicesTotal: Number(servicesTotal || 0),
-          retailTotal: Number(retailTotal || 0),
-          cashCollected: Number(cashCollected || 0),
-          visaCollected: Number(visaCollected || 0),
-          instapayCollected: Number(instapayCollected || 0),
-          vodafoneCollected: Number(vodafoneCollected || 0),
-          advancesPayouts: Number(advancesPayouts || 0),
-          expensesTotal: Number(expensesTotal || 0),
-          expectedCash: expectedCashNum,
-          actualCash: actualCashNum,
-          difference,
-          handedTo: handedTo.trim(),
-          notes: notes?.trim() || null,
-        },
-        include: {
-          branch: { select: { id: true, name: true } },
-        },
-      });
+      const shiftMetricsData = {
+        status: "CLOSED",
+        closedAt: new Date(),
+        ticketsCount: Number(ticketsCount || 0),
+        servicesTotal: Number(servicesTotal || 0),
+        retailTotal: Number(retailTotal || 0),
+        cashCollected: Number(cashCollected || 0),
+        visaCollected: Number(visaCollected || 0),
+        instapayCollected: Number(instapayCollected || 0),
+        vodafoneCollected: Number(vodafoneCollected || 0),
+        advancesPayouts: Number(advancesPayouts || 0),
+        expensesTotal: Number(expensesTotal || 0),
+        expectedCash: expectedCashNum,
+        actualCash: actualCashNum,
+        difference,
+        handedTo: handedTo.trim(),
+        notes: notes?.trim() || null,
+      };
+
+      let targetShiftId: string | null = shiftId || null;
+
+      // Resolve branch if no shiftId was provided
+      let resolvedBranchId: string | null =
+        branchId && branchId !== "ALL" ? branchId : null;
+      if (!targetShiftId && !resolvedBranchId) {
+        const firstBranch = await prisma.branch.findFirst({ orderBy: { createdAt: "asc" } });
+        resolvedBranchId = firstBranch?.id || null;
+      }
+
+      // Check if an OPEN shift already exists on this branch
+      if (!targetShiftId && resolvedBranchId) {
+        const existingOpen = await prisma.cashShift.findFirst({
+          where: { branchId: resolvedBranchId, status: "OPEN" },
+          orderBy: { createdAt: "desc" },
+        });
+        targetShiftId = existingOpen?.id || null;
+      }
+
+      let closed;
+      if (targetShiftId) {
+        closed = await prisma.cashShift.update({
+          where: { id: targetShiftId },
+          data: shiftMetricsData,
+          include: {
+            branch: { select: { id: true, name: true } },
+          },
+        });
+      } else {
+        if (!resolvedBranchId) {
+          return NextResponse.json(
+            { success: false, error: "تعذر تحديد الفرع لإقفال الوردية" },
+            { status: 400 }
+          );
+        }
+
+        const startOfToday = new Date();
+        startOfToday.setHours(0, 0, 0, 0);
+        const lastClosedToday = await prisma.cashShift.findFirst({
+          where: {
+            branchId: resolvedBranchId,
+            status: "CLOSED",
+            closedAt: { gte: startOfToday },
+          },
+          orderBy: { closedAt: "desc" },
+        });
+
+        const shiftNumber = `SHIFT-${Date.now().toString().slice(-4)}${Math.floor(10 + Math.random() * 89)}`;
+        closed = await prisma.cashShift.create({
+          data: {
+            shiftNumber,
+            branchId: resolvedBranchId,
+            cashierName: (cashierName || "كاشير الباشا").trim(),
+            openedAt: lastClosedToday?.closedAt || startOfToday,
+            ...shiftMetricsData,
+          },
+          include: {
+            branch: { select: { id: true, name: true } },
+          },
+        });
+      }
 
       return NextResponse.json({ success: true, shift: closed });
     }
