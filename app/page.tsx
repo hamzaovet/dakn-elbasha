@@ -1647,10 +1647,9 @@ export default function HomePage() {
                   </span>
                 </>
               ) : (
-                <>
-                  مش مجرد حلاقة ... <br className="hidden sm:inline" />
-                  <span className="gold-gradient-text">دي هيبة الباشا 👑</span>
-                </>
+                <span className="gold-gradient-text block text-center">
+                  مش مجرد حلاقة ✨
+                </span>
               )}
             </h2>
           </div>

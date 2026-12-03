@@ -24,16 +24,13 @@ if exist "D:\Work\dakn-elbasha\public\drivers\Xprinter_XP370B_TSPL_Driver.zip" (
 )
 
 powershell -NoProfile -Command "Expand-Archive -Path '%ZIP_FILE%' -DestinationPath '%DRV_DIR%' -Force"
-
-echo Staging Microsoft-signed driver into Windows DriverStore...
 pnputil /add-driver "%DRV_DIR%\x2prtv6.inf" /install
 
-echo Binding Xprinter XP-370B to TSPL2 driver on detected USB port...
-powershell -NoProfile -Command "$port = (Get-PrinterPort | Where-Object { $_.Description -match '370' -or $_.Name -eq 'USB005' } | Select-Object -First 1 -ExpandProperty Name); if (-not $port) { $port = 'USB005' }; Add-PrinterDriver -Name 'Xprinter XP-D8' -InfPath '%DRV_DIR%\x2prtv6.inf' -ErrorAction SilentlyContinue; Remove-Printer -Name 'Xprinter XP-370BM' -ErrorAction SilentlyContinue; Remove-Printer -Name 'Xprinter XP-370B' -ErrorAction SilentlyContinue; Add-Printer -Name 'Xprinter XP-370B' -DriverName 'Xprinter XP-D8' -PortName $port; Get-Printer -Name 'Xprinter XP-370B' | Format-Table Name, DriverName, PortName, PrinterStatus"
+powershell -NoProfile -Command "$oemInf = Get-ChildItem 'C:\Windows\INF\oem*.inf' | Where-Object { (Get-Content $_.FullName -Raw -ErrorAction SilentlyContinue) -match 'x2prtdrv6' } | Select-Object -First 1 -ExpandProperty FullName; if ($oemInf) { Add-PrinterDriver -Name 'Xprinter XP-D8' -InfPath $oemInf -ErrorAction SilentlyContinue }; $port = (Get-PrinterPort | Where-Object { $_.Description -match '370' -or $_.Name -eq 'USB005' } | Select-Object -First 1 -ExpandProperty Name); if (-not $port) { $port = 'USB005' }; Remove-Printer -Name 'Xprinter XP-370BM' -ErrorAction SilentlyContinue; Remove-Printer -Name 'Xprinter XP-370B' -ErrorAction SilentlyContinue; Add-Printer -Name 'Xprinter XP-370B' -DriverName 'Xprinter XP-D8' -PortName $port; Get-Printer -Name 'Xprinter XP-370B' | Format-Table Name, DriverName, PortName, PrinterStatus"
 
-echo Sending Windows test page to Xprinter XP-370B...
-rundll32 printui.dll,PrintUIEntry /k /n "Xprinter XP-370B"
+echo Printing Test Label/Receipt via Xprinter XP-370B...
+powershell -NoProfile -Command "Add-Type -AssemblyName System.Drawing; $d = New-Object System.Drawing.Printing.PrintDocument; $d.PrinterSettings.PrinterName = 'Xprinter XP-370B'; $d.add_PrintPage({ param($s,$e) $f = New-Object System.Drawing.Font('Arial',12,[System.Drawing.FontStyle]::Bold); $e.Graphics.DrawString('DAKN EL BASHA - XP-370B OK', $f, [System.Drawing.Brushes]::Black, 10, 10) }); $d.Print()"
 
 echo.
-echo DONE! Xprinter XP-370B is ready!
+echo DONE! Xprinter XP-370B is now installed and ready on Windows!
 pause

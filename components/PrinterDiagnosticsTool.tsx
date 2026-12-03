@@ -841,14 +841,23 @@ export default function PrinterDiagnosticsTool({
                   </div>
                 )}
 
-                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5">
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2.5">
                   <a
                     href="/drivers/Xprinter_POS80_Windows_Driver.zip"
                     download="Xprinter_POS80_Windows_Driver.zip"
                     className="py-2.5 px-3 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-black text-xs transition flex items-center justify-center gap-1.5 shadow-lg shadow-amber-500/20"
                   >
                     <Download className="w-4 h-4" />
-                    <span>تعريف XP-Q808K الرسمي 📦</span>
+                    <span>تعريف XP-Q808K (80mm) 📦</span>
+                  </a>
+
+                  <a
+                    href="/drivers/Xprinter_XP370B_TSPL_Driver.zip"
+                    download="Xprinter_XP370B_TSPL_Driver.zip"
+                    className="py-2.5 px-3 rounded-xl bg-amber-600/90 hover:bg-amber-500 text-slate-950 font-black text-xs transition flex items-center justify-center gap-1.5 shadow-lg shadow-amber-500/20"
+                  >
+                    <Download className="w-4 h-4" />
+                    <span>تعريف XP-370B (TSPL2) 🏷️</span>
                   </a>
 
                   <button
@@ -870,12 +879,12 @@ export default function PrinterDiagnosticsTool({
                   </button>
 
                   <a
-                    href="/tools/diagnose_xprinter.bat"
-                    download="diagnose_xprinter.bat"
+                    href="/tools/install_xp370b.bat"
+                    download="install_xp370b.bat"
                     className="py-2.5 px-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 border border-white/15 font-bold text-xs transition flex items-center justify-center gap-1.5"
                   >
                     <Wrench className="w-4 h-4 text-amber-400" />
-                    <span>أداة فحص ويندوز (.bat) 🛠️</span>
+                    <span>تثبيت XP-370B تلقائياً (.bat) 🛠️</span>
                   </a>
                 </div>
               </div>
