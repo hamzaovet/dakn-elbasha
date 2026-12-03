@@ -43,19 +43,33 @@ jobs:
         run: npx cap sync android
 
       - name: Make Gradlew Executable
-        run: chmod +x ./android/gradlew
+        run: |
+          sed -i 's/\r$//' ./android/gradlew
+          chmod +x ./android/gradlew
 
       - name: Build Debug APK & Prepare Asset
         env:
           ANDROID_HOME: /usr/local/lib/android/sdk
         run: |
+          set -o pipefail
           cd android
-          ./gradlew :app:assembleDebug --no-daemon --stacktrace
+          ./gradlew :app:assembleDebug --no-daemon --stacktrace 2>&1 | tee ../gradle-build.log
           cd ..
           mkdir -p dist-apk public/downloads
           cp android/app/build/outputs/apk/debug/app-debug.apk dist-apk/albasha-vip.apk
           cp dist-apk/albasha-vip.apk public/downloads/albasha-vip.apk
           ls -lh dist-apk/albasha-vip.apk
+
+      - name: Push Error Log on Failure
+        if: failure()
+        run: |
+          git config user.name "github-actions"
+          git config user.email "github-actions@github.com"
+          git checkout -B build-log
+          tail -n 120 gradle-build.log > gradle-error.txt || true
+          git add gradle-error.txt
+          git commit -m "chore: upload gradle error log" || true
+          git push origin build-log -f || true
 
       - name: Upload APK Artifact
         uses: actions/upload-artifact@v4
