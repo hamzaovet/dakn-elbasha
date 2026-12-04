@@ -123,6 +123,21 @@ export type JobApplication = $Result.DefaultSelection<Prisma.$JobApplicationPayl
  * 
  */
 export type DiscountRequest = $Result.DefaultSelection<Prisma.$DiscountRequestPayload>
+/**
+ * Model BuffetItem
+ * 
+ */
+export type BuffetItem = $Result.DefaultSelection<Prisma.$BuffetItemPayload>
+/**
+ * Model BuffetOrder
+ * 
+ */
+export type BuffetOrder = $Result.DefaultSelection<Prisma.$BuffetOrderPayload>
+/**
+ * Model OwnerLedgerEntry
+ * 
+ */
+export type OwnerLedgerEntry = $Result.DefaultSelection<Prisma.$OwnerLedgerEntryPayload>
 
 /**
  * ##  Prisma Client ʲˢ
@@ -464,6 +479,36 @@ export class PrismaClient<
     * ```
     */
   get discountRequest(): Prisma.DiscountRequestDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.buffetItem`: Exposes CRUD operations for the **BuffetItem** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more BuffetItems
+    * const buffetItems = await prisma.buffetItem.findMany()
+    * ```
+    */
+  get buffetItem(): Prisma.BuffetItemDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.buffetOrder`: Exposes CRUD operations for the **BuffetOrder** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more BuffetOrders
+    * const buffetOrders = await prisma.buffetOrder.findMany()
+    * ```
+    */
+  get buffetOrder(): Prisma.BuffetOrderDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.ownerLedgerEntry`: Exposes CRUD operations for the **OwnerLedgerEntry** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more OwnerLedgerEntries
+    * const ownerLedgerEntries = await prisma.ownerLedgerEntry.findMany()
+    * ```
+    */
+  get ownerLedgerEntry(): Prisma.OwnerLedgerEntryDelegate<ExtArgs, ClientOptions>;
 }
 
 export namespace Prisma {
@@ -932,7 +977,10 @@ export namespace Prisma {
     SecurityCamera: 'SecurityCamera',
     StaffDossier: 'StaffDossier',
     JobApplication: 'JobApplication',
-    DiscountRequest: 'DiscountRequest'
+    DiscountRequest: 'DiscountRequest',
+    BuffetItem: 'BuffetItem',
+    BuffetOrder: 'BuffetOrder',
+    OwnerLedgerEntry: 'OwnerLedgerEntry'
   };
 
   export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -948,7 +996,7 @@ export namespace Prisma {
       omit: GlobalOmitOptions
     }
     meta: {
-      modelProps: "branch" | "user" | "specialist" | "service" | "customer" | "booking" | "ticket" | "product" | "specialistLedger" | "systemSettings" | "offer" | "chatMessage" | "cashShift" | "treasuryExpense" | "attendanceRecord" | "stockPurchase" | "stockTransfer" | "materialConsumptionLog" | "securityCamera" | "staffDossier" | "jobApplication" | "discountRequest"
+      modelProps: "branch" | "user" | "specialist" | "service" | "customer" | "booking" | "ticket" | "product" | "specialistLedger" | "systemSettings" | "offer" | "chatMessage" | "cashShift" | "treasuryExpense" | "attendanceRecord" | "stockPurchase" | "stockTransfer" | "materialConsumptionLog" | "securityCamera" | "staffDossier" | "jobApplication" | "discountRequest" | "buffetItem" | "buffetOrder" | "ownerLedgerEntry"
       txIsolationLevel: Prisma.TransactionIsolationLevel
     }
     model: {
@@ -2580,6 +2628,228 @@ export namespace Prisma {
           }
         }
       }
+      BuffetItem: {
+        payload: Prisma.$BuffetItemPayload<ExtArgs>
+        fields: Prisma.BuffetItemFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.BuffetItemFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$BuffetItemPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.BuffetItemFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$BuffetItemPayload>
+          }
+          findFirst: {
+            args: Prisma.BuffetItemFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$BuffetItemPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.BuffetItemFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$BuffetItemPayload>
+          }
+          findMany: {
+            args: Prisma.BuffetItemFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$BuffetItemPayload>[]
+          }
+          create: {
+            args: Prisma.BuffetItemCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$BuffetItemPayload>
+          }
+          createMany: {
+            args: Prisma.BuffetItemCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.BuffetItemCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$BuffetItemPayload>[]
+          }
+          delete: {
+            args: Prisma.BuffetItemDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$BuffetItemPayload>
+          }
+          update: {
+            args: Prisma.BuffetItemUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$BuffetItemPayload>
+          }
+          deleteMany: {
+            args: Prisma.BuffetItemDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.BuffetItemUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.BuffetItemUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$BuffetItemPayload>[]
+          }
+          upsert: {
+            args: Prisma.BuffetItemUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$BuffetItemPayload>
+          }
+          aggregate: {
+            args: Prisma.BuffetItemAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateBuffetItem>
+          }
+          groupBy: {
+            args: Prisma.BuffetItemGroupByArgs<ExtArgs>
+            result: $Utils.Optional<BuffetItemGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.BuffetItemCountArgs<ExtArgs>
+            result: $Utils.Optional<BuffetItemCountAggregateOutputType> | number
+          }
+        }
+      }
+      BuffetOrder: {
+        payload: Prisma.$BuffetOrderPayload<ExtArgs>
+        fields: Prisma.BuffetOrderFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.BuffetOrderFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$BuffetOrderPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.BuffetOrderFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$BuffetOrderPayload>
+          }
+          findFirst: {
+            args: Prisma.BuffetOrderFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$BuffetOrderPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.BuffetOrderFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$BuffetOrderPayload>
+          }
+          findMany: {
+            args: Prisma.BuffetOrderFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$BuffetOrderPayload>[]
+          }
+          create: {
+            args: Prisma.BuffetOrderCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$BuffetOrderPayload>
+          }
+          createMany: {
+            args: Prisma.BuffetOrderCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.BuffetOrderCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$BuffetOrderPayload>[]
+          }
+          delete: {
+            args: Prisma.BuffetOrderDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$BuffetOrderPayload>
+          }
+          update: {
+            args: Prisma.BuffetOrderUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$BuffetOrderPayload>
+          }
+          deleteMany: {
+            args: Prisma.BuffetOrderDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.BuffetOrderUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.BuffetOrderUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$BuffetOrderPayload>[]
+          }
+          upsert: {
+            args: Prisma.BuffetOrderUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$BuffetOrderPayload>
+          }
+          aggregate: {
+            args: Prisma.BuffetOrderAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateBuffetOrder>
+          }
+          groupBy: {
+            args: Prisma.BuffetOrderGroupByArgs<ExtArgs>
+            result: $Utils.Optional<BuffetOrderGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.BuffetOrderCountArgs<ExtArgs>
+            result: $Utils.Optional<BuffetOrderCountAggregateOutputType> | number
+          }
+        }
+      }
+      OwnerLedgerEntry: {
+        payload: Prisma.$OwnerLedgerEntryPayload<ExtArgs>
+        fields: Prisma.OwnerLedgerEntryFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.OwnerLedgerEntryFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$OwnerLedgerEntryPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.OwnerLedgerEntryFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$OwnerLedgerEntryPayload>
+          }
+          findFirst: {
+            args: Prisma.OwnerLedgerEntryFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$OwnerLedgerEntryPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.OwnerLedgerEntryFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$OwnerLedgerEntryPayload>
+          }
+          findMany: {
+            args: Prisma.OwnerLedgerEntryFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$OwnerLedgerEntryPayload>[]
+          }
+          create: {
+            args: Prisma.OwnerLedgerEntryCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$OwnerLedgerEntryPayload>
+          }
+          createMany: {
+            args: Prisma.OwnerLedgerEntryCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.OwnerLedgerEntryCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$OwnerLedgerEntryPayload>[]
+          }
+          delete: {
+            args: Prisma.OwnerLedgerEntryDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$OwnerLedgerEntryPayload>
+          }
+          update: {
+            args: Prisma.OwnerLedgerEntryUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$OwnerLedgerEntryPayload>
+          }
+          deleteMany: {
+            args: Prisma.OwnerLedgerEntryDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.OwnerLedgerEntryUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.OwnerLedgerEntryUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$OwnerLedgerEntryPayload>[]
+          }
+          upsert: {
+            args: Prisma.OwnerLedgerEntryUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$OwnerLedgerEntryPayload>
+          }
+          aggregate: {
+            args: Prisma.OwnerLedgerEntryAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateOwnerLedgerEntry>
+          }
+          groupBy: {
+            args: Prisma.OwnerLedgerEntryGroupByArgs<ExtArgs>
+            result: $Utils.Optional<OwnerLedgerEntryGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.OwnerLedgerEntryCountArgs<ExtArgs>
+            result: $Utils.Optional<OwnerLedgerEntryCountAggregateOutputType> | number
+          }
+        }
+      }
     }
   } & {
     other: {
@@ -2725,6 +2995,9 @@ export namespace Prisma {
     staffDossier?: StaffDossierOmit
     jobApplication?: JobApplicationOmit
     discountRequest?: DiscountRequestOmit
+    buffetItem?: BuffetItemOmit
+    buffetOrder?: BuffetOrderOmit
+    ownerLedgerEntry?: OwnerLedgerEntryOmit
   }
 
   /* Types for Logging */
@@ -2821,6 +3094,8 @@ export namespace Prisma {
     cameras: number
     staffDossiers: number
     discountRequests: number
+    buffetOrders: number
+    ownerLedgerEntries: number
   }
 
   export type BranchCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -2840,6 +3115,8 @@ export namespace Prisma {
     cameras?: boolean | BranchCountOutputTypeCountCamerasArgs
     staffDossiers?: boolean | BranchCountOutputTypeCountStaffDossiersArgs
     discountRequests?: boolean | BranchCountOutputTypeCountDiscountRequestsArgs
+    buffetOrders?: boolean | BranchCountOutputTypeCountBuffetOrdersArgs
+    ownerLedgerEntries?: boolean | BranchCountOutputTypeCountOwnerLedgerEntriesArgs
   }
 
   // Custom InputTypes
@@ -2963,6 +3240,20 @@ export namespace Prisma {
    */
   export type BranchCountOutputTypeCountDiscountRequestsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: DiscountRequestWhereInput
+  }
+
+  /**
+   * BranchCountOutputType without action
+   */
+  export type BranchCountOutputTypeCountBuffetOrdersArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: BuffetOrderWhereInput
+  }
+
+  /**
+   * BranchCountOutputType without action
+   */
+  export type BranchCountOutputTypeCountOwnerLedgerEntriesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: OwnerLedgerEntryWhereInput
   }
 
 
@@ -3132,6 +3423,37 @@ export namespace Prisma {
    */
   export type ProductCountOutputTypeCountConsumptionLogsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: MaterialConsumptionLogWhereInput
+  }
+
+
+  /**
+   * Count Type BuffetItemCountOutputType
+   */
+
+  export type BuffetItemCountOutputType = {
+    orders: number
+  }
+
+  export type BuffetItemCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    orders?: boolean | BuffetItemCountOutputTypeCountOrdersArgs
+  }
+
+  // Custom InputTypes
+  /**
+   * BuffetItemCountOutputType without action
+   */
+  export type BuffetItemCountOutputTypeDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the BuffetItemCountOutputType
+     */
+    select?: BuffetItemCountOutputTypeSelect<ExtArgs> | null
+  }
+
+  /**
+   * BuffetItemCountOutputType without action
+   */
+  export type BuffetItemCountOutputTypeCountOrdersArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: BuffetOrderWhereInput
   }
 
 
@@ -3359,6 +3681,8 @@ export namespace Prisma {
     cameras?: boolean | Branch$camerasArgs<ExtArgs>
     staffDossiers?: boolean | Branch$staffDossiersArgs<ExtArgs>
     discountRequests?: boolean | Branch$discountRequestsArgs<ExtArgs>
+    buffetOrders?: boolean | Branch$buffetOrdersArgs<ExtArgs>
+    ownerLedgerEntries?: boolean | Branch$ownerLedgerEntriesArgs<ExtArgs>
     _count?: boolean | BranchCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["branch"]>
 
@@ -3419,6 +3743,8 @@ export namespace Prisma {
     cameras?: boolean | Branch$camerasArgs<ExtArgs>
     staffDossiers?: boolean | Branch$staffDossiersArgs<ExtArgs>
     discountRequests?: boolean | Branch$discountRequestsArgs<ExtArgs>
+    buffetOrders?: boolean | Branch$buffetOrdersArgs<ExtArgs>
+    ownerLedgerEntries?: boolean | Branch$ownerLedgerEntriesArgs<ExtArgs>
     _count?: boolean | BranchCountOutputTypeDefaultArgs<ExtArgs>
   }
   export type BranchIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {}
@@ -3443,6 +3769,8 @@ export namespace Prisma {
       cameras: Prisma.$SecurityCameraPayload<ExtArgs>[]
       staffDossiers: Prisma.$StaffDossierPayload<ExtArgs>[]
       discountRequests: Prisma.$DiscountRequestPayload<ExtArgs>[]
+      buffetOrders: Prisma.$BuffetOrderPayload<ExtArgs>[]
+      ownerLedgerEntries: Prisma.$OwnerLedgerEntryPayload<ExtArgs>[]
     }
     scalars: $Extensions.GetPayloadResult<{
       id: string
@@ -3865,6 +4193,8 @@ export namespace Prisma {
     cameras<T extends Branch$camerasArgs<ExtArgs> = {}>(args?: Subset<T, Branch$camerasArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$SecurityCameraPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     staffDossiers<T extends Branch$staffDossiersArgs<ExtArgs> = {}>(args?: Subset<T, Branch$staffDossiersArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$StaffDossierPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     discountRequests<T extends Branch$discountRequestsArgs<ExtArgs> = {}>(args?: Subset<T, Branch$discountRequestsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$DiscountRequestPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    buffetOrders<T extends Branch$buffetOrdersArgs<ExtArgs> = {}>(args?: Subset<T, Branch$buffetOrdersArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$BuffetOrderPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    ownerLedgerEntries<T extends Branch$ownerLedgerEntriesArgs<ExtArgs> = {}>(args?: Subset<T, Branch$ownerLedgerEntriesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$OwnerLedgerEntryPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -4678,6 +5008,54 @@ export namespace Prisma {
     take?: number
     skip?: number
     distinct?: DiscountRequestScalarFieldEnum | DiscountRequestScalarFieldEnum[]
+  }
+
+  /**
+   * Branch.buffetOrders
+   */
+  export type Branch$buffetOrdersArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the BuffetOrder
+     */
+    select?: BuffetOrderSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the BuffetOrder
+     */
+    omit?: BuffetOrderOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: BuffetOrderInclude<ExtArgs> | null
+    where?: BuffetOrderWhereInput
+    orderBy?: BuffetOrderOrderByWithRelationInput | BuffetOrderOrderByWithRelationInput[]
+    cursor?: BuffetOrderWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: BuffetOrderScalarFieldEnum | BuffetOrderScalarFieldEnum[]
+  }
+
+  /**
+   * Branch.ownerLedgerEntries
+   */
+  export type Branch$ownerLedgerEntriesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the OwnerLedgerEntry
+     */
+    select?: OwnerLedgerEntrySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the OwnerLedgerEntry
+     */
+    omit?: OwnerLedgerEntryOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: OwnerLedgerEntryInclude<ExtArgs> | null
+    where?: OwnerLedgerEntryWhereInput
+    orderBy?: OwnerLedgerEntryOrderByWithRelationInput | OwnerLedgerEntryOrderByWithRelationInput[]
+    cursor?: OwnerLedgerEntryWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: OwnerLedgerEntryScalarFieldEnum | OwnerLedgerEntryScalarFieldEnum[]
   }
 
   /**
@@ -8455,6 +8833,12 @@ export namespace Prisma {
     verificationCode: string | null
     avatar: string | null
     notes: string | null
+    customerType: string | null
+    followUpNote: string | null
+    followUpDate: string | null
+    preferredBranch: string | null
+    source: string | null
+    addedByName: string | null
     vipLevel: string | null
     totalVisits: number | null
     totalSpent: number | null
@@ -8472,6 +8856,12 @@ export namespace Prisma {
     verificationCode: string | null
     avatar: string | null
     notes: string | null
+    customerType: string | null
+    followUpNote: string | null
+    followUpDate: string | null
+    preferredBranch: string | null
+    source: string | null
+    addedByName: string | null
     vipLevel: string | null
     totalVisits: number | null
     totalSpent: number | null
@@ -8489,6 +8879,12 @@ export namespace Prisma {
     verificationCode: number
     avatar: number
     notes: number
+    customerType: number
+    followUpNote: number
+    followUpDate: number
+    preferredBranch: number
+    source: number
+    addedByName: number
     vipLevel: number
     totalVisits: number
     totalSpent: number
@@ -8518,6 +8914,12 @@ export namespace Prisma {
     verificationCode?: true
     avatar?: true
     notes?: true
+    customerType?: true
+    followUpNote?: true
+    followUpDate?: true
+    preferredBranch?: true
+    source?: true
+    addedByName?: true
     vipLevel?: true
     totalVisits?: true
     totalSpent?: true
@@ -8535,6 +8937,12 @@ export namespace Prisma {
     verificationCode?: true
     avatar?: true
     notes?: true
+    customerType?: true
+    followUpNote?: true
+    followUpDate?: true
+    preferredBranch?: true
+    source?: true
+    addedByName?: true
     vipLevel?: true
     totalVisits?: true
     totalSpent?: true
@@ -8552,6 +8960,12 @@ export namespace Prisma {
     verificationCode?: true
     avatar?: true
     notes?: true
+    customerType?: true
+    followUpNote?: true
+    followUpDate?: true
+    preferredBranch?: true
+    source?: true
+    addedByName?: true
     vipLevel?: true
     totalVisits?: true
     totalSpent?: true
@@ -8656,6 +9070,12 @@ export namespace Prisma {
     verificationCode: string | null
     avatar: string | null
     notes: string | null
+    customerType: string
+    followUpNote: string | null
+    followUpDate: string | null
+    preferredBranch: string | null
+    source: string | null
+    addedByName: string | null
     vipLevel: string
     totalVisits: number
     totalSpent: number
@@ -8692,6 +9112,12 @@ export namespace Prisma {
     verificationCode?: boolean
     avatar?: boolean
     notes?: boolean
+    customerType?: boolean
+    followUpNote?: boolean
+    followUpDate?: boolean
+    preferredBranch?: boolean
+    source?: boolean
+    addedByName?: boolean
     vipLevel?: boolean
     totalVisits?: boolean
     totalSpent?: boolean
@@ -8712,6 +9138,12 @@ export namespace Prisma {
     verificationCode?: boolean
     avatar?: boolean
     notes?: boolean
+    customerType?: boolean
+    followUpNote?: boolean
+    followUpDate?: boolean
+    preferredBranch?: boolean
+    source?: boolean
+    addedByName?: boolean
     vipLevel?: boolean
     totalVisits?: boolean
     totalSpent?: boolean
@@ -8729,6 +9161,12 @@ export namespace Prisma {
     verificationCode?: boolean
     avatar?: boolean
     notes?: boolean
+    customerType?: boolean
+    followUpNote?: boolean
+    followUpDate?: boolean
+    preferredBranch?: boolean
+    source?: boolean
+    addedByName?: boolean
     vipLevel?: boolean
     totalVisits?: boolean
     totalSpent?: boolean
@@ -8746,6 +9184,12 @@ export namespace Prisma {
     verificationCode?: boolean
     avatar?: boolean
     notes?: boolean
+    customerType?: boolean
+    followUpNote?: boolean
+    followUpDate?: boolean
+    preferredBranch?: boolean
+    source?: boolean
+    addedByName?: boolean
     vipLevel?: boolean
     totalVisits?: boolean
     totalSpent?: boolean
@@ -8753,7 +9197,7 @@ export namespace Prisma {
     lastVisitAt?: boolean
   }
 
-  export type CustomerOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "name" | "phone" | "email" | "passwordHash" | "isVerified" | "verificationCode" | "avatar" | "notes" | "vipLevel" | "totalVisits" | "totalSpent" | "createdAt" | "lastVisitAt", ExtArgs["result"]["customer"]>
+  export type CustomerOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "name" | "phone" | "email" | "passwordHash" | "isVerified" | "verificationCode" | "avatar" | "notes" | "customerType" | "followUpNote" | "followUpDate" | "preferredBranch" | "source" | "addedByName" | "vipLevel" | "totalVisits" | "totalSpent" | "createdAt" | "lastVisitAt", ExtArgs["result"]["customer"]>
   export type CustomerInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     bookings?: boolean | Customer$bookingsArgs<ExtArgs>
     tickets?: boolean | Customer$ticketsArgs<ExtArgs>
@@ -8778,6 +9222,12 @@ export namespace Prisma {
       verificationCode: string | null
       avatar: string | null
       notes: string | null
+      customerType: string
+      followUpNote: string | null
+      followUpDate: string | null
+      preferredBranch: string | null
+      source: string | null
+      addedByName: string | null
       vipLevel: string
       totalVisits: number
       totalSpent: number
@@ -9217,6 +9667,12 @@ export namespace Prisma {
     readonly verificationCode: FieldRef<"Customer", 'String'>
     readonly avatar: FieldRef<"Customer", 'String'>
     readonly notes: FieldRef<"Customer", 'String'>
+    readonly customerType: FieldRef<"Customer", 'String'>
+    readonly followUpNote: FieldRef<"Customer", 'String'>
+    readonly followUpDate: FieldRef<"Customer", 'String'>
+    readonly preferredBranch: FieldRef<"Customer", 'String'>
+    readonly source: FieldRef<"Customer", 'String'>
+    readonly addedByName: FieldRef<"Customer", 'String'>
     readonly vipLevel: FieldRef<"Customer", 'String'>
     readonly totalVisits: FieldRef<"Customer", 'Int'>
     readonly totalSpent: FieldRef<"Customer", 'Float'>
@@ -11026,6 +11482,9 @@ export namespace Prisma {
     customerPhone: string | null
     chairNumber: number | null
     status: string | null
+    isPrepaid: boolean | null
+    prepaidEnteredAt: Date | null
+    bookingId: string | null
     services: string | null
     retailItems: string | null
     servicesTotal: number | null
@@ -11042,6 +11501,12 @@ export namespace Prisma {
     durationMinutes: number | null
     cashierName: string | null
     notes: string | null
+    refundedBy: string | null
+    refundedAt: Date | null
+    refundReason: string | null
+    editedBy: string | null
+    editedAt: Date | null
+    editReason: string | null
     createdAt: Date | null
     updatedAt: Date | null
   }
@@ -11056,6 +11521,9 @@ export namespace Prisma {
     customerPhone: string | null
     chairNumber: number | null
     status: string | null
+    isPrepaid: boolean | null
+    prepaidEnteredAt: Date | null
+    bookingId: string | null
     services: string | null
     retailItems: string | null
     servicesTotal: number | null
@@ -11072,6 +11540,12 @@ export namespace Prisma {
     durationMinutes: number | null
     cashierName: string | null
     notes: string | null
+    refundedBy: string | null
+    refundedAt: Date | null
+    refundReason: string | null
+    editedBy: string | null
+    editedAt: Date | null
+    editReason: string | null
     createdAt: Date | null
     updatedAt: Date | null
   }
@@ -11086,6 +11560,9 @@ export namespace Prisma {
     customerPhone: number
     chairNumber: number
     status: number
+    isPrepaid: number
+    prepaidEnteredAt: number
+    bookingId: number
     services: number
     retailItems: number
     servicesTotal: number
@@ -11102,6 +11579,12 @@ export namespace Prisma {
     durationMinutes: number
     cashierName: number
     notes: number
+    refundedBy: number
+    refundedAt: number
+    refundReason: number
+    editedBy: number
+    editedAt: number
+    editReason: number
     createdAt: number
     updatedAt: number
     _all: number
@@ -11140,6 +11623,9 @@ export namespace Prisma {
     customerPhone?: true
     chairNumber?: true
     status?: true
+    isPrepaid?: true
+    prepaidEnteredAt?: true
+    bookingId?: true
     services?: true
     retailItems?: true
     servicesTotal?: true
@@ -11156,6 +11642,12 @@ export namespace Prisma {
     durationMinutes?: true
     cashierName?: true
     notes?: true
+    refundedBy?: true
+    refundedAt?: true
+    refundReason?: true
+    editedBy?: true
+    editedAt?: true
+    editReason?: true
     createdAt?: true
     updatedAt?: true
   }
@@ -11170,6 +11662,9 @@ export namespace Prisma {
     customerPhone?: true
     chairNumber?: true
     status?: true
+    isPrepaid?: true
+    prepaidEnteredAt?: true
+    bookingId?: true
     services?: true
     retailItems?: true
     servicesTotal?: true
@@ -11186,6 +11681,12 @@ export namespace Prisma {
     durationMinutes?: true
     cashierName?: true
     notes?: true
+    refundedBy?: true
+    refundedAt?: true
+    refundReason?: true
+    editedBy?: true
+    editedAt?: true
+    editReason?: true
     createdAt?: true
     updatedAt?: true
   }
@@ -11200,6 +11701,9 @@ export namespace Prisma {
     customerPhone?: true
     chairNumber?: true
     status?: true
+    isPrepaid?: true
+    prepaidEnteredAt?: true
+    bookingId?: true
     services?: true
     retailItems?: true
     servicesTotal?: true
@@ -11216,6 +11720,12 @@ export namespace Prisma {
     durationMinutes?: true
     cashierName?: true
     notes?: true
+    refundedBy?: true
+    refundedAt?: true
+    refundReason?: true
+    editedBy?: true
+    editedAt?: true
+    editReason?: true
     createdAt?: true
     updatedAt?: true
     _all?: true
@@ -11317,6 +11827,9 @@ export namespace Prisma {
     customerPhone: string | null
     chairNumber: number
     status: string
+    isPrepaid: boolean
+    prepaidEnteredAt: Date | null
+    bookingId: string | null
     services: string
     retailItems: string
     servicesTotal: number
@@ -11333,6 +11846,12 @@ export namespace Prisma {
     durationMinutes: number | null
     cashierName: string | null
     notes: string | null
+    refundedBy: string | null
+    refundedAt: Date | null
+    refundReason: string | null
+    editedBy: string | null
+    editedAt: Date | null
+    editReason: string | null
     createdAt: Date
     updatedAt: Date
     _count: TicketCountAggregateOutputType | null
@@ -11366,6 +11885,9 @@ export namespace Prisma {
     customerPhone?: boolean
     chairNumber?: boolean
     status?: boolean
+    isPrepaid?: boolean
+    prepaidEnteredAt?: boolean
+    bookingId?: boolean
     services?: boolean
     retailItems?: boolean
     servicesTotal?: boolean
@@ -11382,6 +11904,12 @@ export namespace Prisma {
     durationMinutes?: boolean
     cashierName?: boolean
     notes?: boolean
+    refundedBy?: boolean
+    refundedAt?: boolean
+    refundReason?: boolean
+    editedBy?: boolean
+    editedAt?: boolean
+    editReason?: boolean
     createdAt?: boolean
     updatedAt?: boolean
     branch?: boolean | BranchDefaultArgs<ExtArgs>
@@ -11399,6 +11927,9 @@ export namespace Prisma {
     customerPhone?: boolean
     chairNumber?: boolean
     status?: boolean
+    isPrepaid?: boolean
+    prepaidEnteredAt?: boolean
+    bookingId?: boolean
     services?: boolean
     retailItems?: boolean
     servicesTotal?: boolean
@@ -11415,6 +11946,12 @@ export namespace Prisma {
     durationMinutes?: boolean
     cashierName?: boolean
     notes?: boolean
+    refundedBy?: boolean
+    refundedAt?: boolean
+    refundReason?: boolean
+    editedBy?: boolean
+    editedAt?: boolean
+    editReason?: boolean
     createdAt?: boolean
     updatedAt?: boolean
     branch?: boolean | BranchDefaultArgs<ExtArgs>
@@ -11432,6 +11969,9 @@ export namespace Prisma {
     customerPhone?: boolean
     chairNumber?: boolean
     status?: boolean
+    isPrepaid?: boolean
+    prepaidEnteredAt?: boolean
+    bookingId?: boolean
     services?: boolean
     retailItems?: boolean
     servicesTotal?: boolean
@@ -11448,6 +11988,12 @@ export namespace Prisma {
     durationMinutes?: boolean
     cashierName?: boolean
     notes?: boolean
+    refundedBy?: boolean
+    refundedAt?: boolean
+    refundReason?: boolean
+    editedBy?: boolean
+    editedAt?: boolean
+    editReason?: boolean
     createdAt?: boolean
     updatedAt?: boolean
     branch?: boolean | BranchDefaultArgs<ExtArgs>
@@ -11465,6 +12011,9 @@ export namespace Prisma {
     customerPhone?: boolean
     chairNumber?: boolean
     status?: boolean
+    isPrepaid?: boolean
+    prepaidEnteredAt?: boolean
+    bookingId?: boolean
     services?: boolean
     retailItems?: boolean
     servicesTotal?: boolean
@@ -11481,11 +12030,17 @@ export namespace Prisma {
     durationMinutes?: boolean
     cashierName?: boolean
     notes?: boolean
+    refundedBy?: boolean
+    refundedAt?: boolean
+    refundReason?: boolean
+    editedBy?: boolean
+    editedAt?: boolean
+    editReason?: boolean
     createdAt?: boolean
     updatedAt?: boolean
   }
 
-  export type TicketOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "ticketNumber" | "branchId" | "specialistId" | "customerId" | "customerName" | "customerPhone" | "chairNumber" | "status" | "services" | "retailItems" | "servicesTotal" | "retailTotal" | "discount" | "discountPercent" | "discountCodeUsed" | "discountApprovedBy" | "tipAmount" | "finalAmount" | "paymentMethod" | "startTime" | "endTime" | "durationMinutes" | "cashierName" | "notes" | "createdAt" | "updatedAt", ExtArgs["result"]["ticket"]>
+  export type TicketOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "ticketNumber" | "branchId" | "specialistId" | "customerId" | "customerName" | "customerPhone" | "chairNumber" | "status" | "isPrepaid" | "prepaidEnteredAt" | "bookingId" | "services" | "retailItems" | "servicesTotal" | "retailTotal" | "discount" | "discountPercent" | "discountCodeUsed" | "discountApprovedBy" | "tipAmount" | "finalAmount" | "paymentMethod" | "startTime" | "endTime" | "durationMinutes" | "cashierName" | "notes" | "refundedBy" | "refundedAt" | "refundReason" | "editedBy" | "editedAt" | "editReason" | "createdAt" | "updatedAt", ExtArgs["result"]["ticket"]>
   export type TicketInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     branch?: boolean | BranchDefaultArgs<ExtArgs>
     specialist?: boolean | Ticket$specialistArgs<ExtArgs>
@@ -11519,6 +12074,9 @@ export namespace Prisma {
       customerPhone: string | null
       chairNumber: number
       status: string
+      isPrepaid: boolean
+      prepaidEnteredAt: Date | null
+      bookingId: string | null
       services: string
       retailItems: string
       servicesTotal: number
@@ -11535,6 +12093,12 @@ export namespace Prisma {
       durationMinutes: number | null
       cashierName: string | null
       notes: string | null
+      refundedBy: string | null
+      refundedAt: Date | null
+      refundReason: string | null
+      editedBy: string | null
+      editedAt: Date | null
+      editReason: string | null
       createdAt: Date
       updatedAt: Date
     }, ExtArgs["result"]["ticket"]>
@@ -11972,6 +12536,9 @@ export namespace Prisma {
     readonly customerPhone: FieldRef<"Ticket", 'String'>
     readonly chairNumber: FieldRef<"Ticket", 'Int'>
     readonly status: FieldRef<"Ticket", 'String'>
+    readonly isPrepaid: FieldRef<"Ticket", 'Boolean'>
+    readonly prepaidEnteredAt: FieldRef<"Ticket", 'DateTime'>
+    readonly bookingId: FieldRef<"Ticket", 'String'>
     readonly services: FieldRef<"Ticket", 'String'>
     readonly retailItems: FieldRef<"Ticket", 'String'>
     readonly servicesTotal: FieldRef<"Ticket", 'Float'>
@@ -11988,6 +12555,12 @@ export namespace Prisma {
     readonly durationMinutes: FieldRef<"Ticket", 'Int'>
     readonly cashierName: FieldRef<"Ticket", 'String'>
     readonly notes: FieldRef<"Ticket", 'String'>
+    readonly refundedBy: FieldRef<"Ticket", 'String'>
+    readonly refundedAt: FieldRef<"Ticket", 'DateTime'>
+    readonly refundReason: FieldRef<"Ticket", 'String'>
+    readonly editedBy: FieldRef<"Ticket", 'String'>
+    readonly editedAt: FieldRef<"Ticket", 'DateTime'>
+    readonly editReason: FieldRef<"Ticket", 'String'>
     readonly createdAt: FieldRef<"Ticket", 'DateTime'>
     readonly updatedAt: FieldRef<"Ticket", 'DateTime'>
   }
@@ -31409,6 +31982,3786 @@ export namespace Prisma {
 
 
   /**
+   * Model BuffetItem
+   */
+
+  export type AggregateBuffetItem = {
+    _count: BuffetItemCountAggregateOutputType | null
+    _avg: BuffetItemAvgAggregateOutputType | null
+    _sum: BuffetItemSumAggregateOutputType | null
+    _min: BuffetItemMinAggregateOutputType | null
+    _max: BuffetItemMaxAggregateOutputType | null
+  }
+
+  export type BuffetItemAvgAggregateOutputType = {
+    costPrice: number | null
+    daknPrice: number | null
+    hammamPrice: number | null
+    sortOrder: number | null
+  }
+
+  export type BuffetItemSumAggregateOutputType = {
+    costPrice: number | null
+    daknPrice: number | null
+    hammamPrice: number | null
+    sortOrder: number | null
+  }
+
+  export type BuffetItemMinAggregateOutputType = {
+    id: string | null
+    nameAr: string | null
+    category: string | null
+    costPrice: number | null
+    daknPrice: number | null
+    hammamPrice: number | null
+    isFreeDakn: boolean | null
+    isPaidHammam: boolean | null
+    branchScope: string | null
+    sortOrder: number | null
+    isActive: boolean | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type BuffetItemMaxAggregateOutputType = {
+    id: string | null
+    nameAr: string | null
+    category: string | null
+    costPrice: number | null
+    daknPrice: number | null
+    hammamPrice: number | null
+    isFreeDakn: boolean | null
+    isPaidHammam: boolean | null
+    branchScope: string | null
+    sortOrder: number | null
+    isActive: boolean | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type BuffetItemCountAggregateOutputType = {
+    id: number
+    nameAr: number
+    category: number
+    costPrice: number
+    daknPrice: number
+    hammamPrice: number
+    isFreeDakn: number
+    isPaidHammam: number
+    branchScope: number
+    sortOrder: number
+    isActive: number
+    createdAt: number
+    updatedAt: number
+    _all: number
+  }
+
+
+  export type BuffetItemAvgAggregateInputType = {
+    costPrice?: true
+    daknPrice?: true
+    hammamPrice?: true
+    sortOrder?: true
+  }
+
+  export type BuffetItemSumAggregateInputType = {
+    costPrice?: true
+    daknPrice?: true
+    hammamPrice?: true
+    sortOrder?: true
+  }
+
+  export type BuffetItemMinAggregateInputType = {
+    id?: true
+    nameAr?: true
+    category?: true
+    costPrice?: true
+    daknPrice?: true
+    hammamPrice?: true
+    isFreeDakn?: true
+    isPaidHammam?: true
+    branchScope?: true
+    sortOrder?: true
+    isActive?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type BuffetItemMaxAggregateInputType = {
+    id?: true
+    nameAr?: true
+    category?: true
+    costPrice?: true
+    daknPrice?: true
+    hammamPrice?: true
+    isFreeDakn?: true
+    isPaidHammam?: true
+    branchScope?: true
+    sortOrder?: true
+    isActive?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type BuffetItemCountAggregateInputType = {
+    id?: true
+    nameAr?: true
+    category?: true
+    costPrice?: true
+    daknPrice?: true
+    hammamPrice?: true
+    isFreeDakn?: true
+    isPaidHammam?: true
+    branchScope?: true
+    sortOrder?: true
+    isActive?: true
+    createdAt?: true
+    updatedAt?: true
+    _all?: true
+  }
+
+  export type BuffetItemAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which BuffetItem to aggregate.
+     */
+    where?: BuffetItemWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of BuffetItems to fetch.
+     */
+    orderBy?: BuffetItemOrderByWithRelationInput | BuffetItemOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: BuffetItemWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` BuffetItems from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` BuffetItems.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned BuffetItems
+    **/
+    _count?: true | BuffetItemCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: BuffetItemAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: BuffetItemSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: BuffetItemMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: BuffetItemMaxAggregateInputType
+  }
+
+  export type GetBuffetItemAggregateType<T extends BuffetItemAggregateArgs> = {
+        [P in keyof T & keyof AggregateBuffetItem]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateBuffetItem[P]>
+      : GetScalarType<T[P], AggregateBuffetItem[P]>
+  }
+
+
+
+
+  export type BuffetItemGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: BuffetItemWhereInput
+    orderBy?: BuffetItemOrderByWithAggregationInput | BuffetItemOrderByWithAggregationInput[]
+    by: BuffetItemScalarFieldEnum[] | BuffetItemScalarFieldEnum
+    having?: BuffetItemScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: BuffetItemCountAggregateInputType | true
+    _avg?: BuffetItemAvgAggregateInputType
+    _sum?: BuffetItemSumAggregateInputType
+    _min?: BuffetItemMinAggregateInputType
+    _max?: BuffetItemMaxAggregateInputType
+  }
+
+  export type BuffetItemGroupByOutputType = {
+    id: string
+    nameAr: string
+    category: string
+    costPrice: number
+    daknPrice: number
+    hammamPrice: number
+    isFreeDakn: boolean
+    isPaidHammam: boolean
+    branchScope: string
+    sortOrder: number
+    isActive: boolean
+    createdAt: Date
+    updatedAt: Date
+    _count: BuffetItemCountAggregateOutputType | null
+    _avg: BuffetItemAvgAggregateOutputType | null
+    _sum: BuffetItemSumAggregateOutputType | null
+    _min: BuffetItemMinAggregateOutputType | null
+    _max: BuffetItemMaxAggregateOutputType | null
+  }
+
+  type GetBuffetItemGroupByPayload<T extends BuffetItemGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<BuffetItemGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof BuffetItemGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], BuffetItemGroupByOutputType[P]>
+            : GetScalarType<T[P], BuffetItemGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type BuffetItemSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    nameAr?: boolean
+    category?: boolean
+    costPrice?: boolean
+    daknPrice?: boolean
+    hammamPrice?: boolean
+    isFreeDakn?: boolean
+    isPaidHammam?: boolean
+    branchScope?: boolean
+    sortOrder?: boolean
+    isActive?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    orders?: boolean | BuffetItem$ordersArgs<ExtArgs>
+    _count?: boolean | BuffetItemCountOutputTypeDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["buffetItem"]>
+
+  export type BuffetItemSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    nameAr?: boolean
+    category?: boolean
+    costPrice?: boolean
+    daknPrice?: boolean
+    hammamPrice?: boolean
+    isFreeDakn?: boolean
+    isPaidHammam?: boolean
+    branchScope?: boolean
+    sortOrder?: boolean
+    isActive?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+  }, ExtArgs["result"]["buffetItem"]>
+
+  export type BuffetItemSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    nameAr?: boolean
+    category?: boolean
+    costPrice?: boolean
+    daknPrice?: boolean
+    hammamPrice?: boolean
+    isFreeDakn?: boolean
+    isPaidHammam?: boolean
+    branchScope?: boolean
+    sortOrder?: boolean
+    isActive?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+  }, ExtArgs["result"]["buffetItem"]>
+
+  export type BuffetItemSelectScalar = {
+    id?: boolean
+    nameAr?: boolean
+    category?: boolean
+    costPrice?: boolean
+    daknPrice?: boolean
+    hammamPrice?: boolean
+    isFreeDakn?: boolean
+    isPaidHammam?: boolean
+    branchScope?: boolean
+    sortOrder?: boolean
+    isActive?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+  }
+
+  export type BuffetItemOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "nameAr" | "category" | "costPrice" | "daknPrice" | "hammamPrice" | "isFreeDakn" | "isPaidHammam" | "branchScope" | "sortOrder" | "isActive" | "createdAt" | "updatedAt", ExtArgs["result"]["buffetItem"]>
+  export type BuffetItemInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    orders?: boolean | BuffetItem$ordersArgs<ExtArgs>
+    _count?: boolean | BuffetItemCountOutputTypeDefaultArgs<ExtArgs>
+  }
+  export type BuffetItemIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {}
+  export type BuffetItemIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {}
+
+  export type $BuffetItemPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "BuffetItem"
+    objects: {
+      orders: Prisma.$BuffetOrderPayload<ExtArgs>[]
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      nameAr: string
+      category: string
+      costPrice: number
+      daknPrice: number
+      hammamPrice: number
+      isFreeDakn: boolean
+      isPaidHammam: boolean
+      branchScope: string
+      sortOrder: number
+      isActive: boolean
+      createdAt: Date
+      updatedAt: Date
+    }, ExtArgs["result"]["buffetItem"]>
+    composites: {}
+  }
+
+  type BuffetItemGetPayload<S extends boolean | null | undefined | BuffetItemDefaultArgs> = $Result.GetResult<Prisma.$BuffetItemPayload, S>
+
+  type BuffetItemCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<BuffetItemFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: BuffetItemCountAggregateInputType | true
+    }
+
+  export interface BuffetItemDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['BuffetItem'], meta: { name: 'BuffetItem' } }
+    /**
+     * Find zero or one BuffetItem that matches the filter.
+     * @param {BuffetItemFindUniqueArgs} args - Arguments to find a BuffetItem
+     * @example
+     * // Get one BuffetItem
+     * const buffetItem = await prisma.buffetItem.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends BuffetItemFindUniqueArgs>(args: SelectSubset<T, BuffetItemFindUniqueArgs<ExtArgs>>): Prisma__BuffetItemClient<$Result.GetResult<Prisma.$BuffetItemPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one BuffetItem that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {BuffetItemFindUniqueOrThrowArgs} args - Arguments to find a BuffetItem
+     * @example
+     * // Get one BuffetItem
+     * const buffetItem = await prisma.buffetItem.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends BuffetItemFindUniqueOrThrowArgs>(args: SelectSubset<T, BuffetItemFindUniqueOrThrowArgs<ExtArgs>>): Prisma__BuffetItemClient<$Result.GetResult<Prisma.$BuffetItemPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first BuffetItem that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {BuffetItemFindFirstArgs} args - Arguments to find a BuffetItem
+     * @example
+     * // Get one BuffetItem
+     * const buffetItem = await prisma.buffetItem.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends BuffetItemFindFirstArgs>(args?: SelectSubset<T, BuffetItemFindFirstArgs<ExtArgs>>): Prisma__BuffetItemClient<$Result.GetResult<Prisma.$BuffetItemPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first BuffetItem that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {BuffetItemFindFirstOrThrowArgs} args - Arguments to find a BuffetItem
+     * @example
+     * // Get one BuffetItem
+     * const buffetItem = await prisma.buffetItem.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends BuffetItemFindFirstOrThrowArgs>(args?: SelectSubset<T, BuffetItemFindFirstOrThrowArgs<ExtArgs>>): Prisma__BuffetItemClient<$Result.GetResult<Prisma.$BuffetItemPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more BuffetItems that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {BuffetItemFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all BuffetItems
+     * const buffetItems = await prisma.buffetItem.findMany()
+     * 
+     * // Get first 10 BuffetItems
+     * const buffetItems = await prisma.buffetItem.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const buffetItemWithIdOnly = await prisma.buffetItem.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends BuffetItemFindManyArgs>(args?: SelectSubset<T, BuffetItemFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$BuffetItemPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a BuffetItem.
+     * @param {BuffetItemCreateArgs} args - Arguments to create a BuffetItem.
+     * @example
+     * // Create one BuffetItem
+     * const BuffetItem = await prisma.buffetItem.create({
+     *   data: {
+     *     // ... data to create a BuffetItem
+     *   }
+     * })
+     * 
+     */
+    create<T extends BuffetItemCreateArgs>(args: SelectSubset<T, BuffetItemCreateArgs<ExtArgs>>): Prisma__BuffetItemClient<$Result.GetResult<Prisma.$BuffetItemPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many BuffetItems.
+     * @param {BuffetItemCreateManyArgs} args - Arguments to create many BuffetItems.
+     * @example
+     * // Create many BuffetItems
+     * const buffetItem = await prisma.buffetItem.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends BuffetItemCreateManyArgs>(args?: SelectSubset<T, BuffetItemCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many BuffetItems and returns the data saved in the database.
+     * @param {BuffetItemCreateManyAndReturnArgs} args - Arguments to create many BuffetItems.
+     * @example
+     * // Create many BuffetItems
+     * const buffetItem = await prisma.buffetItem.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many BuffetItems and only return the `id`
+     * const buffetItemWithIdOnly = await prisma.buffetItem.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends BuffetItemCreateManyAndReturnArgs>(args?: SelectSubset<T, BuffetItemCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$BuffetItemPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a BuffetItem.
+     * @param {BuffetItemDeleteArgs} args - Arguments to delete one BuffetItem.
+     * @example
+     * // Delete one BuffetItem
+     * const BuffetItem = await prisma.buffetItem.delete({
+     *   where: {
+     *     // ... filter to delete one BuffetItem
+     *   }
+     * })
+     * 
+     */
+    delete<T extends BuffetItemDeleteArgs>(args: SelectSubset<T, BuffetItemDeleteArgs<ExtArgs>>): Prisma__BuffetItemClient<$Result.GetResult<Prisma.$BuffetItemPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one BuffetItem.
+     * @param {BuffetItemUpdateArgs} args - Arguments to update one BuffetItem.
+     * @example
+     * // Update one BuffetItem
+     * const buffetItem = await prisma.buffetItem.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends BuffetItemUpdateArgs>(args: SelectSubset<T, BuffetItemUpdateArgs<ExtArgs>>): Prisma__BuffetItemClient<$Result.GetResult<Prisma.$BuffetItemPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more BuffetItems.
+     * @param {BuffetItemDeleteManyArgs} args - Arguments to filter BuffetItems to delete.
+     * @example
+     * // Delete a few BuffetItems
+     * const { count } = await prisma.buffetItem.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends BuffetItemDeleteManyArgs>(args?: SelectSubset<T, BuffetItemDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more BuffetItems.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {BuffetItemUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many BuffetItems
+     * const buffetItem = await prisma.buffetItem.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends BuffetItemUpdateManyArgs>(args: SelectSubset<T, BuffetItemUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more BuffetItems and returns the data updated in the database.
+     * @param {BuffetItemUpdateManyAndReturnArgs} args - Arguments to update many BuffetItems.
+     * @example
+     * // Update many BuffetItems
+     * const buffetItem = await prisma.buffetItem.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more BuffetItems and only return the `id`
+     * const buffetItemWithIdOnly = await prisma.buffetItem.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends BuffetItemUpdateManyAndReturnArgs>(args: SelectSubset<T, BuffetItemUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$BuffetItemPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one BuffetItem.
+     * @param {BuffetItemUpsertArgs} args - Arguments to update or create a BuffetItem.
+     * @example
+     * // Update or create a BuffetItem
+     * const buffetItem = await prisma.buffetItem.upsert({
+     *   create: {
+     *     // ... data to create a BuffetItem
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the BuffetItem we want to update
+     *   }
+     * })
+     */
+    upsert<T extends BuffetItemUpsertArgs>(args: SelectSubset<T, BuffetItemUpsertArgs<ExtArgs>>): Prisma__BuffetItemClient<$Result.GetResult<Prisma.$BuffetItemPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of BuffetItems.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {BuffetItemCountArgs} args - Arguments to filter BuffetItems to count.
+     * @example
+     * // Count the number of BuffetItems
+     * const count = await prisma.buffetItem.count({
+     *   where: {
+     *     // ... the filter for the BuffetItems we want to count
+     *   }
+     * })
+    **/
+    count<T extends BuffetItemCountArgs>(
+      args?: Subset<T, BuffetItemCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], BuffetItemCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a BuffetItem.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {BuffetItemAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends BuffetItemAggregateArgs>(args: Subset<T, BuffetItemAggregateArgs>): Prisma.PrismaPromise<GetBuffetItemAggregateType<T>>
+
+    /**
+     * Group by BuffetItem.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {BuffetItemGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends BuffetItemGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: BuffetItemGroupByArgs['orderBy'] }
+        : { orderBy?: BuffetItemGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, BuffetItemGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetBuffetItemGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the BuffetItem model
+   */
+  readonly fields: BuffetItemFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for BuffetItem.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__BuffetItemClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    orders<T extends BuffetItem$ordersArgs<ExtArgs> = {}>(args?: Subset<T, BuffetItem$ordersArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$BuffetOrderPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the BuffetItem model
+   */
+  interface BuffetItemFieldRefs {
+    readonly id: FieldRef<"BuffetItem", 'String'>
+    readonly nameAr: FieldRef<"BuffetItem", 'String'>
+    readonly category: FieldRef<"BuffetItem", 'String'>
+    readonly costPrice: FieldRef<"BuffetItem", 'Float'>
+    readonly daknPrice: FieldRef<"BuffetItem", 'Float'>
+    readonly hammamPrice: FieldRef<"BuffetItem", 'Float'>
+    readonly isFreeDakn: FieldRef<"BuffetItem", 'Boolean'>
+    readonly isPaidHammam: FieldRef<"BuffetItem", 'Boolean'>
+    readonly branchScope: FieldRef<"BuffetItem", 'String'>
+    readonly sortOrder: FieldRef<"BuffetItem", 'Int'>
+    readonly isActive: FieldRef<"BuffetItem", 'Boolean'>
+    readonly createdAt: FieldRef<"BuffetItem", 'DateTime'>
+    readonly updatedAt: FieldRef<"BuffetItem", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * BuffetItem findUnique
+   */
+  export type BuffetItemFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the BuffetItem
+     */
+    select?: BuffetItemSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the BuffetItem
+     */
+    omit?: BuffetItemOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: BuffetItemInclude<ExtArgs> | null
+    /**
+     * Filter, which BuffetItem to fetch.
+     */
+    where: BuffetItemWhereUniqueInput
+  }
+
+  /**
+   * BuffetItem findUniqueOrThrow
+   */
+  export type BuffetItemFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the BuffetItem
+     */
+    select?: BuffetItemSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the BuffetItem
+     */
+    omit?: BuffetItemOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: BuffetItemInclude<ExtArgs> | null
+    /**
+     * Filter, which BuffetItem to fetch.
+     */
+    where: BuffetItemWhereUniqueInput
+  }
+
+  /**
+   * BuffetItem findFirst
+   */
+  export type BuffetItemFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the BuffetItem
+     */
+    select?: BuffetItemSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the BuffetItem
+     */
+    omit?: BuffetItemOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: BuffetItemInclude<ExtArgs> | null
+    /**
+     * Filter, which BuffetItem to fetch.
+     */
+    where?: BuffetItemWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of BuffetItems to fetch.
+     */
+    orderBy?: BuffetItemOrderByWithRelationInput | BuffetItemOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for BuffetItems.
+     */
+    cursor?: BuffetItemWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` BuffetItems from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` BuffetItems.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of BuffetItems.
+     */
+    distinct?: BuffetItemScalarFieldEnum | BuffetItemScalarFieldEnum[]
+  }
+
+  /**
+   * BuffetItem findFirstOrThrow
+   */
+  export type BuffetItemFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the BuffetItem
+     */
+    select?: BuffetItemSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the BuffetItem
+     */
+    omit?: BuffetItemOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: BuffetItemInclude<ExtArgs> | null
+    /**
+     * Filter, which BuffetItem to fetch.
+     */
+    where?: BuffetItemWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of BuffetItems to fetch.
+     */
+    orderBy?: BuffetItemOrderByWithRelationInput | BuffetItemOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for BuffetItems.
+     */
+    cursor?: BuffetItemWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` BuffetItems from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` BuffetItems.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of BuffetItems.
+     */
+    distinct?: BuffetItemScalarFieldEnum | BuffetItemScalarFieldEnum[]
+  }
+
+  /**
+   * BuffetItem findMany
+   */
+  export type BuffetItemFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the BuffetItem
+     */
+    select?: BuffetItemSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the BuffetItem
+     */
+    omit?: BuffetItemOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: BuffetItemInclude<ExtArgs> | null
+    /**
+     * Filter, which BuffetItems to fetch.
+     */
+    where?: BuffetItemWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of BuffetItems to fetch.
+     */
+    orderBy?: BuffetItemOrderByWithRelationInput | BuffetItemOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing BuffetItems.
+     */
+    cursor?: BuffetItemWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` BuffetItems from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` BuffetItems.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of BuffetItems.
+     */
+    distinct?: BuffetItemScalarFieldEnum | BuffetItemScalarFieldEnum[]
+  }
+
+  /**
+   * BuffetItem create
+   */
+  export type BuffetItemCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the BuffetItem
+     */
+    select?: BuffetItemSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the BuffetItem
+     */
+    omit?: BuffetItemOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: BuffetItemInclude<ExtArgs> | null
+    /**
+     * The data needed to create a BuffetItem.
+     */
+    data: XOR<BuffetItemCreateInput, BuffetItemUncheckedCreateInput>
+  }
+
+  /**
+   * BuffetItem createMany
+   */
+  export type BuffetItemCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many BuffetItems.
+     */
+    data: BuffetItemCreateManyInput | BuffetItemCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * BuffetItem createManyAndReturn
+   */
+  export type BuffetItemCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the BuffetItem
+     */
+    select?: BuffetItemSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the BuffetItem
+     */
+    omit?: BuffetItemOmit<ExtArgs> | null
+    /**
+     * The data used to create many BuffetItems.
+     */
+    data: BuffetItemCreateManyInput | BuffetItemCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * BuffetItem update
+   */
+  export type BuffetItemUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the BuffetItem
+     */
+    select?: BuffetItemSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the BuffetItem
+     */
+    omit?: BuffetItemOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: BuffetItemInclude<ExtArgs> | null
+    /**
+     * The data needed to update a BuffetItem.
+     */
+    data: XOR<BuffetItemUpdateInput, BuffetItemUncheckedUpdateInput>
+    /**
+     * Choose, which BuffetItem to update.
+     */
+    where: BuffetItemWhereUniqueInput
+  }
+
+  /**
+   * BuffetItem updateMany
+   */
+  export type BuffetItemUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update BuffetItems.
+     */
+    data: XOR<BuffetItemUpdateManyMutationInput, BuffetItemUncheckedUpdateManyInput>
+    /**
+     * Filter which BuffetItems to update
+     */
+    where?: BuffetItemWhereInput
+    /**
+     * Limit how many BuffetItems to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * BuffetItem updateManyAndReturn
+   */
+  export type BuffetItemUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the BuffetItem
+     */
+    select?: BuffetItemSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the BuffetItem
+     */
+    omit?: BuffetItemOmit<ExtArgs> | null
+    /**
+     * The data used to update BuffetItems.
+     */
+    data: XOR<BuffetItemUpdateManyMutationInput, BuffetItemUncheckedUpdateManyInput>
+    /**
+     * Filter which BuffetItems to update
+     */
+    where?: BuffetItemWhereInput
+    /**
+     * Limit how many BuffetItems to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * BuffetItem upsert
+   */
+  export type BuffetItemUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the BuffetItem
+     */
+    select?: BuffetItemSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the BuffetItem
+     */
+    omit?: BuffetItemOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: BuffetItemInclude<ExtArgs> | null
+    /**
+     * The filter to search for the BuffetItem to update in case it exists.
+     */
+    where: BuffetItemWhereUniqueInput
+    /**
+     * In case the BuffetItem found by the `where` argument doesn't exist, create a new BuffetItem with this data.
+     */
+    create: XOR<BuffetItemCreateInput, BuffetItemUncheckedCreateInput>
+    /**
+     * In case the BuffetItem was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<BuffetItemUpdateInput, BuffetItemUncheckedUpdateInput>
+  }
+
+  /**
+   * BuffetItem delete
+   */
+  export type BuffetItemDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the BuffetItem
+     */
+    select?: BuffetItemSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the BuffetItem
+     */
+    omit?: BuffetItemOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: BuffetItemInclude<ExtArgs> | null
+    /**
+     * Filter which BuffetItem to delete.
+     */
+    where: BuffetItemWhereUniqueInput
+  }
+
+  /**
+   * BuffetItem deleteMany
+   */
+  export type BuffetItemDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which BuffetItems to delete
+     */
+    where?: BuffetItemWhereInput
+    /**
+     * Limit how many BuffetItems to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * BuffetItem.orders
+   */
+  export type BuffetItem$ordersArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the BuffetOrder
+     */
+    select?: BuffetOrderSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the BuffetOrder
+     */
+    omit?: BuffetOrderOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: BuffetOrderInclude<ExtArgs> | null
+    where?: BuffetOrderWhereInput
+    orderBy?: BuffetOrderOrderByWithRelationInput | BuffetOrderOrderByWithRelationInput[]
+    cursor?: BuffetOrderWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: BuffetOrderScalarFieldEnum | BuffetOrderScalarFieldEnum[]
+  }
+
+  /**
+   * BuffetItem without action
+   */
+  export type BuffetItemDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the BuffetItem
+     */
+    select?: BuffetItemSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the BuffetItem
+     */
+    omit?: BuffetItemOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: BuffetItemInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model BuffetOrder
+   */
+
+  export type AggregateBuffetOrder = {
+    _count: BuffetOrderCountAggregateOutputType | null
+    _avg: BuffetOrderAvgAggregateOutputType | null
+    _sum: BuffetOrderSumAggregateOutputType | null
+    _min: BuffetOrderMinAggregateOutputType | null
+    _max: BuffetOrderMaxAggregateOutputType | null
+  }
+
+  export type BuffetOrderAvgAggregateOutputType = {
+    quantity: number | null
+    unitCost: number | null
+    totalCost: number | null
+    unitPrice: number | null
+    totalPrice: number | null
+  }
+
+  export type BuffetOrderSumAggregateOutputType = {
+    quantity: number | null
+    unitCost: number | null
+    totalCost: number | null
+    unitPrice: number | null
+    totalPrice: number | null
+  }
+
+  export type BuffetOrderMinAggregateOutputType = {
+    id: string | null
+    branchId: string | null
+    itemId: string | null
+    itemName: string | null
+    category: string | null
+    quantity: number | null
+    usageType: string | null
+    unitCost: number | null
+    totalCost: number | null
+    unitPrice: number | null
+    totalPrice: number | null
+    recipientName: string | null
+    recipientUserId: string | null
+    ticketId: string | null
+    ticketNumber: string | null
+    recordedByUserId: string | null
+    recordedByName: string | null
+    notes: string | null
+    createdAt: Date | null
+  }
+
+  export type BuffetOrderMaxAggregateOutputType = {
+    id: string | null
+    branchId: string | null
+    itemId: string | null
+    itemName: string | null
+    category: string | null
+    quantity: number | null
+    usageType: string | null
+    unitCost: number | null
+    totalCost: number | null
+    unitPrice: number | null
+    totalPrice: number | null
+    recipientName: string | null
+    recipientUserId: string | null
+    ticketId: string | null
+    ticketNumber: string | null
+    recordedByUserId: string | null
+    recordedByName: string | null
+    notes: string | null
+    createdAt: Date | null
+  }
+
+  export type BuffetOrderCountAggregateOutputType = {
+    id: number
+    branchId: number
+    itemId: number
+    itemName: number
+    category: number
+    quantity: number
+    usageType: number
+    unitCost: number
+    totalCost: number
+    unitPrice: number
+    totalPrice: number
+    recipientName: number
+    recipientUserId: number
+    ticketId: number
+    ticketNumber: number
+    recordedByUserId: number
+    recordedByName: number
+    notes: number
+    createdAt: number
+    _all: number
+  }
+
+
+  export type BuffetOrderAvgAggregateInputType = {
+    quantity?: true
+    unitCost?: true
+    totalCost?: true
+    unitPrice?: true
+    totalPrice?: true
+  }
+
+  export type BuffetOrderSumAggregateInputType = {
+    quantity?: true
+    unitCost?: true
+    totalCost?: true
+    unitPrice?: true
+    totalPrice?: true
+  }
+
+  export type BuffetOrderMinAggregateInputType = {
+    id?: true
+    branchId?: true
+    itemId?: true
+    itemName?: true
+    category?: true
+    quantity?: true
+    usageType?: true
+    unitCost?: true
+    totalCost?: true
+    unitPrice?: true
+    totalPrice?: true
+    recipientName?: true
+    recipientUserId?: true
+    ticketId?: true
+    ticketNumber?: true
+    recordedByUserId?: true
+    recordedByName?: true
+    notes?: true
+    createdAt?: true
+  }
+
+  export type BuffetOrderMaxAggregateInputType = {
+    id?: true
+    branchId?: true
+    itemId?: true
+    itemName?: true
+    category?: true
+    quantity?: true
+    usageType?: true
+    unitCost?: true
+    totalCost?: true
+    unitPrice?: true
+    totalPrice?: true
+    recipientName?: true
+    recipientUserId?: true
+    ticketId?: true
+    ticketNumber?: true
+    recordedByUserId?: true
+    recordedByName?: true
+    notes?: true
+    createdAt?: true
+  }
+
+  export type BuffetOrderCountAggregateInputType = {
+    id?: true
+    branchId?: true
+    itemId?: true
+    itemName?: true
+    category?: true
+    quantity?: true
+    usageType?: true
+    unitCost?: true
+    totalCost?: true
+    unitPrice?: true
+    totalPrice?: true
+    recipientName?: true
+    recipientUserId?: true
+    ticketId?: true
+    ticketNumber?: true
+    recordedByUserId?: true
+    recordedByName?: true
+    notes?: true
+    createdAt?: true
+    _all?: true
+  }
+
+  export type BuffetOrderAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which BuffetOrder to aggregate.
+     */
+    where?: BuffetOrderWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of BuffetOrders to fetch.
+     */
+    orderBy?: BuffetOrderOrderByWithRelationInput | BuffetOrderOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: BuffetOrderWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` BuffetOrders from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` BuffetOrders.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned BuffetOrders
+    **/
+    _count?: true | BuffetOrderCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: BuffetOrderAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: BuffetOrderSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: BuffetOrderMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: BuffetOrderMaxAggregateInputType
+  }
+
+  export type GetBuffetOrderAggregateType<T extends BuffetOrderAggregateArgs> = {
+        [P in keyof T & keyof AggregateBuffetOrder]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateBuffetOrder[P]>
+      : GetScalarType<T[P], AggregateBuffetOrder[P]>
+  }
+
+
+
+
+  export type BuffetOrderGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: BuffetOrderWhereInput
+    orderBy?: BuffetOrderOrderByWithAggregationInput | BuffetOrderOrderByWithAggregationInput[]
+    by: BuffetOrderScalarFieldEnum[] | BuffetOrderScalarFieldEnum
+    having?: BuffetOrderScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: BuffetOrderCountAggregateInputType | true
+    _avg?: BuffetOrderAvgAggregateInputType
+    _sum?: BuffetOrderSumAggregateInputType
+    _min?: BuffetOrderMinAggregateInputType
+    _max?: BuffetOrderMaxAggregateInputType
+  }
+
+  export type BuffetOrderGroupByOutputType = {
+    id: string
+    branchId: string
+    itemId: string | null
+    itemName: string
+    category: string
+    quantity: number
+    usageType: string
+    unitCost: number
+    totalCost: number
+    unitPrice: number
+    totalPrice: number
+    recipientName: string | null
+    recipientUserId: string | null
+    ticketId: string | null
+    ticketNumber: string | null
+    recordedByUserId: string | null
+    recordedByName: string
+    notes: string | null
+    createdAt: Date
+    _count: BuffetOrderCountAggregateOutputType | null
+    _avg: BuffetOrderAvgAggregateOutputType | null
+    _sum: BuffetOrderSumAggregateOutputType | null
+    _min: BuffetOrderMinAggregateOutputType | null
+    _max: BuffetOrderMaxAggregateOutputType | null
+  }
+
+  type GetBuffetOrderGroupByPayload<T extends BuffetOrderGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<BuffetOrderGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof BuffetOrderGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], BuffetOrderGroupByOutputType[P]>
+            : GetScalarType<T[P], BuffetOrderGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type BuffetOrderSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    branchId?: boolean
+    itemId?: boolean
+    itemName?: boolean
+    category?: boolean
+    quantity?: boolean
+    usageType?: boolean
+    unitCost?: boolean
+    totalCost?: boolean
+    unitPrice?: boolean
+    totalPrice?: boolean
+    recipientName?: boolean
+    recipientUserId?: boolean
+    ticketId?: boolean
+    ticketNumber?: boolean
+    recordedByUserId?: boolean
+    recordedByName?: boolean
+    notes?: boolean
+    createdAt?: boolean
+    branch?: boolean | BranchDefaultArgs<ExtArgs>
+    item?: boolean | BuffetOrder$itemArgs<ExtArgs>
+  }, ExtArgs["result"]["buffetOrder"]>
+
+  export type BuffetOrderSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    branchId?: boolean
+    itemId?: boolean
+    itemName?: boolean
+    category?: boolean
+    quantity?: boolean
+    usageType?: boolean
+    unitCost?: boolean
+    totalCost?: boolean
+    unitPrice?: boolean
+    totalPrice?: boolean
+    recipientName?: boolean
+    recipientUserId?: boolean
+    ticketId?: boolean
+    ticketNumber?: boolean
+    recordedByUserId?: boolean
+    recordedByName?: boolean
+    notes?: boolean
+    createdAt?: boolean
+    branch?: boolean | BranchDefaultArgs<ExtArgs>
+    item?: boolean | BuffetOrder$itemArgs<ExtArgs>
+  }, ExtArgs["result"]["buffetOrder"]>
+
+  export type BuffetOrderSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    branchId?: boolean
+    itemId?: boolean
+    itemName?: boolean
+    category?: boolean
+    quantity?: boolean
+    usageType?: boolean
+    unitCost?: boolean
+    totalCost?: boolean
+    unitPrice?: boolean
+    totalPrice?: boolean
+    recipientName?: boolean
+    recipientUserId?: boolean
+    ticketId?: boolean
+    ticketNumber?: boolean
+    recordedByUserId?: boolean
+    recordedByName?: boolean
+    notes?: boolean
+    createdAt?: boolean
+    branch?: boolean | BranchDefaultArgs<ExtArgs>
+    item?: boolean | BuffetOrder$itemArgs<ExtArgs>
+  }, ExtArgs["result"]["buffetOrder"]>
+
+  export type BuffetOrderSelectScalar = {
+    id?: boolean
+    branchId?: boolean
+    itemId?: boolean
+    itemName?: boolean
+    category?: boolean
+    quantity?: boolean
+    usageType?: boolean
+    unitCost?: boolean
+    totalCost?: boolean
+    unitPrice?: boolean
+    totalPrice?: boolean
+    recipientName?: boolean
+    recipientUserId?: boolean
+    ticketId?: boolean
+    ticketNumber?: boolean
+    recordedByUserId?: boolean
+    recordedByName?: boolean
+    notes?: boolean
+    createdAt?: boolean
+  }
+
+  export type BuffetOrderOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "branchId" | "itemId" | "itemName" | "category" | "quantity" | "usageType" | "unitCost" | "totalCost" | "unitPrice" | "totalPrice" | "recipientName" | "recipientUserId" | "ticketId" | "ticketNumber" | "recordedByUserId" | "recordedByName" | "notes" | "createdAt", ExtArgs["result"]["buffetOrder"]>
+  export type BuffetOrderInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    branch?: boolean | BranchDefaultArgs<ExtArgs>
+    item?: boolean | BuffetOrder$itemArgs<ExtArgs>
+  }
+  export type BuffetOrderIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    branch?: boolean | BranchDefaultArgs<ExtArgs>
+    item?: boolean | BuffetOrder$itemArgs<ExtArgs>
+  }
+  export type BuffetOrderIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    branch?: boolean | BranchDefaultArgs<ExtArgs>
+    item?: boolean | BuffetOrder$itemArgs<ExtArgs>
+  }
+
+  export type $BuffetOrderPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "BuffetOrder"
+    objects: {
+      branch: Prisma.$BranchPayload<ExtArgs>
+      item: Prisma.$BuffetItemPayload<ExtArgs> | null
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      branchId: string
+      itemId: string | null
+      itemName: string
+      category: string
+      quantity: number
+      usageType: string
+      unitCost: number
+      totalCost: number
+      unitPrice: number
+      totalPrice: number
+      recipientName: string | null
+      recipientUserId: string | null
+      ticketId: string | null
+      ticketNumber: string | null
+      recordedByUserId: string | null
+      recordedByName: string
+      notes: string | null
+      createdAt: Date
+    }, ExtArgs["result"]["buffetOrder"]>
+    composites: {}
+  }
+
+  type BuffetOrderGetPayload<S extends boolean | null | undefined | BuffetOrderDefaultArgs> = $Result.GetResult<Prisma.$BuffetOrderPayload, S>
+
+  type BuffetOrderCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<BuffetOrderFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: BuffetOrderCountAggregateInputType | true
+    }
+
+  export interface BuffetOrderDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['BuffetOrder'], meta: { name: 'BuffetOrder' } }
+    /**
+     * Find zero or one BuffetOrder that matches the filter.
+     * @param {BuffetOrderFindUniqueArgs} args - Arguments to find a BuffetOrder
+     * @example
+     * // Get one BuffetOrder
+     * const buffetOrder = await prisma.buffetOrder.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends BuffetOrderFindUniqueArgs>(args: SelectSubset<T, BuffetOrderFindUniqueArgs<ExtArgs>>): Prisma__BuffetOrderClient<$Result.GetResult<Prisma.$BuffetOrderPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one BuffetOrder that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {BuffetOrderFindUniqueOrThrowArgs} args - Arguments to find a BuffetOrder
+     * @example
+     * // Get one BuffetOrder
+     * const buffetOrder = await prisma.buffetOrder.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends BuffetOrderFindUniqueOrThrowArgs>(args: SelectSubset<T, BuffetOrderFindUniqueOrThrowArgs<ExtArgs>>): Prisma__BuffetOrderClient<$Result.GetResult<Prisma.$BuffetOrderPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first BuffetOrder that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {BuffetOrderFindFirstArgs} args - Arguments to find a BuffetOrder
+     * @example
+     * // Get one BuffetOrder
+     * const buffetOrder = await prisma.buffetOrder.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends BuffetOrderFindFirstArgs>(args?: SelectSubset<T, BuffetOrderFindFirstArgs<ExtArgs>>): Prisma__BuffetOrderClient<$Result.GetResult<Prisma.$BuffetOrderPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first BuffetOrder that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {BuffetOrderFindFirstOrThrowArgs} args - Arguments to find a BuffetOrder
+     * @example
+     * // Get one BuffetOrder
+     * const buffetOrder = await prisma.buffetOrder.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends BuffetOrderFindFirstOrThrowArgs>(args?: SelectSubset<T, BuffetOrderFindFirstOrThrowArgs<ExtArgs>>): Prisma__BuffetOrderClient<$Result.GetResult<Prisma.$BuffetOrderPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more BuffetOrders that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {BuffetOrderFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all BuffetOrders
+     * const buffetOrders = await prisma.buffetOrder.findMany()
+     * 
+     * // Get first 10 BuffetOrders
+     * const buffetOrders = await prisma.buffetOrder.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const buffetOrderWithIdOnly = await prisma.buffetOrder.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends BuffetOrderFindManyArgs>(args?: SelectSubset<T, BuffetOrderFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$BuffetOrderPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a BuffetOrder.
+     * @param {BuffetOrderCreateArgs} args - Arguments to create a BuffetOrder.
+     * @example
+     * // Create one BuffetOrder
+     * const BuffetOrder = await prisma.buffetOrder.create({
+     *   data: {
+     *     // ... data to create a BuffetOrder
+     *   }
+     * })
+     * 
+     */
+    create<T extends BuffetOrderCreateArgs>(args: SelectSubset<T, BuffetOrderCreateArgs<ExtArgs>>): Prisma__BuffetOrderClient<$Result.GetResult<Prisma.$BuffetOrderPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many BuffetOrders.
+     * @param {BuffetOrderCreateManyArgs} args - Arguments to create many BuffetOrders.
+     * @example
+     * // Create many BuffetOrders
+     * const buffetOrder = await prisma.buffetOrder.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends BuffetOrderCreateManyArgs>(args?: SelectSubset<T, BuffetOrderCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many BuffetOrders and returns the data saved in the database.
+     * @param {BuffetOrderCreateManyAndReturnArgs} args - Arguments to create many BuffetOrders.
+     * @example
+     * // Create many BuffetOrders
+     * const buffetOrder = await prisma.buffetOrder.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many BuffetOrders and only return the `id`
+     * const buffetOrderWithIdOnly = await prisma.buffetOrder.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends BuffetOrderCreateManyAndReturnArgs>(args?: SelectSubset<T, BuffetOrderCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$BuffetOrderPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a BuffetOrder.
+     * @param {BuffetOrderDeleteArgs} args - Arguments to delete one BuffetOrder.
+     * @example
+     * // Delete one BuffetOrder
+     * const BuffetOrder = await prisma.buffetOrder.delete({
+     *   where: {
+     *     // ... filter to delete one BuffetOrder
+     *   }
+     * })
+     * 
+     */
+    delete<T extends BuffetOrderDeleteArgs>(args: SelectSubset<T, BuffetOrderDeleteArgs<ExtArgs>>): Prisma__BuffetOrderClient<$Result.GetResult<Prisma.$BuffetOrderPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one BuffetOrder.
+     * @param {BuffetOrderUpdateArgs} args - Arguments to update one BuffetOrder.
+     * @example
+     * // Update one BuffetOrder
+     * const buffetOrder = await prisma.buffetOrder.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends BuffetOrderUpdateArgs>(args: SelectSubset<T, BuffetOrderUpdateArgs<ExtArgs>>): Prisma__BuffetOrderClient<$Result.GetResult<Prisma.$BuffetOrderPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more BuffetOrders.
+     * @param {BuffetOrderDeleteManyArgs} args - Arguments to filter BuffetOrders to delete.
+     * @example
+     * // Delete a few BuffetOrders
+     * const { count } = await prisma.buffetOrder.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends BuffetOrderDeleteManyArgs>(args?: SelectSubset<T, BuffetOrderDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more BuffetOrders.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {BuffetOrderUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many BuffetOrders
+     * const buffetOrder = await prisma.buffetOrder.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends BuffetOrderUpdateManyArgs>(args: SelectSubset<T, BuffetOrderUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more BuffetOrders and returns the data updated in the database.
+     * @param {BuffetOrderUpdateManyAndReturnArgs} args - Arguments to update many BuffetOrders.
+     * @example
+     * // Update many BuffetOrders
+     * const buffetOrder = await prisma.buffetOrder.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more BuffetOrders and only return the `id`
+     * const buffetOrderWithIdOnly = await prisma.buffetOrder.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends BuffetOrderUpdateManyAndReturnArgs>(args: SelectSubset<T, BuffetOrderUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$BuffetOrderPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one BuffetOrder.
+     * @param {BuffetOrderUpsertArgs} args - Arguments to update or create a BuffetOrder.
+     * @example
+     * // Update or create a BuffetOrder
+     * const buffetOrder = await prisma.buffetOrder.upsert({
+     *   create: {
+     *     // ... data to create a BuffetOrder
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the BuffetOrder we want to update
+     *   }
+     * })
+     */
+    upsert<T extends BuffetOrderUpsertArgs>(args: SelectSubset<T, BuffetOrderUpsertArgs<ExtArgs>>): Prisma__BuffetOrderClient<$Result.GetResult<Prisma.$BuffetOrderPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of BuffetOrders.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {BuffetOrderCountArgs} args - Arguments to filter BuffetOrders to count.
+     * @example
+     * // Count the number of BuffetOrders
+     * const count = await prisma.buffetOrder.count({
+     *   where: {
+     *     // ... the filter for the BuffetOrders we want to count
+     *   }
+     * })
+    **/
+    count<T extends BuffetOrderCountArgs>(
+      args?: Subset<T, BuffetOrderCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], BuffetOrderCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a BuffetOrder.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {BuffetOrderAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends BuffetOrderAggregateArgs>(args: Subset<T, BuffetOrderAggregateArgs>): Prisma.PrismaPromise<GetBuffetOrderAggregateType<T>>
+
+    /**
+     * Group by BuffetOrder.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {BuffetOrderGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends BuffetOrderGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: BuffetOrderGroupByArgs['orderBy'] }
+        : { orderBy?: BuffetOrderGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, BuffetOrderGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetBuffetOrderGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the BuffetOrder model
+   */
+  readonly fields: BuffetOrderFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for BuffetOrder.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__BuffetOrderClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    branch<T extends BranchDefaultArgs<ExtArgs> = {}>(args?: Subset<T, BranchDefaultArgs<ExtArgs>>): Prisma__BranchClient<$Result.GetResult<Prisma.$BranchPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    item<T extends BuffetOrder$itemArgs<ExtArgs> = {}>(args?: Subset<T, BuffetOrder$itemArgs<ExtArgs>>): Prisma__BuffetItemClient<$Result.GetResult<Prisma.$BuffetItemPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the BuffetOrder model
+   */
+  interface BuffetOrderFieldRefs {
+    readonly id: FieldRef<"BuffetOrder", 'String'>
+    readonly branchId: FieldRef<"BuffetOrder", 'String'>
+    readonly itemId: FieldRef<"BuffetOrder", 'String'>
+    readonly itemName: FieldRef<"BuffetOrder", 'String'>
+    readonly category: FieldRef<"BuffetOrder", 'String'>
+    readonly quantity: FieldRef<"BuffetOrder", 'Int'>
+    readonly usageType: FieldRef<"BuffetOrder", 'String'>
+    readonly unitCost: FieldRef<"BuffetOrder", 'Float'>
+    readonly totalCost: FieldRef<"BuffetOrder", 'Float'>
+    readonly unitPrice: FieldRef<"BuffetOrder", 'Float'>
+    readonly totalPrice: FieldRef<"BuffetOrder", 'Float'>
+    readonly recipientName: FieldRef<"BuffetOrder", 'String'>
+    readonly recipientUserId: FieldRef<"BuffetOrder", 'String'>
+    readonly ticketId: FieldRef<"BuffetOrder", 'String'>
+    readonly ticketNumber: FieldRef<"BuffetOrder", 'String'>
+    readonly recordedByUserId: FieldRef<"BuffetOrder", 'String'>
+    readonly recordedByName: FieldRef<"BuffetOrder", 'String'>
+    readonly notes: FieldRef<"BuffetOrder", 'String'>
+    readonly createdAt: FieldRef<"BuffetOrder", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * BuffetOrder findUnique
+   */
+  export type BuffetOrderFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the BuffetOrder
+     */
+    select?: BuffetOrderSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the BuffetOrder
+     */
+    omit?: BuffetOrderOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: BuffetOrderInclude<ExtArgs> | null
+    /**
+     * Filter, which BuffetOrder to fetch.
+     */
+    where: BuffetOrderWhereUniqueInput
+  }
+
+  /**
+   * BuffetOrder findUniqueOrThrow
+   */
+  export type BuffetOrderFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the BuffetOrder
+     */
+    select?: BuffetOrderSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the BuffetOrder
+     */
+    omit?: BuffetOrderOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: BuffetOrderInclude<ExtArgs> | null
+    /**
+     * Filter, which BuffetOrder to fetch.
+     */
+    where: BuffetOrderWhereUniqueInput
+  }
+
+  /**
+   * BuffetOrder findFirst
+   */
+  export type BuffetOrderFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the BuffetOrder
+     */
+    select?: BuffetOrderSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the BuffetOrder
+     */
+    omit?: BuffetOrderOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: BuffetOrderInclude<ExtArgs> | null
+    /**
+     * Filter, which BuffetOrder to fetch.
+     */
+    where?: BuffetOrderWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of BuffetOrders to fetch.
+     */
+    orderBy?: BuffetOrderOrderByWithRelationInput | BuffetOrderOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for BuffetOrders.
+     */
+    cursor?: BuffetOrderWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` BuffetOrders from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` BuffetOrders.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of BuffetOrders.
+     */
+    distinct?: BuffetOrderScalarFieldEnum | BuffetOrderScalarFieldEnum[]
+  }
+
+  /**
+   * BuffetOrder findFirstOrThrow
+   */
+  export type BuffetOrderFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the BuffetOrder
+     */
+    select?: BuffetOrderSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the BuffetOrder
+     */
+    omit?: BuffetOrderOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: BuffetOrderInclude<ExtArgs> | null
+    /**
+     * Filter, which BuffetOrder to fetch.
+     */
+    where?: BuffetOrderWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of BuffetOrders to fetch.
+     */
+    orderBy?: BuffetOrderOrderByWithRelationInput | BuffetOrderOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for BuffetOrders.
+     */
+    cursor?: BuffetOrderWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` BuffetOrders from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` BuffetOrders.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of BuffetOrders.
+     */
+    distinct?: BuffetOrderScalarFieldEnum | BuffetOrderScalarFieldEnum[]
+  }
+
+  /**
+   * BuffetOrder findMany
+   */
+  export type BuffetOrderFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the BuffetOrder
+     */
+    select?: BuffetOrderSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the BuffetOrder
+     */
+    omit?: BuffetOrderOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: BuffetOrderInclude<ExtArgs> | null
+    /**
+     * Filter, which BuffetOrders to fetch.
+     */
+    where?: BuffetOrderWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of BuffetOrders to fetch.
+     */
+    orderBy?: BuffetOrderOrderByWithRelationInput | BuffetOrderOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing BuffetOrders.
+     */
+    cursor?: BuffetOrderWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` BuffetOrders from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` BuffetOrders.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of BuffetOrders.
+     */
+    distinct?: BuffetOrderScalarFieldEnum | BuffetOrderScalarFieldEnum[]
+  }
+
+  /**
+   * BuffetOrder create
+   */
+  export type BuffetOrderCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the BuffetOrder
+     */
+    select?: BuffetOrderSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the BuffetOrder
+     */
+    omit?: BuffetOrderOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: BuffetOrderInclude<ExtArgs> | null
+    /**
+     * The data needed to create a BuffetOrder.
+     */
+    data: XOR<BuffetOrderCreateInput, BuffetOrderUncheckedCreateInput>
+  }
+
+  /**
+   * BuffetOrder createMany
+   */
+  export type BuffetOrderCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many BuffetOrders.
+     */
+    data: BuffetOrderCreateManyInput | BuffetOrderCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * BuffetOrder createManyAndReturn
+   */
+  export type BuffetOrderCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the BuffetOrder
+     */
+    select?: BuffetOrderSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the BuffetOrder
+     */
+    omit?: BuffetOrderOmit<ExtArgs> | null
+    /**
+     * The data used to create many BuffetOrders.
+     */
+    data: BuffetOrderCreateManyInput | BuffetOrderCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: BuffetOrderIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * BuffetOrder update
+   */
+  export type BuffetOrderUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the BuffetOrder
+     */
+    select?: BuffetOrderSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the BuffetOrder
+     */
+    omit?: BuffetOrderOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: BuffetOrderInclude<ExtArgs> | null
+    /**
+     * The data needed to update a BuffetOrder.
+     */
+    data: XOR<BuffetOrderUpdateInput, BuffetOrderUncheckedUpdateInput>
+    /**
+     * Choose, which BuffetOrder to update.
+     */
+    where: BuffetOrderWhereUniqueInput
+  }
+
+  /**
+   * BuffetOrder updateMany
+   */
+  export type BuffetOrderUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update BuffetOrders.
+     */
+    data: XOR<BuffetOrderUpdateManyMutationInput, BuffetOrderUncheckedUpdateManyInput>
+    /**
+     * Filter which BuffetOrders to update
+     */
+    where?: BuffetOrderWhereInput
+    /**
+     * Limit how many BuffetOrders to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * BuffetOrder updateManyAndReturn
+   */
+  export type BuffetOrderUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the BuffetOrder
+     */
+    select?: BuffetOrderSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the BuffetOrder
+     */
+    omit?: BuffetOrderOmit<ExtArgs> | null
+    /**
+     * The data used to update BuffetOrders.
+     */
+    data: XOR<BuffetOrderUpdateManyMutationInput, BuffetOrderUncheckedUpdateManyInput>
+    /**
+     * Filter which BuffetOrders to update
+     */
+    where?: BuffetOrderWhereInput
+    /**
+     * Limit how many BuffetOrders to update.
+     */
+    limit?: number
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: BuffetOrderIncludeUpdateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * BuffetOrder upsert
+   */
+  export type BuffetOrderUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the BuffetOrder
+     */
+    select?: BuffetOrderSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the BuffetOrder
+     */
+    omit?: BuffetOrderOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: BuffetOrderInclude<ExtArgs> | null
+    /**
+     * The filter to search for the BuffetOrder to update in case it exists.
+     */
+    where: BuffetOrderWhereUniqueInput
+    /**
+     * In case the BuffetOrder found by the `where` argument doesn't exist, create a new BuffetOrder with this data.
+     */
+    create: XOR<BuffetOrderCreateInput, BuffetOrderUncheckedCreateInput>
+    /**
+     * In case the BuffetOrder was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<BuffetOrderUpdateInput, BuffetOrderUncheckedUpdateInput>
+  }
+
+  /**
+   * BuffetOrder delete
+   */
+  export type BuffetOrderDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the BuffetOrder
+     */
+    select?: BuffetOrderSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the BuffetOrder
+     */
+    omit?: BuffetOrderOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: BuffetOrderInclude<ExtArgs> | null
+    /**
+     * Filter which BuffetOrder to delete.
+     */
+    where: BuffetOrderWhereUniqueInput
+  }
+
+  /**
+   * BuffetOrder deleteMany
+   */
+  export type BuffetOrderDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which BuffetOrders to delete
+     */
+    where?: BuffetOrderWhereInput
+    /**
+     * Limit how many BuffetOrders to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * BuffetOrder.item
+   */
+  export type BuffetOrder$itemArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the BuffetItem
+     */
+    select?: BuffetItemSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the BuffetItem
+     */
+    omit?: BuffetItemOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: BuffetItemInclude<ExtArgs> | null
+    where?: BuffetItemWhereInput
+  }
+
+  /**
+   * BuffetOrder without action
+   */
+  export type BuffetOrderDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the BuffetOrder
+     */
+    select?: BuffetOrderSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the BuffetOrder
+     */
+    omit?: BuffetOrderOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: BuffetOrderInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model OwnerLedgerEntry
+   */
+
+  export type AggregateOwnerLedgerEntry = {
+    _count: OwnerLedgerEntryCountAggregateOutputType | null
+    _avg: OwnerLedgerEntryAvgAggregateOutputType | null
+    _sum: OwnerLedgerEntrySumAggregateOutputType | null
+    _min: OwnerLedgerEntryMinAggregateOutputType | null
+    _max: OwnerLedgerEntryMaxAggregateOutputType | null
+  }
+
+  export type OwnerLedgerEntryAvgAggregateOutputType = {
+    amount: number | null
+  }
+
+  export type OwnerLedgerEntrySumAggregateOutputType = {
+    amount: number | null
+  }
+
+  export type OwnerLedgerEntryMinAggregateOutputType = {
+    id: string | null
+    ownerUserId: string | null
+    ownerName: string | null
+    branchId: string | null
+    entryType: string | null
+    category: string | null
+    direction: string | null
+    amount: number | null
+    description: string | null
+    receiptNote: string | null
+    recordedByUserId: string | null
+    recordedByName: string | null
+    entryDate: Date | null
+    createdAt: Date | null
+  }
+
+  export type OwnerLedgerEntryMaxAggregateOutputType = {
+    id: string | null
+    ownerUserId: string | null
+    ownerName: string | null
+    branchId: string | null
+    entryType: string | null
+    category: string | null
+    direction: string | null
+    amount: number | null
+    description: string | null
+    receiptNote: string | null
+    recordedByUserId: string | null
+    recordedByName: string | null
+    entryDate: Date | null
+    createdAt: Date | null
+  }
+
+  export type OwnerLedgerEntryCountAggregateOutputType = {
+    id: number
+    ownerUserId: number
+    ownerName: number
+    branchId: number
+    entryType: number
+    category: number
+    direction: number
+    amount: number
+    description: number
+    receiptNote: number
+    recordedByUserId: number
+    recordedByName: number
+    entryDate: number
+    createdAt: number
+    _all: number
+  }
+
+
+  export type OwnerLedgerEntryAvgAggregateInputType = {
+    amount?: true
+  }
+
+  export type OwnerLedgerEntrySumAggregateInputType = {
+    amount?: true
+  }
+
+  export type OwnerLedgerEntryMinAggregateInputType = {
+    id?: true
+    ownerUserId?: true
+    ownerName?: true
+    branchId?: true
+    entryType?: true
+    category?: true
+    direction?: true
+    amount?: true
+    description?: true
+    receiptNote?: true
+    recordedByUserId?: true
+    recordedByName?: true
+    entryDate?: true
+    createdAt?: true
+  }
+
+  export type OwnerLedgerEntryMaxAggregateInputType = {
+    id?: true
+    ownerUserId?: true
+    ownerName?: true
+    branchId?: true
+    entryType?: true
+    category?: true
+    direction?: true
+    amount?: true
+    description?: true
+    receiptNote?: true
+    recordedByUserId?: true
+    recordedByName?: true
+    entryDate?: true
+    createdAt?: true
+  }
+
+  export type OwnerLedgerEntryCountAggregateInputType = {
+    id?: true
+    ownerUserId?: true
+    ownerName?: true
+    branchId?: true
+    entryType?: true
+    category?: true
+    direction?: true
+    amount?: true
+    description?: true
+    receiptNote?: true
+    recordedByUserId?: true
+    recordedByName?: true
+    entryDate?: true
+    createdAt?: true
+    _all?: true
+  }
+
+  export type OwnerLedgerEntryAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which OwnerLedgerEntry to aggregate.
+     */
+    where?: OwnerLedgerEntryWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of OwnerLedgerEntries to fetch.
+     */
+    orderBy?: OwnerLedgerEntryOrderByWithRelationInput | OwnerLedgerEntryOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: OwnerLedgerEntryWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` OwnerLedgerEntries from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` OwnerLedgerEntries.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned OwnerLedgerEntries
+    **/
+    _count?: true | OwnerLedgerEntryCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: OwnerLedgerEntryAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: OwnerLedgerEntrySumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: OwnerLedgerEntryMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: OwnerLedgerEntryMaxAggregateInputType
+  }
+
+  export type GetOwnerLedgerEntryAggregateType<T extends OwnerLedgerEntryAggregateArgs> = {
+        [P in keyof T & keyof AggregateOwnerLedgerEntry]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateOwnerLedgerEntry[P]>
+      : GetScalarType<T[P], AggregateOwnerLedgerEntry[P]>
+  }
+
+
+
+
+  export type OwnerLedgerEntryGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: OwnerLedgerEntryWhereInput
+    orderBy?: OwnerLedgerEntryOrderByWithAggregationInput | OwnerLedgerEntryOrderByWithAggregationInput[]
+    by: OwnerLedgerEntryScalarFieldEnum[] | OwnerLedgerEntryScalarFieldEnum
+    having?: OwnerLedgerEntryScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: OwnerLedgerEntryCountAggregateInputType | true
+    _avg?: OwnerLedgerEntryAvgAggregateInputType
+    _sum?: OwnerLedgerEntrySumAggregateInputType
+    _min?: OwnerLedgerEntryMinAggregateInputType
+    _max?: OwnerLedgerEntryMaxAggregateInputType
+  }
+
+  export type OwnerLedgerEntryGroupByOutputType = {
+    id: string
+    ownerUserId: string
+    ownerName: string
+    branchId: string | null
+    entryType: string
+    category: string
+    direction: string
+    amount: number
+    description: string
+    receiptNote: string | null
+    recordedByUserId: string | null
+    recordedByName: string
+    entryDate: Date
+    createdAt: Date
+    _count: OwnerLedgerEntryCountAggregateOutputType | null
+    _avg: OwnerLedgerEntryAvgAggregateOutputType | null
+    _sum: OwnerLedgerEntrySumAggregateOutputType | null
+    _min: OwnerLedgerEntryMinAggregateOutputType | null
+    _max: OwnerLedgerEntryMaxAggregateOutputType | null
+  }
+
+  type GetOwnerLedgerEntryGroupByPayload<T extends OwnerLedgerEntryGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<OwnerLedgerEntryGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof OwnerLedgerEntryGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], OwnerLedgerEntryGroupByOutputType[P]>
+            : GetScalarType<T[P], OwnerLedgerEntryGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type OwnerLedgerEntrySelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    ownerUserId?: boolean
+    ownerName?: boolean
+    branchId?: boolean
+    entryType?: boolean
+    category?: boolean
+    direction?: boolean
+    amount?: boolean
+    description?: boolean
+    receiptNote?: boolean
+    recordedByUserId?: boolean
+    recordedByName?: boolean
+    entryDate?: boolean
+    createdAt?: boolean
+    branch?: boolean | OwnerLedgerEntry$branchArgs<ExtArgs>
+  }, ExtArgs["result"]["ownerLedgerEntry"]>
+
+  export type OwnerLedgerEntrySelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    ownerUserId?: boolean
+    ownerName?: boolean
+    branchId?: boolean
+    entryType?: boolean
+    category?: boolean
+    direction?: boolean
+    amount?: boolean
+    description?: boolean
+    receiptNote?: boolean
+    recordedByUserId?: boolean
+    recordedByName?: boolean
+    entryDate?: boolean
+    createdAt?: boolean
+    branch?: boolean | OwnerLedgerEntry$branchArgs<ExtArgs>
+  }, ExtArgs["result"]["ownerLedgerEntry"]>
+
+  export type OwnerLedgerEntrySelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    ownerUserId?: boolean
+    ownerName?: boolean
+    branchId?: boolean
+    entryType?: boolean
+    category?: boolean
+    direction?: boolean
+    amount?: boolean
+    description?: boolean
+    receiptNote?: boolean
+    recordedByUserId?: boolean
+    recordedByName?: boolean
+    entryDate?: boolean
+    createdAt?: boolean
+    branch?: boolean | OwnerLedgerEntry$branchArgs<ExtArgs>
+  }, ExtArgs["result"]["ownerLedgerEntry"]>
+
+  export type OwnerLedgerEntrySelectScalar = {
+    id?: boolean
+    ownerUserId?: boolean
+    ownerName?: boolean
+    branchId?: boolean
+    entryType?: boolean
+    category?: boolean
+    direction?: boolean
+    amount?: boolean
+    description?: boolean
+    receiptNote?: boolean
+    recordedByUserId?: boolean
+    recordedByName?: boolean
+    entryDate?: boolean
+    createdAt?: boolean
+  }
+
+  export type OwnerLedgerEntryOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "ownerUserId" | "ownerName" | "branchId" | "entryType" | "category" | "direction" | "amount" | "description" | "receiptNote" | "recordedByUserId" | "recordedByName" | "entryDate" | "createdAt", ExtArgs["result"]["ownerLedgerEntry"]>
+  export type OwnerLedgerEntryInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    branch?: boolean | OwnerLedgerEntry$branchArgs<ExtArgs>
+  }
+  export type OwnerLedgerEntryIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    branch?: boolean | OwnerLedgerEntry$branchArgs<ExtArgs>
+  }
+  export type OwnerLedgerEntryIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    branch?: boolean | OwnerLedgerEntry$branchArgs<ExtArgs>
+  }
+
+  export type $OwnerLedgerEntryPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "OwnerLedgerEntry"
+    objects: {
+      branch: Prisma.$BranchPayload<ExtArgs> | null
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      ownerUserId: string
+      ownerName: string
+      branchId: string | null
+      entryType: string
+      category: string
+      direction: string
+      amount: number
+      description: string
+      receiptNote: string | null
+      recordedByUserId: string | null
+      recordedByName: string
+      entryDate: Date
+      createdAt: Date
+    }, ExtArgs["result"]["ownerLedgerEntry"]>
+    composites: {}
+  }
+
+  type OwnerLedgerEntryGetPayload<S extends boolean | null | undefined | OwnerLedgerEntryDefaultArgs> = $Result.GetResult<Prisma.$OwnerLedgerEntryPayload, S>
+
+  type OwnerLedgerEntryCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<OwnerLedgerEntryFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: OwnerLedgerEntryCountAggregateInputType | true
+    }
+
+  export interface OwnerLedgerEntryDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['OwnerLedgerEntry'], meta: { name: 'OwnerLedgerEntry' } }
+    /**
+     * Find zero or one OwnerLedgerEntry that matches the filter.
+     * @param {OwnerLedgerEntryFindUniqueArgs} args - Arguments to find a OwnerLedgerEntry
+     * @example
+     * // Get one OwnerLedgerEntry
+     * const ownerLedgerEntry = await prisma.ownerLedgerEntry.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends OwnerLedgerEntryFindUniqueArgs>(args: SelectSubset<T, OwnerLedgerEntryFindUniqueArgs<ExtArgs>>): Prisma__OwnerLedgerEntryClient<$Result.GetResult<Prisma.$OwnerLedgerEntryPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one OwnerLedgerEntry that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {OwnerLedgerEntryFindUniqueOrThrowArgs} args - Arguments to find a OwnerLedgerEntry
+     * @example
+     * // Get one OwnerLedgerEntry
+     * const ownerLedgerEntry = await prisma.ownerLedgerEntry.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends OwnerLedgerEntryFindUniqueOrThrowArgs>(args: SelectSubset<T, OwnerLedgerEntryFindUniqueOrThrowArgs<ExtArgs>>): Prisma__OwnerLedgerEntryClient<$Result.GetResult<Prisma.$OwnerLedgerEntryPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first OwnerLedgerEntry that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {OwnerLedgerEntryFindFirstArgs} args - Arguments to find a OwnerLedgerEntry
+     * @example
+     * // Get one OwnerLedgerEntry
+     * const ownerLedgerEntry = await prisma.ownerLedgerEntry.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends OwnerLedgerEntryFindFirstArgs>(args?: SelectSubset<T, OwnerLedgerEntryFindFirstArgs<ExtArgs>>): Prisma__OwnerLedgerEntryClient<$Result.GetResult<Prisma.$OwnerLedgerEntryPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first OwnerLedgerEntry that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {OwnerLedgerEntryFindFirstOrThrowArgs} args - Arguments to find a OwnerLedgerEntry
+     * @example
+     * // Get one OwnerLedgerEntry
+     * const ownerLedgerEntry = await prisma.ownerLedgerEntry.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends OwnerLedgerEntryFindFirstOrThrowArgs>(args?: SelectSubset<T, OwnerLedgerEntryFindFirstOrThrowArgs<ExtArgs>>): Prisma__OwnerLedgerEntryClient<$Result.GetResult<Prisma.$OwnerLedgerEntryPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more OwnerLedgerEntries that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {OwnerLedgerEntryFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all OwnerLedgerEntries
+     * const ownerLedgerEntries = await prisma.ownerLedgerEntry.findMany()
+     * 
+     * // Get first 10 OwnerLedgerEntries
+     * const ownerLedgerEntries = await prisma.ownerLedgerEntry.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const ownerLedgerEntryWithIdOnly = await prisma.ownerLedgerEntry.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends OwnerLedgerEntryFindManyArgs>(args?: SelectSubset<T, OwnerLedgerEntryFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$OwnerLedgerEntryPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a OwnerLedgerEntry.
+     * @param {OwnerLedgerEntryCreateArgs} args - Arguments to create a OwnerLedgerEntry.
+     * @example
+     * // Create one OwnerLedgerEntry
+     * const OwnerLedgerEntry = await prisma.ownerLedgerEntry.create({
+     *   data: {
+     *     // ... data to create a OwnerLedgerEntry
+     *   }
+     * })
+     * 
+     */
+    create<T extends OwnerLedgerEntryCreateArgs>(args: SelectSubset<T, OwnerLedgerEntryCreateArgs<ExtArgs>>): Prisma__OwnerLedgerEntryClient<$Result.GetResult<Prisma.$OwnerLedgerEntryPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many OwnerLedgerEntries.
+     * @param {OwnerLedgerEntryCreateManyArgs} args - Arguments to create many OwnerLedgerEntries.
+     * @example
+     * // Create many OwnerLedgerEntries
+     * const ownerLedgerEntry = await prisma.ownerLedgerEntry.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends OwnerLedgerEntryCreateManyArgs>(args?: SelectSubset<T, OwnerLedgerEntryCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many OwnerLedgerEntries and returns the data saved in the database.
+     * @param {OwnerLedgerEntryCreateManyAndReturnArgs} args - Arguments to create many OwnerLedgerEntries.
+     * @example
+     * // Create many OwnerLedgerEntries
+     * const ownerLedgerEntry = await prisma.ownerLedgerEntry.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many OwnerLedgerEntries and only return the `id`
+     * const ownerLedgerEntryWithIdOnly = await prisma.ownerLedgerEntry.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends OwnerLedgerEntryCreateManyAndReturnArgs>(args?: SelectSubset<T, OwnerLedgerEntryCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$OwnerLedgerEntryPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a OwnerLedgerEntry.
+     * @param {OwnerLedgerEntryDeleteArgs} args - Arguments to delete one OwnerLedgerEntry.
+     * @example
+     * // Delete one OwnerLedgerEntry
+     * const OwnerLedgerEntry = await prisma.ownerLedgerEntry.delete({
+     *   where: {
+     *     // ... filter to delete one OwnerLedgerEntry
+     *   }
+     * })
+     * 
+     */
+    delete<T extends OwnerLedgerEntryDeleteArgs>(args: SelectSubset<T, OwnerLedgerEntryDeleteArgs<ExtArgs>>): Prisma__OwnerLedgerEntryClient<$Result.GetResult<Prisma.$OwnerLedgerEntryPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one OwnerLedgerEntry.
+     * @param {OwnerLedgerEntryUpdateArgs} args - Arguments to update one OwnerLedgerEntry.
+     * @example
+     * // Update one OwnerLedgerEntry
+     * const ownerLedgerEntry = await prisma.ownerLedgerEntry.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends OwnerLedgerEntryUpdateArgs>(args: SelectSubset<T, OwnerLedgerEntryUpdateArgs<ExtArgs>>): Prisma__OwnerLedgerEntryClient<$Result.GetResult<Prisma.$OwnerLedgerEntryPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more OwnerLedgerEntries.
+     * @param {OwnerLedgerEntryDeleteManyArgs} args - Arguments to filter OwnerLedgerEntries to delete.
+     * @example
+     * // Delete a few OwnerLedgerEntries
+     * const { count } = await prisma.ownerLedgerEntry.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends OwnerLedgerEntryDeleteManyArgs>(args?: SelectSubset<T, OwnerLedgerEntryDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more OwnerLedgerEntries.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {OwnerLedgerEntryUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many OwnerLedgerEntries
+     * const ownerLedgerEntry = await prisma.ownerLedgerEntry.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends OwnerLedgerEntryUpdateManyArgs>(args: SelectSubset<T, OwnerLedgerEntryUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more OwnerLedgerEntries and returns the data updated in the database.
+     * @param {OwnerLedgerEntryUpdateManyAndReturnArgs} args - Arguments to update many OwnerLedgerEntries.
+     * @example
+     * // Update many OwnerLedgerEntries
+     * const ownerLedgerEntry = await prisma.ownerLedgerEntry.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more OwnerLedgerEntries and only return the `id`
+     * const ownerLedgerEntryWithIdOnly = await prisma.ownerLedgerEntry.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends OwnerLedgerEntryUpdateManyAndReturnArgs>(args: SelectSubset<T, OwnerLedgerEntryUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$OwnerLedgerEntryPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one OwnerLedgerEntry.
+     * @param {OwnerLedgerEntryUpsertArgs} args - Arguments to update or create a OwnerLedgerEntry.
+     * @example
+     * // Update or create a OwnerLedgerEntry
+     * const ownerLedgerEntry = await prisma.ownerLedgerEntry.upsert({
+     *   create: {
+     *     // ... data to create a OwnerLedgerEntry
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the OwnerLedgerEntry we want to update
+     *   }
+     * })
+     */
+    upsert<T extends OwnerLedgerEntryUpsertArgs>(args: SelectSubset<T, OwnerLedgerEntryUpsertArgs<ExtArgs>>): Prisma__OwnerLedgerEntryClient<$Result.GetResult<Prisma.$OwnerLedgerEntryPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of OwnerLedgerEntries.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {OwnerLedgerEntryCountArgs} args - Arguments to filter OwnerLedgerEntries to count.
+     * @example
+     * // Count the number of OwnerLedgerEntries
+     * const count = await prisma.ownerLedgerEntry.count({
+     *   where: {
+     *     // ... the filter for the OwnerLedgerEntries we want to count
+     *   }
+     * })
+    **/
+    count<T extends OwnerLedgerEntryCountArgs>(
+      args?: Subset<T, OwnerLedgerEntryCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], OwnerLedgerEntryCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a OwnerLedgerEntry.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {OwnerLedgerEntryAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends OwnerLedgerEntryAggregateArgs>(args: Subset<T, OwnerLedgerEntryAggregateArgs>): Prisma.PrismaPromise<GetOwnerLedgerEntryAggregateType<T>>
+
+    /**
+     * Group by OwnerLedgerEntry.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {OwnerLedgerEntryGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends OwnerLedgerEntryGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: OwnerLedgerEntryGroupByArgs['orderBy'] }
+        : { orderBy?: OwnerLedgerEntryGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, OwnerLedgerEntryGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetOwnerLedgerEntryGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the OwnerLedgerEntry model
+   */
+  readonly fields: OwnerLedgerEntryFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for OwnerLedgerEntry.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__OwnerLedgerEntryClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    branch<T extends OwnerLedgerEntry$branchArgs<ExtArgs> = {}>(args?: Subset<T, OwnerLedgerEntry$branchArgs<ExtArgs>>): Prisma__BranchClient<$Result.GetResult<Prisma.$BranchPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the OwnerLedgerEntry model
+   */
+  interface OwnerLedgerEntryFieldRefs {
+    readonly id: FieldRef<"OwnerLedgerEntry", 'String'>
+    readonly ownerUserId: FieldRef<"OwnerLedgerEntry", 'String'>
+    readonly ownerName: FieldRef<"OwnerLedgerEntry", 'String'>
+    readonly branchId: FieldRef<"OwnerLedgerEntry", 'String'>
+    readonly entryType: FieldRef<"OwnerLedgerEntry", 'String'>
+    readonly category: FieldRef<"OwnerLedgerEntry", 'String'>
+    readonly direction: FieldRef<"OwnerLedgerEntry", 'String'>
+    readonly amount: FieldRef<"OwnerLedgerEntry", 'Float'>
+    readonly description: FieldRef<"OwnerLedgerEntry", 'String'>
+    readonly receiptNote: FieldRef<"OwnerLedgerEntry", 'String'>
+    readonly recordedByUserId: FieldRef<"OwnerLedgerEntry", 'String'>
+    readonly recordedByName: FieldRef<"OwnerLedgerEntry", 'String'>
+    readonly entryDate: FieldRef<"OwnerLedgerEntry", 'DateTime'>
+    readonly createdAt: FieldRef<"OwnerLedgerEntry", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * OwnerLedgerEntry findUnique
+   */
+  export type OwnerLedgerEntryFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the OwnerLedgerEntry
+     */
+    select?: OwnerLedgerEntrySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the OwnerLedgerEntry
+     */
+    omit?: OwnerLedgerEntryOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: OwnerLedgerEntryInclude<ExtArgs> | null
+    /**
+     * Filter, which OwnerLedgerEntry to fetch.
+     */
+    where: OwnerLedgerEntryWhereUniqueInput
+  }
+
+  /**
+   * OwnerLedgerEntry findUniqueOrThrow
+   */
+  export type OwnerLedgerEntryFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the OwnerLedgerEntry
+     */
+    select?: OwnerLedgerEntrySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the OwnerLedgerEntry
+     */
+    omit?: OwnerLedgerEntryOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: OwnerLedgerEntryInclude<ExtArgs> | null
+    /**
+     * Filter, which OwnerLedgerEntry to fetch.
+     */
+    where: OwnerLedgerEntryWhereUniqueInput
+  }
+
+  /**
+   * OwnerLedgerEntry findFirst
+   */
+  export type OwnerLedgerEntryFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the OwnerLedgerEntry
+     */
+    select?: OwnerLedgerEntrySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the OwnerLedgerEntry
+     */
+    omit?: OwnerLedgerEntryOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: OwnerLedgerEntryInclude<ExtArgs> | null
+    /**
+     * Filter, which OwnerLedgerEntry to fetch.
+     */
+    where?: OwnerLedgerEntryWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of OwnerLedgerEntries to fetch.
+     */
+    orderBy?: OwnerLedgerEntryOrderByWithRelationInput | OwnerLedgerEntryOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for OwnerLedgerEntries.
+     */
+    cursor?: OwnerLedgerEntryWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` OwnerLedgerEntries from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` OwnerLedgerEntries.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of OwnerLedgerEntries.
+     */
+    distinct?: OwnerLedgerEntryScalarFieldEnum | OwnerLedgerEntryScalarFieldEnum[]
+  }
+
+  /**
+   * OwnerLedgerEntry findFirstOrThrow
+   */
+  export type OwnerLedgerEntryFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the OwnerLedgerEntry
+     */
+    select?: OwnerLedgerEntrySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the OwnerLedgerEntry
+     */
+    omit?: OwnerLedgerEntryOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: OwnerLedgerEntryInclude<ExtArgs> | null
+    /**
+     * Filter, which OwnerLedgerEntry to fetch.
+     */
+    where?: OwnerLedgerEntryWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of OwnerLedgerEntries to fetch.
+     */
+    orderBy?: OwnerLedgerEntryOrderByWithRelationInput | OwnerLedgerEntryOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for OwnerLedgerEntries.
+     */
+    cursor?: OwnerLedgerEntryWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` OwnerLedgerEntries from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` OwnerLedgerEntries.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of OwnerLedgerEntries.
+     */
+    distinct?: OwnerLedgerEntryScalarFieldEnum | OwnerLedgerEntryScalarFieldEnum[]
+  }
+
+  /**
+   * OwnerLedgerEntry findMany
+   */
+  export type OwnerLedgerEntryFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the OwnerLedgerEntry
+     */
+    select?: OwnerLedgerEntrySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the OwnerLedgerEntry
+     */
+    omit?: OwnerLedgerEntryOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: OwnerLedgerEntryInclude<ExtArgs> | null
+    /**
+     * Filter, which OwnerLedgerEntries to fetch.
+     */
+    where?: OwnerLedgerEntryWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of OwnerLedgerEntries to fetch.
+     */
+    orderBy?: OwnerLedgerEntryOrderByWithRelationInput | OwnerLedgerEntryOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing OwnerLedgerEntries.
+     */
+    cursor?: OwnerLedgerEntryWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` OwnerLedgerEntries from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` OwnerLedgerEntries.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of OwnerLedgerEntries.
+     */
+    distinct?: OwnerLedgerEntryScalarFieldEnum | OwnerLedgerEntryScalarFieldEnum[]
+  }
+
+  /**
+   * OwnerLedgerEntry create
+   */
+  export type OwnerLedgerEntryCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the OwnerLedgerEntry
+     */
+    select?: OwnerLedgerEntrySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the OwnerLedgerEntry
+     */
+    omit?: OwnerLedgerEntryOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: OwnerLedgerEntryInclude<ExtArgs> | null
+    /**
+     * The data needed to create a OwnerLedgerEntry.
+     */
+    data: XOR<OwnerLedgerEntryCreateInput, OwnerLedgerEntryUncheckedCreateInput>
+  }
+
+  /**
+   * OwnerLedgerEntry createMany
+   */
+  export type OwnerLedgerEntryCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many OwnerLedgerEntries.
+     */
+    data: OwnerLedgerEntryCreateManyInput | OwnerLedgerEntryCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * OwnerLedgerEntry createManyAndReturn
+   */
+  export type OwnerLedgerEntryCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the OwnerLedgerEntry
+     */
+    select?: OwnerLedgerEntrySelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the OwnerLedgerEntry
+     */
+    omit?: OwnerLedgerEntryOmit<ExtArgs> | null
+    /**
+     * The data used to create many OwnerLedgerEntries.
+     */
+    data: OwnerLedgerEntryCreateManyInput | OwnerLedgerEntryCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: OwnerLedgerEntryIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * OwnerLedgerEntry update
+   */
+  export type OwnerLedgerEntryUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the OwnerLedgerEntry
+     */
+    select?: OwnerLedgerEntrySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the OwnerLedgerEntry
+     */
+    omit?: OwnerLedgerEntryOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: OwnerLedgerEntryInclude<ExtArgs> | null
+    /**
+     * The data needed to update a OwnerLedgerEntry.
+     */
+    data: XOR<OwnerLedgerEntryUpdateInput, OwnerLedgerEntryUncheckedUpdateInput>
+    /**
+     * Choose, which OwnerLedgerEntry to update.
+     */
+    where: OwnerLedgerEntryWhereUniqueInput
+  }
+
+  /**
+   * OwnerLedgerEntry updateMany
+   */
+  export type OwnerLedgerEntryUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update OwnerLedgerEntries.
+     */
+    data: XOR<OwnerLedgerEntryUpdateManyMutationInput, OwnerLedgerEntryUncheckedUpdateManyInput>
+    /**
+     * Filter which OwnerLedgerEntries to update
+     */
+    where?: OwnerLedgerEntryWhereInput
+    /**
+     * Limit how many OwnerLedgerEntries to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * OwnerLedgerEntry updateManyAndReturn
+   */
+  export type OwnerLedgerEntryUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the OwnerLedgerEntry
+     */
+    select?: OwnerLedgerEntrySelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the OwnerLedgerEntry
+     */
+    omit?: OwnerLedgerEntryOmit<ExtArgs> | null
+    /**
+     * The data used to update OwnerLedgerEntries.
+     */
+    data: XOR<OwnerLedgerEntryUpdateManyMutationInput, OwnerLedgerEntryUncheckedUpdateManyInput>
+    /**
+     * Filter which OwnerLedgerEntries to update
+     */
+    where?: OwnerLedgerEntryWhereInput
+    /**
+     * Limit how many OwnerLedgerEntries to update.
+     */
+    limit?: number
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: OwnerLedgerEntryIncludeUpdateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * OwnerLedgerEntry upsert
+   */
+  export type OwnerLedgerEntryUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the OwnerLedgerEntry
+     */
+    select?: OwnerLedgerEntrySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the OwnerLedgerEntry
+     */
+    omit?: OwnerLedgerEntryOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: OwnerLedgerEntryInclude<ExtArgs> | null
+    /**
+     * The filter to search for the OwnerLedgerEntry to update in case it exists.
+     */
+    where: OwnerLedgerEntryWhereUniqueInput
+    /**
+     * In case the OwnerLedgerEntry found by the `where` argument doesn't exist, create a new OwnerLedgerEntry with this data.
+     */
+    create: XOR<OwnerLedgerEntryCreateInput, OwnerLedgerEntryUncheckedCreateInput>
+    /**
+     * In case the OwnerLedgerEntry was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<OwnerLedgerEntryUpdateInput, OwnerLedgerEntryUncheckedUpdateInput>
+  }
+
+  /**
+   * OwnerLedgerEntry delete
+   */
+  export type OwnerLedgerEntryDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the OwnerLedgerEntry
+     */
+    select?: OwnerLedgerEntrySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the OwnerLedgerEntry
+     */
+    omit?: OwnerLedgerEntryOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: OwnerLedgerEntryInclude<ExtArgs> | null
+    /**
+     * Filter which OwnerLedgerEntry to delete.
+     */
+    where: OwnerLedgerEntryWhereUniqueInput
+  }
+
+  /**
+   * OwnerLedgerEntry deleteMany
+   */
+  export type OwnerLedgerEntryDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which OwnerLedgerEntries to delete
+     */
+    where?: OwnerLedgerEntryWhereInput
+    /**
+     * Limit how many OwnerLedgerEntries to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * OwnerLedgerEntry.branch
+   */
+  export type OwnerLedgerEntry$branchArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Branch
+     */
+    select?: BranchSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Branch
+     */
+    omit?: BranchOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: BranchInclude<ExtArgs> | null
+    where?: BranchWhereInput
+  }
+
+  /**
+   * OwnerLedgerEntry without action
+   */
+  export type OwnerLedgerEntryDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the OwnerLedgerEntry
+     */
+    select?: OwnerLedgerEntrySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the OwnerLedgerEntry
+     */
+    omit?: OwnerLedgerEntryOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: OwnerLedgerEntryInclude<ExtArgs> | null
+  }
+
+
+  /**
    * Enums
    */
 
@@ -31506,6 +35859,12 @@ export namespace Prisma {
     verificationCode: 'verificationCode',
     avatar: 'avatar',
     notes: 'notes',
+    customerType: 'customerType',
+    followUpNote: 'followUpNote',
+    followUpDate: 'followUpDate',
+    preferredBranch: 'preferredBranch',
+    source: 'source',
+    addedByName: 'addedByName',
     vipLevel: 'vipLevel',
     totalVisits: 'totalVisits',
     totalSpent: 'totalSpent',
@@ -31550,6 +35909,9 @@ export namespace Prisma {
     customerPhone: 'customerPhone',
     chairNumber: 'chairNumber',
     status: 'status',
+    isPrepaid: 'isPrepaid',
+    prepaidEnteredAt: 'prepaidEnteredAt',
+    bookingId: 'bookingId',
     services: 'services',
     retailItems: 'retailItems',
     servicesTotal: 'servicesTotal',
@@ -31566,6 +35928,12 @@ export namespace Prisma {
     durationMinutes: 'durationMinutes',
     cashierName: 'cashierName',
     notes: 'notes',
+    refundedBy: 'refundedBy',
+    refundedAt: 'refundedAt',
+    refundReason: 'refundReason',
+    editedBy: 'editedBy',
+    editedAt: 'editedAt',
+    editReason: 'editReason',
     createdAt: 'createdAt',
     updatedAt: 'updatedAt'
   };
@@ -31918,6 +36286,70 @@ export namespace Prisma {
   export type DiscountRequestScalarFieldEnum = (typeof DiscountRequestScalarFieldEnum)[keyof typeof DiscountRequestScalarFieldEnum]
 
 
+  export const BuffetItemScalarFieldEnum: {
+    id: 'id',
+    nameAr: 'nameAr',
+    category: 'category',
+    costPrice: 'costPrice',
+    daknPrice: 'daknPrice',
+    hammamPrice: 'hammamPrice',
+    isFreeDakn: 'isFreeDakn',
+    isPaidHammam: 'isPaidHammam',
+    branchScope: 'branchScope',
+    sortOrder: 'sortOrder',
+    isActive: 'isActive',
+    createdAt: 'createdAt',
+    updatedAt: 'updatedAt'
+  };
+
+  export type BuffetItemScalarFieldEnum = (typeof BuffetItemScalarFieldEnum)[keyof typeof BuffetItemScalarFieldEnum]
+
+
+  export const BuffetOrderScalarFieldEnum: {
+    id: 'id',
+    branchId: 'branchId',
+    itemId: 'itemId',
+    itemName: 'itemName',
+    category: 'category',
+    quantity: 'quantity',
+    usageType: 'usageType',
+    unitCost: 'unitCost',
+    totalCost: 'totalCost',
+    unitPrice: 'unitPrice',
+    totalPrice: 'totalPrice',
+    recipientName: 'recipientName',
+    recipientUserId: 'recipientUserId',
+    ticketId: 'ticketId',
+    ticketNumber: 'ticketNumber',
+    recordedByUserId: 'recordedByUserId',
+    recordedByName: 'recordedByName',
+    notes: 'notes',
+    createdAt: 'createdAt'
+  };
+
+  export type BuffetOrderScalarFieldEnum = (typeof BuffetOrderScalarFieldEnum)[keyof typeof BuffetOrderScalarFieldEnum]
+
+
+  export const OwnerLedgerEntryScalarFieldEnum: {
+    id: 'id',
+    ownerUserId: 'ownerUserId',
+    ownerName: 'ownerName',
+    branchId: 'branchId',
+    entryType: 'entryType',
+    category: 'category',
+    direction: 'direction',
+    amount: 'amount',
+    description: 'description',
+    receiptNote: 'receiptNote',
+    recordedByUserId: 'recordedByUserId',
+    recordedByName: 'recordedByName',
+    entryDate: 'entryDate',
+    createdAt: 'createdAt'
+  };
+
+  export type OwnerLedgerEntryScalarFieldEnum = (typeof OwnerLedgerEntryScalarFieldEnum)[keyof typeof OwnerLedgerEntryScalarFieldEnum]
+
+
   export const SortOrder: {
     asc: 'asc',
     desc: 'desc'
@@ -32043,6 +36475,8 @@ export namespace Prisma {
     cameras?: SecurityCameraListRelationFilter
     staffDossiers?: StaffDossierListRelationFilter
     discountRequests?: DiscountRequestListRelationFilter
+    buffetOrders?: BuffetOrderListRelationFilter
+    ownerLedgerEntries?: OwnerLedgerEntryListRelationFilter
   }
 
   export type BranchOrderByWithRelationInput = {
@@ -32072,6 +36506,8 @@ export namespace Prisma {
     cameras?: SecurityCameraOrderByRelationAggregateInput
     staffDossiers?: StaffDossierOrderByRelationAggregateInput
     discountRequests?: DiscountRequestOrderByRelationAggregateInput
+    buffetOrders?: BuffetOrderOrderByRelationAggregateInput
+    ownerLedgerEntries?: OwnerLedgerEntryOrderByRelationAggregateInput
   }
 
   export type BranchWhereUniqueInput = Prisma.AtLeast<{
@@ -32104,6 +36540,8 @@ export namespace Prisma {
     cameras?: SecurityCameraListRelationFilter
     staffDossiers?: StaffDossierListRelationFilter
     discountRequests?: DiscountRequestListRelationFilter
+    buffetOrders?: BuffetOrderListRelationFilter
+    ownerLedgerEntries?: OwnerLedgerEntryListRelationFilter
   }, "id" | "code">
 
   export type BranchOrderByWithAggregationInput = {
@@ -32460,6 +36898,12 @@ export namespace Prisma {
     verificationCode?: StringNullableFilter<"Customer"> | string | null
     avatar?: StringNullableFilter<"Customer"> | string | null
     notes?: StringNullableFilter<"Customer"> | string | null
+    customerType?: StringFilter<"Customer"> | string
+    followUpNote?: StringNullableFilter<"Customer"> | string | null
+    followUpDate?: StringNullableFilter<"Customer"> | string | null
+    preferredBranch?: StringNullableFilter<"Customer"> | string | null
+    source?: StringNullableFilter<"Customer"> | string | null
+    addedByName?: StringNullableFilter<"Customer"> | string | null
     vipLevel?: StringFilter<"Customer"> | string
     totalVisits?: IntFilter<"Customer"> | number
     totalSpent?: FloatFilter<"Customer"> | number
@@ -32479,6 +36923,12 @@ export namespace Prisma {
     verificationCode?: SortOrderInput | SortOrder
     avatar?: SortOrderInput | SortOrder
     notes?: SortOrderInput | SortOrder
+    customerType?: SortOrder
+    followUpNote?: SortOrderInput | SortOrder
+    followUpDate?: SortOrderInput | SortOrder
+    preferredBranch?: SortOrderInput | SortOrder
+    source?: SortOrderInput | SortOrder
+    addedByName?: SortOrderInput | SortOrder
     vipLevel?: SortOrder
     totalVisits?: SortOrder
     totalSpent?: SortOrder
@@ -32501,6 +36951,12 @@ export namespace Prisma {
     verificationCode?: StringNullableFilter<"Customer"> | string | null
     avatar?: StringNullableFilter<"Customer"> | string | null
     notes?: StringNullableFilter<"Customer"> | string | null
+    customerType?: StringFilter<"Customer"> | string
+    followUpNote?: StringNullableFilter<"Customer"> | string | null
+    followUpDate?: StringNullableFilter<"Customer"> | string | null
+    preferredBranch?: StringNullableFilter<"Customer"> | string | null
+    source?: StringNullableFilter<"Customer"> | string | null
+    addedByName?: StringNullableFilter<"Customer"> | string | null
     vipLevel?: StringFilter<"Customer"> | string
     totalVisits?: IntFilter<"Customer"> | number
     totalSpent?: FloatFilter<"Customer"> | number
@@ -32520,6 +36976,12 @@ export namespace Prisma {
     verificationCode?: SortOrderInput | SortOrder
     avatar?: SortOrderInput | SortOrder
     notes?: SortOrderInput | SortOrder
+    customerType?: SortOrder
+    followUpNote?: SortOrderInput | SortOrder
+    followUpDate?: SortOrderInput | SortOrder
+    preferredBranch?: SortOrderInput | SortOrder
+    source?: SortOrderInput | SortOrder
+    addedByName?: SortOrderInput | SortOrder
     vipLevel?: SortOrder
     totalVisits?: SortOrder
     totalSpent?: SortOrder
@@ -32545,6 +37007,12 @@ export namespace Prisma {
     verificationCode?: StringNullableWithAggregatesFilter<"Customer"> | string | null
     avatar?: StringNullableWithAggregatesFilter<"Customer"> | string | null
     notes?: StringNullableWithAggregatesFilter<"Customer"> | string | null
+    customerType?: StringWithAggregatesFilter<"Customer"> | string
+    followUpNote?: StringNullableWithAggregatesFilter<"Customer"> | string | null
+    followUpDate?: StringNullableWithAggregatesFilter<"Customer"> | string | null
+    preferredBranch?: StringNullableWithAggregatesFilter<"Customer"> | string | null
+    source?: StringNullableWithAggregatesFilter<"Customer"> | string | null
+    addedByName?: StringNullableWithAggregatesFilter<"Customer"> | string | null
     vipLevel?: StringWithAggregatesFilter<"Customer"> | string
     totalVisits?: IntWithAggregatesFilter<"Customer"> | number
     totalSpent?: FloatWithAggregatesFilter<"Customer"> | number
@@ -32693,6 +37161,9 @@ export namespace Prisma {
     customerPhone?: StringNullableFilter<"Ticket"> | string | null
     chairNumber?: IntFilter<"Ticket"> | number
     status?: StringFilter<"Ticket"> | string
+    isPrepaid?: BoolFilter<"Ticket"> | boolean
+    prepaidEnteredAt?: DateTimeNullableFilter<"Ticket"> | Date | string | null
+    bookingId?: StringNullableFilter<"Ticket"> | string | null
     services?: StringFilter<"Ticket"> | string
     retailItems?: StringFilter<"Ticket"> | string
     servicesTotal?: FloatFilter<"Ticket"> | number
@@ -32709,6 +37180,12 @@ export namespace Prisma {
     durationMinutes?: IntNullableFilter<"Ticket"> | number | null
     cashierName?: StringNullableFilter<"Ticket"> | string | null
     notes?: StringNullableFilter<"Ticket"> | string | null
+    refundedBy?: StringNullableFilter<"Ticket"> | string | null
+    refundedAt?: DateTimeNullableFilter<"Ticket"> | Date | string | null
+    refundReason?: StringNullableFilter<"Ticket"> | string | null
+    editedBy?: StringNullableFilter<"Ticket"> | string | null
+    editedAt?: DateTimeNullableFilter<"Ticket"> | Date | string | null
+    editReason?: StringNullableFilter<"Ticket"> | string | null
     createdAt?: DateTimeFilter<"Ticket"> | Date | string
     updatedAt?: DateTimeFilter<"Ticket"> | Date | string
     branch?: XOR<BranchScalarRelationFilter, BranchWhereInput>
@@ -32726,6 +37203,9 @@ export namespace Prisma {
     customerPhone?: SortOrderInput | SortOrder
     chairNumber?: SortOrder
     status?: SortOrder
+    isPrepaid?: SortOrder
+    prepaidEnteredAt?: SortOrderInput | SortOrder
+    bookingId?: SortOrderInput | SortOrder
     services?: SortOrder
     retailItems?: SortOrder
     servicesTotal?: SortOrder
@@ -32742,6 +37222,12 @@ export namespace Prisma {
     durationMinutes?: SortOrderInput | SortOrder
     cashierName?: SortOrderInput | SortOrder
     notes?: SortOrderInput | SortOrder
+    refundedBy?: SortOrderInput | SortOrder
+    refundedAt?: SortOrderInput | SortOrder
+    refundReason?: SortOrderInput | SortOrder
+    editedBy?: SortOrderInput | SortOrder
+    editedAt?: SortOrderInput | SortOrder
+    editReason?: SortOrderInput | SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
     branch?: BranchOrderByWithRelationInput
@@ -32762,6 +37248,9 @@ export namespace Prisma {
     customerPhone?: StringNullableFilter<"Ticket"> | string | null
     chairNumber?: IntFilter<"Ticket"> | number
     status?: StringFilter<"Ticket"> | string
+    isPrepaid?: BoolFilter<"Ticket"> | boolean
+    prepaidEnteredAt?: DateTimeNullableFilter<"Ticket"> | Date | string | null
+    bookingId?: StringNullableFilter<"Ticket"> | string | null
     services?: StringFilter<"Ticket"> | string
     retailItems?: StringFilter<"Ticket"> | string
     servicesTotal?: FloatFilter<"Ticket"> | number
@@ -32778,6 +37267,12 @@ export namespace Prisma {
     durationMinutes?: IntNullableFilter<"Ticket"> | number | null
     cashierName?: StringNullableFilter<"Ticket"> | string | null
     notes?: StringNullableFilter<"Ticket"> | string | null
+    refundedBy?: StringNullableFilter<"Ticket"> | string | null
+    refundedAt?: DateTimeNullableFilter<"Ticket"> | Date | string | null
+    refundReason?: StringNullableFilter<"Ticket"> | string | null
+    editedBy?: StringNullableFilter<"Ticket"> | string | null
+    editedAt?: DateTimeNullableFilter<"Ticket"> | Date | string | null
+    editReason?: StringNullableFilter<"Ticket"> | string | null
     createdAt?: DateTimeFilter<"Ticket"> | Date | string
     updatedAt?: DateTimeFilter<"Ticket"> | Date | string
     branch?: XOR<BranchScalarRelationFilter, BranchWhereInput>
@@ -32795,6 +37290,9 @@ export namespace Prisma {
     customerPhone?: SortOrderInput | SortOrder
     chairNumber?: SortOrder
     status?: SortOrder
+    isPrepaid?: SortOrder
+    prepaidEnteredAt?: SortOrderInput | SortOrder
+    bookingId?: SortOrderInput | SortOrder
     services?: SortOrder
     retailItems?: SortOrder
     servicesTotal?: SortOrder
@@ -32811,6 +37309,12 @@ export namespace Prisma {
     durationMinutes?: SortOrderInput | SortOrder
     cashierName?: SortOrderInput | SortOrder
     notes?: SortOrderInput | SortOrder
+    refundedBy?: SortOrderInput | SortOrder
+    refundedAt?: SortOrderInput | SortOrder
+    refundReason?: SortOrderInput | SortOrder
+    editedBy?: SortOrderInput | SortOrder
+    editedAt?: SortOrderInput | SortOrder
+    editReason?: SortOrderInput | SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
     _count?: TicketCountOrderByAggregateInput
@@ -32833,6 +37337,9 @@ export namespace Prisma {
     customerPhone?: StringNullableWithAggregatesFilter<"Ticket"> | string | null
     chairNumber?: IntWithAggregatesFilter<"Ticket"> | number
     status?: StringWithAggregatesFilter<"Ticket"> | string
+    isPrepaid?: BoolWithAggregatesFilter<"Ticket"> | boolean
+    prepaidEnteredAt?: DateTimeNullableWithAggregatesFilter<"Ticket"> | Date | string | null
+    bookingId?: StringNullableWithAggregatesFilter<"Ticket"> | string | null
     services?: StringWithAggregatesFilter<"Ticket"> | string
     retailItems?: StringWithAggregatesFilter<"Ticket"> | string
     servicesTotal?: FloatWithAggregatesFilter<"Ticket"> | number
@@ -32849,6 +37356,12 @@ export namespace Prisma {
     durationMinutes?: IntNullableWithAggregatesFilter<"Ticket"> | number | null
     cashierName?: StringNullableWithAggregatesFilter<"Ticket"> | string | null
     notes?: StringNullableWithAggregatesFilter<"Ticket"> | string | null
+    refundedBy?: StringNullableWithAggregatesFilter<"Ticket"> | string | null
+    refundedAt?: DateTimeNullableWithAggregatesFilter<"Ticket"> | Date | string | null
+    refundReason?: StringNullableWithAggregatesFilter<"Ticket"> | string | null
+    editedBy?: StringNullableWithAggregatesFilter<"Ticket"> | string | null
+    editedAt?: DateTimeNullableWithAggregatesFilter<"Ticket"> | Date | string | null
+    editReason?: StringNullableWithAggregatesFilter<"Ticket"> | string | null
     createdAt?: DateTimeWithAggregatesFilter<"Ticket"> | Date | string
     updatedAt?: DateTimeWithAggregatesFilter<"Ticket"> | Date | string
   }
@@ -34619,6 +39132,335 @@ export namespace Prisma {
     updatedAt?: DateTimeWithAggregatesFilter<"DiscountRequest"> | Date | string
   }
 
+  export type BuffetItemWhereInput = {
+    AND?: BuffetItemWhereInput | BuffetItemWhereInput[]
+    OR?: BuffetItemWhereInput[]
+    NOT?: BuffetItemWhereInput | BuffetItemWhereInput[]
+    id?: StringFilter<"BuffetItem"> | string
+    nameAr?: StringFilter<"BuffetItem"> | string
+    category?: StringFilter<"BuffetItem"> | string
+    costPrice?: FloatFilter<"BuffetItem"> | number
+    daknPrice?: FloatFilter<"BuffetItem"> | number
+    hammamPrice?: FloatFilter<"BuffetItem"> | number
+    isFreeDakn?: BoolFilter<"BuffetItem"> | boolean
+    isPaidHammam?: BoolFilter<"BuffetItem"> | boolean
+    branchScope?: StringFilter<"BuffetItem"> | string
+    sortOrder?: IntFilter<"BuffetItem"> | number
+    isActive?: BoolFilter<"BuffetItem"> | boolean
+    createdAt?: DateTimeFilter<"BuffetItem"> | Date | string
+    updatedAt?: DateTimeFilter<"BuffetItem"> | Date | string
+    orders?: BuffetOrderListRelationFilter
+  }
+
+  export type BuffetItemOrderByWithRelationInput = {
+    id?: SortOrder
+    nameAr?: SortOrder
+    category?: SortOrder
+    costPrice?: SortOrder
+    daknPrice?: SortOrder
+    hammamPrice?: SortOrder
+    isFreeDakn?: SortOrder
+    isPaidHammam?: SortOrder
+    branchScope?: SortOrder
+    sortOrder?: SortOrder
+    isActive?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    orders?: BuffetOrderOrderByRelationAggregateInput
+  }
+
+  export type BuffetItemWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    AND?: BuffetItemWhereInput | BuffetItemWhereInput[]
+    OR?: BuffetItemWhereInput[]
+    NOT?: BuffetItemWhereInput | BuffetItemWhereInput[]
+    nameAr?: StringFilter<"BuffetItem"> | string
+    category?: StringFilter<"BuffetItem"> | string
+    costPrice?: FloatFilter<"BuffetItem"> | number
+    daknPrice?: FloatFilter<"BuffetItem"> | number
+    hammamPrice?: FloatFilter<"BuffetItem"> | number
+    isFreeDakn?: BoolFilter<"BuffetItem"> | boolean
+    isPaidHammam?: BoolFilter<"BuffetItem"> | boolean
+    branchScope?: StringFilter<"BuffetItem"> | string
+    sortOrder?: IntFilter<"BuffetItem"> | number
+    isActive?: BoolFilter<"BuffetItem"> | boolean
+    createdAt?: DateTimeFilter<"BuffetItem"> | Date | string
+    updatedAt?: DateTimeFilter<"BuffetItem"> | Date | string
+    orders?: BuffetOrderListRelationFilter
+  }, "id">
+
+  export type BuffetItemOrderByWithAggregationInput = {
+    id?: SortOrder
+    nameAr?: SortOrder
+    category?: SortOrder
+    costPrice?: SortOrder
+    daknPrice?: SortOrder
+    hammamPrice?: SortOrder
+    isFreeDakn?: SortOrder
+    isPaidHammam?: SortOrder
+    branchScope?: SortOrder
+    sortOrder?: SortOrder
+    isActive?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    _count?: BuffetItemCountOrderByAggregateInput
+    _avg?: BuffetItemAvgOrderByAggregateInput
+    _max?: BuffetItemMaxOrderByAggregateInput
+    _min?: BuffetItemMinOrderByAggregateInput
+    _sum?: BuffetItemSumOrderByAggregateInput
+  }
+
+  export type BuffetItemScalarWhereWithAggregatesInput = {
+    AND?: BuffetItemScalarWhereWithAggregatesInput | BuffetItemScalarWhereWithAggregatesInput[]
+    OR?: BuffetItemScalarWhereWithAggregatesInput[]
+    NOT?: BuffetItemScalarWhereWithAggregatesInput | BuffetItemScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"BuffetItem"> | string
+    nameAr?: StringWithAggregatesFilter<"BuffetItem"> | string
+    category?: StringWithAggregatesFilter<"BuffetItem"> | string
+    costPrice?: FloatWithAggregatesFilter<"BuffetItem"> | number
+    daknPrice?: FloatWithAggregatesFilter<"BuffetItem"> | number
+    hammamPrice?: FloatWithAggregatesFilter<"BuffetItem"> | number
+    isFreeDakn?: BoolWithAggregatesFilter<"BuffetItem"> | boolean
+    isPaidHammam?: BoolWithAggregatesFilter<"BuffetItem"> | boolean
+    branchScope?: StringWithAggregatesFilter<"BuffetItem"> | string
+    sortOrder?: IntWithAggregatesFilter<"BuffetItem"> | number
+    isActive?: BoolWithAggregatesFilter<"BuffetItem"> | boolean
+    createdAt?: DateTimeWithAggregatesFilter<"BuffetItem"> | Date | string
+    updatedAt?: DateTimeWithAggregatesFilter<"BuffetItem"> | Date | string
+  }
+
+  export type BuffetOrderWhereInput = {
+    AND?: BuffetOrderWhereInput | BuffetOrderWhereInput[]
+    OR?: BuffetOrderWhereInput[]
+    NOT?: BuffetOrderWhereInput | BuffetOrderWhereInput[]
+    id?: StringFilter<"BuffetOrder"> | string
+    branchId?: StringFilter<"BuffetOrder"> | string
+    itemId?: StringNullableFilter<"BuffetOrder"> | string | null
+    itemName?: StringFilter<"BuffetOrder"> | string
+    category?: StringFilter<"BuffetOrder"> | string
+    quantity?: IntFilter<"BuffetOrder"> | number
+    usageType?: StringFilter<"BuffetOrder"> | string
+    unitCost?: FloatFilter<"BuffetOrder"> | number
+    totalCost?: FloatFilter<"BuffetOrder"> | number
+    unitPrice?: FloatFilter<"BuffetOrder"> | number
+    totalPrice?: FloatFilter<"BuffetOrder"> | number
+    recipientName?: StringNullableFilter<"BuffetOrder"> | string | null
+    recipientUserId?: StringNullableFilter<"BuffetOrder"> | string | null
+    ticketId?: StringNullableFilter<"BuffetOrder"> | string | null
+    ticketNumber?: StringNullableFilter<"BuffetOrder"> | string | null
+    recordedByUserId?: StringNullableFilter<"BuffetOrder"> | string | null
+    recordedByName?: StringFilter<"BuffetOrder"> | string
+    notes?: StringNullableFilter<"BuffetOrder"> | string | null
+    createdAt?: DateTimeFilter<"BuffetOrder"> | Date | string
+    branch?: XOR<BranchScalarRelationFilter, BranchWhereInput>
+    item?: XOR<BuffetItemNullableScalarRelationFilter, BuffetItemWhereInput> | null
+  }
+
+  export type BuffetOrderOrderByWithRelationInput = {
+    id?: SortOrder
+    branchId?: SortOrder
+    itemId?: SortOrderInput | SortOrder
+    itemName?: SortOrder
+    category?: SortOrder
+    quantity?: SortOrder
+    usageType?: SortOrder
+    unitCost?: SortOrder
+    totalCost?: SortOrder
+    unitPrice?: SortOrder
+    totalPrice?: SortOrder
+    recipientName?: SortOrderInput | SortOrder
+    recipientUserId?: SortOrderInput | SortOrder
+    ticketId?: SortOrderInput | SortOrder
+    ticketNumber?: SortOrderInput | SortOrder
+    recordedByUserId?: SortOrderInput | SortOrder
+    recordedByName?: SortOrder
+    notes?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    branch?: BranchOrderByWithRelationInput
+    item?: BuffetItemOrderByWithRelationInput
+  }
+
+  export type BuffetOrderWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    AND?: BuffetOrderWhereInput | BuffetOrderWhereInput[]
+    OR?: BuffetOrderWhereInput[]
+    NOT?: BuffetOrderWhereInput | BuffetOrderWhereInput[]
+    branchId?: StringFilter<"BuffetOrder"> | string
+    itemId?: StringNullableFilter<"BuffetOrder"> | string | null
+    itemName?: StringFilter<"BuffetOrder"> | string
+    category?: StringFilter<"BuffetOrder"> | string
+    quantity?: IntFilter<"BuffetOrder"> | number
+    usageType?: StringFilter<"BuffetOrder"> | string
+    unitCost?: FloatFilter<"BuffetOrder"> | number
+    totalCost?: FloatFilter<"BuffetOrder"> | number
+    unitPrice?: FloatFilter<"BuffetOrder"> | number
+    totalPrice?: FloatFilter<"BuffetOrder"> | number
+    recipientName?: StringNullableFilter<"BuffetOrder"> | string | null
+    recipientUserId?: StringNullableFilter<"BuffetOrder"> | string | null
+    ticketId?: StringNullableFilter<"BuffetOrder"> | string | null
+    ticketNumber?: StringNullableFilter<"BuffetOrder"> | string | null
+    recordedByUserId?: StringNullableFilter<"BuffetOrder"> | string | null
+    recordedByName?: StringFilter<"BuffetOrder"> | string
+    notes?: StringNullableFilter<"BuffetOrder"> | string | null
+    createdAt?: DateTimeFilter<"BuffetOrder"> | Date | string
+    branch?: XOR<BranchScalarRelationFilter, BranchWhereInput>
+    item?: XOR<BuffetItemNullableScalarRelationFilter, BuffetItemWhereInput> | null
+  }, "id">
+
+  export type BuffetOrderOrderByWithAggregationInput = {
+    id?: SortOrder
+    branchId?: SortOrder
+    itemId?: SortOrderInput | SortOrder
+    itemName?: SortOrder
+    category?: SortOrder
+    quantity?: SortOrder
+    usageType?: SortOrder
+    unitCost?: SortOrder
+    totalCost?: SortOrder
+    unitPrice?: SortOrder
+    totalPrice?: SortOrder
+    recipientName?: SortOrderInput | SortOrder
+    recipientUserId?: SortOrderInput | SortOrder
+    ticketId?: SortOrderInput | SortOrder
+    ticketNumber?: SortOrderInput | SortOrder
+    recordedByUserId?: SortOrderInput | SortOrder
+    recordedByName?: SortOrder
+    notes?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    _count?: BuffetOrderCountOrderByAggregateInput
+    _avg?: BuffetOrderAvgOrderByAggregateInput
+    _max?: BuffetOrderMaxOrderByAggregateInput
+    _min?: BuffetOrderMinOrderByAggregateInput
+    _sum?: BuffetOrderSumOrderByAggregateInput
+  }
+
+  export type BuffetOrderScalarWhereWithAggregatesInput = {
+    AND?: BuffetOrderScalarWhereWithAggregatesInput | BuffetOrderScalarWhereWithAggregatesInput[]
+    OR?: BuffetOrderScalarWhereWithAggregatesInput[]
+    NOT?: BuffetOrderScalarWhereWithAggregatesInput | BuffetOrderScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"BuffetOrder"> | string
+    branchId?: StringWithAggregatesFilter<"BuffetOrder"> | string
+    itemId?: StringNullableWithAggregatesFilter<"BuffetOrder"> | string | null
+    itemName?: StringWithAggregatesFilter<"BuffetOrder"> | string
+    category?: StringWithAggregatesFilter<"BuffetOrder"> | string
+    quantity?: IntWithAggregatesFilter<"BuffetOrder"> | number
+    usageType?: StringWithAggregatesFilter<"BuffetOrder"> | string
+    unitCost?: FloatWithAggregatesFilter<"BuffetOrder"> | number
+    totalCost?: FloatWithAggregatesFilter<"BuffetOrder"> | number
+    unitPrice?: FloatWithAggregatesFilter<"BuffetOrder"> | number
+    totalPrice?: FloatWithAggregatesFilter<"BuffetOrder"> | number
+    recipientName?: StringNullableWithAggregatesFilter<"BuffetOrder"> | string | null
+    recipientUserId?: StringNullableWithAggregatesFilter<"BuffetOrder"> | string | null
+    ticketId?: StringNullableWithAggregatesFilter<"BuffetOrder"> | string | null
+    ticketNumber?: StringNullableWithAggregatesFilter<"BuffetOrder"> | string | null
+    recordedByUserId?: StringNullableWithAggregatesFilter<"BuffetOrder"> | string | null
+    recordedByName?: StringWithAggregatesFilter<"BuffetOrder"> | string
+    notes?: StringNullableWithAggregatesFilter<"BuffetOrder"> | string | null
+    createdAt?: DateTimeWithAggregatesFilter<"BuffetOrder"> | Date | string
+  }
+
+  export type OwnerLedgerEntryWhereInput = {
+    AND?: OwnerLedgerEntryWhereInput | OwnerLedgerEntryWhereInput[]
+    OR?: OwnerLedgerEntryWhereInput[]
+    NOT?: OwnerLedgerEntryWhereInput | OwnerLedgerEntryWhereInput[]
+    id?: StringFilter<"OwnerLedgerEntry"> | string
+    ownerUserId?: StringFilter<"OwnerLedgerEntry"> | string
+    ownerName?: StringFilter<"OwnerLedgerEntry"> | string
+    branchId?: StringNullableFilter<"OwnerLedgerEntry"> | string | null
+    entryType?: StringFilter<"OwnerLedgerEntry"> | string
+    category?: StringFilter<"OwnerLedgerEntry"> | string
+    direction?: StringFilter<"OwnerLedgerEntry"> | string
+    amount?: FloatFilter<"OwnerLedgerEntry"> | number
+    description?: StringFilter<"OwnerLedgerEntry"> | string
+    receiptNote?: StringNullableFilter<"OwnerLedgerEntry"> | string | null
+    recordedByUserId?: StringNullableFilter<"OwnerLedgerEntry"> | string | null
+    recordedByName?: StringFilter<"OwnerLedgerEntry"> | string
+    entryDate?: DateTimeFilter<"OwnerLedgerEntry"> | Date | string
+    createdAt?: DateTimeFilter<"OwnerLedgerEntry"> | Date | string
+    branch?: XOR<BranchNullableScalarRelationFilter, BranchWhereInput> | null
+  }
+
+  export type OwnerLedgerEntryOrderByWithRelationInput = {
+    id?: SortOrder
+    ownerUserId?: SortOrder
+    ownerName?: SortOrder
+    branchId?: SortOrderInput | SortOrder
+    entryType?: SortOrder
+    category?: SortOrder
+    direction?: SortOrder
+    amount?: SortOrder
+    description?: SortOrder
+    receiptNote?: SortOrderInput | SortOrder
+    recordedByUserId?: SortOrderInput | SortOrder
+    recordedByName?: SortOrder
+    entryDate?: SortOrder
+    createdAt?: SortOrder
+    branch?: BranchOrderByWithRelationInput
+  }
+
+  export type OwnerLedgerEntryWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    AND?: OwnerLedgerEntryWhereInput | OwnerLedgerEntryWhereInput[]
+    OR?: OwnerLedgerEntryWhereInput[]
+    NOT?: OwnerLedgerEntryWhereInput | OwnerLedgerEntryWhereInput[]
+    ownerUserId?: StringFilter<"OwnerLedgerEntry"> | string
+    ownerName?: StringFilter<"OwnerLedgerEntry"> | string
+    branchId?: StringNullableFilter<"OwnerLedgerEntry"> | string | null
+    entryType?: StringFilter<"OwnerLedgerEntry"> | string
+    category?: StringFilter<"OwnerLedgerEntry"> | string
+    direction?: StringFilter<"OwnerLedgerEntry"> | string
+    amount?: FloatFilter<"OwnerLedgerEntry"> | number
+    description?: StringFilter<"OwnerLedgerEntry"> | string
+    receiptNote?: StringNullableFilter<"OwnerLedgerEntry"> | string | null
+    recordedByUserId?: StringNullableFilter<"OwnerLedgerEntry"> | string | null
+    recordedByName?: StringFilter<"OwnerLedgerEntry"> | string
+    entryDate?: DateTimeFilter<"OwnerLedgerEntry"> | Date | string
+    createdAt?: DateTimeFilter<"OwnerLedgerEntry"> | Date | string
+    branch?: XOR<BranchNullableScalarRelationFilter, BranchWhereInput> | null
+  }, "id">
+
+  export type OwnerLedgerEntryOrderByWithAggregationInput = {
+    id?: SortOrder
+    ownerUserId?: SortOrder
+    ownerName?: SortOrder
+    branchId?: SortOrderInput | SortOrder
+    entryType?: SortOrder
+    category?: SortOrder
+    direction?: SortOrder
+    amount?: SortOrder
+    description?: SortOrder
+    receiptNote?: SortOrderInput | SortOrder
+    recordedByUserId?: SortOrderInput | SortOrder
+    recordedByName?: SortOrder
+    entryDate?: SortOrder
+    createdAt?: SortOrder
+    _count?: OwnerLedgerEntryCountOrderByAggregateInput
+    _avg?: OwnerLedgerEntryAvgOrderByAggregateInput
+    _max?: OwnerLedgerEntryMaxOrderByAggregateInput
+    _min?: OwnerLedgerEntryMinOrderByAggregateInput
+    _sum?: OwnerLedgerEntrySumOrderByAggregateInput
+  }
+
+  export type OwnerLedgerEntryScalarWhereWithAggregatesInput = {
+    AND?: OwnerLedgerEntryScalarWhereWithAggregatesInput | OwnerLedgerEntryScalarWhereWithAggregatesInput[]
+    OR?: OwnerLedgerEntryScalarWhereWithAggregatesInput[]
+    NOT?: OwnerLedgerEntryScalarWhereWithAggregatesInput | OwnerLedgerEntryScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"OwnerLedgerEntry"> | string
+    ownerUserId?: StringWithAggregatesFilter<"OwnerLedgerEntry"> | string
+    ownerName?: StringWithAggregatesFilter<"OwnerLedgerEntry"> | string
+    branchId?: StringNullableWithAggregatesFilter<"OwnerLedgerEntry"> | string | null
+    entryType?: StringWithAggregatesFilter<"OwnerLedgerEntry"> | string
+    category?: StringWithAggregatesFilter<"OwnerLedgerEntry"> | string
+    direction?: StringWithAggregatesFilter<"OwnerLedgerEntry"> | string
+    amount?: FloatWithAggregatesFilter<"OwnerLedgerEntry"> | number
+    description?: StringWithAggregatesFilter<"OwnerLedgerEntry"> | string
+    receiptNote?: StringNullableWithAggregatesFilter<"OwnerLedgerEntry"> | string | null
+    recordedByUserId?: StringNullableWithAggregatesFilter<"OwnerLedgerEntry"> | string | null
+    recordedByName?: StringWithAggregatesFilter<"OwnerLedgerEntry"> | string
+    entryDate?: DateTimeWithAggregatesFilter<"OwnerLedgerEntry"> | Date | string
+    createdAt?: DateTimeWithAggregatesFilter<"OwnerLedgerEntry"> | Date | string
+  }
+
   export type BranchCreateInput = {
     id?: string
     name: string
@@ -34646,6 +39488,8 @@ export namespace Prisma {
     cameras?: SecurityCameraCreateNestedManyWithoutBranchInput
     staffDossiers?: StaffDossierCreateNestedManyWithoutBranchInput
     discountRequests?: DiscountRequestCreateNestedManyWithoutBranchInput
+    buffetOrders?: BuffetOrderCreateNestedManyWithoutBranchInput
+    ownerLedgerEntries?: OwnerLedgerEntryCreateNestedManyWithoutBranchInput
   }
 
   export type BranchUncheckedCreateInput = {
@@ -34675,6 +39519,8 @@ export namespace Prisma {
     cameras?: SecurityCameraUncheckedCreateNestedManyWithoutBranchInput
     staffDossiers?: StaffDossierUncheckedCreateNestedManyWithoutBranchInput
     discountRequests?: DiscountRequestUncheckedCreateNestedManyWithoutBranchInput
+    buffetOrders?: BuffetOrderUncheckedCreateNestedManyWithoutBranchInput
+    ownerLedgerEntries?: OwnerLedgerEntryUncheckedCreateNestedManyWithoutBranchInput
   }
 
   export type BranchUpdateInput = {
@@ -34704,6 +39550,8 @@ export namespace Prisma {
     cameras?: SecurityCameraUpdateManyWithoutBranchNestedInput
     staffDossiers?: StaffDossierUpdateManyWithoutBranchNestedInput
     discountRequests?: DiscountRequestUpdateManyWithoutBranchNestedInput
+    buffetOrders?: BuffetOrderUpdateManyWithoutBranchNestedInput
+    ownerLedgerEntries?: OwnerLedgerEntryUpdateManyWithoutBranchNestedInput
   }
 
   export type BranchUncheckedUpdateInput = {
@@ -34733,6 +39581,8 @@ export namespace Prisma {
     cameras?: SecurityCameraUncheckedUpdateManyWithoutBranchNestedInput
     staffDossiers?: StaffDossierUncheckedUpdateManyWithoutBranchNestedInput
     discountRequests?: DiscountRequestUncheckedUpdateManyWithoutBranchNestedInput
+    buffetOrders?: BuffetOrderUncheckedUpdateManyWithoutBranchNestedInput
+    ownerLedgerEntries?: OwnerLedgerEntryUncheckedUpdateManyWithoutBranchNestedInput
   }
 
   export type BranchCreateManyInput = {
@@ -35144,6 +39994,12 @@ export namespace Prisma {
     verificationCode?: string | null
     avatar?: string | null
     notes?: string | null
+    customerType?: string
+    followUpNote?: string | null
+    followUpDate?: string | null
+    preferredBranch?: string | null
+    source?: string | null
+    addedByName?: string | null
     vipLevel?: string
     totalVisits?: number
     totalSpent?: number
@@ -35163,6 +40019,12 @@ export namespace Prisma {
     verificationCode?: string | null
     avatar?: string | null
     notes?: string | null
+    customerType?: string
+    followUpNote?: string | null
+    followUpDate?: string | null
+    preferredBranch?: string | null
+    source?: string | null
+    addedByName?: string | null
     vipLevel?: string
     totalVisits?: number
     totalSpent?: number
@@ -35182,6 +40044,12 @@ export namespace Prisma {
     verificationCode?: NullableStringFieldUpdateOperationsInput | string | null
     avatar?: NullableStringFieldUpdateOperationsInput | string | null
     notes?: NullableStringFieldUpdateOperationsInput | string | null
+    customerType?: StringFieldUpdateOperationsInput | string
+    followUpNote?: NullableStringFieldUpdateOperationsInput | string | null
+    followUpDate?: NullableStringFieldUpdateOperationsInput | string | null
+    preferredBranch?: NullableStringFieldUpdateOperationsInput | string | null
+    source?: NullableStringFieldUpdateOperationsInput | string | null
+    addedByName?: NullableStringFieldUpdateOperationsInput | string | null
     vipLevel?: StringFieldUpdateOperationsInput | string
     totalVisits?: IntFieldUpdateOperationsInput | number
     totalSpent?: FloatFieldUpdateOperationsInput | number
@@ -35201,6 +40069,12 @@ export namespace Prisma {
     verificationCode?: NullableStringFieldUpdateOperationsInput | string | null
     avatar?: NullableStringFieldUpdateOperationsInput | string | null
     notes?: NullableStringFieldUpdateOperationsInput | string | null
+    customerType?: StringFieldUpdateOperationsInput | string
+    followUpNote?: NullableStringFieldUpdateOperationsInput | string | null
+    followUpDate?: NullableStringFieldUpdateOperationsInput | string | null
+    preferredBranch?: NullableStringFieldUpdateOperationsInput | string | null
+    source?: NullableStringFieldUpdateOperationsInput | string | null
+    addedByName?: NullableStringFieldUpdateOperationsInput | string | null
     vipLevel?: StringFieldUpdateOperationsInput | string
     totalVisits?: IntFieldUpdateOperationsInput | number
     totalSpent?: FloatFieldUpdateOperationsInput | number
@@ -35220,6 +40094,12 @@ export namespace Prisma {
     verificationCode?: string | null
     avatar?: string | null
     notes?: string | null
+    customerType?: string
+    followUpNote?: string | null
+    followUpDate?: string | null
+    preferredBranch?: string | null
+    source?: string | null
+    addedByName?: string | null
     vipLevel?: string
     totalVisits?: number
     totalSpent?: number
@@ -35237,6 +40117,12 @@ export namespace Prisma {
     verificationCode?: NullableStringFieldUpdateOperationsInput | string | null
     avatar?: NullableStringFieldUpdateOperationsInput | string | null
     notes?: NullableStringFieldUpdateOperationsInput | string | null
+    customerType?: StringFieldUpdateOperationsInput | string
+    followUpNote?: NullableStringFieldUpdateOperationsInput | string | null
+    followUpDate?: NullableStringFieldUpdateOperationsInput | string | null
+    preferredBranch?: NullableStringFieldUpdateOperationsInput | string | null
+    source?: NullableStringFieldUpdateOperationsInput | string | null
+    addedByName?: NullableStringFieldUpdateOperationsInput | string | null
     vipLevel?: StringFieldUpdateOperationsInput | string
     totalVisits?: IntFieldUpdateOperationsInput | number
     totalSpent?: FloatFieldUpdateOperationsInput | number
@@ -35254,6 +40140,12 @@ export namespace Prisma {
     verificationCode?: NullableStringFieldUpdateOperationsInput | string | null
     avatar?: NullableStringFieldUpdateOperationsInput | string | null
     notes?: NullableStringFieldUpdateOperationsInput | string | null
+    customerType?: StringFieldUpdateOperationsInput | string
+    followUpNote?: NullableStringFieldUpdateOperationsInput | string | null
+    followUpDate?: NullableStringFieldUpdateOperationsInput | string | null
+    preferredBranch?: NullableStringFieldUpdateOperationsInput | string | null
+    source?: NullableStringFieldUpdateOperationsInput | string | null
+    addedByName?: NullableStringFieldUpdateOperationsInput | string | null
     vipLevel?: StringFieldUpdateOperationsInput | string
     totalVisits?: IntFieldUpdateOperationsInput | number
     totalSpent?: FloatFieldUpdateOperationsInput | number
@@ -35412,6 +40304,9 @@ export namespace Prisma {
     customerPhone?: string | null
     chairNumber?: number
     status?: string
+    isPrepaid?: boolean
+    prepaidEnteredAt?: Date | string | null
+    bookingId?: string | null
     services?: string
     retailItems?: string
     servicesTotal?: number
@@ -35428,6 +40323,12 @@ export namespace Prisma {
     durationMinutes?: number | null
     cashierName?: string | null
     notes?: string | null
+    refundedBy?: string | null
+    refundedAt?: Date | string | null
+    refundReason?: string | null
+    editedBy?: string | null
+    editedAt?: Date | string | null
+    editReason?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     branch: BranchCreateNestedOneWithoutTicketsInput
@@ -35445,6 +40346,9 @@ export namespace Prisma {
     customerPhone?: string | null
     chairNumber?: number
     status?: string
+    isPrepaid?: boolean
+    prepaidEnteredAt?: Date | string | null
+    bookingId?: string | null
     services?: string
     retailItems?: string
     servicesTotal?: number
@@ -35461,6 +40365,12 @@ export namespace Prisma {
     durationMinutes?: number | null
     cashierName?: string | null
     notes?: string | null
+    refundedBy?: string | null
+    refundedAt?: Date | string | null
+    refundReason?: string | null
+    editedBy?: string | null
+    editedAt?: Date | string | null
+    editReason?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
   }
@@ -35472,6 +40382,9 @@ export namespace Prisma {
     customerPhone?: NullableStringFieldUpdateOperationsInput | string | null
     chairNumber?: IntFieldUpdateOperationsInput | number
     status?: StringFieldUpdateOperationsInput | string
+    isPrepaid?: BoolFieldUpdateOperationsInput | boolean
+    prepaidEnteredAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    bookingId?: NullableStringFieldUpdateOperationsInput | string | null
     services?: StringFieldUpdateOperationsInput | string
     retailItems?: StringFieldUpdateOperationsInput | string
     servicesTotal?: FloatFieldUpdateOperationsInput | number
@@ -35488,6 +40401,12 @@ export namespace Prisma {
     durationMinutes?: NullableIntFieldUpdateOperationsInput | number | null
     cashierName?: NullableStringFieldUpdateOperationsInput | string | null
     notes?: NullableStringFieldUpdateOperationsInput | string | null
+    refundedBy?: NullableStringFieldUpdateOperationsInput | string | null
+    refundedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    refundReason?: NullableStringFieldUpdateOperationsInput | string | null
+    editedBy?: NullableStringFieldUpdateOperationsInput | string | null
+    editedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    editReason?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     branch?: BranchUpdateOneRequiredWithoutTicketsNestedInput
@@ -35505,6 +40424,9 @@ export namespace Prisma {
     customerPhone?: NullableStringFieldUpdateOperationsInput | string | null
     chairNumber?: IntFieldUpdateOperationsInput | number
     status?: StringFieldUpdateOperationsInput | string
+    isPrepaid?: BoolFieldUpdateOperationsInput | boolean
+    prepaidEnteredAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    bookingId?: NullableStringFieldUpdateOperationsInput | string | null
     services?: StringFieldUpdateOperationsInput | string
     retailItems?: StringFieldUpdateOperationsInput | string
     servicesTotal?: FloatFieldUpdateOperationsInput | number
@@ -35521,6 +40443,12 @@ export namespace Prisma {
     durationMinutes?: NullableIntFieldUpdateOperationsInput | number | null
     cashierName?: NullableStringFieldUpdateOperationsInput | string | null
     notes?: NullableStringFieldUpdateOperationsInput | string | null
+    refundedBy?: NullableStringFieldUpdateOperationsInput | string | null
+    refundedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    refundReason?: NullableStringFieldUpdateOperationsInput | string | null
+    editedBy?: NullableStringFieldUpdateOperationsInput | string | null
+    editedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    editReason?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -35535,6 +40463,9 @@ export namespace Prisma {
     customerPhone?: string | null
     chairNumber?: number
     status?: string
+    isPrepaid?: boolean
+    prepaidEnteredAt?: Date | string | null
+    bookingId?: string | null
     services?: string
     retailItems?: string
     servicesTotal?: number
@@ -35551,6 +40482,12 @@ export namespace Prisma {
     durationMinutes?: number | null
     cashierName?: string | null
     notes?: string | null
+    refundedBy?: string | null
+    refundedAt?: Date | string | null
+    refundReason?: string | null
+    editedBy?: string | null
+    editedAt?: Date | string | null
+    editReason?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
   }
@@ -35562,6 +40499,9 @@ export namespace Prisma {
     customerPhone?: NullableStringFieldUpdateOperationsInput | string | null
     chairNumber?: IntFieldUpdateOperationsInput | number
     status?: StringFieldUpdateOperationsInput | string
+    isPrepaid?: BoolFieldUpdateOperationsInput | boolean
+    prepaidEnteredAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    bookingId?: NullableStringFieldUpdateOperationsInput | string | null
     services?: StringFieldUpdateOperationsInput | string
     retailItems?: StringFieldUpdateOperationsInput | string
     servicesTotal?: FloatFieldUpdateOperationsInput | number
@@ -35578,6 +40518,12 @@ export namespace Prisma {
     durationMinutes?: NullableIntFieldUpdateOperationsInput | number | null
     cashierName?: NullableStringFieldUpdateOperationsInput | string | null
     notes?: NullableStringFieldUpdateOperationsInput | string | null
+    refundedBy?: NullableStringFieldUpdateOperationsInput | string | null
+    refundedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    refundReason?: NullableStringFieldUpdateOperationsInput | string | null
+    editedBy?: NullableStringFieldUpdateOperationsInput | string | null
+    editedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    editReason?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -35592,6 +40538,9 @@ export namespace Prisma {
     customerPhone?: NullableStringFieldUpdateOperationsInput | string | null
     chairNumber?: IntFieldUpdateOperationsInput | number
     status?: StringFieldUpdateOperationsInput | string
+    isPrepaid?: BoolFieldUpdateOperationsInput | boolean
+    prepaidEnteredAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    bookingId?: NullableStringFieldUpdateOperationsInput | string | null
     services?: StringFieldUpdateOperationsInput | string
     retailItems?: StringFieldUpdateOperationsInput | string
     servicesTotal?: FloatFieldUpdateOperationsInput | number
@@ -35608,6 +40557,12 @@ export namespace Prisma {
     durationMinutes?: NullableIntFieldUpdateOperationsInput | number | null
     cashierName?: NullableStringFieldUpdateOperationsInput | string | null
     notes?: NullableStringFieldUpdateOperationsInput | string | null
+    refundedBy?: NullableStringFieldUpdateOperationsInput | string | null
+    refundedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    refundReason?: NullableStringFieldUpdateOperationsInput | string | null
+    editedBy?: NullableStringFieldUpdateOperationsInput | string | null
+    editedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    editReason?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -37707,6 +42662,392 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
+  export type BuffetItemCreateInput = {
+    id?: string
+    nameAr: string
+    category?: string
+    costPrice?: number
+    daknPrice?: number
+    hammamPrice?: number
+    isFreeDakn?: boolean
+    isPaidHammam?: boolean
+    branchScope?: string
+    sortOrder?: number
+    isActive?: boolean
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    orders?: BuffetOrderCreateNestedManyWithoutItemInput
+  }
+
+  export type BuffetItemUncheckedCreateInput = {
+    id?: string
+    nameAr: string
+    category?: string
+    costPrice?: number
+    daknPrice?: number
+    hammamPrice?: number
+    isFreeDakn?: boolean
+    isPaidHammam?: boolean
+    branchScope?: string
+    sortOrder?: number
+    isActive?: boolean
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    orders?: BuffetOrderUncheckedCreateNestedManyWithoutItemInput
+  }
+
+  export type BuffetItemUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    nameAr?: StringFieldUpdateOperationsInput | string
+    category?: StringFieldUpdateOperationsInput | string
+    costPrice?: FloatFieldUpdateOperationsInput | number
+    daknPrice?: FloatFieldUpdateOperationsInput | number
+    hammamPrice?: FloatFieldUpdateOperationsInput | number
+    isFreeDakn?: BoolFieldUpdateOperationsInput | boolean
+    isPaidHammam?: BoolFieldUpdateOperationsInput | boolean
+    branchScope?: StringFieldUpdateOperationsInput | string
+    sortOrder?: IntFieldUpdateOperationsInput | number
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    orders?: BuffetOrderUpdateManyWithoutItemNestedInput
+  }
+
+  export type BuffetItemUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    nameAr?: StringFieldUpdateOperationsInput | string
+    category?: StringFieldUpdateOperationsInput | string
+    costPrice?: FloatFieldUpdateOperationsInput | number
+    daknPrice?: FloatFieldUpdateOperationsInput | number
+    hammamPrice?: FloatFieldUpdateOperationsInput | number
+    isFreeDakn?: BoolFieldUpdateOperationsInput | boolean
+    isPaidHammam?: BoolFieldUpdateOperationsInput | boolean
+    branchScope?: StringFieldUpdateOperationsInput | string
+    sortOrder?: IntFieldUpdateOperationsInput | number
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    orders?: BuffetOrderUncheckedUpdateManyWithoutItemNestedInput
+  }
+
+  export type BuffetItemCreateManyInput = {
+    id?: string
+    nameAr: string
+    category?: string
+    costPrice?: number
+    daknPrice?: number
+    hammamPrice?: number
+    isFreeDakn?: boolean
+    isPaidHammam?: boolean
+    branchScope?: string
+    sortOrder?: number
+    isActive?: boolean
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type BuffetItemUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    nameAr?: StringFieldUpdateOperationsInput | string
+    category?: StringFieldUpdateOperationsInput | string
+    costPrice?: FloatFieldUpdateOperationsInput | number
+    daknPrice?: FloatFieldUpdateOperationsInput | number
+    hammamPrice?: FloatFieldUpdateOperationsInput | number
+    isFreeDakn?: BoolFieldUpdateOperationsInput | boolean
+    isPaidHammam?: BoolFieldUpdateOperationsInput | boolean
+    branchScope?: StringFieldUpdateOperationsInput | string
+    sortOrder?: IntFieldUpdateOperationsInput | number
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type BuffetItemUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    nameAr?: StringFieldUpdateOperationsInput | string
+    category?: StringFieldUpdateOperationsInput | string
+    costPrice?: FloatFieldUpdateOperationsInput | number
+    daknPrice?: FloatFieldUpdateOperationsInput | number
+    hammamPrice?: FloatFieldUpdateOperationsInput | number
+    isFreeDakn?: BoolFieldUpdateOperationsInput | boolean
+    isPaidHammam?: BoolFieldUpdateOperationsInput | boolean
+    branchScope?: StringFieldUpdateOperationsInput | string
+    sortOrder?: IntFieldUpdateOperationsInput | number
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type BuffetOrderCreateInput = {
+    id?: string
+    itemName: string
+    category?: string
+    quantity?: number
+    usageType: string
+    unitCost?: number
+    totalCost?: number
+    unitPrice?: number
+    totalPrice?: number
+    recipientName?: string | null
+    recipientUserId?: string | null
+    ticketId?: string | null
+    ticketNumber?: string | null
+    recordedByUserId?: string | null
+    recordedByName: string
+    notes?: string | null
+    createdAt?: Date | string
+    branch: BranchCreateNestedOneWithoutBuffetOrdersInput
+    item?: BuffetItemCreateNestedOneWithoutOrdersInput
+  }
+
+  export type BuffetOrderUncheckedCreateInput = {
+    id?: string
+    branchId: string
+    itemId?: string | null
+    itemName: string
+    category?: string
+    quantity?: number
+    usageType: string
+    unitCost?: number
+    totalCost?: number
+    unitPrice?: number
+    totalPrice?: number
+    recipientName?: string | null
+    recipientUserId?: string | null
+    ticketId?: string | null
+    ticketNumber?: string | null
+    recordedByUserId?: string | null
+    recordedByName: string
+    notes?: string | null
+    createdAt?: Date | string
+  }
+
+  export type BuffetOrderUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    itemName?: StringFieldUpdateOperationsInput | string
+    category?: StringFieldUpdateOperationsInput | string
+    quantity?: IntFieldUpdateOperationsInput | number
+    usageType?: StringFieldUpdateOperationsInput | string
+    unitCost?: FloatFieldUpdateOperationsInput | number
+    totalCost?: FloatFieldUpdateOperationsInput | number
+    unitPrice?: FloatFieldUpdateOperationsInput | number
+    totalPrice?: FloatFieldUpdateOperationsInput | number
+    recipientName?: NullableStringFieldUpdateOperationsInput | string | null
+    recipientUserId?: NullableStringFieldUpdateOperationsInput | string | null
+    ticketId?: NullableStringFieldUpdateOperationsInput | string | null
+    ticketNumber?: NullableStringFieldUpdateOperationsInput | string | null
+    recordedByUserId?: NullableStringFieldUpdateOperationsInput | string | null
+    recordedByName?: StringFieldUpdateOperationsInput | string
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    branch?: BranchUpdateOneRequiredWithoutBuffetOrdersNestedInput
+    item?: BuffetItemUpdateOneWithoutOrdersNestedInput
+  }
+
+  export type BuffetOrderUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    branchId?: StringFieldUpdateOperationsInput | string
+    itemId?: NullableStringFieldUpdateOperationsInput | string | null
+    itemName?: StringFieldUpdateOperationsInput | string
+    category?: StringFieldUpdateOperationsInput | string
+    quantity?: IntFieldUpdateOperationsInput | number
+    usageType?: StringFieldUpdateOperationsInput | string
+    unitCost?: FloatFieldUpdateOperationsInput | number
+    totalCost?: FloatFieldUpdateOperationsInput | number
+    unitPrice?: FloatFieldUpdateOperationsInput | number
+    totalPrice?: FloatFieldUpdateOperationsInput | number
+    recipientName?: NullableStringFieldUpdateOperationsInput | string | null
+    recipientUserId?: NullableStringFieldUpdateOperationsInput | string | null
+    ticketId?: NullableStringFieldUpdateOperationsInput | string | null
+    ticketNumber?: NullableStringFieldUpdateOperationsInput | string | null
+    recordedByUserId?: NullableStringFieldUpdateOperationsInput | string | null
+    recordedByName?: StringFieldUpdateOperationsInput | string
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type BuffetOrderCreateManyInput = {
+    id?: string
+    branchId: string
+    itemId?: string | null
+    itemName: string
+    category?: string
+    quantity?: number
+    usageType: string
+    unitCost?: number
+    totalCost?: number
+    unitPrice?: number
+    totalPrice?: number
+    recipientName?: string | null
+    recipientUserId?: string | null
+    ticketId?: string | null
+    ticketNumber?: string | null
+    recordedByUserId?: string | null
+    recordedByName: string
+    notes?: string | null
+    createdAt?: Date | string
+  }
+
+  export type BuffetOrderUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    itemName?: StringFieldUpdateOperationsInput | string
+    category?: StringFieldUpdateOperationsInput | string
+    quantity?: IntFieldUpdateOperationsInput | number
+    usageType?: StringFieldUpdateOperationsInput | string
+    unitCost?: FloatFieldUpdateOperationsInput | number
+    totalCost?: FloatFieldUpdateOperationsInput | number
+    unitPrice?: FloatFieldUpdateOperationsInput | number
+    totalPrice?: FloatFieldUpdateOperationsInput | number
+    recipientName?: NullableStringFieldUpdateOperationsInput | string | null
+    recipientUserId?: NullableStringFieldUpdateOperationsInput | string | null
+    ticketId?: NullableStringFieldUpdateOperationsInput | string | null
+    ticketNumber?: NullableStringFieldUpdateOperationsInput | string | null
+    recordedByUserId?: NullableStringFieldUpdateOperationsInput | string | null
+    recordedByName?: StringFieldUpdateOperationsInput | string
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type BuffetOrderUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    branchId?: StringFieldUpdateOperationsInput | string
+    itemId?: NullableStringFieldUpdateOperationsInput | string | null
+    itemName?: StringFieldUpdateOperationsInput | string
+    category?: StringFieldUpdateOperationsInput | string
+    quantity?: IntFieldUpdateOperationsInput | number
+    usageType?: StringFieldUpdateOperationsInput | string
+    unitCost?: FloatFieldUpdateOperationsInput | number
+    totalCost?: FloatFieldUpdateOperationsInput | number
+    unitPrice?: FloatFieldUpdateOperationsInput | number
+    totalPrice?: FloatFieldUpdateOperationsInput | number
+    recipientName?: NullableStringFieldUpdateOperationsInput | string | null
+    recipientUserId?: NullableStringFieldUpdateOperationsInput | string | null
+    ticketId?: NullableStringFieldUpdateOperationsInput | string | null
+    ticketNumber?: NullableStringFieldUpdateOperationsInput | string | null
+    recordedByUserId?: NullableStringFieldUpdateOperationsInput | string | null
+    recordedByName?: StringFieldUpdateOperationsInput | string
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type OwnerLedgerEntryCreateInput = {
+    id?: string
+    ownerUserId: string
+    ownerName?: string
+    entryType?: string
+    category?: string
+    direction?: string
+    amount: number
+    description: string
+    receiptNote?: string | null
+    recordedByUserId?: string | null
+    recordedByName: string
+    entryDate?: Date | string
+    createdAt?: Date | string
+    branch?: BranchCreateNestedOneWithoutOwnerLedgerEntriesInput
+  }
+
+  export type OwnerLedgerEntryUncheckedCreateInput = {
+    id?: string
+    ownerUserId: string
+    ownerName?: string
+    branchId?: string | null
+    entryType?: string
+    category?: string
+    direction?: string
+    amount: number
+    description: string
+    receiptNote?: string | null
+    recordedByUserId?: string | null
+    recordedByName: string
+    entryDate?: Date | string
+    createdAt?: Date | string
+  }
+
+  export type OwnerLedgerEntryUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    ownerUserId?: StringFieldUpdateOperationsInput | string
+    ownerName?: StringFieldUpdateOperationsInput | string
+    entryType?: StringFieldUpdateOperationsInput | string
+    category?: StringFieldUpdateOperationsInput | string
+    direction?: StringFieldUpdateOperationsInput | string
+    amount?: FloatFieldUpdateOperationsInput | number
+    description?: StringFieldUpdateOperationsInput | string
+    receiptNote?: NullableStringFieldUpdateOperationsInput | string | null
+    recordedByUserId?: NullableStringFieldUpdateOperationsInput | string | null
+    recordedByName?: StringFieldUpdateOperationsInput | string
+    entryDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    branch?: BranchUpdateOneWithoutOwnerLedgerEntriesNestedInput
+  }
+
+  export type OwnerLedgerEntryUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    ownerUserId?: StringFieldUpdateOperationsInput | string
+    ownerName?: StringFieldUpdateOperationsInput | string
+    branchId?: NullableStringFieldUpdateOperationsInput | string | null
+    entryType?: StringFieldUpdateOperationsInput | string
+    category?: StringFieldUpdateOperationsInput | string
+    direction?: StringFieldUpdateOperationsInput | string
+    amount?: FloatFieldUpdateOperationsInput | number
+    description?: StringFieldUpdateOperationsInput | string
+    receiptNote?: NullableStringFieldUpdateOperationsInput | string | null
+    recordedByUserId?: NullableStringFieldUpdateOperationsInput | string | null
+    recordedByName?: StringFieldUpdateOperationsInput | string
+    entryDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type OwnerLedgerEntryCreateManyInput = {
+    id?: string
+    ownerUserId: string
+    ownerName?: string
+    branchId?: string | null
+    entryType?: string
+    category?: string
+    direction?: string
+    amount: number
+    description: string
+    receiptNote?: string | null
+    recordedByUserId?: string | null
+    recordedByName: string
+    entryDate?: Date | string
+    createdAt?: Date | string
+  }
+
+  export type OwnerLedgerEntryUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    ownerUserId?: StringFieldUpdateOperationsInput | string
+    ownerName?: StringFieldUpdateOperationsInput | string
+    entryType?: StringFieldUpdateOperationsInput | string
+    category?: StringFieldUpdateOperationsInput | string
+    direction?: StringFieldUpdateOperationsInput | string
+    amount?: FloatFieldUpdateOperationsInput | number
+    description?: StringFieldUpdateOperationsInput | string
+    receiptNote?: NullableStringFieldUpdateOperationsInput | string | null
+    recordedByUserId?: NullableStringFieldUpdateOperationsInput | string | null
+    recordedByName?: StringFieldUpdateOperationsInput | string
+    entryDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type OwnerLedgerEntryUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    ownerUserId?: StringFieldUpdateOperationsInput | string
+    ownerName?: StringFieldUpdateOperationsInput | string
+    branchId?: NullableStringFieldUpdateOperationsInput | string | null
+    entryType?: StringFieldUpdateOperationsInput | string
+    category?: StringFieldUpdateOperationsInput | string
+    direction?: StringFieldUpdateOperationsInput | string
+    amount?: FloatFieldUpdateOperationsInput | number
+    description?: StringFieldUpdateOperationsInput | string
+    receiptNote?: NullableStringFieldUpdateOperationsInput | string | null
+    recordedByUserId?: NullableStringFieldUpdateOperationsInput | string | null
+    recordedByName?: StringFieldUpdateOperationsInput | string
+    entryDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
   export type StringFilter<$PrismaModel = never> = {
     equals?: string | StringFieldRefInput<$PrismaModel>
     in?: string[] | ListStringFieldRefInput<$PrismaModel>
@@ -37849,6 +43190,18 @@ export namespace Prisma {
     none?: DiscountRequestWhereInput
   }
 
+  export type BuffetOrderListRelationFilter = {
+    every?: BuffetOrderWhereInput
+    some?: BuffetOrderWhereInput
+    none?: BuffetOrderWhereInput
+  }
+
+  export type OwnerLedgerEntryListRelationFilter = {
+    every?: OwnerLedgerEntryWhereInput
+    some?: OwnerLedgerEntryWhereInput
+    none?: OwnerLedgerEntryWhereInput
+  }
+
   export type SortOrderInput = {
     sort: SortOrder
     nulls?: NullsOrder
@@ -37915,6 +43268,14 @@ export namespace Prisma {
   }
 
   export type DiscountRequestOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type BuffetOrderOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type OwnerLedgerEntryOrderByRelationAggregateInput = {
     _count?: SortOrder
   }
 
@@ -38283,6 +43644,12 @@ export namespace Prisma {
     verificationCode?: SortOrder
     avatar?: SortOrder
     notes?: SortOrder
+    customerType?: SortOrder
+    followUpNote?: SortOrder
+    followUpDate?: SortOrder
+    preferredBranch?: SortOrder
+    source?: SortOrder
+    addedByName?: SortOrder
     vipLevel?: SortOrder
     totalVisits?: SortOrder
     totalSpent?: SortOrder
@@ -38305,6 +43672,12 @@ export namespace Prisma {
     verificationCode?: SortOrder
     avatar?: SortOrder
     notes?: SortOrder
+    customerType?: SortOrder
+    followUpNote?: SortOrder
+    followUpDate?: SortOrder
+    preferredBranch?: SortOrder
+    source?: SortOrder
+    addedByName?: SortOrder
     vipLevel?: SortOrder
     totalVisits?: SortOrder
     totalSpent?: SortOrder
@@ -38322,6 +43695,12 @@ export namespace Prisma {
     verificationCode?: SortOrder
     avatar?: SortOrder
     notes?: SortOrder
+    customerType?: SortOrder
+    followUpNote?: SortOrder
+    followUpDate?: SortOrder
+    preferredBranch?: SortOrder
+    source?: SortOrder
+    addedByName?: SortOrder
     vipLevel?: SortOrder
     totalVisits?: SortOrder
     totalSpent?: SortOrder
@@ -38450,6 +43829,9 @@ export namespace Prisma {
     customerPhone?: SortOrder
     chairNumber?: SortOrder
     status?: SortOrder
+    isPrepaid?: SortOrder
+    prepaidEnteredAt?: SortOrder
+    bookingId?: SortOrder
     services?: SortOrder
     retailItems?: SortOrder
     servicesTotal?: SortOrder
@@ -38466,6 +43848,12 @@ export namespace Prisma {
     durationMinutes?: SortOrder
     cashierName?: SortOrder
     notes?: SortOrder
+    refundedBy?: SortOrder
+    refundedAt?: SortOrder
+    refundReason?: SortOrder
+    editedBy?: SortOrder
+    editedAt?: SortOrder
+    editReason?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
   }
@@ -38491,6 +43879,9 @@ export namespace Prisma {
     customerPhone?: SortOrder
     chairNumber?: SortOrder
     status?: SortOrder
+    isPrepaid?: SortOrder
+    prepaidEnteredAt?: SortOrder
+    bookingId?: SortOrder
     services?: SortOrder
     retailItems?: SortOrder
     servicesTotal?: SortOrder
@@ -38507,6 +43898,12 @@ export namespace Prisma {
     durationMinutes?: SortOrder
     cashierName?: SortOrder
     notes?: SortOrder
+    refundedBy?: SortOrder
+    refundedAt?: SortOrder
+    refundReason?: SortOrder
+    editedBy?: SortOrder
+    editedAt?: SortOrder
+    editReason?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
   }
@@ -38521,6 +43918,9 @@ export namespace Prisma {
     customerPhone?: SortOrder
     chairNumber?: SortOrder
     status?: SortOrder
+    isPrepaid?: SortOrder
+    prepaidEnteredAt?: SortOrder
+    bookingId?: SortOrder
     services?: SortOrder
     retailItems?: SortOrder
     servicesTotal?: SortOrder
@@ -38537,6 +43937,12 @@ export namespace Prisma {
     durationMinutes?: SortOrder
     cashierName?: SortOrder
     notes?: SortOrder
+    refundedBy?: SortOrder
+    refundedAt?: SortOrder
+    refundReason?: SortOrder
+    editedBy?: SortOrder
+    editedAt?: SortOrder
+    editReason?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
   }
@@ -39688,6 +45094,214 @@ export namespace Prisma {
     discountAmount?: SortOrder
   }
 
+  export type BuffetItemCountOrderByAggregateInput = {
+    id?: SortOrder
+    nameAr?: SortOrder
+    category?: SortOrder
+    costPrice?: SortOrder
+    daknPrice?: SortOrder
+    hammamPrice?: SortOrder
+    isFreeDakn?: SortOrder
+    isPaidHammam?: SortOrder
+    branchScope?: SortOrder
+    sortOrder?: SortOrder
+    isActive?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type BuffetItemAvgOrderByAggregateInput = {
+    costPrice?: SortOrder
+    daknPrice?: SortOrder
+    hammamPrice?: SortOrder
+    sortOrder?: SortOrder
+  }
+
+  export type BuffetItemMaxOrderByAggregateInput = {
+    id?: SortOrder
+    nameAr?: SortOrder
+    category?: SortOrder
+    costPrice?: SortOrder
+    daknPrice?: SortOrder
+    hammamPrice?: SortOrder
+    isFreeDakn?: SortOrder
+    isPaidHammam?: SortOrder
+    branchScope?: SortOrder
+    sortOrder?: SortOrder
+    isActive?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type BuffetItemMinOrderByAggregateInput = {
+    id?: SortOrder
+    nameAr?: SortOrder
+    category?: SortOrder
+    costPrice?: SortOrder
+    daknPrice?: SortOrder
+    hammamPrice?: SortOrder
+    isFreeDakn?: SortOrder
+    isPaidHammam?: SortOrder
+    branchScope?: SortOrder
+    sortOrder?: SortOrder
+    isActive?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type BuffetItemSumOrderByAggregateInput = {
+    costPrice?: SortOrder
+    daknPrice?: SortOrder
+    hammamPrice?: SortOrder
+    sortOrder?: SortOrder
+  }
+
+  export type BuffetItemNullableScalarRelationFilter = {
+    is?: BuffetItemWhereInput | null
+    isNot?: BuffetItemWhereInput | null
+  }
+
+  export type BuffetOrderCountOrderByAggregateInput = {
+    id?: SortOrder
+    branchId?: SortOrder
+    itemId?: SortOrder
+    itemName?: SortOrder
+    category?: SortOrder
+    quantity?: SortOrder
+    usageType?: SortOrder
+    unitCost?: SortOrder
+    totalCost?: SortOrder
+    unitPrice?: SortOrder
+    totalPrice?: SortOrder
+    recipientName?: SortOrder
+    recipientUserId?: SortOrder
+    ticketId?: SortOrder
+    ticketNumber?: SortOrder
+    recordedByUserId?: SortOrder
+    recordedByName?: SortOrder
+    notes?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type BuffetOrderAvgOrderByAggregateInput = {
+    quantity?: SortOrder
+    unitCost?: SortOrder
+    totalCost?: SortOrder
+    unitPrice?: SortOrder
+    totalPrice?: SortOrder
+  }
+
+  export type BuffetOrderMaxOrderByAggregateInput = {
+    id?: SortOrder
+    branchId?: SortOrder
+    itemId?: SortOrder
+    itemName?: SortOrder
+    category?: SortOrder
+    quantity?: SortOrder
+    usageType?: SortOrder
+    unitCost?: SortOrder
+    totalCost?: SortOrder
+    unitPrice?: SortOrder
+    totalPrice?: SortOrder
+    recipientName?: SortOrder
+    recipientUserId?: SortOrder
+    ticketId?: SortOrder
+    ticketNumber?: SortOrder
+    recordedByUserId?: SortOrder
+    recordedByName?: SortOrder
+    notes?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type BuffetOrderMinOrderByAggregateInput = {
+    id?: SortOrder
+    branchId?: SortOrder
+    itemId?: SortOrder
+    itemName?: SortOrder
+    category?: SortOrder
+    quantity?: SortOrder
+    usageType?: SortOrder
+    unitCost?: SortOrder
+    totalCost?: SortOrder
+    unitPrice?: SortOrder
+    totalPrice?: SortOrder
+    recipientName?: SortOrder
+    recipientUserId?: SortOrder
+    ticketId?: SortOrder
+    ticketNumber?: SortOrder
+    recordedByUserId?: SortOrder
+    recordedByName?: SortOrder
+    notes?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type BuffetOrderSumOrderByAggregateInput = {
+    quantity?: SortOrder
+    unitCost?: SortOrder
+    totalCost?: SortOrder
+    unitPrice?: SortOrder
+    totalPrice?: SortOrder
+  }
+
+  export type OwnerLedgerEntryCountOrderByAggregateInput = {
+    id?: SortOrder
+    ownerUserId?: SortOrder
+    ownerName?: SortOrder
+    branchId?: SortOrder
+    entryType?: SortOrder
+    category?: SortOrder
+    direction?: SortOrder
+    amount?: SortOrder
+    description?: SortOrder
+    receiptNote?: SortOrder
+    recordedByUserId?: SortOrder
+    recordedByName?: SortOrder
+    entryDate?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type OwnerLedgerEntryAvgOrderByAggregateInput = {
+    amount?: SortOrder
+  }
+
+  export type OwnerLedgerEntryMaxOrderByAggregateInput = {
+    id?: SortOrder
+    ownerUserId?: SortOrder
+    ownerName?: SortOrder
+    branchId?: SortOrder
+    entryType?: SortOrder
+    category?: SortOrder
+    direction?: SortOrder
+    amount?: SortOrder
+    description?: SortOrder
+    receiptNote?: SortOrder
+    recordedByUserId?: SortOrder
+    recordedByName?: SortOrder
+    entryDate?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type OwnerLedgerEntryMinOrderByAggregateInput = {
+    id?: SortOrder
+    ownerUserId?: SortOrder
+    ownerName?: SortOrder
+    branchId?: SortOrder
+    entryType?: SortOrder
+    category?: SortOrder
+    direction?: SortOrder
+    amount?: SortOrder
+    description?: SortOrder
+    receiptNote?: SortOrder
+    recordedByUserId?: SortOrder
+    recordedByName?: SortOrder
+    entryDate?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type OwnerLedgerEntrySumOrderByAggregateInput = {
+    amount?: SortOrder
+  }
+
   export type UserCreateNestedManyWithoutBranchInput = {
     create?: XOR<UserCreateWithoutBranchInput, UserUncheckedCreateWithoutBranchInput> | UserCreateWithoutBranchInput[] | UserUncheckedCreateWithoutBranchInput[]
     connectOrCreate?: UserCreateOrConnectWithoutBranchInput | UserCreateOrConnectWithoutBranchInput[]
@@ -39800,6 +45414,20 @@ export namespace Prisma {
     connect?: DiscountRequestWhereUniqueInput | DiscountRequestWhereUniqueInput[]
   }
 
+  export type BuffetOrderCreateNestedManyWithoutBranchInput = {
+    create?: XOR<BuffetOrderCreateWithoutBranchInput, BuffetOrderUncheckedCreateWithoutBranchInput> | BuffetOrderCreateWithoutBranchInput[] | BuffetOrderUncheckedCreateWithoutBranchInput[]
+    connectOrCreate?: BuffetOrderCreateOrConnectWithoutBranchInput | BuffetOrderCreateOrConnectWithoutBranchInput[]
+    createMany?: BuffetOrderCreateManyBranchInputEnvelope
+    connect?: BuffetOrderWhereUniqueInput | BuffetOrderWhereUniqueInput[]
+  }
+
+  export type OwnerLedgerEntryCreateNestedManyWithoutBranchInput = {
+    create?: XOR<OwnerLedgerEntryCreateWithoutBranchInput, OwnerLedgerEntryUncheckedCreateWithoutBranchInput> | OwnerLedgerEntryCreateWithoutBranchInput[] | OwnerLedgerEntryUncheckedCreateWithoutBranchInput[]
+    connectOrCreate?: OwnerLedgerEntryCreateOrConnectWithoutBranchInput | OwnerLedgerEntryCreateOrConnectWithoutBranchInput[]
+    createMany?: OwnerLedgerEntryCreateManyBranchInputEnvelope
+    connect?: OwnerLedgerEntryWhereUniqueInput | OwnerLedgerEntryWhereUniqueInput[]
+  }
+
   export type UserUncheckedCreateNestedManyWithoutBranchInput = {
     create?: XOR<UserCreateWithoutBranchInput, UserUncheckedCreateWithoutBranchInput> | UserCreateWithoutBranchInput[] | UserUncheckedCreateWithoutBranchInput[]
     connectOrCreate?: UserCreateOrConnectWithoutBranchInput | UserCreateOrConnectWithoutBranchInput[]
@@ -39910,6 +45538,20 @@ export namespace Prisma {
     connectOrCreate?: DiscountRequestCreateOrConnectWithoutBranchInput | DiscountRequestCreateOrConnectWithoutBranchInput[]
     createMany?: DiscountRequestCreateManyBranchInputEnvelope
     connect?: DiscountRequestWhereUniqueInput | DiscountRequestWhereUniqueInput[]
+  }
+
+  export type BuffetOrderUncheckedCreateNestedManyWithoutBranchInput = {
+    create?: XOR<BuffetOrderCreateWithoutBranchInput, BuffetOrderUncheckedCreateWithoutBranchInput> | BuffetOrderCreateWithoutBranchInput[] | BuffetOrderUncheckedCreateWithoutBranchInput[]
+    connectOrCreate?: BuffetOrderCreateOrConnectWithoutBranchInput | BuffetOrderCreateOrConnectWithoutBranchInput[]
+    createMany?: BuffetOrderCreateManyBranchInputEnvelope
+    connect?: BuffetOrderWhereUniqueInput | BuffetOrderWhereUniqueInput[]
+  }
+
+  export type OwnerLedgerEntryUncheckedCreateNestedManyWithoutBranchInput = {
+    create?: XOR<OwnerLedgerEntryCreateWithoutBranchInput, OwnerLedgerEntryUncheckedCreateWithoutBranchInput> | OwnerLedgerEntryCreateWithoutBranchInput[] | OwnerLedgerEntryUncheckedCreateWithoutBranchInput[]
+    connectOrCreate?: OwnerLedgerEntryCreateOrConnectWithoutBranchInput | OwnerLedgerEntryCreateOrConnectWithoutBranchInput[]
+    createMany?: OwnerLedgerEntryCreateManyBranchInputEnvelope
+    connect?: OwnerLedgerEntryWhereUniqueInput | OwnerLedgerEntryWhereUniqueInput[]
   }
 
   export type StringFieldUpdateOperationsInput = {
@@ -40152,6 +45794,34 @@ export namespace Prisma {
     deleteMany?: DiscountRequestScalarWhereInput | DiscountRequestScalarWhereInput[]
   }
 
+  export type BuffetOrderUpdateManyWithoutBranchNestedInput = {
+    create?: XOR<BuffetOrderCreateWithoutBranchInput, BuffetOrderUncheckedCreateWithoutBranchInput> | BuffetOrderCreateWithoutBranchInput[] | BuffetOrderUncheckedCreateWithoutBranchInput[]
+    connectOrCreate?: BuffetOrderCreateOrConnectWithoutBranchInput | BuffetOrderCreateOrConnectWithoutBranchInput[]
+    upsert?: BuffetOrderUpsertWithWhereUniqueWithoutBranchInput | BuffetOrderUpsertWithWhereUniqueWithoutBranchInput[]
+    createMany?: BuffetOrderCreateManyBranchInputEnvelope
+    set?: BuffetOrderWhereUniqueInput | BuffetOrderWhereUniqueInput[]
+    disconnect?: BuffetOrderWhereUniqueInput | BuffetOrderWhereUniqueInput[]
+    delete?: BuffetOrderWhereUniqueInput | BuffetOrderWhereUniqueInput[]
+    connect?: BuffetOrderWhereUniqueInput | BuffetOrderWhereUniqueInput[]
+    update?: BuffetOrderUpdateWithWhereUniqueWithoutBranchInput | BuffetOrderUpdateWithWhereUniqueWithoutBranchInput[]
+    updateMany?: BuffetOrderUpdateManyWithWhereWithoutBranchInput | BuffetOrderUpdateManyWithWhereWithoutBranchInput[]
+    deleteMany?: BuffetOrderScalarWhereInput | BuffetOrderScalarWhereInput[]
+  }
+
+  export type OwnerLedgerEntryUpdateManyWithoutBranchNestedInput = {
+    create?: XOR<OwnerLedgerEntryCreateWithoutBranchInput, OwnerLedgerEntryUncheckedCreateWithoutBranchInput> | OwnerLedgerEntryCreateWithoutBranchInput[] | OwnerLedgerEntryUncheckedCreateWithoutBranchInput[]
+    connectOrCreate?: OwnerLedgerEntryCreateOrConnectWithoutBranchInput | OwnerLedgerEntryCreateOrConnectWithoutBranchInput[]
+    upsert?: OwnerLedgerEntryUpsertWithWhereUniqueWithoutBranchInput | OwnerLedgerEntryUpsertWithWhereUniqueWithoutBranchInput[]
+    createMany?: OwnerLedgerEntryCreateManyBranchInputEnvelope
+    set?: OwnerLedgerEntryWhereUniqueInput | OwnerLedgerEntryWhereUniqueInput[]
+    disconnect?: OwnerLedgerEntryWhereUniqueInput | OwnerLedgerEntryWhereUniqueInput[]
+    delete?: OwnerLedgerEntryWhereUniqueInput | OwnerLedgerEntryWhereUniqueInput[]
+    connect?: OwnerLedgerEntryWhereUniqueInput | OwnerLedgerEntryWhereUniqueInput[]
+    update?: OwnerLedgerEntryUpdateWithWhereUniqueWithoutBranchInput | OwnerLedgerEntryUpdateWithWhereUniqueWithoutBranchInput[]
+    updateMany?: OwnerLedgerEntryUpdateManyWithWhereWithoutBranchInput | OwnerLedgerEntryUpdateManyWithWhereWithoutBranchInput[]
+    deleteMany?: OwnerLedgerEntryScalarWhereInput | OwnerLedgerEntryScalarWhereInput[]
+  }
+
   export type UserUncheckedUpdateManyWithoutBranchNestedInput = {
     create?: XOR<UserCreateWithoutBranchInput, UserUncheckedCreateWithoutBranchInput> | UserCreateWithoutBranchInput[] | UserUncheckedCreateWithoutBranchInput[]
     connectOrCreate?: UserCreateOrConnectWithoutBranchInput | UserCreateOrConnectWithoutBranchInput[]
@@ -40374,6 +46044,34 @@ export namespace Prisma {
     update?: DiscountRequestUpdateWithWhereUniqueWithoutBranchInput | DiscountRequestUpdateWithWhereUniqueWithoutBranchInput[]
     updateMany?: DiscountRequestUpdateManyWithWhereWithoutBranchInput | DiscountRequestUpdateManyWithWhereWithoutBranchInput[]
     deleteMany?: DiscountRequestScalarWhereInput | DiscountRequestScalarWhereInput[]
+  }
+
+  export type BuffetOrderUncheckedUpdateManyWithoutBranchNestedInput = {
+    create?: XOR<BuffetOrderCreateWithoutBranchInput, BuffetOrderUncheckedCreateWithoutBranchInput> | BuffetOrderCreateWithoutBranchInput[] | BuffetOrderUncheckedCreateWithoutBranchInput[]
+    connectOrCreate?: BuffetOrderCreateOrConnectWithoutBranchInput | BuffetOrderCreateOrConnectWithoutBranchInput[]
+    upsert?: BuffetOrderUpsertWithWhereUniqueWithoutBranchInput | BuffetOrderUpsertWithWhereUniqueWithoutBranchInput[]
+    createMany?: BuffetOrderCreateManyBranchInputEnvelope
+    set?: BuffetOrderWhereUniqueInput | BuffetOrderWhereUniqueInput[]
+    disconnect?: BuffetOrderWhereUniqueInput | BuffetOrderWhereUniqueInput[]
+    delete?: BuffetOrderWhereUniqueInput | BuffetOrderWhereUniqueInput[]
+    connect?: BuffetOrderWhereUniqueInput | BuffetOrderWhereUniqueInput[]
+    update?: BuffetOrderUpdateWithWhereUniqueWithoutBranchInput | BuffetOrderUpdateWithWhereUniqueWithoutBranchInput[]
+    updateMany?: BuffetOrderUpdateManyWithWhereWithoutBranchInput | BuffetOrderUpdateManyWithWhereWithoutBranchInput[]
+    deleteMany?: BuffetOrderScalarWhereInput | BuffetOrderScalarWhereInput[]
+  }
+
+  export type OwnerLedgerEntryUncheckedUpdateManyWithoutBranchNestedInput = {
+    create?: XOR<OwnerLedgerEntryCreateWithoutBranchInput, OwnerLedgerEntryUncheckedCreateWithoutBranchInput> | OwnerLedgerEntryCreateWithoutBranchInput[] | OwnerLedgerEntryUncheckedCreateWithoutBranchInput[]
+    connectOrCreate?: OwnerLedgerEntryCreateOrConnectWithoutBranchInput | OwnerLedgerEntryCreateOrConnectWithoutBranchInput[]
+    upsert?: OwnerLedgerEntryUpsertWithWhereUniqueWithoutBranchInput | OwnerLedgerEntryUpsertWithWhereUniqueWithoutBranchInput[]
+    createMany?: OwnerLedgerEntryCreateManyBranchInputEnvelope
+    set?: OwnerLedgerEntryWhereUniqueInput | OwnerLedgerEntryWhereUniqueInput[]
+    disconnect?: OwnerLedgerEntryWhereUniqueInput | OwnerLedgerEntryWhereUniqueInput[]
+    delete?: OwnerLedgerEntryWhereUniqueInput | OwnerLedgerEntryWhereUniqueInput[]
+    connect?: OwnerLedgerEntryWhereUniqueInput | OwnerLedgerEntryWhereUniqueInput[]
+    update?: OwnerLedgerEntryUpdateWithWhereUniqueWithoutBranchInput | OwnerLedgerEntryUpdateWithWhereUniqueWithoutBranchInput[]
+    updateMany?: OwnerLedgerEntryUpdateManyWithWhereWithoutBranchInput | OwnerLedgerEntryUpdateManyWithWhereWithoutBranchInput[]
+    deleteMany?: OwnerLedgerEntryScalarWhereInput | OwnerLedgerEntryScalarWhereInput[]
   }
 
   export type BranchCreateNestedOneWithoutUsersInput = {
@@ -41208,6 +46906,94 @@ export namespace Prisma {
     update?: XOR<XOR<BranchUpdateToOneWithWhereWithoutDiscountRequestsInput, BranchUpdateWithoutDiscountRequestsInput>, BranchUncheckedUpdateWithoutDiscountRequestsInput>
   }
 
+  export type BuffetOrderCreateNestedManyWithoutItemInput = {
+    create?: XOR<BuffetOrderCreateWithoutItemInput, BuffetOrderUncheckedCreateWithoutItemInput> | BuffetOrderCreateWithoutItemInput[] | BuffetOrderUncheckedCreateWithoutItemInput[]
+    connectOrCreate?: BuffetOrderCreateOrConnectWithoutItemInput | BuffetOrderCreateOrConnectWithoutItemInput[]
+    createMany?: BuffetOrderCreateManyItemInputEnvelope
+    connect?: BuffetOrderWhereUniqueInput | BuffetOrderWhereUniqueInput[]
+  }
+
+  export type BuffetOrderUncheckedCreateNestedManyWithoutItemInput = {
+    create?: XOR<BuffetOrderCreateWithoutItemInput, BuffetOrderUncheckedCreateWithoutItemInput> | BuffetOrderCreateWithoutItemInput[] | BuffetOrderUncheckedCreateWithoutItemInput[]
+    connectOrCreate?: BuffetOrderCreateOrConnectWithoutItemInput | BuffetOrderCreateOrConnectWithoutItemInput[]
+    createMany?: BuffetOrderCreateManyItemInputEnvelope
+    connect?: BuffetOrderWhereUniqueInput | BuffetOrderWhereUniqueInput[]
+  }
+
+  export type BuffetOrderUpdateManyWithoutItemNestedInput = {
+    create?: XOR<BuffetOrderCreateWithoutItemInput, BuffetOrderUncheckedCreateWithoutItemInput> | BuffetOrderCreateWithoutItemInput[] | BuffetOrderUncheckedCreateWithoutItemInput[]
+    connectOrCreate?: BuffetOrderCreateOrConnectWithoutItemInput | BuffetOrderCreateOrConnectWithoutItemInput[]
+    upsert?: BuffetOrderUpsertWithWhereUniqueWithoutItemInput | BuffetOrderUpsertWithWhereUniqueWithoutItemInput[]
+    createMany?: BuffetOrderCreateManyItemInputEnvelope
+    set?: BuffetOrderWhereUniqueInput | BuffetOrderWhereUniqueInput[]
+    disconnect?: BuffetOrderWhereUniqueInput | BuffetOrderWhereUniqueInput[]
+    delete?: BuffetOrderWhereUniqueInput | BuffetOrderWhereUniqueInput[]
+    connect?: BuffetOrderWhereUniqueInput | BuffetOrderWhereUniqueInput[]
+    update?: BuffetOrderUpdateWithWhereUniqueWithoutItemInput | BuffetOrderUpdateWithWhereUniqueWithoutItemInput[]
+    updateMany?: BuffetOrderUpdateManyWithWhereWithoutItemInput | BuffetOrderUpdateManyWithWhereWithoutItemInput[]
+    deleteMany?: BuffetOrderScalarWhereInput | BuffetOrderScalarWhereInput[]
+  }
+
+  export type BuffetOrderUncheckedUpdateManyWithoutItemNestedInput = {
+    create?: XOR<BuffetOrderCreateWithoutItemInput, BuffetOrderUncheckedCreateWithoutItemInput> | BuffetOrderCreateWithoutItemInput[] | BuffetOrderUncheckedCreateWithoutItemInput[]
+    connectOrCreate?: BuffetOrderCreateOrConnectWithoutItemInput | BuffetOrderCreateOrConnectWithoutItemInput[]
+    upsert?: BuffetOrderUpsertWithWhereUniqueWithoutItemInput | BuffetOrderUpsertWithWhereUniqueWithoutItemInput[]
+    createMany?: BuffetOrderCreateManyItemInputEnvelope
+    set?: BuffetOrderWhereUniqueInput | BuffetOrderWhereUniqueInput[]
+    disconnect?: BuffetOrderWhereUniqueInput | BuffetOrderWhereUniqueInput[]
+    delete?: BuffetOrderWhereUniqueInput | BuffetOrderWhereUniqueInput[]
+    connect?: BuffetOrderWhereUniqueInput | BuffetOrderWhereUniqueInput[]
+    update?: BuffetOrderUpdateWithWhereUniqueWithoutItemInput | BuffetOrderUpdateWithWhereUniqueWithoutItemInput[]
+    updateMany?: BuffetOrderUpdateManyWithWhereWithoutItemInput | BuffetOrderUpdateManyWithWhereWithoutItemInput[]
+    deleteMany?: BuffetOrderScalarWhereInput | BuffetOrderScalarWhereInput[]
+  }
+
+  export type BranchCreateNestedOneWithoutBuffetOrdersInput = {
+    create?: XOR<BranchCreateWithoutBuffetOrdersInput, BranchUncheckedCreateWithoutBuffetOrdersInput>
+    connectOrCreate?: BranchCreateOrConnectWithoutBuffetOrdersInput
+    connect?: BranchWhereUniqueInput
+  }
+
+  export type BuffetItemCreateNestedOneWithoutOrdersInput = {
+    create?: XOR<BuffetItemCreateWithoutOrdersInput, BuffetItemUncheckedCreateWithoutOrdersInput>
+    connectOrCreate?: BuffetItemCreateOrConnectWithoutOrdersInput
+    connect?: BuffetItemWhereUniqueInput
+  }
+
+  export type BranchUpdateOneRequiredWithoutBuffetOrdersNestedInput = {
+    create?: XOR<BranchCreateWithoutBuffetOrdersInput, BranchUncheckedCreateWithoutBuffetOrdersInput>
+    connectOrCreate?: BranchCreateOrConnectWithoutBuffetOrdersInput
+    upsert?: BranchUpsertWithoutBuffetOrdersInput
+    connect?: BranchWhereUniqueInput
+    update?: XOR<XOR<BranchUpdateToOneWithWhereWithoutBuffetOrdersInput, BranchUpdateWithoutBuffetOrdersInput>, BranchUncheckedUpdateWithoutBuffetOrdersInput>
+  }
+
+  export type BuffetItemUpdateOneWithoutOrdersNestedInput = {
+    create?: XOR<BuffetItemCreateWithoutOrdersInput, BuffetItemUncheckedCreateWithoutOrdersInput>
+    connectOrCreate?: BuffetItemCreateOrConnectWithoutOrdersInput
+    upsert?: BuffetItemUpsertWithoutOrdersInput
+    disconnect?: BuffetItemWhereInput | boolean
+    delete?: BuffetItemWhereInput | boolean
+    connect?: BuffetItemWhereUniqueInput
+    update?: XOR<XOR<BuffetItemUpdateToOneWithWhereWithoutOrdersInput, BuffetItemUpdateWithoutOrdersInput>, BuffetItemUncheckedUpdateWithoutOrdersInput>
+  }
+
+  export type BranchCreateNestedOneWithoutOwnerLedgerEntriesInput = {
+    create?: XOR<BranchCreateWithoutOwnerLedgerEntriesInput, BranchUncheckedCreateWithoutOwnerLedgerEntriesInput>
+    connectOrCreate?: BranchCreateOrConnectWithoutOwnerLedgerEntriesInput
+    connect?: BranchWhereUniqueInput
+  }
+
+  export type BranchUpdateOneWithoutOwnerLedgerEntriesNestedInput = {
+    create?: XOR<BranchCreateWithoutOwnerLedgerEntriesInput, BranchUncheckedCreateWithoutOwnerLedgerEntriesInput>
+    connectOrCreate?: BranchCreateOrConnectWithoutOwnerLedgerEntriesInput
+    upsert?: BranchUpsertWithoutOwnerLedgerEntriesInput
+    disconnect?: BranchWhereInput | boolean
+    delete?: BranchWhereInput | boolean
+    connect?: BranchWhereUniqueInput
+    update?: XOR<XOR<BranchUpdateToOneWithWhereWithoutOwnerLedgerEntriesInput, BranchUpdateWithoutOwnerLedgerEntriesInput>, BranchUncheckedUpdateWithoutOwnerLedgerEntriesInput>
+  }
+
   export type NestedStringFilter<$PrismaModel = never> = {
     equals?: string | StringFieldRefInput<$PrismaModel>
     in?: string[] | ListStringFieldRefInput<$PrismaModel>
@@ -41594,6 +47380,9 @@ export namespace Prisma {
     customerPhone?: string | null
     chairNumber?: number
     status?: string
+    isPrepaid?: boolean
+    prepaidEnteredAt?: Date | string | null
+    bookingId?: string | null
     services?: string
     retailItems?: string
     servicesTotal?: number
@@ -41610,6 +47399,12 @@ export namespace Prisma {
     durationMinutes?: number | null
     cashierName?: string | null
     notes?: string | null
+    refundedBy?: string | null
+    refundedAt?: Date | string | null
+    refundReason?: string | null
+    editedBy?: string | null
+    editedAt?: Date | string | null
+    editReason?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     specialist?: SpecialistCreateNestedOneWithoutTicketsInput
@@ -41625,6 +47420,9 @@ export namespace Prisma {
     customerPhone?: string | null
     chairNumber?: number
     status?: string
+    isPrepaid?: boolean
+    prepaidEnteredAt?: Date | string | null
+    bookingId?: string | null
     services?: string
     retailItems?: string
     servicesTotal?: number
@@ -41641,6 +47439,12 @@ export namespace Prisma {
     durationMinutes?: number | null
     cashierName?: string | null
     notes?: string | null
+    refundedBy?: string | null
+    refundedAt?: Date | string | null
+    refundReason?: string | null
+    editedBy?: string | null
+    editedAt?: Date | string | null
+    editReason?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
   }
@@ -42223,6 +48027,100 @@ export namespace Prisma {
     skipDuplicates?: boolean
   }
 
+  export type BuffetOrderCreateWithoutBranchInput = {
+    id?: string
+    itemName: string
+    category?: string
+    quantity?: number
+    usageType: string
+    unitCost?: number
+    totalCost?: number
+    unitPrice?: number
+    totalPrice?: number
+    recipientName?: string | null
+    recipientUserId?: string | null
+    ticketId?: string | null
+    ticketNumber?: string | null
+    recordedByUserId?: string | null
+    recordedByName: string
+    notes?: string | null
+    createdAt?: Date | string
+    item?: BuffetItemCreateNestedOneWithoutOrdersInput
+  }
+
+  export type BuffetOrderUncheckedCreateWithoutBranchInput = {
+    id?: string
+    itemId?: string | null
+    itemName: string
+    category?: string
+    quantity?: number
+    usageType: string
+    unitCost?: number
+    totalCost?: number
+    unitPrice?: number
+    totalPrice?: number
+    recipientName?: string | null
+    recipientUserId?: string | null
+    ticketId?: string | null
+    ticketNumber?: string | null
+    recordedByUserId?: string | null
+    recordedByName: string
+    notes?: string | null
+    createdAt?: Date | string
+  }
+
+  export type BuffetOrderCreateOrConnectWithoutBranchInput = {
+    where: BuffetOrderWhereUniqueInput
+    create: XOR<BuffetOrderCreateWithoutBranchInput, BuffetOrderUncheckedCreateWithoutBranchInput>
+  }
+
+  export type BuffetOrderCreateManyBranchInputEnvelope = {
+    data: BuffetOrderCreateManyBranchInput | BuffetOrderCreateManyBranchInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type OwnerLedgerEntryCreateWithoutBranchInput = {
+    id?: string
+    ownerUserId: string
+    ownerName?: string
+    entryType?: string
+    category?: string
+    direction?: string
+    amount: number
+    description: string
+    receiptNote?: string | null
+    recordedByUserId?: string | null
+    recordedByName: string
+    entryDate?: Date | string
+    createdAt?: Date | string
+  }
+
+  export type OwnerLedgerEntryUncheckedCreateWithoutBranchInput = {
+    id?: string
+    ownerUserId: string
+    ownerName?: string
+    entryType?: string
+    category?: string
+    direction?: string
+    amount: number
+    description: string
+    receiptNote?: string | null
+    recordedByUserId?: string | null
+    recordedByName: string
+    entryDate?: Date | string
+    createdAt?: Date | string
+  }
+
+  export type OwnerLedgerEntryCreateOrConnectWithoutBranchInput = {
+    where: OwnerLedgerEntryWhereUniqueInput
+    create: XOR<OwnerLedgerEntryCreateWithoutBranchInput, OwnerLedgerEntryUncheckedCreateWithoutBranchInput>
+  }
+
+  export type OwnerLedgerEntryCreateManyBranchInputEnvelope = {
+    data: OwnerLedgerEntryCreateManyBranchInput | OwnerLedgerEntryCreateManyBranchInput[]
+    skipDuplicates?: boolean
+  }
+
   export type UserUpsertWithWhereUniqueWithoutBranchInput = {
     where: UserWhereUniqueInput
     update: XOR<UserUpdateWithoutBranchInput, UserUncheckedUpdateWithoutBranchInput>
@@ -42365,6 +48263,9 @@ export namespace Prisma {
     customerPhone?: StringNullableFilter<"Ticket"> | string | null
     chairNumber?: IntFilter<"Ticket"> | number
     status?: StringFilter<"Ticket"> | string
+    isPrepaid?: BoolFilter<"Ticket"> | boolean
+    prepaidEnteredAt?: DateTimeNullableFilter<"Ticket"> | Date | string | null
+    bookingId?: StringNullableFilter<"Ticket"> | string | null
     services?: StringFilter<"Ticket"> | string
     retailItems?: StringFilter<"Ticket"> | string
     servicesTotal?: FloatFilter<"Ticket"> | number
@@ -42381,6 +48282,12 @@ export namespace Prisma {
     durationMinutes?: IntNullableFilter<"Ticket"> | number | null
     cashierName?: StringNullableFilter<"Ticket"> | string | null
     notes?: StringNullableFilter<"Ticket"> | string | null
+    refundedBy?: StringNullableFilter<"Ticket"> | string | null
+    refundedAt?: DateTimeNullableFilter<"Ticket"> | Date | string | null
+    refundReason?: StringNullableFilter<"Ticket"> | string | null
+    editedBy?: StringNullableFilter<"Ticket"> | string | null
+    editedAt?: DateTimeNullableFilter<"Ticket"> | Date | string | null
+    editReason?: StringNullableFilter<"Ticket"> | string | null
     createdAt?: DateTimeFilter<"Ticket"> | Date | string
     updatedAt?: DateTimeFilter<"Ticket"> | Date | string
   }
@@ -42846,6 +48753,83 @@ export namespace Prisma {
     updatedAt?: DateTimeFilter<"DiscountRequest"> | Date | string
   }
 
+  export type BuffetOrderUpsertWithWhereUniqueWithoutBranchInput = {
+    where: BuffetOrderWhereUniqueInput
+    update: XOR<BuffetOrderUpdateWithoutBranchInput, BuffetOrderUncheckedUpdateWithoutBranchInput>
+    create: XOR<BuffetOrderCreateWithoutBranchInput, BuffetOrderUncheckedCreateWithoutBranchInput>
+  }
+
+  export type BuffetOrderUpdateWithWhereUniqueWithoutBranchInput = {
+    where: BuffetOrderWhereUniqueInput
+    data: XOR<BuffetOrderUpdateWithoutBranchInput, BuffetOrderUncheckedUpdateWithoutBranchInput>
+  }
+
+  export type BuffetOrderUpdateManyWithWhereWithoutBranchInput = {
+    where: BuffetOrderScalarWhereInput
+    data: XOR<BuffetOrderUpdateManyMutationInput, BuffetOrderUncheckedUpdateManyWithoutBranchInput>
+  }
+
+  export type BuffetOrderScalarWhereInput = {
+    AND?: BuffetOrderScalarWhereInput | BuffetOrderScalarWhereInput[]
+    OR?: BuffetOrderScalarWhereInput[]
+    NOT?: BuffetOrderScalarWhereInput | BuffetOrderScalarWhereInput[]
+    id?: StringFilter<"BuffetOrder"> | string
+    branchId?: StringFilter<"BuffetOrder"> | string
+    itemId?: StringNullableFilter<"BuffetOrder"> | string | null
+    itemName?: StringFilter<"BuffetOrder"> | string
+    category?: StringFilter<"BuffetOrder"> | string
+    quantity?: IntFilter<"BuffetOrder"> | number
+    usageType?: StringFilter<"BuffetOrder"> | string
+    unitCost?: FloatFilter<"BuffetOrder"> | number
+    totalCost?: FloatFilter<"BuffetOrder"> | number
+    unitPrice?: FloatFilter<"BuffetOrder"> | number
+    totalPrice?: FloatFilter<"BuffetOrder"> | number
+    recipientName?: StringNullableFilter<"BuffetOrder"> | string | null
+    recipientUserId?: StringNullableFilter<"BuffetOrder"> | string | null
+    ticketId?: StringNullableFilter<"BuffetOrder"> | string | null
+    ticketNumber?: StringNullableFilter<"BuffetOrder"> | string | null
+    recordedByUserId?: StringNullableFilter<"BuffetOrder"> | string | null
+    recordedByName?: StringFilter<"BuffetOrder"> | string
+    notes?: StringNullableFilter<"BuffetOrder"> | string | null
+    createdAt?: DateTimeFilter<"BuffetOrder"> | Date | string
+  }
+
+  export type OwnerLedgerEntryUpsertWithWhereUniqueWithoutBranchInput = {
+    where: OwnerLedgerEntryWhereUniqueInput
+    update: XOR<OwnerLedgerEntryUpdateWithoutBranchInput, OwnerLedgerEntryUncheckedUpdateWithoutBranchInput>
+    create: XOR<OwnerLedgerEntryCreateWithoutBranchInput, OwnerLedgerEntryUncheckedCreateWithoutBranchInput>
+  }
+
+  export type OwnerLedgerEntryUpdateWithWhereUniqueWithoutBranchInput = {
+    where: OwnerLedgerEntryWhereUniqueInput
+    data: XOR<OwnerLedgerEntryUpdateWithoutBranchInput, OwnerLedgerEntryUncheckedUpdateWithoutBranchInput>
+  }
+
+  export type OwnerLedgerEntryUpdateManyWithWhereWithoutBranchInput = {
+    where: OwnerLedgerEntryScalarWhereInput
+    data: XOR<OwnerLedgerEntryUpdateManyMutationInput, OwnerLedgerEntryUncheckedUpdateManyWithoutBranchInput>
+  }
+
+  export type OwnerLedgerEntryScalarWhereInput = {
+    AND?: OwnerLedgerEntryScalarWhereInput | OwnerLedgerEntryScalarWhereInput[]
+    OR?: OwnerLedgerEntryScalarWhereInput[]
+    NOT?: OwnerLedgerEntryScalarWhereInput | OwnerLedgerEntryScalarWhereInput[]
+    id?: StringFilter<"OwnerLedgerEntry"> | string
+    ownerUserId?: StringFilter<"OwnerLedgerEntry"> | string
+    ownerName?: StringFilter<"OwnerLedgerEntry"> | string
+    branchId?: StringNullableFilter<"OwnerLedgerEntry"> | string | null
+    entryType?: StringFilter<"OwnerLedgerEntry"> | string
+    category?: StringFilter<"OwnerLedgerEntry"> | string
+    direction?: StringFilter<"OwnerLedgerEntry"> | string
+    amount?: FloatFilter<"OwnerLedgerEntry"> | number
+    description?: StringFilter<"OwnerLedgerEntry"> | string
+    receiptNote?: StringNullableFilter<"OwnerLedgerEntry"> | string | null
+    recordedByUserId?: StringNullableFilter<"OwnerLedgerEntry"> | string | null
+    recordedByName?: StringFilter<"OwnerLedgerEntry"> | string
+    entryDate?: DateTimeFilter<"OwnerLedgerEntry"> | Date | string
+    createdAt?: DateTimeFilter<"OwnerLedgerEntry"> | Date | string
+  }
+
   export type BranchCreateWithoutUsersInput = {
     id?: string
     name: string
@@ -42872,6 +48856,8 @@ export namespace Prisma {
     cameras?: SecurityCameraCreateNestedManyWithoutBranchInput
     staffDossiers?: StaffDossierCreateNestedManyWithoutBranchInput
     discountRequests?: DiscountRequestCreateNestedManyWithoutBranchInput
+    buffetOrders?: BuffetOrderCreateNestedManyWithoutBranchInput
+    ownerLedgerEntries?: OwnerLedgerEntryCreateNestedManyWithoutBranchInput
   }
 
   export type BranchUncheckedCreateWithoutUsersInput = {
@@ -42900,6 +48886,8 @@ export namespace Prisma {
     cameras?: SecurityCameraUncheckedCreateNestedManyWithoutBranchInput
     staffDossiers?: StaffDossierUncheckedCreateNestedManyWithoutBranchInput
     discountRequests?: DiscountRequestUncheckedCreateNestedManyWithoutBranchInput
+    buffetOrders?: BuffetOrderUncheckedCreateNestedManyWithoutBranchInput
+    ownerLedgerEntries?: OwnerLedgerEntryUncheckedCreateNestedManyWithoutBranchInput
   }
 
   export type BranchCreateOrConnectWithoutUsersInput = {
@@ -43031,6 +49019,8 @@ export namespace Prisma {
     cameras?: SecurityCameraUpdateManyWithoutBranchNestedInput
     staffDossiers?: StaffDossierUpdateManyWithoutBranchNestedInput
     discountRequests?: DiscountRequestUpdateManyWithoutBranchNestedInput
+    buffetOrders?: BuffetOrderUpdateManyWithoutBranchNestedInput
+    ownerLedgerEntries?: OwnerLedgerEntryUpdateManyWithoutBranchNestedInput
   }
 
   export type BranchUncheckedUpdateWithoutUsersInput = {
@@ -43059,6 +49049,8 @@ export namespace Prisma {
     cameras?: SecurityCameraUncheckedUpdateManyWithoutBranchNestedInput
     staffDossiers?: StaffDossierUncheckedUpdateManyWithoutBranchNestedInput
     discountRequests?: DiscountRequestUncheckedUpdateManyWithoutBranchNestedInput
+    buffetOrders?: BuffetOrderUncheckedUpdateManyWithoutBranchNestedInput
+    ownerLedgerEntries?: OwnerLedgerEntryUncheckedUpdateManyWithoutBranchNestedInput
   }
 
   export type SpecialistUpsertWithoutUserInput = {
@@ -43195,6 +49187,8 @@ export namespace Prisma {
     cameras?: SecurityCameraCreateNestedManyWithoutBranchInput
     staffDossiers?: StaffDossierCreateNestedManyWithoutBranchInput
     discountRequests?: DiscountRequestCreateNestedManyWithoutBranchInput
+    buffetOrders?: BuffetOrderCreateNestedManyWithoutBranchInput
+    ownerLedgerEntries?: OwnerLedgerEntryCreateNestedManyWithoutBranchInput
   }
 
   export type BranchUncheckedCreateWithoutSpecialistsInput = {
@@ -43223,6 +49217,8 @@ export namespace Prisma {
     cameras?: SecurityCameraUncheckedCreateNestedManyWithoutBranchInput
     staffDossiers?: StaffDossierUncheckedCreateNestedManyWithoutBranchInput
     discountRequests?: DiscountRequestUncheckedCreateNestedManyWithoutBranchInput
+    buffetOrders?: BuffetOrderUncheckedCreateNestedManyWithoutBranchInput
+    ownerLedgerEntries?: OwnerLedgerEntryUncheckedCreateNestedManyWithoutBranchInput
   }
 
   export type BranchCreateOrConnectWithoutSpecialistsInput = {
@@ -43287,6 +49283,9 @@ export namespace Prisma {
     customerPhone?: string | null
     chairNumber?: number
     status?: string
+    isPrepaid?: boolean
+    prepaidEnteredAt?: Date | string | null
+    bookingId?: string | null
     services?: string
     retailItems?: string
     servicesTotal?: number
@@ -43303,6 +49302,12 @@ export namespace Prisma {
     durationMinutes?: number | null
     cashierName?: string | null
     notes?: string | null
+    refundedBy?: string | null
+    refundedAt?: Date | string | null
+    refundReason?: string | null
+    editedBy?: string | null
+    editedAt?: Date | string | null
+    editReason?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     branch: BranchCreateNestedOneWithoutTicketsInput
@@ -43318,6 +49323,9 @@ export namespace Prisma {
     customerPhone?: string | null
     chairNumber?: number
     status?: string
+    isPrepaid?: boolean
+    prepaidEnteredAt?: Date | string | null
+    bookingId?: string | null
     services?: string
     retailItems?: string
     servicesTotal?: number
@@ -43334,6 +49342,12 @@ export namespace Prisma {
     durationMinutes?: number | null
     cashierName?: string | null
     notes?: string | null
+    refundedBy?: string | null
+    refundedAt?: Date | string | null
+    refundReason?: string | null
+    editedBy?: string | null
+    editedAt?: Date | string | null
+    editReason?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
   }
@@ -43458,6 +49472,8 @@ export namespace Prisma {
     cameras?: SecurityCameraUpdateManyWithoutBranchNestedInput
     staffDossiers?: StaffDossierUpdateManyWithoutBranchNestedInput
     discountRequests?: DiscountRequestUpdateManyWithoutBranchNestedInput
+    buffetOrders?: BuffetOrderUpdateManyWithoutBranchNestedInput
+    ownerLedgerEntries?: OwnerLedgerEntryUpdateManyWithoutBranchNestedInput
   }
 
   export type BranchUncheckedUpdateWithoutSpecialistsInput = {
@@ -43486,6 +49502,8 @@ export namespace Prisma {
     cameras?: SecurityCameraUncheckedUpdateManyWithoutBranchNestedInput
     staffDossiers?: StaffDossierUncheckedUpdateManyWithoutBranchNestedInput
     discountRequests?: DiscountRequestUncheckedUpdateManyWithoutBranchNestedInput
+    buffetOrders?: BuffetOrderUncheckedUpdateManyWithoutBranchNestedInput
+    ownerLedgerEntries?: OwnerLedgerEntryUncheckedUpdateManyWithoutBranchNestedInput
   }
 
   export type BookingUpsertWithWhereUniqueWithoutSpecialistInput = {
@@ -43593,6 +49611,9 @@ export namespace Prisma {
     customerPhone?: string | null
     chairNumber?: number
     status?: string
+    isPrepaid?: boolean
+    prepaidEnteredAt?: Date | string | null
+    bookingId?: string | null
     services?: string
     retailItems?: string
     servicesTotal?: number
@@ -43609,6 +49630,12 @@ export namespace Prisma {
     durationMinutes?: number | null
     cashierName?: string | null
     notes?: string | null
+    refundedBy?: string | null
+    refundedAt?: Date | string | null
+    refundReason?: string | null
+    editedBy?: string | null
+    editedAt?: Date | string | null
+    editReason?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     branch: BranchCreateNestedOneWithoutTicketsInput
@@ -43624,6 +49651,9 @@ export namespace Prisma {
     customerPhone?: string | null
     chairNumber?: number
     status?: string
+    isPrepaid?: boolean
+    prepaidEnteredAt?: Date | string | null
+    bookingId?: string | null
     services?: string
     retailItems?: string
     servicesTotal?: number
@@ -43640,6 +49670,12 @@ export namespace Prisma {
     durationMinutes?: number | null
     cashierName?: string | null
     notes?: string | null
+    refundedBy?: string | null
+    refundedAt?: Date | string | null
+    refundReason?: string | null
+    editedBy?: string | null
+    editedAt?: Date | string | null
+    editReason?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
   }
@@ -43696,6 +49732,12 @@ export namespace Prisma {
     verificationCode?: string | null
     avatar?: string | null
     notes?: string | null
+    customerType?: string
+    followUpNote?: string | null
+    followUpDate?: string | null
+    preferredBranch?: string | null
+    source?: string | null
+    addedByName?: string | null
     vipLevel?: string
     totalVisits?: number
     totalSpent?: number
@@ -43714,6 +49756,12 @@ export namespace Prisma {
     verificationCode?: string | null
     avatar?: string | null
     notes?: string | null
+    customerType?: string
+    followUpNote?: string | null
+    followUpDate?: string | null
+    preferredBranch?: string | null
+    source?: string | null
+    addedByName?: string | null
     vipLevel?: string
     totalVisits?: number
     totalSpent?: number
@@ -43753,6 +49801,8 @@ export namespace Prisma {
     cameras?: SecurityCameraCreateNestedManyWithoutBranchInput
     staffDossiers?: StaffDossierCreateNestedManyWithoutBranchInput
     discountRequests?: DiscountRequestCreateNestedManyWithoutBranchInput
+    buffetOrders?: BuffetOrderCreateNestedManyWithoutBranchInput
+    ownerLedgerEntries?: OwnerLedgerEntryCreateNestedManyWithoutBranchInput
   }
 
   export type BranchUncheckedCreateWithoutBookingsInput = {
@@ -43781,6 +49831,8 @@ export namespace Prisma {
     cameras?: SecurityCameraUncheckedCreateNestedManyWithoutBranchInput
     staffDossiers?: StaffDossierUncheckedCreateNestedManyWithoutBranchInput
     discountRequests?: DiscountRequestUncheckedCreateNestedManyWithoutBranchInput
+    buffetOrders?: BuffetOrderUncheckedCreateNestedManyWithoutBranchInput
+    ownerLedgerEntries?: OwnerLedgerEntryUncheckedCreateNestedManyWithoutBranchInput
   }
 
   export type BranchCreateOrConnectWithoutBookingsInput = {
@@ -43860,6 +49912,12 @@ export namespace Prisma {
     verificationCode?: NullableStringFieldUpdateOperationsInput | string | null
     avatar?: NullableStringFieldUpdateOperationsInput | string | null
     notes?: NullableStringFieldUpdateOperationsInput | string | null
+    customerType?: StringFieldUpdateOperationsInput | string
+    followUpNote?: NullableStringFieldUpdateOperationsInput | string | null
+    followUpDate?: NullableStringFieldUpdateOperationsInput | string | null
+    preferredBranch?: NullableStringFieldUpdateOperationsInput | string | null
+    source?: NullableStringFieldUpdateOperationsInput | string | null
+    addedByName?: NullableStringFieldUpdateOperationsInput | string | null
     vipLevel?: StringFieldUpdateOperationsInput | string
     totalVisits?: IntFieldUpdateOperationsInput | number
     totalSpent?: FloatFieldUpdateOperationsInput | number
@@ -43878,6 +49936,12 @@ export namespace Prisma {
     verificationCode?: NullableStringFieldUpdateOperationsInput | string | null
     avatar?: NullableStringFieldUpdateOperationsInput | string | null
     notes?: NullableStringFieldUpdateOperationsInput | string | null
+    customerType?: StringFieldUpdateOperationsInput | string
+    followUpNote?: NullableStringFieldUpdateOperationsInput | string | null
+    followUpDate?: NullableStringFieldUpdateOperationsInput | string | null
+    preferredBranch?: NullableStringFieldUpdateOperationsInput | string | null
+    source?: NullableStringFieldUpdateOperationsInput | string | null
+    addedByName?: NullableStringFieldUpdateOperationsInput | string | null
     vipLevel?: StringFieldUpdateOperationsInput | string
     totalVisits?: IntFieldUpdateOperationsInput | number
     totalSpent?: FloatFieldUpdateOperationsInput | number
@@ -43923,6 +49987,8 @@ export namespace Prisma {
     cameras?: SecurityCameraUpdateManyWithoutBranchNestedInput
     staffDossiers?: StaffDossierUpdateManyWithoutBranchNestedInput
     discountRequests?: DiscountRequestUpdateManyWithoutBranchNestedInput
+    buffetOrders?: BuffetOrderUpdateManyWithoutBranchNestedInput
+    ownerLedgerEntries?: OwnerLedgerEntryUpdateManyWithoutBranchNestedInput
   }
 
   export type BranchUncheckedUpdateWithoutBookingsInput = {
@@ -43951,6 +50017,8 @@ export namespace Prisma {
     cameras?: SecurityCameraUncheckedUpdateManyWithoutBranchNestedInput
     staffDossiers?: StaffDossierUncheckedUpdateManyWithoutBranchNestedInput
     discountRequests?: DiscountRequestUncheckedUpdateManyWithoutBranchNestedInput
+    buffetOrders?: BuffetOrderUncheckedUpdateManyWithoutBranchNestedInput
+    ownerLedgerEntries?: OwnerLedgerEntryUncheckedUpdateManyWithoutBranchNestedInput
   }
 
   export type SpecialistUpsertWithoutBookingsInput = {
@@ -44036,6 +50104,8 @@ export namespace Prisma {
     cameras?: SecurityCameraCreateNestedManyWithoutBranchInput
     staffDossiers?: StaffDossierCreateNestedManyWithoutBranchInput
     discountRequests?: DiscountRequestCreateNestedManyWithoutBranchInput
+    buffetOrders?: BuffetOrderCreateNestedManyWithoutBranchInput
+    ownerLedgerEntries?: OwnerLedgerEntryCreateNestedManyWithoutBranchInput
   }
 
   export type BranchUncheckedCreateWithoutTicketsInput = {
@@ -44064,6 +50134,8 @@ export namespace Prisma {
     cameras?: SecurityCameraUncheckedCreateNestedManyWithoutBranchInput
     staffDossiers?: StaffDossierUncheckedCreateNestedManyWithoutBranchInput
     discountRequests?: DiscountRequestUncheckedCreateNestedManyWithoutBranchInput
+    buffetOrders?: BuffetOrderUncheckedCreateNestedManyWithoutBranchInput
+    ownerLedgerEntries?: OwnerLedgerEntryUncheckedCreateNestedManyWithoutBranchInput
   }
 
   export type BranchCreateOrConnectWithoutTicketsInput = {
@@ -44132,6 +50204,12 @@ export namespace Prisma {
     verificationCode?: string | null
     avatar?: string | null
     notes?: string | null
+    customerType?: string
+    followUpNote?: string | null
+    followUpDate?: string | null
+    preferredBranch?: string | null
+    source?: string | null
+    addedByName?: string | null
     vipLevel?: string
     totalVisits?: number
     totalSpent?: number
@@ -44150,6 +50228,12 @@ export namespace Prisma {
     verificationCode?: string | null
     avatar?: string | null
     notes?: string | null
+    customerType?: string
+    followUpNote?: string | null
+    followUpDate?: string | null
+    preferredBranch?: string | null
+    source?: string | null
+    addedByName?: string | null
     vipLevel?: string
     totalVisits?: number
     totalSpent?: number
@@ -44200,6 +50284,8 @@ export namespace Prisma {
     cameras?: SecurityCameraUpdateManyWithoutBranchNestedInput
     staffDossiers?: StaffDossierUpdateManyWithoutBranchNestedInput
     discountRequests?: DiscountRequestUpdateManyWithoutBranchNestedInput
+    buffetOrders?: BuffetOrderUpdateManyWithoutBranchNestedInput
+    ownerLedgerEntries?: OwnerLedgerEntryUpdateManyWithoutBranchNestedInput
   }
 
   export type BranchUncheckedUpdateWithoutTicketsInput = {
@@ -44228,6 +50314,8 @@ export namespace Prisma {
     cameras?: SecurityCameraUncheckedUpdateManyWithoutBranchNestedInput
     staffDossiers?: StaffDossierUncheckedUpdateManyWithoutBranchNestedInput
     discountRequests?: DiscountRequestUncheckedUpdateManyWithoutBranchNestedInput
+    buffetOrders?: BuffetOrderUncheckedUpdateManyWithoutBranchNestedInput
+    ownerLedgerEntries?: OwnerLedgerEntryUncheckedUpdateManyWithoutBranchNestedInput
   }
 
   export type SpecialistUpsertWithoutTicketsInput = {
@@ -44308,6 +50396,12 @@ export namespace Prisma {
     verificationCode?: NullableStringFieldUpdateOperationsInput | string | null
     avatar?: NullableStringFieldUpdateOperationsInput | string | null
     notes?: NullableStringFieldUpdateOperationsInput | string | null
+    customerType?: StringFieldUpdateOperationsInput | string
+    followUpNote?: NullableStringFieldUpdateOperationsInput | string | null
+    followUpDate?: NullableStringFieldUpdateOperationsInput | string | null
+    preferredBranch?: NullableStringFieldUpdateOperationsInput | string | null
+    source?: NullableStringFieldUpdateOperationsInput | string | null
+    addedByName?: NullableStringFieldUpdateOperationsInput | string | null
     vipLevel?: StringFieldUpdateOperationsInput | string
     totalVisits?: IntFieldUpdateOperationsInput | number
     totalSpent?: FloatFieldUpdateOperationsInput | number
@@ -44326,6 +50420,12 @@ export namespace Prisma {
     verificationCode?: NullableStringFieldUpdateOperationsInput | string | null
     avatar?: NullableStringFieldUpdateOperationsInput | string | null
     notes?: NullableStringFieldUpdateOperationsInput | string | null
+    customerType?: StringFieldUpdateOperationsInput | string
+    followUpNote?: NullableStringFieldUpdateOperationsInput | string | null
+    followUpDate?: NullableStringFieldUpdateOperationsInput | string | null
+    preferredBranch?: NullableStringFieldUpdateOperationsInput | string | null
+    source?: NullableStringFieldUpdateOperationsInput | string | null
+    addedByName?: NullableStringFieldUpdateOperationsInput | string | null
     vipLevel?: StringFieldUpdateOperationsInput | string
     totalVisits?: IntFieldUpdateOperationsInput | number
     totalSpent?: FloatFieldUpdateOperationsInput | number
@@ -44360,6 +50460,8 @@ export namespace Prisma {
     cameras?: SecurityCameraCreateNestedManyWithoutBranchInput
     staffDossiers?: StaffDossierCreateNestedManyWithoutBranchInput
     discountRequests?: DiscountRequestCreateNestedManyWithoutBranchInput
+    buffetOrders?: BuffetOrderCreateNestedManyWithoutBranchInput
+    ownerLedgerEntries?: OwnerLedgerEntryCreateNestedManyWithoutBranchInput
   }
 
   export type BranchUncheckedCreateWithoutProductsInput = {
@@ -44388,6 +50490,8 @@ export namespace Prisma {
     cameras?: SecurityCameraUncheckedCreateNestedManyWithoutBranchInput
     staffDossiers?: StaffDossierUncheckedCreateNestedManyWithoutBranchInput
     discountRequests?: DiscountRequestUncheckedCreateNestedManyWithoutBranchInput
+    buffetOrders?: BuffetOrderUncheckedCreateNestedManyWithoutBranchInput
+    ownerLedgerEntries?: OwnerLedgerEntryUncheckedCreateNestedManyWithoutBranchInput
   }
 
   export type BranchCreateOrConnectWithoutProductsInput = {
@@ -44544,6 +50648,8 @@ export namespace Prisma {
     cameras?: SecurityCameraUpdateManyWithoutBranchNestedInput
     staffDossiers?: StaffDossierUpdateManyWithoutBranchNestedInput
     discountRequests?: DiscountRequestUpdateManyWithoutBranchNestedInput
+    buffetOrders?: BuffetOrderUpdateManyWithoutBranchNestedInput
+    ownerLedgerEntries?: OwnerLedgerEntryUpdateManyWithoutBranchNestedInput
   }
 
   export type BranchUncheckedUpdateWithoutProductsInput = {
@@ -44572,6 +50678,8 @@ export namespace Prisma {
     cameras?: SecurityCameraUncheckedUpdateManyWithoutBranchNestedInput
     staffDossiers?: StaffDossierUncheckedUpdateManyWithoutBranchNestedInput
     discountRequests?: DiscountRequestUncheckedUpdateManyWithoutBranchNestedInput
+    buffetOrders?: BuffetOrderUncheckedUpdateManyWithoutBranchNestedInput
+    ownerLedgerEntries?: OwnerLedgerEntryUncheckedUpdateManyWithoutBranchNestedInput
   }
 
   export type StockPurchaseUpsertWithWhereUniqueWithoutProductInput = {
@@ -44717,6 +50825,8 @@ export namespace Prisma {
     cameras?: SecurityCameraCreateNestedManyWithoutBranchInput
     staffDossiers?: StaffDossierCreateNestedManyWithoutBranchInput
     discountRequests?: DiscountRequestCreateNestedManyWithoutBranchInput
+    buffetOrders?: BuffetOrderCreateNestedManyWithoutBranchInput
+    ownerLedgerEntries?: OwnerLedgerEntryCreateNestedManyWithoutBranchInput
   }
 
   export type BranchUncheckedCreateWithoutLedgersInput = {
@@ -44745,6 +50855,8 @@ export namespace Prisma {
     cameras?: SecurityCameraUncheckedCreateNestedManyWithoutBranchInput
     staffDossiers?: StaffDossierUncheckedCreateNestedManyWithoutBranchInput
     discountRequests?: DiscountRequestUncheckedCreateNestedManyWithoutBranchInput
+    buffetOrders?: BuffetOrderUncheckedCreateNestedManyWithoutBranchInput
+    ownerLedgerEntries?: OwnerLedgerEntryUncheckedCreateNestedManyWithoutBranchInput
   }
 
   export type BranchCreateOrConnectWithoutLedgersInput = {
@@ -44846,6 +50958,8 @@ export namespace Prisma {
     cameras?: SecurityCameraUpdateManyWithoutBranchNestedInput
     staffDossiers?: StaffDossierUpdateManyWithoutBranchNestedInput
     discountRequests?: DiscountRequestUpdateManyWithoutBranchNestedInput
+    buffetOrders?: BuffetOrderUpdateManyWithoutBranchNestedInput
+    ownerLedgerEntries?: OwnerLedgerEntryUpdateManyWithoutBranchNestedInput
   }
 
   export type BranchUncheckedUpdateWithoutLedgersInput = {
@@ -44874,6 +50988,8 @@ export namespace Prisma {
     cameras?: SecurityCameraUncheckedUpdateManyWithoutBranchNestedInput
     staffDossiers?: StaffDossierUncheckedUpdateManyWithoutBranchNestedInput
     discountRequests?: DiscountRequestUncheckedUpdateManyWithoutBranchNestedInput
+    buffetOrders?: BuffetOrderUncheckedUpdateManyWithoutBranchNestedInput
+    ownerLedgerEntries?: OwnerLedgerEntryUncheckedUpdateManyWithoutBranchNestedInput
   }
 
   export type BranchCreateWithoutOffersInput = {
@@ -44902,6 +51018,8 @@ export namespace Prisma {
     cameras?: SecurityCameraCreateNestedManyWithoutBranchInput
     staffDossiers?: StaffDossierCreateNestedManyWithoutBranchInput
     discountRequests?: DiscountRequestCreateNestedManyWithoutBranchInput
+    buffetOrders?: BuffetOrderCreateNestedManyWithoutBranchInput
+    ownerLedgerEntries?: OwnerLedgerEntryCreateNestedManyWithoutBranchInput
   }
 
   export type BranchUncheckedCreateWithoutOffersInput = {
@@ -44930,6 +51048,8 @@ export namespace Prisma {
     cameras?: SecurityCameraUncheckedCreateNestedManyWithoutBranchInput
     staffDossiers?: StaffDossierUncheckedCreateNestedManyWithoutBranchInput
     discountRequests?: DiscountRequestUncheckedCreateNestedManyWithoutBranchInput
+    buffetOrders?: BuffetOrderUncheckedCreateNestedManyWithoutBranchInput
+    ownerLedgerEntries?: OwnerLedgerEntryUncheckedCreateNestedManyWithoutBranchInput
   }
 
   export type BranchCreateOrConnectWithoutOffersInput = {
@@ -44974,6 +51094,8 @@ export namespace Prisma {
     cameras?: SecurityCameraUpdateManyWithoutBranchNestedInput
     staffDossiers?: StaffDossierUpdateManyWithoutBranchNestedInput
     discountRequests?: DiscountRequestUpdateManyWithoutBranchNestedInput
+    buffetOrders?: BuffetOrderUpdateManyWithoutBranchNestedInput
+    ownerLedgerEntries?: OwnerLedgerEntryUpdateManyWithoutBranchNestedInput
   }
 
   export type BranchUncheckedUpdateWithoutOffersInput = {
@@ -45002,6 +51124,8 @@ export namespace Prisma {
     cameras?: SecurityCameraUncheckedUpdateManyWithoutBranchNestedInput
     staffDossiers?: StaffDossierUncheckedUpdateManyWithoutBranchNestedInput
     discountRequests?: DiscountRequestUncheckedUpdateManyWithoutBranchNestedInput
+    buffetOrders?: BuffetOrderUncheckedUpdateManyWithoutBranchNestedInput
+    ownerLedgerEntries?: OwnerLedgerEntryUncheckedUpdateManyWithoutBranchNestedInput
   }
 
   export type BranchCreateWithoutChatMessagesInput = {
@@ -45030,6 +51154,8 @@ export namespace Prisma {
     cameras?: SecurityCameraCreateNestedManyWithoutBranchInput
     staffDossiers?: StaffDossierCreateNestedManyWithoutBranchInput
     discountRequests?: DiscountRequestCreateNestedManyWithoutBranchInput
+    buffetOrders?: BuffetOrderCreateNestedManyWithoutBranchInput
+    ownerLedgerEntries?: OwnerLedgerEntryCreateNestedManyWithoutBranchInput
   }
 
   export type BranchUncheckedCreateWithoutChatMessagesInput = {
@@ -45058,6 +51184,8 @@ export namespace Prisma {
     cameras?: SecurityCameraUncheckedCreateNestedManyWithoutBranchInput
     staffDossiers?: StaffDossierUncheckedCreateNestedManyWithoutBranchInput
     discountRequests?: DiscountRequestUncheckedCreateNestedManyWithoutBranchInput
+    buffetOrders?: BuffetOrderUncheckedCreateNestedManyWithoutBranchInput
+    ownerLedgerEntries?: OwnerLedgerEntryUncheckedCreateNestedManyWithoutBranchInput
   }
 
   export type BranchCreateOrConnectWithoutChatMessagesInput = {
@@ -45102,6 +51230,8 @@ export namespace Prisma {
     cameras?: SecurityCameraUpdateManyWithoutBranchNestedInput
     staffDossiers?: StaffDossierUpdateManyWithoutBranchNestedInput
     discountRequests?: DiscountRequestUpdateManyWithoutBranchNestedInput
+    buffetOrders?: BuffetOrderUpdateManyWithoutBranchNestedInput
+    ownerLedgerEntries?: OwnerLedgerEntryUpdateManyWithoutBranchNestedInput
   }
 
   export type BranchUncheckedUpdateWithoutChatMessagesInput = {
@@ -45130,6 +51260,8 @@ export namespace Prisma {
     cameras?: SecurityCameraUncheckedUpdateManyWithoutBranchNestedInput
     staffDossiers?: StaffDossierUncheckedUpdateManyWithoutBranchNestedInput
     discountRequests?: DiscountRequestUncheckedUpdateManyWithoutBranchNestedInput
+    buffetOrders?: BuffetOrderUncheckedUpdateManyWithoutBranchNestedInput
+    ownerLedgerEntries?: OwnerLedgerEntryUncheckedUpdateManyWithoutBranchNestedInput
   }
 
   export type BranchCreateWithoutShiftsInput = {
@@ -45158,6 +51290,8 @@ export namespace Prisma {
     cameras?: SecurityCameraCreateNestedManyWithoutBranchInput
     staffDossiers?: StaffDossierCreateNestedManyWithoutBranchInput
     discountRequests?: DiscountRequestCreateNestedManyWithoutBranchInput
+    buffetOrders?: BuffetOrderCreateNestedManyWithoutBranchInput
+    ownerLedgerEntries?: OwnerLedgerEntryCreateNestedManyWithoutBranchInput
   }
 
   export type BranchUncheckedCreateWithoutShiftsInput = {
@@ -45186,6 +51320,8 @@ export namespace Prisma {
     cameras?: SecurityCameraUncheckedCreateNestedManyWithoutBranchInput
     staffDossiers?: StaffDossierUncheckedCreateNestedManyWithoutBranchInput
     discountRequests?: DiscountRequestUncheckedCreateNestedManyWithoutBranchInput
+    buffetOrders?: BuffetOrderUncheckedCreateNestedManyWithoutBranchInput
+    ownerLedgerEntries?: OwnerLedgerEntryUncheckedCreateNestedManyWithoutBranchInput
   }
 
   export type BranchCreateOrConnectWithoutShiftsInput = {
@@ -45230,6 +51366,8 @@ export namespace Prisma {
     cameras?: SecurityCameraUpdateManyWithoutBranchNestedInput
     staffDossiers?: StaffDossierUpdateManyWithoutBranchNestedInput
     discountRequests?: DiscountRequestUpdateManyWithoutBranchNestedInput
+    buffetOrders?: BuffetOrderUpdateManyWithoutBranchNestedInput
+    ownerLedgerEntries?: OwnerLedgerEntryUpdateManyWithoutBranchNestedInput
   }
 
   export type BranchUncheckedUpdateWithoutShiftsInput = {
@@ -45258,6 +51396,8 @@ export namespace Prisma {
     cameras?: SecurityCameraUncheckedUpdateManyWithoutBranchNestedInput
     staffDossiers?: StaffDossierUncheckedUpdateManyWithoutBranchNestedInput
     discountRequests?: DiscountRequestUncheckedUpdateManyWithoutBranchNestedInput
+    buffetOrders?: BuffetOrderUncheckedUpdateManyWithoutBranchNestedInput
+    ownerLedgerEntries?: OwnerLedgerEntryUncheckedUpdateManyWithoutBranchNestedInput
   }
 
   export type BranchCreateWithoutExpensesInput = {
@@ -45286,6 +51426,8 @@ export namespace Prisma {
     cameras?: SecurityCameraCreateNestedManyWithoutBranchInput
     staffDossiers?: StaffDossierCreateNestedManyWithoutBranchInput
     discountRequests?: DiscountRequestCreateNestedManyWithoutBranchInput
+    buffetOrders?: BuffetOrderCreateNestedManyWithoutBranchInput
+    ownerLedgerEntries?: OwnerLedgerEntryCreateNestedManyWithoutBranchInput
   }
 
   export type BranchUncheckedCreateWithoutExpensesInput = {
@@ -45314,6 +51456,8 @@ export namespace Prisma {
     cameras?: SecurityCameraUncheckedCreateNestedManyWithoutBranchInput
     staffDossiers?: StaffDossierUncheckedCreateNestedManyWithoutBranchInput
     discountRequests?: DiscountRequestUncheckedCreateNestedManyWithoutBranchInput
+    buffetOrders?: BuffetOrderUncheckedCreateNestedManyWithoutBranchInput
+    ownerLedgerEntries?: OwnerLedgerEntryUncheckedCreateNestedManyWithoutBranchInput
   }
 
   export type BranchCreateOrConnectWithoutExpensesInput = {
@@ -45358,6 +51502,8 @@ export namespace Prisma {
     cameras?: SecurityCameraUpdateManyWithoutBranchNestedInput
     staffDossiers?: StaffDossierUpdateManyWithoutBranchNestedInput
     discountRequests?: DiscountRequestUpdateManyWithoutBranchNestedInput
+    buffetOrders?: BuffetOrderUpdateManyWithoutBranchNestedInput
+    ownerLedgerEntries?: OwnerLedgerEntryUpdateManyWithoutBranchNestedInput
   }
 
   export type BranchUncheckedUpdateWithoutExpensesInput = {
@@ -45386,6 +51532,8 @@ export namespace Prisma {
     cameras?: SecurityCameraUncheckedUpdateManyWithoutBranchNestedInput
     staffDossiers?: StaffDossierUncheckedUpdateManyWithoutBranchNestedInput
     discountRequests?: DiscountRequestUncheckedUpdateManyWithoutBranchNestedInput
+    buffetOrders?: BuffetOrderUncheckedUpdateManyWithoutBranchNestedInput
+    ownerLedgerEntries?: OwnerLedgerEntryUncheckedUpdateManyWithoutBranchNestedInput
   }
 
   export type UserCreateWithoutAttendancesInput = {
@@ -45449,6 +51597,8 @@ export namespace Prisma {
     cameras?: SecurityCameraCreateNestedManyWithoutBranchInput
     staffDossiers?: StaffDossierCreateNestedManyWithoutBranchInput
     discountRequests?: DiscountRequestCreateNestedManyWithoutBranchInput
+    buffetOrders?: BuffetOrderCreateNestedManyWithoutBranchInput
+    ownerLedgerEntries?: OwnerLedgerEntryCreateNestedManyWithoutBranchInput
   }
 
   export type BranchUncheckedCreateWithoutAttendancesInput = {
@@ -45477,6 +51627,8 @@ export namespace Prisma {
     cameras?: SecurityCameraUncheckedCreateNestedManyWithoutBranchInput
     staffDossiers?: StaffDossierUncheckedCreateNestedManyWithoutBranchInput
     discountRequests?: DiscountRequestUncheckedCreateNestedManyWithoutBranchInput
+    buffetOrders?: BuffetOrderUncheckedCreateNestedManyWithoutBranchInput
+    ownerLedgerEntries?: OwnerLedgerEntryUncheckedCreateNestedManyWithoutBranchInput
   }
 
   export type BranchCreateOrConnectWithoutAttendancesInput = {
@@ -45562,6 +51714,8 @@ export namespace Prisma {
     cameras?: SecurityCameraUpdateManyWithoutBranchNestedInput
     staffDossiers?: StaffDossierUpdateManyWithoutBranchNestedInput
     discountRequests?: DiscountRequestUpdateManyWithoutBranchNestedInput
+    buffetOrders?: BuffetOrderUpdateManyWithoutBranchNestedInput
+    ownerLedgerEntries?: OwnerLedgerEntryUpdateManyWithoutBranchNestedInput
   }
 
   export type BranchUncheckedUpdateWithoutAttendancesInput = {
@@ -45590,6 +51744,8 @@ export namespace Prisma {
     cameras?: SecurityCameraUncheckedUpdateManyWithoutBranchNestedInput
     staffDossiers?: StaffDossierUncheckedUpdateManyWithoutBranchNestedInput
     discountRequests?: DiscountRequestUncheckedUpdateManyWithoutBranchNestedInput
+    buffetOrders?: BuffetOrderUncheckedUpdateManyWithoutBranchNestedInput
+    ownerLedgerEntries?: OwnerLedgerEntryUncheckedUpdateManyWithoutBranchNestedInput
   }
 
   export type ProductCreateWithoutPurchasesInput = {
@@ -45789,6 +51945,8 @@ export namespace Prisma {
     cameras?: SecurityCameraCreateNestedManyWithoutBranchInput
     staffDossiers?: StaffDossierCreateNestedManyWithoutBranchInput
     discountRequests?: DiscountRequestCreateNestedManyWithoutBranchInput
+    buffetOrders?: BuffetOrderCreateNestedManyWithoutBranchInput
+    ownerLedgerEntries?: OwnerLedgerEntryCreateNestedManyWithoutBranchInput
   }
 
   export type BranchUncheckedCreateWithoutTransfersInput = {
@@ -45817,6 +51975,8 @@ export namespace Prisma {
     cameras?: SecurityCameraUncheckedCreateNestedManyWithoutBranchInput
     staffDossiers?: StaffDossierUncheckedCreateNestedManyWithoutBranchInput
     discountRequests?: DiscountRequestUncheckedCreateNestedManyWithoutBranchInput
+    buffetOrders?: BuffetOrderUncheckedCreateNestedManyWithoutBranchInput
+    ownerLedgerEntries?: OwnerLedgerEntryUncheckedCreateNestedManyWithoutBranchInput
   }
 
   export type BranchCreateOrConnectWithoutTransfersInput = {
@@ -45922,6 +52082,8 @@ export namespace Prisma {
     cameras?: SecurityCameraUpdateManyWithoutBranchNestedInput
     staffDossiers?: StaffDossierUpdateManyWithoutBranchNestedInput
     discountRequests?: DiscountRequestUpdateManyWithoutBranchNestedInput
+    buffetOrders?: BuffetOrderUpdateManyWithoutBranchNestedInput
+    ownerLedgerEntries?: OwnerLedgerEntryUpdateManyWithoutBranchNestedInput
   }
 
   export type BranchUncheckedUpdateWithoutTransfersInput = {
@@ -45950,6 +52112,8 @@ export namespace Prisma {
     cameras?: SecurityCameraUncheckedUpdateManyWithoutBranchNestedInput
     staffDossiers?: StaffDossierUncheckedUpdateManyWithoutBranchNestedInput
     discountRequests?: DiscountRequestUncheckedUpdateManyWithoutBranchNestedInput
+    buffetOrders?: BuffetOrderUncheckedUpdateManyWithoutBranchNestedInput
+    ownerLedgerEntries?: OwnerLedgerEntryUncheckedUpdateManyWithoutBranchNestedInput
   }
 
   export type ProductCreateWithoutConsumptionLogsInput = {
@@ -46033,6 +52197,8 @@ export namespace Prisma {
     cameras?: SecurityCameraCreateNestedManyWithoutBranchInput
     staffDossiers?: StaffDossierCreateNestedManyWithoutBranchInput
     discountRequests?: DiscountRequestCreateNestedManyWithoutBranchInput
+    buffetOrders?: BuffetOrderCreateNestedManyWithoutBranchInput
+    ownerLedgerEntries?: OwnerLedgerEntryCreateNestedManyWithoutBranchInput
   }
 
   export type BranchUncheckedCreateWithoutConsumptionLogsInput = {
@@ -46061,6 +52227,8 @@ export namespace Prisma {
     cameras?: SecurityCameraUncheckedCreateNestedManyWithoutBranchInput
     staffDossiers?: StaffDossierUncheckedCreateNestedManyWithoutBranchInput
     discountRequests?: DiscountRequestUncheckedCreateNestedManyWithoutBranchInput
+    buffetOrders?: BuffetOrderUncheckedCreateNestedManyWithoutBranchInput
+    ownerLedgerEntries?: OwnerLedgerEntryUncheckedCreateNestedManyWithoutBranchInput
   }
 
   export type BranchCreateOrConnectWithoutConsumptionLogsInput = {
@@ -46166,6 +52334,8 @@ export namespace Prisma {
     cameras?: SecurityCameraUpdateManyWithoutBranchNestedInput
     staffDossiers?: StaffDossierUpdateManyWithoutBranchNestedInput
     discountRequests?: DiscountRequestUpdateManyWithoutBranchNestedInput
+    buffetOrders?: BuffetOrderUpdateManyWithoutBranchNestedInput
+    ownerLedgerEntries?: OwnerLedgerEntryUpdateManyWithoutBranchNestedInput
   }
 
   export type BranchUncheckedUpdateWithoutConsumptionLogsInput = {
@@ -46194,6 +52364,8 @@ export namespace Prisma {
     cameras?: SecurityCameraUncheckedUpdateManyWithoutBranchNestedInput
     staffDossiers?: StaffDossierUncheckedUpdateManyWithoutBranchNestedInput
     discountRequests?: DiscountRequestUncheckedUpdateManyWithoutBranchNestedInput
+    buffetOrders?: BuffetOrderUncheckedUpdateManyWithoutBranchNestedInput
+    ownerLedgerEntries?: OwnerLedgerEntryUncheckedUpdateManyWithoutBranchNestedInput
   }
 
   export type BranchCreateWithoutCamerasInput = {
@@ -46222,6 +52394,8 @@ export namespace Prisma {
     consumptionLogs?: MaterialConsumptionLogCreateNestedManyWithoutBranchInput
     staffDossiers?: StaffDossierCreateNestedManyWithoutBranchInput
     discountRequests?: DiscountRequestCreateNestedManyWithoutBranchInput
+    buffetOrders?: BuffetOrderCreateNestedManyWithoutBranchInput
+    ownerLedgerEntries?: OwnerLedgerEntryCreateNestedManyWithoutBranchInput
   }
 
   export type BranchUncheckedCreateWithoutCamerasInput = {
@@ -46250,6 +52424,8 @@ export namespace Prisma {
     consumptionLogs?: MaterialConsumptionLogUncheckedCreateNestedManyWithoutBranchInput
     staffDossiers?: StaffDossierUncheckedCreateNestedManyWithoutBranchInput
     discountRequests?: DiscountRequestUncheckedCreateNestedManyWithoutBranchInput
+    buffetOrders?: BuffetOrderUncheckedCreateNestedManyWithoutBranchInput
+    ownerLedgerEntries?: OwnerLedgerEntryUncheckedCreateNestedManyWithoutBranchInput
   }
 
   export type BranchCreateOrConnectWithoutCamerasInput = {
@@ -46294,6 +52470,8 @@ export namespace Prisma {
     consumptionLogs?: MaterialConsumptionLogUpdateManyWithoutBranchNestedInput
     staffDossiers?: StaffDossierUpdateManyWithoutBranchNestedInput
     discountRequests?: DiscountRequestUpdateManyWithoutBranchNestedInput
+    buffetOrders?: BuffetOrderUpdateManyWithoutBranchNestedInput
+    ownerLedgerEntries?: OwnerLedgerEntryUpdateManyWithoutBranchNestedInput
   }
 
   export type BranchUncheckedUpdateWithoutCamerasInput = {
@@ -46322,6 +52500,8 @@ export namespace Prisma {
     consumptionLogs?: MaterialConsumptionLogUncheckedUpdateManyWithoutBranchNestedInput
     staffDossiers?: StaffDossierUncheckedUpdateManyWithoutBranchNestedInput
     discountRequests?: DiscountRequestUncheckedUpdateManyWithoutBranchNestedInput
+    buffetOrders?: BuffetOrderUncheckedUpdateManyWithoutBranchNestedInput
+    ownerLedgerEntries?: OwnerLedgerEntryUncheckedUpdateManyWithoutBranchNestedInput
   }
 
   export type BranchCreateWithoutStaffDossiersInput = {
@@ -46350,6 +52530,8 @@ export namespace Prisma {
     consumptionLogs?: MaterialConsumptionLogCreateNestedManyWithoutBranchInput
     cameras?: SecurityCameraCreateNestedManyWithoutBranchInput
     discountRequests?: DiscountRequestCreateNestedManyWithoutBranchInput
+    buffetOrders?: BuffetOrderCreateNestedManyWithoutBranchInput
+    ownerLedgerEntries?: OwnerLedgerEntryCreateNestedManyWithoutBranchInput
   }
 
   export type BranchUncheckedCreateWithoutStaffDossiersInput = {
@@ -46378,6 +52560,8 @@ export namespace Prisma {
     consumptionLogs?: MaterialConsumptionLogUncheckedCreateNestedManyWithoutBranchInput
     cameras?: SecurityCameraUncheckedCreateNestedManyWithoutBranchInput
     discountRequests?: DiscountRequestUncheckedCreateNestedManyWithoutBranchInput
+    buffetOrders?: BuffetOrderUncheckedCreateNestedManyWithoutBranchInput
+    ownerLedgerEntries?: OwnerLedgerEntryUncheckedCreateNestedManyWithoutBranchInput
   }
 
   export type BranchCreateOrConnectWithoutStaffDossiersInput = {
@@ -46422,6 +52606,8 @@ export namespace Prisma {
     consumptionLogs?: MaterialConsumptionLogUpdateManyWithoutBranchNestedInput
     cameras?: SecurityCameraUpdateManyWithoutBranchNestedInput
     discountRequests?: DiscountRequestUpdateManyWithoutBranchNestedInput
+    buffetOrders?: BuffetOrderUpdateManyWithoutBranchNestedInput
+    ownerLedgerEntries?: OwnerLedgerEntryUpdateManyWithoutBranchNestedInput
   }
 
   export type BranchUncheckedUpdateWithoutStaffDossiersInput = {
@@ -46450,6 +52636,8 @@ export namespace Prisma {
     consumptionLogs?: MaterialConsumptionLogUncheckedUpdateManyWithoutBranchNestedInput
     cameras?: SecurityCameraUncheckedUpdateManyWithoutBranchNestedInput
     discountRequests?: DiscountRequestUncheckedUpdateManyWithoutBranchNestedInput
+    buffetOrders?: BuffetOrderUncheckedUpdateManyWithoutBranchNestedInput
+    ownerLedgerEntries?: OwnerLedgerEntryUncheckedUpdateManyWithoutBranchNestedInput
   }
 
   export type BranchCreateWithoutDiscountRequestsInput = {
@@ -46478,6 +52666,8 @@ export namespace Prisma {
     consumptionLogs?: MaterialConsumptionLogCreateNestedManyWithoutBranchInput
     cameras?: SecurityCameraCreateNestedManyWithoutBranchInput
     staffDossiers?: StaffDossierCreateNestedManyWithoutBranchInput
+    buffetOrders?: BuffetOrderCreateNestedManyWithoutBranchInput
+    ownerLedgerEntries?: OwnerLedgerEntryCreateNestedManyWithoutBranchInput
   }
 
   export type BranchUncheckedCreateWithoutDiscountRequestsInput = {
@@ -46506,6 +52696,8 @@ export namespace Prisma {
     consumptionLogs?: MaterialConsumptionLogUncheckedCreateNestedManyWithoutBranchInput
     cameras?: SecurityCameraUncheckedCreateNestedManyWithoutBranchInput
     staffDossiers?: StaffDossierUncheckedCreateNestedManyWithoutBranchInput
+    buffetOrders?: BuffetOrderUncheckedCreateNestedManyWithoutBranchInput
+    ownerLedgerEntries?: OwnerLedgerEntryUncheckedCreateNestedManyWithoutBranchInput
   }
 
   export type BranchCreateOrConnectWithoutDiscountRequestsInput = {
@@ -46550,6 +52742,8 @@ export namespace Prisma {
     consumptionLogs?: MaterialConsumptionLogUpdateManyWithoutBranchNestedInput
     cameras?: SecurityCameraUpdateManyWithoutBranchNestedInput
     staffDossiers?: StaffDossierUpdateManyWithoutBranchNestedInput
+    buffetOrders?: BuffetOrderUpdateManyWithoutBranchNestedInput
+    ownerLedgerEntries?: OwnerLedgerEntryUpdateManyWithoutBranchNestedInput
   }
 
   export type BranchUncheckedUpdateWithoutDiscountRequestsInput = {
@@ -46578,6 +52772,428 @@ export namespace Prisma {
     consumptionLogs?: MaterialConsumptionLogUncheckedUpdateManyWithoutBranchNestedInput
     cameras?: SecurityCameraUncheckedUpdateManyWithoutBranchNestedInput
     staffDossiers?: StaffDossierUncheckedUpdateManyWithoutBranchNestedInput
+    buffetOrders?: BuffetOrderUncheckedUpdateManyWithoutBranchNestedInput
+    ownerLedgerEntries?: OwnerLedgerEntryUncheckedUpdateManyWithoutBranchNestedInput
+  }
+
+  export type BuffetOrderCreateWithoutItemInput = {
+    id?: string
+    itemName: string
+    category?: string
+    quantity?: number
+    usageType: string
+    unitCost?: number
+    totalCost?: number
+    unitPrice?: number
+    totalPrice?: number
+    recipientName?: string | null
+    recipientUserId?: string | null
+    ticketId?: string | null
+    ticketNumber?: string | null
+    recordedByUserId?: string | null
+    recordedByName: string
+    notes?: string | null
+    createdAt?: Date | string
+    branch: BranchCreateNestedOneWithoutBuffetOrdersInput
+  }
+
+  export type BuffetOrderUncheckedCreateWithoutItemInput = {
+    id?: string
+    branchId: string
+    itemName: string
+    category?: string
+    quantity?: number
+    usageType: string
+    unitCost?: number
+    totalCost?: number
+    unitPrice?: number
+    totalPrice?: number
+    recipientName?: string | null
+    recipientUserId?: string | null
+    ticketId?: string | null
+    ticketNumber?: string | null
+    recordedByUserId?: string | null
+    recordedByName: string
+    notes?: string | null
+    createdAt?: Date | string
+  }
+
+  export type BuffetOrderCreateOrConnectWithoutItemInput = {
+    where: BuffetOrderWhereUniqueInput
+    create: XOR<BuffetOrderCreateWithoutItemInput, BuffetOrderUncheckedCreateWithoutItemInput>
+  }
+
+  export type BuffetOrderCreateManyItemInputEnvelope = {
+    data: BuffetOrderCreateManyItemInput | BuffetOrderCreateManyItemInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type BuffetOrderUpsertWithWhereUniqueWithoutItemInput = {
+    where: BuffetOrderWhereUniqueInput
+    update: XOR<BuffetOrderUpdateWithoutItemInput, BuffetOrderUncheckedUpdateWithoutItemInput>
+    create: XOR<BuffetOrderCreateWithoutItemInput, BuffetOrderUncheckedCreateWithoutItemInput>
+  }
+
+  export type BuffetOrderUpdateWithWhereUniqueWithoutItemInput = {
+    where: BuffetOrderWhereUniqueInput
+    data: XOR<BuffetOrderUpdateWithoutItemInput, BuffetOrderUncheckedUpdateWithoutItemInput>
+  }
+
+  export type BuffetOrderUpdateManyWithWhereWithoutItemInput = {
+    where: BuffetOrderScalarWhereInput
+    data: XOR<BuffetOrderUpdateManyMutationInput, BuffetOrderUncheckedUpdateManyWithoutItemInput>
+  }
+
+  export type BranchCreateWithoutBuffetOrdersInput = {
+    id?: string
+    name: string
+    code: string
+    address: string
+    phone: string
+    whatsapp?: string | null
+    googleMapsUrl?: string | null
+    discountCode?: string
+    isActive?: boolean
+    createdAt?: Date | string
+    users?: UserCreateNestedManyWithoutBranchInput
+    specialists?: SpecialistCreateNestedManyWithoutBranchInput
+    bookings?: BookingCreateNestedManyWithoutBranchInput
+    tickets?: TicketCreateNestedManyWithoutBranchInput
+    products?: ProductCreateNestedManyWithoutBranchInput
+    ledgers?: SpecialistLedgerCreateNestedManyWithoutBranchInput
+    offers?: OfferCreateNestedManyWithoutBranchInput
+    chatMessages?: ChatMessageCreateNestedManyWithoutBranchInput
+    shifts?: CashShiftCreateNestedManyWithoutBranchInput
+    expenses?: TreasuryExpenseCreateNestedManyWithoutBranchInput
+    attendances?: AttendanceRecordCreateNestedManyWithoutBranchInput
+    transfers?: StockTransferCreateNestedManyWithoutToBranchInput
+    consumptionLogs?: MaterialConsumptionLogCreateNestedManyWithoutBranchInput
+    cameras?: SecurityCameraCreateNestedManyWithoutBranchInput
+    staffDossiers?: StaffDossierCreateNestedManyWithoutBranchInput
+    discountRequests?: DiscountRequestCreateNestedManyWithoutBranchInput
+    ownerLedgerEntries?: OwnerLedgerEntryCreateNestedManyWithoutBranchInput
+  }
+
+  export type BranchUncheckedCreateWithoutBuffetOrdersInput = {
+    id?: string
+    name: string
+    code: string
+    address: string
+    phone: string
+    whatsapp?: string | null
+    googleMapsUrl?: string | null
+    discountCode?: string
+    isActive?: boolean
+    createdAt?: Date | string
+    users?: UserUncheckedCreateNestedManyWithoutBranchInput
+    specialists?: SpecialistUncheckedCreateNestedManyWithoutBranchInput
+    bookings?: BookingUncheckedCreateNestedManyWithoutBranchInput
+    tickets?: TicketUncheckedCreateNestedManyWithoutBranchInput
+    products?: ProductUncheckedCreateNestedManyWithoutBranchInput
+    ledgers?: SpecialistLedgerUncheckedCreateNestedManyWithoutBranchInput
+    offers?: OfferUncheckedCreateNestedManyWithoutBranchInput
+    chatMessages?: ChatMessageUncheckedCreateNestedManyWithoutBranchInput
+    shifts?: CashShiftUncheckedCreateNestedManyWithoutBranchInput
+    expenses?: TreasuryExpenseUncheckedCreateNestedManyWithoutBranchInput
+    attendances?: AttendanceRecordUncheckedCreateNestedManyWithoutBranchInput
+    transfers?: StockTransferUncheckedCreateNestedManyWithoutToBranchInput
+    consumptionLogs?: MaterialConsumptionLogUncheckedCreateNestedManyWithoutBranchInput
+    cameras?: SecurityCameraUncheckedCreateNestedManyWithoutBranchInput
+    staffDossiers?: StaffDossierUncheckedCreateNestedManyWithoutBranchInput
+    discountRequests?: DiscountRequestUncheckedCreateNestedManyWithoutBranchInput
+    ownerLedgerEntries?: OwnerLedgerEntryUncheckedCreateNestedManyWithoutBranchInput
+  }
+
+  export type BranchCreateOrConnectWithoutBuffetOrdersInput = {
+    where: BranchWhereUniqueInput
+    create: XOR<BranchCreateWithoutBuffetOrdersInput, BranchUncheckedCreateWithoutBuffetOrdersInput>
+  }
+
+  export type BuffetItemCreateWithoutOrdersInput = {
+    id?: string
+    nameAr: string
+    category?: string
+    costPrice?: number
+    daknPrice?: number
+    hammamPrice?: number
+    isFreeDakn?: boolean
+    isPaidHammam?: boolean
+    branchScope?: string
+    sortOrder?: number
+    isActive?: boolean
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type BuffetItemUncheckedCreateWithoutOrdersInput = {
+    id?: string
+    nameAr: string
+    category?: string
+    costPrice?: number
+    daknPrice?: number
+    hammamPrice?: number
+    isFreeDakn?: boolean
+    isPaidHammam?: boolean
+    branchScope?: string
+    sortOrder?: number
+    isActive?: boolean
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type BuffetItemCreateOrConnectWithoutOrdersInput = {
+    where: BuffetItemWhereUniqueInput
+    create: XOR<BuffetItemCreateWithoutOrdersInput, BuffetItemUncheckedCreateWithoutOrdersInput>
+  }
+
+  export type BranchUpsertWithoutBuffetOrdersInput = {
+    update: XOR<BranchUpdateWithoutBuffetOrdersInput, BranchUncheckedUpdateWithoutBuffetOrdersInput>
+    create: XOR<BranchCreateWithoutBuffetOrdersInput, BranchUncheckedCreateWithoutBuffetOrdersInput>
+    where?: BranchWhereInput
+  }
+
+  export type BranchUpdateToOneWithWhereWithoutBuffetOrdersInput = {
+    where?: BranchWhereInput
+    data: XOR<BranchUpdateWithoutBuffetOrdersInput, BranchUncheckedUpdateWithoutBuffetOrdersInput>
+  }
+
+  export type BranchUpdateWithoutBuffetOrdersInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    code?: StringFieldUpdateOperationsInput | string
+    address?: StringFieldUpdateOperationsInput | string
+    phone?: StringFieldUpdateOperationsInput | string
+    whatsapp?: NullableStringFieldUpdateOperationsInput | string | null
+    googleMapsUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    discountCode?: StringFieldUpdateOperationsInput | string
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    users?: UserUpdateManyWithoutBranchNestedInput
+    specialists?: SpecialistUpdateManyWithoutBranchNestedInput
+    bookings?: BookingUpdateManyWithoutBranchNestedInput
+    tickets?: TicketUpdateManyWithoutBranchNestedInput
+    products?: ProductUpdateManyWithoutBranchNestedInput
+    ledgers?: SpecialistLedgerUpdateManyWithoutBranchNestedInput
+    offers?: OfferUpdateManyWithoutBranchNestedInput
+    chatMessages?: ChatMessageUpdateManyWithoutBranchNestedInput
+    shifts?: CashShiftUpdateManyWithoutBranchNestedInput
+    expenses?: TreasuryExpenseUpdateManyWithoutBranchNestedInput
+    attendances?: AttendanceRecordUpdateManyWithoutBranchNestedInput
+    transfers?: StockTransferUpdateManyWithoutToBranchNestedInput
+    consumptionLogs?: MaterialConsumptionLogUpdateManyWithoutBranchNestedInput
+    cameras?: SecurityCameraUpdateManyWithoutBranchNestedInput
+    staffDossiers?: StaffDossierUpdateManyWithoutBranchNestedInput
+    discountRequests?: DiscountRequestUpdateManyWithoutBranchNestedInput
+    ownerLedgerEntries?: OwnerLedgerEntryUpdateManyWithoutBranchNestedInput
+  }
+
+  export type BranchUncheckedUpdateWithoutBuffetOrdersInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    code?: StringFieldUpdateOperationsInput | string
+    address?: StringFieldUpdateOperationsInput | string
+    phone?: StringFieldUpdateOperationsInput | string
+    whatsapp?: NullableStringFieldUpdateOperationsInput | string | null
+    googleMapsUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    discountCode?: StringFieldUpdateOperationsInput | string
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    users?: UserUncheckedUpdateManyWithoutBranchNestedInput
+    specialists?: SpecialistUncheckedUpdateManyWithoutBranchNestedInput
+    bookings?: BookingUncheckedUpdateManyWithoutBranchNestedInput
+    tickets?: TicketUncheckedUpdateManyWithoutBranchNestedInput
+    products?: ProductUncheckedUpdateManyWithoutBranchNestedInput
+    ledgers?: SpecialistLedgerUncheckedUpdateManyWithoutBranchNestedInput
+    offers?: OfferUncheckedUpdateManyWithoutBranchNestedInput
+    chatMessages?: ChatMessageUncheckedUpdateManyWithoutBranchNestedInput
+    shifts?: CashShiftUncheckedUpdateManyWithoutBranchNestedInput
+    expenses?: TreasuryExpenseUncheckedUpdateManyWithoutBranchNestedInput
+    attendances?: AttendanceRecordUncheckedUpdateManyWithoutBranchNestedInput
+    transfers?: StockTransferUncheckedUpdateManyWithoutToBranchNestedInput
+    consumptionLogs?: MaterialConsumptionLogUncheckedUpdateManyWithoutBranchNestedInput
+    cameras?: SecurityCameraUncheckedUpdateManyWithoutBranchNestedInput
+    staffDossiers?: StaffDossierUncheckedUpdateManyWithoutBranchNestedInput
+    discountRequests?: DiscountRequestUncheckedUpdateManyWithoutBranchNestedInput
+    ownerLedgerEntries?: OwnerLedgerEntryUncheckedUpdateManyWithoutBranchNestedInput
+  }
+
+  export type BuffetItemUpsertWithoutOrdersInput = {
+    update: XOR<BuffetItemUpdateWithoutOrdersInput, BuffetItemUncheckedUpdateWithoutOrdersInput>
+    create: XOR<BuffetItemCreateWithoutOrdersInput, BuffetItemUncheckedCreateWithoutOrdersInput>
+    where?: BuffetItemWhereInput
+  }
+
+  export type BuffetItemUpdateToOneWithWhereWithoutOrdersInput = {
+    where?: BuffetItemWhereInput
+    data: XOR<BuffetItemUpdateWithoutOrdersInput, BuffetItemUncheckedUpdateWithoutOrdersInput>
+  }
+
+  export type BuffetItemUpdateWithoutOrdersInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    nameAr?: StringFieldUpdateOperationsInput | string
+    category?: StringFieldUpdateOperationsInput | string
+    costPrice?: FloatFieldUpdateOperationsInput | number
+    daknPrice?: FloatFieldUpdateOperationsInput | number
+    hammamPrice?: FloatFieldUpdateOperationsInput | number
+    isFreeDakn?: BoolFieldUpdateOperationsInput | boolean
+    isPaidHammam?: BoolFieldUpdateOperationsInput | boolean
+    branchScope?: StringFieldUpdateOperationsInput | string
+    sortOrder?: IntFieldUpdateOperationsInput | number
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type BuffetItemUncheckedUpdateWithoutOrdersInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    nameAr?: StringFieldUpdateOperationsInput | string
+    category?: StringFieldUpdateOperationsInput | string
+    costPrice?: FloatFieldUpdateOperationsInput | number
+    daknPrice?: FloatFieldUpdateOperationsInput | number
+    hammamPrice?: FloatFieldUpdateOperationsInput | number
+    isFreeDakn?: BoolFieldUpdateOperationsInput | boolean
+    isPaidHammam?: BoolFieldUpdateOperationsInput | boolean
+    branchScope?: StringFieldUpdateOperationsInput | string
+    sortOrder?: IntFieldUpdateOperationsInput | number
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type BranchCreateWithoutOwnerLedgerEntriesInput = {
+    id?: string
+    name: string
+    code: string
+    address: string
+    phone: string
+    whatsapp?: string | null
+    googleMapsUrl?: string | null
+    discountCode?: string
+    isActive?: boolean
+    createdAt?: Date | string
+    users?: UserCreateNestedManyWithoutBranchInput
+    specialists?: SpecialistCreateNestedManyWithoutBranchInput
+    bookings?: BookingCreateNestedManyWithoutBranchInput
+    tickets?: TicketCreateNestedManyWithoutBranchInput
+    products?: ProductCreateNestedManyWithoutBranchInput
+    ledgers?: SpecialistLedgerCreateNestedManyWithoutBranchInput
+    offers?: OfferCreateNestedManyWithoutBranchInput
+    chatMessages?: ChatMessageCreateNestedManyWithoutBranchInput
+    shifts?: CashShiftCreateNestedManyWithoutBranchInput
+    expenses?: TreasuryExpenseCreateNestedManyWithoutBranchInput
+    attendances?: AttendanceRecordCreateNestedManyWithoutBranchInput
+    transfers?: StockTransferCreateNestedManyWithoutToBranchInput
+    consumptionLogs?: MaterialConsumptionLogCreateNestedManyWithoutBranchInput
+    cameras?: SecurityCameraCreateNestedManyWithoutBranchInput
+    staffDossiers?: StaffDossierCreateNestedManyWithoutBranchInput
+    discountRequests?: DiscountRequestCreateNestedManyWithoutBranchInput
+    buffetOrders?: BuffetOrderCreateNestedManyWithoutBranchInput
+  }
+
+  export type BranchUncheckedCreateWithoutOwnerLedgerEntriesInput = {
+    id?: string
+    name: string
+    code: string
+    address: string
+    phone: string
+    whatsapp?: string | null
+    googleMapsUrl?: string | null
+    discountCode?: string
+    isActive?: boolean
+    createdAt?: Date | string
+    users?: UserUncheckedCreateNestedManyWithoutBranchInput
+    specialists?: SpecialistUncheckedCreateNestedManyWithoutBranchInput
+    bookings?: BookingUncheckedCreateNestedManyWithoutBranchInput
+    tickets?: TicketUncheckedCreateNestedManyWithoutBranchInput
+    products?: ProductUncheckedCreateNestedManyWithoutBranchInput
+    ledgers?: SpecialistLedgerUncheckedCreateNestedManyWithoutBranchInput
+    offers?: OfferUncheckedCreateNestedManyWithoutBranchInput
+    chatMessages?: ChatMessageUncheckedCreateNestedManyWithoutBranchInput
+    shifts?: CashShiftUncheckedCreateNestedManyWithoutBranchInput
+    expenses?: TreasuryExpenseUncheckedCreateNestedManyWithoutBranchInput
+    attendances?: AttendanceRecordUncheckedCreateNestedManyWithoutBranchInput
+    transfers?: StockTransferUncheckedCreateNestedManyWithoutToBranchInput
+    consumptionLogs?: MaterialConsumptionLogUncheckedCreateNestedManyWithoutBranchInput
+    cameras?: SecurityCameraUncheckedCreateNestedManyWithoutBranchInput
+    staffDossiers?: StaffDossierUncheckedCreateNestedManyWithoutBranchInput
+    discountRequests?: DiscountRequestUncheckedCreateNestedManyWithoutBranchInput
+    buffetOrders?: BuffetOrderUncheckedCreateNestedManyWithoutBranchInput
+  }
+
+  export type BranchCreateOrConnectWithoutOwnerLedgerEntriesInput = {
+    where: BranchWhereUniqueInput
+    create: XOR<BranchCreateWithoutOwnerLedgerEntriesInput, BranchUncheckedCreateWithoutOwnerLedgerEntriesInput>
+  }
+
+  export type BranchUpsertWithoutOwnerLedgerEntriesInput = {
+    update: XOR<BranchUpdateWithoutOwnerLedgerEntriesInput, BranchUncheckedUpdateWithoutOwnerLedgerEntriesInput>
+    create: XOR<BranchCreateWithoutOwnerLedgerEntriesInput, BranchUncheckedCreateWithoutOwnerLedgerEntriesInput>
+    where?: BranchWhereInput
+  }
+
+  export type BranchUpdateToOneWithWhereWithoutOwnerLedgerEntriesInput = {
+    where?: BranchWhereInput
+    data: XOR<BranchUpdateWithoutOwnerLedgerEntriesInput, BranchUncheckedUpdateWithoutOwnerLedgerEntriesInput>
+  }
+
+  export type BranchUpdateWithoutOwnerLedgerEntriesInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    code?: StringFieldUpdateOperationsInput | string
+    address?: StringFieldUpdateOperationsInput | string
+    phone?: StringFieldUpdateOperationsInput | string
+    whatsapp?: NullableStringFieldUpdateOperationsInput | string | null
+    googleMapsUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    discountCode?: StringFieldUpdateOperationsInput | string
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    users?: UserUpdateManyWithoutBranchNestedInput
+    specialists?: SpecialistUpdateManyWithoutBranchNestedInput
+    bookings?: BookingUpdateManyWithoutBranchNestedInput
+    tickets?: TicketUpdateManyWithoutBranchNestedInput
+    products?: ProductUpdateManyWithoutBranchNestedInput
+    ledgers?: SpecialistLedgerUpdateManyWithoutBranchNestedInput
+    offers?: OfferUpdateManyWithoutBranchNestedInput
+    chatMessages?: ChatMessageUpdateManyWithoutBranchNestedInput
+    shifts?: CashShiftUpdateManyWithoutBranchNestedInput
+    expenses?: TreasuryExpenseUpdateManyWithoutBranchNestedInput
+    attendances?: AttendanceRecordUpdateManyWithoutBranchNestedInput
+    transfers?: StockTransferUpdateManyWithoutToBranchNestedInput
+    consumptionLogs?: MaterialConsumptionLogUpdateManyWithoutBranchNestedInput
+    cameras?: SecurityCameraUpdateManyWithoutBranchNestedInput
+    staffDossiers?: StaffDossierUpdateManyWithoutBranchNestedInput
+    discountRequests?: DiscountRequestUpdateManyWithoutBranchNestedInput
+    buffetOrders?: BuffetOrderUpdateManyWithoutBranchNestedInput
+  }
+
+  export type BranchUncheckedUpdateWithoutOwnerLedgerEntriesInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    code?: StringFieldUpdateOperationsInput | string
+    address?: StringFieldUpdateOperationsInput | string
+    phone?: StringFieldUpdateOperationsInput | string
+    whatsapp?: NullableStringFieldUpdateOperationsInput | string | null
+    googleMapsUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    discountCode?: StringFieldUpdateOperationsInput | string
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    users?: UserUncheckedUpdateManyWithoutBranchNestedInput
+    specialists?: SpecialistUncheckedUpdateManyWithoutBranchNestedInput
+    bookings?: BookingUncheckedUpdateManyWithoutBranchNestedInput
+    tickets?: TicketUncheckedUpdateManyWithoutBranchNestedInput
+    products?: ProductUncheckedUpdateManyWithoutBranchNestedInput
+    ledgers?: SpecialistLedgerUncheckedUpdateManyWithoutBranchNestedInput
+    offers?: OfferUncheckedUpdateManyWithoutBranchNestedInput
+    chatMessages?: ChatMessageUncheckedUpdateManyWithoutBranchNestedInput
+    shifts?: CashShiftUncheckedUpdateManyWithoutBranchNestedInput
+    expenses?: TreasuryExpenseUncheckedUpdateManyWithoutBranchNestedInput
+    attendances?: AttendanceRecordUncheckedUpdateManyWithoutBranchNestedInput
+    transfers?: StockTransferUncheckedUpdateManyWithoutToBranchNestedInput
+    consumptionLogs?: MaterialConsumptionLogUncheckedUpdateManyWithoutBranchNestedInput
+    cameras?: SecurityCameraUncheckedUpdateManyWithoutBranchNestedInput
+    staffDossiers?: StaffDossierUncheckedUpdateManyWithoutBranchNestedInput
+    discountRequests?: DiscountRequestUncheckedUpdateManyWithoutBranchNestedInput
+    buffetOrders?: BuffetOrderUncheckedUpdateManyWithoutBranchNestedInput
   }
 
   export type UserCreateManyBranchInput = {
@@ -46642,6 +53258,9 @@ export namespace Prisma {
     customerPhone?: string | null
     chairNumber?: number
     status?: string
+    isPrepaid?: boolean
+    prepaidEnteredAt?: Date | string | null
+    bookingId?: string | null
     services?: string
     retailItems?: string
     servicesTotal?: number
@@ -46658,6 +53277,12 @@ export namespace Prisma {
     durationMinutes?: number | null
     cashierName?: string | null
     notes?: string | null
+    refundedBy?: string | null
+    refundedAt?: Date | string | null
+    refundReason?: string | null
+    editedBy?: string | null
+    editedAt?: Date | string | null
+    editReason?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
   }
@@ -46883,6 +53508,43 @@ export namespace Prisma {
     updatedAt?: Date | string
   }
 
+  export type BuffetOrderCreateManyBranchInput = {
+    id?: string
+    itemId?: string | null
+    itemName: string
+    category?: string
+    quantity?: number
+    usageType: string
+    unitCost?: number
+    totalCost?: number
+    unitPrice?: number
+    totalPrice?: number
+    recipientName?: string | null
+    recipientUserId?: string | null
+    ticketId?: string | null
+    ticketNumber?: string | null
+    recordedByUserId?: string | null
+    recordedByName: string
+    notes?: string | null
+    createdAt?: Date | string
+  }
+
+  export type OwnerLedgerEntryCreateManyBranchInput = {
+    id?: string
+    ownerUserId: string
+    ownerName?: string
+    entryType?: string
+    category?: string
+    direction?: string
+    amount: number
+    description: string
+    receiptNote?: string | null
+    recordedByUserId?: string | null
+    recordedByName: string
+    entryDate?: Date | string
+    createdAt?: Date | string
+  }
+
   export type UserUpdateWithoutBranchInput = {
     id?: StringFieldUpdateOperationsInput | string
     name?: StringFieldUpdateOperationsInput | string
@@ -47059,6 +53721,9 @@ export namespace Prisma {
     customerPhone?: NullableStringFieldUpdateOperationsInput | string | null
     chairNumber?: IntFieldUpdateOperationsInput | number
     status?: StringFieldUpdateOperationsInput | string
+    isPrepaid?: BoolFieldUpdateOperationsInput | boolean
+    prepaidEnteredAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    bookingId?: NullableStringFieldUpdateOperationsInput | string | null
     services?: StringFieldUpdateOperationsInput | string
     retailItems?: StringFieldUpdateOperationsInput | string
     servicesTotal?: FloatFieldUpdateOperationsInput | number
@@ -47075,6 +53740,12 @@ export namespace Prisma {
     durationMinutes?: NullableIntFieldUpdateOperationsInput | number | null
     cashierName?: NullableStringFieldUpdateOperationsInput | string | null
     notes?: NullableStringFieldUpdateOperationsInput | string | null
+    refundedBy?: NullableStringFieldUpdateOperationsInput | string | null
+    refundedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    refundReason?: NullableStringFieldUpdateOperationsInput | string | null
+    editedBy?: NullableStringFieldUpdateOperationsInput | string | null
+    editedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    editReason?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     specialist?: SpecialistUpdateOneWithoutTicketsNestedInput
@@ -47090,6 +53761,9 @@ export namespace Prisma {
     customerPhone?: NullableStringFieldUpdateOperationsInput | string | null
     chairNumber?: IntFieldUpdateOperationsInput | number
     status?: StringFieldUpdateOperationsInput | string
+    isPrepaid?: BoolFieldUpdateOperationsInput | boolean
+    prepaidEnteredAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    bookingId?: NullableStringFieldUpdateOperationsInput | string | null
     services?: StringFieldUpdateOperationsInput | string
     retailItems?: StringFieldUpdateOperationsInput | string
     servicesTotal?: FloatFieldUpdateOperationsInput | number
@@ -47106,6 +53780,12 @@ export namespace Prisma {
     durationMinutes?: NullableIntFieldUpdateOperationsInput | number | null
     cashierName?: NullableStringFieldUpdateOperationsInput | string | null
     notes?: NullableStringFieldUpdateOperationsInput | string | null
+    refundedBy?: NullableStringFieldUpdateOperationsInput | string | null
+    refundedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    refundReason?: NullableStringFieldUpdateOperationsInput | string | null
+    editedBy?: NullableStringFieldUpdateOperationsInput | string | null
+    editedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    editReason?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -47119,6 +53799,9 @@ export namespace Prisma {
     customerPhone?: NullableStringFieldUpdateOperationsInput | string | null
     chairNumber?: IntFieldUpdateOperationsInput | number
     status?: StringFieldUpdateOperationsInput | string
+    isPrepaid?: BoolFieldUpdateOperationsInput | boolean
+    prepaidEnteredAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    bookingId?: NullableStringFieldUpdateOperationsInput | string | null
     services?: StringFieldUpdateOperationsInput | string
     retailItems?: StringFieldUpdateOperationsInput | string
     servicesTotal?: FloatFieldUpdateOperationsInput | number
@@ -47135,6 +53818,12 @@ export namespace Prisma {
     durationMinutes?: NullableIntFieldUpdateOperationsInput | number | null
     cashierName?: NullableStringFieldUpdateOperationsInput | string | null
     notes?: NullableStringFieldUpdateOperationsInput | string | null
+    refundedBy?: NullableStringFieldUpdateOperationsInput | string | null
+    refundedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    refundReason?: NullableStringFieldUpdateOperationsInput | string | null
+    editedBy?: NullableStringFieldUpdateOperationsInput | string | null
+    editedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    editReason?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -47808,6 +54497,117 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
+  export type BuffetOrderUpdateWithoutBranchInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    itemName?: StringFieldUpdateOperationsInput | string
+    category?: StringFieldUpdateOperationsInput | string
+    quantity?: IntFieldUpdateOperationsInput | number
+    usageType?: StringFieldUpdateOperationsInput | string
+    unitCost?: FloatFieldUpdateOperationsInput | number
+    totalCost?: FloatFieldUpdateOperationsInput | number
+    unitPrice?: FloatFieldUpdateOperationsInput | number
+    totalPrice?: FloatFieldUpdateOperationsInput | number
+    recipientName?: NullableStringFieldUpdateOperationsInput | string | null
+    recipientUserId?: NullableStringFieldUpdateOperationsInput | string | null
+    ticketId?: NullableStringFieldUpdateOperationsInput | string | null
+    ticketNumber?: NullableStringFieldUpdateOperationsInput | string | null
+    recordedByUserId?: NullableStringFieldUpdateOperationsInput | string | null
+    recordedByName?: StringFieldUpdateOperationsInput | string
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    item?: BuffetItemUpdateOneWithoutOrdersNestedInput
+  }
+
+  export type BuffetOrderUncheckedUpdateWithoutBranchInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    itemId?: NullableStringFieldUpdateOperationsInput | string | null
+    itemName?: StringFieldUpdateOperationsInput | string
+    category?: StringFieldUpdateOperationsInput | string
+    quantity?: IntFieldUpdateOperationsInput | number
+    usageType?: StringFieldUpdateOperationsInput | string
+    unitCost?: FloatFieldUpdateOperationsInput | number
+    totalCost?: FloatFieldUpdateOperationsInput | number
+    unitPrice?: FloatFieldUpdateOperationsInput | number
+    totalPrice?: FloatFieldUpdateOperationsInput | number
+    recipientName?: NullableStringFieldUpdateOperationsInput | string | null
+    recipientUserId?: NullableStringFieldUpdateOperationsInput | string | null
+    ticketId?: NullableStringFieldUpdateOperationsInput | string | null
+    ticketNumber?: NullableStringFieldUpdateOperationsInput | string | null
+    recordedByUserId?: NullableStringFieldUpdateOperationsInput | string | null
+    recordedByName?: StringFieldUpdateOperationsInput | string
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type BuffetOrderUncheckedUpdateManyWithoutBranchInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    itemId?: NullableStringFieldUpdateOperationsInput | string | null
+    itemName?: StringFieldUpdateOperationsInput | string
+    category?: StringFieldUpdateOperationsInput | string
+    quantity?: IntFieldUpdateOperationsInput | number
+    usageType?: StringFieldUpdateOperationsInput | string
+    unitCost?: FloatFieldUpdateOperationsInput | number
+    totalCost?: FloatFieldUpdateOperationsInput | number
+    unitPrice?: FloatFieldUpdateOperationsInput | number
+    totalPrice?: FloatFieldUpdateOperationsInput | number
+    recipientName?: NullableStringFieldUpdateOperationsInput | string | null
+    recipientUserId?: NullableStringFieldUpdateOperationsInput | string | null
+    ticketId?: NullableStringFieldUpdateOperationsInput | string | null
+    ticketNumber?: NullableStringFieldUpdateOperationsInput | string | null
+    recordedByUserId?: NullableStringFieldUpdateOperationsInput | string | null
+    recordedByName?: StringFieldUpdateOperationsInput | string
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type OwnerLedgerEntryUpdateWithoutBranchInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    ownerUserId?: StringFieldUpdateOperationsInput | string
+    ownerName?: StringFieldUpdateOperationsInput | string
+    entryType?: StringFieldUpdateOperationsInput | string
+    category?: StringFieldUpdateOperationsInput | string
+    direction?: StringFieldUpdateOperationsInput | string
+    amount?: FloatFieldUpdateOperationsInput | number
+    description?: StringFieldUpdateOperationsInput | string
+    receiptNote?: NullableStringFieldUpdateOperationsInput | string | null
+    recordedByUserId?: NullableStringFieldUpdateOperationsInput | string | null
+    recordedByName?: StringFieldUpdateOperationsInput | string
+    entryDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type OwnerLedgerEntryUncheckedUpdateWithoutBranchInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    ownerUserId?: StringFieldUpdateOperationsInput | string
+    ownerName?: StringFieldUpdateOperationsInput | string
+    entryType?: StringFieldUpdateOperationsInput | string
+    category?: StringFieldUpdateOperationsInput | string
+    direction?: StringFieldUpdateOperationsInput | string
+    amount?: FloatFieldUpdateOperationsInput | number
+    description?: StringFieldUpdateOperationsInput | string
+    receiptNote?: NullableStringFieldUpdateOperationsInput | string | null
+    recordedByUserId?: NullableStringFieldUpdateOperationsInput | string | null
+    recordedByName?: StringFieldUpdateOperationsInput | string
+    entryDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type OwnerLedgerEntryUncheckedUpdateManyWithoutBranchInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    ownerUserId?: StringFieldUpdateOperationsInput | string
+    ownerName?: StringFieldUpdateOperationsInput | string
+    entryType?: StringFieldUpdateOperationsInput | string
+    category?: StringFieldUpdateOperationsInput | string
+    direction?: StringFieldUpdateOperationsInput | string
+    amount?: FloatFieldUpdateOperationsInput | number
+    description?: StringFieldUpdateOperationsInput | string
+    receiptNote?: NullableStringFieldUpdateOperationsInput | string | null
+    recordedByUserId?: NullableStringFieldUpdateOperationsInput | string | null
+    recordedByName?: StringFieldUpdateOperationsInput | string
+    entryDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
   export type AttendanceRecordCreateManyUserInput = {
     id?: string
     branchId: string
@@ -47889,6 +54689,9 @@ export namespace Prisma {
     customerPhone?: string | null
     chairNumber?: number
     status?: string
+    isPrepaid?: boolean
+    prepaidEnteredAt?: Date | string | null
+    bookingId?: string | null
     services?: string
     retailItems?: string
     servicesTotal?: number
@@ -47905,6 +54708,12 @@ export namespace Prisma {
     durationMinutes?: number | null
     cashierName?: string | null
     notes?: string | null
+    refundedBy?: string | null
+    refundedAt?: Date | string | null
+    refundReason?: string | null
+    editedBy?: string | null
+    editedAt?: Date | string | null
+    editReason?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
   }
@@ -47987,6 +54796,9 @@ export namespace Prisma {
     customerPhone?: NullableStringFieldUpdateOperationsInput | string | null
     chairNumber?: IntFieldUpdateOperationsInput | number
     status?: StringFieldUpdateOperationsInput | string
+    isPrepaid?: BoolFieldUpdateOperationsInput | boolean
+    prepaidEnteredAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    bookingId?: NullableStringFieldUpdateOperationsInput | string | null
     services?: StringFieldUpdateOperationsInput | string
     retailItems?: StringFieldUpdateOperationsInput | string
     servicesTotal?: FloatFieldUpdateOperationsInput | number
@@ -48003,6 +54815,12 @@ export namespace Prisma {
     durationMinutes?: NullableIntFieldUpdateOperationsInput | number | null
     cashierName?: NullableStringFieldUpdateOperationsInput | string | null
     notes?: NullableStringFieldUpdateOperationsInput | string | null
+    refundedBy?: NullableStringFieldUpdateOperationsInput | string | null
+    refundedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    refundReason?: NullableStringFieldUpdateOperationsInput | string | null
+    editedBy?: NullableStringFieldUpdateOperationsInput | string | null
+    editedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    editReason?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     branch?: BranchUpdateOneRequiredWithoutTicketsNestedInput
@@ -48018,6 +54836,9 @@ export namespace Prisma {
     customerPhone?: NullableStringFieldUpdateOperationsInput | string | null
     chairNumber?: IntFieldUpdateOperationsInput | number
     status?: StringFieldUpdateOperationsInput | string
+    isPrepaid?: BoolFieldUpdateOperationsInput | boolean
+    prepaidEnteredAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    bookingId?: NullableStringFieldUpdateOperationsInput | string | null
     services?: StringFieldUpdateOperationsInput | string
     retailItems?: StringFieldUpdateOperationsInput | string
     servicesTotal?: FloatFieldUpdateOperationsInput | number
@@ -48034,6 +54855,12 @@ export namespace Prisma {
     durationMinutes?: NullableIntFieldUpdateOperationsInput | number | null
     cashierName?: NullableStringFieldUpdateOperationsInput | string | null
     notes?: NullableStringFieldUpdateOperationsInput | string | null
+    refundedBy?: NullableStringFieldUpdateOperationsInput | string | null
+    refundedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    refundReason?: NullableStringFieldUpdateOperationsInput | string | null
+    editedBy?: NullableStringFieldUpdateOperationsInput | string | null
+    editedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    editReason?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -48047,6 +54874,9 @@ export namespace Prisma {
     customerPhone?: NullableStringFieldUpdateOperationsInput | string | null
     chairNumber?: IntFieldUpdateOperationsInput | number
     status?: StringFieldUpdateOperationsInput | string
+    isPrepaid?: BoolFieldUpdateOperationsInput | boolean
+    prepaidEnteredAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    bookingId?: NullableStringFieldUpdateOperationsInput | string | null
     services?: StringFieldUpdateOperationsInput | string
     retailItems?: StringFieldUpdateOperationsInput | string
     servicesTotal?: FloatFieldUpdateOperationsInput | number
@@ -48063,6 +54893,12 @@ export namespace Prisma {
     durationMinutes?: NullableIntFieldUpdateOperationsInput | number | null
     cashierName?: NullableStringFieldUpdateOperationsInput | string | null
     notes?: NullableStringFieldUpdateOperationsInput | string | null
+    refundedBy?: NullableStringFieldUpdateOperationsInput | string | null
+    refundedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    refundReason?: NullableStringFieldUpdateOperationsInput | string | null
+    editedBy?: NullableStringFieldUpdateOperationsInput | string | null
+    editedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    editReason?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -48129,6 +54965,9 @@ export namespace Prisma {
     customerPhone?: string | null
     chairNumber?: number
     status?: string
+    isPrepaid?: boolean
+    prepaidEnteredAt?: Date | string | null
+    bookingId?: string | null
     services?: string
     retailItems?: string
     servicesTotal?: number
@@ -48145,6 +54984,12 @@ export namespace Prisma {
     durationMinutes?: number | null
     cashierName?: string | null
     notes?: string | null
+    refundedBy?: string | null
+    refundedAt?: Date | string | null
+    refundReason?: string | null
+    editedBy?: string | null
+    editedAt?: Date | string | null
+    editReason?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
   }
@@ -48216,6 +55061,9 @@ export namespace Prisma {
     customerPhone?: NullableStringFieldUpdateOperationsInput | string | null
     chairNumber?: IntFieldUpdateOperationsInput | number
     status?: StringFieldUpdateOperationsInput | string
+    isPrepaid?: BoolFieldUpdateOperationsInput | boolean
+    prepaidEnteredAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    bookingId?: NullableStringFieldUpdateOperationsInput | string | null
     services?: StringFieldUpdateOperationsInput | string
     retailItems?: StringFieldUpdateOperationsInput | string
     servicesTotal?: FloatFieldUpdateOperationsInput | number
@@ -48232,6 +55080,12 @@ export namespace Prisma {
     durationMinutes?: NullableIntFieldUpdateOperationsInput | number | null
     cashierName?: NullableStringFieldUpdateOperationsInput | string | null
     notes?: NullableStringFieldUpdateOperationsInput | string | null
+    refundedBy?: NullableStringFieldUpdateOperationsInput | string | null
+    refundedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    refundReason?: NullableStringFieldUpdateOperationsInput | string | null
+    editedBy?: NullableStringFieldUpdateOperationsInput | string | null
+    editedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    editReason?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     branch?: BranchUpdateOneRequiredWithoutTicketsNestedInput
@@ -48247,6 +55101,9 @@ export namespace Prisma {
     customerPhone?: NullableStringFieldUpdateOperationsInput | string | null
     chairNumber?: IntFieldUpdateOperationsInput | number
     status?: StringFieldUpdateOperationsInput | string
+    isPrepaid?: BoolFieldUpdateOperationsInput | boolean
+    prepaidEnteredAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    bookingId?: NullableStringFieldUpdateOperationsInput | string | null
     services?: StringFieldUpdateOperationsInput | string
     retailItems?: StringFieldUpdateOperationsInput | string
     servicesTotal?: FloatFieldUpdateOperationsInput | number
@@ -48263,6 +55120,12 @@ export namespace Prisma {
     durationMinutes?: NullableIntFieldUpdateOperationsInput | number | null
     cashierName?: NullableStringFieldUpdateOperationsInput | string | null
     notes?: NullableStringFieldUpdateOperationsInput | string | null
+    refundedBy?: NullableStringFieldUpdateOperationsInput | string | null
+    refundedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    refundReason?: NullableStringFieldUpdateOperationsInput | string | null
+    editedBy?: NullableStringFieldUpdateOperationsInput | string | null
+    editedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    editReason?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -48276,6 +55139,9 @@ export namespace Prisma {
     customerPhone?: NullableStringFieldUpdateOperationsInput | string | null
     chairNumber?: IntFieldUpdateOperationsInput | number
     status?: StringFieldUpdateOperationsInput | string
+    isPrepaid?: BoolFieldUpdateOperationsInput | boolean
+    prepaidEnteredAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    bookingId?: NullableStringFieldUpdateOperationsInput | string | null
     services?: StringFieldUpdateOperationsInput | string
     retailItems?: StringFieldUpdateOperationsInput | string
     servicesTotal?: FloatFieldUpdateOperationsInput | number
@@ -48292,6 +55158,12 @@ export namespace Prisma {
     durationMinutes?: NullableIntFieldUpdateOperationsInput | number | null
     cashierName?: NullableStringFieldUpdateOperationsInput | string | null
     notes?: NullableStringFieldUpdateOperationsInput | string | null
+    refundedBy?: NullableStringFieldUpdateOperationsInput | string | null
+    refundedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    refundReason?: NullableStringFieldUpdateOperationsInput | string | null
+    editedBy?: NullableStringFieldUpdateOperationsInput | string | null
+    editedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    editReason?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -48456,6 +55328,90 @@ export namespace Prisma {
     unit?: StringFieldUpdateOperationsInput | string
     reason?: StringFieldUpdateOperationsInput | string
     date?: StringFieldUpdateOperationsInput | string
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type BuffetOrderCreateManyItemInput = {
+    id?: string
+    branchId: string
+    itemName: string
+    category?: string
+    quantity?: number
+    usageType: string
+    unitCost?: number
+    totalCost?: number
+    unitPrice?: number
+    totalPrice?: number
+    recipientName?: string | null
+    recipientUserId?: string | null
+    ticketId?: string | null
+    ticketNumber?: string | null
+    recordedByUserId?: string | null
+    recordedByName: string
+    notes?: string | null
+    createdAt?: Date | string
+  }
+
+  export type BuffetOrderUpdateWithoutItemInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    itemName?: StringFieldUpdateOperationsInput | string
+    category?: StringFieldUpdateOperationsInput | string
+    quantity?: IntFieldUpdateOperationsInput | number
+    usageType?: StringFieldUpdateOperationsInput | string
+    unitCost?: FloatFieldUpdateOperationsInput | number
+    totalCost?: FloatFieldUpdateOperationsInput | number
+    unitPrice?: FloatFieldUpdateOperationsInput | number
+    totalPrice?: FloatFieldUpdateOperationsInput | number
+    recipientName?: NullableStringFieldUpdateOperationsInput | string | null
+    recipientUserId?: NullableStringFieldUpdateOperationsInput | string | null
+    ticketId?: NullableStringFieldUpdateOperationsInput | string | null
+    ticketNumber?: NullableStringFieldUpdateOperationsInput | string | null
+    recordedByUserId?: NullableStringFieldUpdateOperationsInput | string | null
+    recordedByName?: StringFieldUpdateOperationsInput | string
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    branch?: BranchUpdateOneRequiredWithoutBuffetOrdersNestedInput
+  }
+
+  export type BuffetOrderUncheckedUpdateWithoutItemInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    branchId?: StringFieldUpdateOperationsInput | string
+    itemName?: StringFieldUpdateOperationsInput | string
+    category?: StringFieldUpdateOperationsInput | string
+    quantity?: IntFieldUpdateOperationsInput | number
+    usageType?: StringFieldUpdateOperationsInput | string
+    unitCost?: FloatFieldUpdateOperationsInput | number
+    totalCost?: FloatFieldUpdateOperationsInput | number
+    unitPrice?: FloatFieldUpdateOperationsInput | number
+    totalPrice?: FloatFieldUpdateOperationsInput | number
+    recipientName?: NullableStringFieldUpdateOperationsInput | string | null
+    recipientUserId?: NullableStringFieldUpdateOperationsInput | string | null
+    ticketId?: NullableStringFieldUpdateOperationsInput | string | null
+    ticketNumber?: NullableStringFieldUpdateOperationsInput | string | null
+    recordedByUserId?: NullableStringFieldUpdateOperationsInput | string | null
+    recordedByName?: StringFieldUpdateOperationsInput | string
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type BuffetOrderUncheckedUpdateManyWithoutItemInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    branchId?: StringFieldUpdateOperationsInput | string
+    itemName?: StringFieldUpdateOperationsInput | string
+    category?: StringFieldUpdateOperationsInput | string
+    quantity?: IntFieldUpdateOperationsInput | number
+    usageType?: StringFieldUpdateOperationsInput | string
+    unitCost?: FloatFieldUpdateOperationsInput | number
+    totalCost?: FloatFieldUpdateOperationsInput | number
+    unitPrice?: FloatFieldUpdateOperationsInput | number
+    totalPrice?: FloatFieldUpdateOperationsInput | number
+    recipientName?: NullableStringFieldUpdateOperationsInput | string | null
+    recipientUserId?: NullableStringFieldUpdateOperationsInput | string | null
+    ticketId?: NullableStringFieldUpdateOperationsInput | string | null
+    ticketNumber?: NullableStringFieldUpdateOperationsInput | string | null
+    recordedByUserId?: NullableStringFieldUpdateOperationsInput | string | null
+    recordedByName?: StringFieldUpdateOperationsInput | string
     notes?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }

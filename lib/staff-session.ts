@@ -132,7 +132,10 @@ export function getDefaultRouteForRole(role: string): string {
   ) {
     return "/coordinator";
   }
-  if (role === "specialist" || role === "buffet") {
+  if (role === "buffet") {
+    return "/buffet";
+  }
+  if (role === "specialist") {
     return "/chair";
   }
   return "/admin";

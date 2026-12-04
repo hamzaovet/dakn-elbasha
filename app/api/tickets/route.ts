@@ -634,12 +634,13 @@ export async function PATCH(req: Request) {
         },
       });
 
-      // Update customer loyalty if registered
+      // Update customer loyalty if registered (and auto-promote MARKETING_LEAD -> SERVICE_CLIENT)
       if (ticket.customerId) {
         try {
           await prisma.customer.update({
             where: { id: ticket.customerId },
             data: {
+              customerType: "SERVICE_CLIENT",
               totalVisits: { increment: 1 },
               totalSpent: { increment: finalTotal },
               lastVisitAt: new Date(),

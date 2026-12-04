@@ -37,6 +37,8 @@ model Branch {
   cameras         SecurityCamera[]
   staffDossiers   StaffDossier[]
   discountRequests DiscountRequest[]
+  buffetOrders    BuffetOrder[]
+  ownerLedgerEntries OwnerLedgerEntry[]
 }
 
 // ----------------------------------------------------
@@ -121,6 +123,12 @@ model Customer {
   verificationCode  String?
   avatar            String?
   notes             String?
+  customerType      String           @default("SERVICE_CLIENT") // SERVICE_CLIENT | MARKETING_LEAD
+  followUpNote      String?
+  followUpDate      String?
+  preferredBranch   String?
+  source            String?          @default("BOOKING_OR_POS")
+  addedByName       String?
   vipLevel          String           @default("REGULAR") // REGULAR, VIP, GOLD_MEMBER
   totalVisits       Int              @default(0)
   totalSpent        Float            @default(0)
@@ -584,6 +592,72 @@ model DiscountRequest {
   reviewedAt        DateTime?
   createdAt         DateTime  @default(now())
   updatedAt         DateTime  @updatedAt
+}
+
+// ----------------------------------------------------
+// 23. BUFFET MENU & CONSUMPTION (البوفيه والضيافة وأغراض الحمام)
+// ----------------------------------------------------
+model BuffetItem {
+  id           String        @id @default(cuid())
+  nameAr       String
+  category     String        @default("HOT_DRINK") // HOT_DRINK, COLD_CANS, WATER, HAMMAM_SUPPLY, OTHER
+  costPrice    Float         @default(0) // تكلفة الخامة من حساب جاري المالك
+  daknPrice    Float         @default(0) // 0 = ضيافة بدون مقابل في دقن الباشا
+  hammamPrice  Float         @default(0) // سعر البيع على الشيك لعملاء حمام الباشا
+  isFreeDakn   Boolean       @default(true)
+  isPaidHammam Boolean       @default(true)
+  branchScope  String        @default("ALL") // ALL, DAKN, HAMMAM
+  sortOrder    Int           @default(0)
+  isActive     Boolean       @default(true)
+  createdAt    DateTime      @default(now())
+  updatedAt    DateTime      @updatedAt
+
+  orders       BuffetOrder[]
+}
+
+model BuffetOrder {
+  id               String      @id @default(cuid())
+  branchId         String
+  branch           Branch      @relation(fields: [branchId], references: [id], onDelete: Cascade)
+  itemId           String?
+  item             BuffetItem? @relation(fields: [itemId], references: [id], onDelete: SetNull)
+  itemName         String
+  category         String      @default("HOT_DRINK")
+  quantity         Int         @default(1)
+  usageType        String      // GUEST_HOSPITALITY | STAFF_DRINK | CLIENT_CHARGED
+  unitCost         Float       @default(0)
+  totalCost        Float       @default(0)
+  unitPrice        Float       @default(0)
+  totalPrice       Float       @default(0)
+  recipientName    String?
+  recipientUserId  String?
+  ticketId         String?
+  ticketNumber     String?
+  recordedByUserId String?
+  recordedByName   String
+  notes            String?
+  createdAt        DateTime    @default(now())
+}
+
+// ----------------------------------------------------
+// 24. OWNER CURRENT ACCOUNT (حساب جاري المالك - كابتن الباشا)
+// ----------------------------------------------------
+model OwnerLedgerEntry {
+  id               String    @id @default(cuid())
+  ownerUserId      String
+  ownerName        String    @default("كابتن الباشا (المدير العام والمالك)")
+  branchId         String?
+  branch           Branch?   @relation(fields: [branchId], references: [id], onDelete: SetNull)
+  entryType        String    @default("BUFFET_PURCHASE") // BUFFET_PURCHASE, OWNER_DEPOSIT, OWNER_WITHDRAWAL, OTHER_EXPENSE
+  category         String    @default("HOT_DRINK") // HOT_DRINK, COLD_CANS, WATER, HAMMAM_SUPPLY, GENERAL
+  direction        String    @default("DEBIT") // DEBIT (تكلفة/صرف على البوفيه) | CREDIT (إيداع/توريد)
+  amount           Float
+  description      String
+  receiptNote      String?
+  recordedByUserId String?
+  recordedByName   String
+  entryDate        DateTime  @default(now())
+  createdAt        DateTime  @default(now())
 }
 
 

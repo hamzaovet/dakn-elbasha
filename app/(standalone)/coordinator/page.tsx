@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { PushOptInButton } from "@/components/PwaBootAndPushButton";
 import PwaInstallButton from "@/components/PwaInstallButton";
+import CustomerCrmTab from "@/components/CustomerCrmTab";
 import { computeBookingTiming, getCairoNow } from "@/lib/booking-time";
 import { clearStaffSession, readStaffSession } from "@/lib/staff-session";
 import {
@@ -177,6 +178,7 @@ export default function CoordinatorControlPage() {
 
   // Shift Attendance Modal
   const [showShiftModal, setShowShiftModal] = useState(false);
+  const [showCrmModal, setShowCrmModal] = useState(false);
 
   // Live Chat State
   const [chatConversations, setChatConversations] = useState<any[]>([]);
@@ -1179,6 +1181,16 @@ export default function CoordinatorControlPage() {
           >
             <Calendar className="w-4 h-4" />
             <span>حجز موعد عميل (سيلز) 📅</span>
+          </button>
+
+          {/* Sales / Coordinator Customers CRM & WhatsApp Modal */}
+          <button
+            type="button"
+            onClick={() => setShowCrmModal(true)}
+            className="py-2 px-3.5 rounded-xl bg-purple-500/20 hover:bg-purple-500/30 border border-purple-500/40 text-purple-200 font-black text-xs transition flex items-center gap-1.5 cursor-pointer"
+          >
+            <Users className="w-4 h-4 text-purple-300" />
+            <span>قاعدة العملاء والدعاية 📣</span>
           </button>
 
           {/* New Walk-in Reception */}
@@ -3596,6 +3608,32 @@ export default function CoordinatorControlPage() {
                 </button>
               </div>
             </form>
+          </div>
+        </div>
+      )}
+
+      {/* CRM & WHATSAPP PROMO MODAL FOR SALES & COORDINATORS */}
+      {showCrmModal && (
+        <div
+          className="fixed inset-0 z-50 bg-black/85 backdrop-blur-md flex items-center justify-center p-4"
+          onClick={() => setShowCrmModal(false)}
+        >
+          <div
+            className="w-full max-w-6xl rounded-3xl bg-[#12121a] border border-purple-500/40 p-5 sm:p-6 shadow-2xl max-h-[92vh] overflow-y-auto relative"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <button
+              type="button"
+              onClick={() => setShowCrmModal(false)}
+              className="absolute top-4 left-4 p-2 rounded-xl bg-white/10 text-slate-300 cursor-pointer"
+            >
+              ✕
+            </button>
+            <CustomerCrmTab
+              currentUser={currentUser}
+              branches={branches}
+              showToast={(type, msg) => notify(type, msg)}
+            />
           </div>
         </div>
       )}

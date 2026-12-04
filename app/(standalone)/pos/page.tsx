@@ -35,6 +35,7 @@ import {
   QrCode,
   Eye,
   Check,
+  Coffee,
 } from "lucide-react";
 import QRCode from "qrcode";
 import { generateCode128Svg } from "@/lib/barcode-svg";
@@ -2419,6 +2420,15 @@ ${servicesText ? `*الخدمات:* \n${servicesText}\n` : ""}${productsText ? `
               <Printer className="w-3.5 h-3.5 text-amber-400" />
               <span>فاحص الطابعة 🖨️</span>
             </button>
+
+            <Link
+              href="/buffet"
+              className="py-1.5 px-3 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 border border-amber-500/35 text-amber-200 text-xs font-bold transition flex items-center gap-1.5 shadow-sm whitespace-nowrap shrink-0"
+              title="بوفيه الفرع وإضافة مشروبات / بشكير الحمام على الشيك"
+            >
+              <Coffee className="w-3.5 h-3.5 text-amber-400" />
+              <span>البوفيه والحمام ☕</span>
+            </Link>
 
             <button
               onClick={handleOpenCloseShiftModal}

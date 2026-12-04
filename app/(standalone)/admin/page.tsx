@@ -13,6 +13,8 @@ import PwaInstallButton from "@/components/PwaInstallButton";
 import StaffReportsTab from "@/components/StaffReportsTab";
 import TicketManagePanel from "@/components/TicketManagePanel";
 import AdminNewBookingModal from "@/components/AdminNewBookingModal";
+import BuffetOwnerAdminTab from "@/components/BuffetOwnerAdminTab";
+import CustomerCrmTab from "@/components/CustomerCrmTab";
 import { clearStaffSession, isBigFourRole, readStaffSession } from "@/lib/staff-session";
 import {
   FolderArchive,
@@ -68,6 +70,7 @@ import {
   ArrowUpRight,
   Receipt,
   Wallet,
+  Coffee,
 } from "lucide-react";
 import { computeBookingTiming } from "@/lib/booking-time";
 
@@ -105,6 +108,7 @@ export default function AdminPage() {
     | "hr"
     | "reports"
     | "discounts"
+    | "buffet"
   >("overview");
 
   // Data States
@@ -2048,6 +2052,7 @@ export default function AdminPage() {
             icon: Tag,
           },
           { id: "reports", label: "التقارير الشاملة 📈", icon: FileText },
+          { id: "buffet", label: "البوفيه وجاري المالك ☕", icon: Coffee },
         ]
       : [{ id: "reports", label: "التقارير 📈", icon: FileText }]),
     { id: "offers", label: "العروض 👑", icon: Sparkles },
@@ -5074,48 +5079,27 @@ export default function AdminPage() {
         )}
 
         {/* ========================================================
+            TAB 7.5: BUFFET, HOSPITALITY & OWNER CURRENT ACCOUNT (BIG FOUR)
+           ======================================================== */}
+        {activeTab === "buffet" && isBigFourRole(currentUser?.role) && (
+          <BuffetOwnerAdminTab
+            currentUser={currentUser}
+            selectedBranchId={selectedBranchId}
+            showToast={showToast}
+          />
+        )}
+
+        {/* ========================================================
             TAB 8: CUSTOMERS CRM & MARKETING
            ======================================================== */}
         {activeTab === "customers" && (
-          <div className="space-y-6 animate-fade-in">
-            <div>
-              <h3 className="text-base font-black text-white">قاعدة بيانات العملاء والتسويق والدعاية</h3>
-              <p className="text-xs text-slate-400">
-                سجل متكامل ببيانات العملاء وأرقام هواتفهم وإجمالي زياراتهم لأغراض الدعاية ورسائل الواتساب 📱
-              </p>
-            </div>
-
-            <div className="overflow-x-auto rounded-3xl border border-white/10 bg-[#14141e]">
-              <table className="w-full text-right text-xs">
-                <thead>
-                  <tr className="border-b border-white/10 bg-black/40 text-slate-400 font-bold">
-                    <th className="p-3.5">اسم العميل</th>
-                    <th className="p-3.5">رقم الهاتف</th>
-                    <th className="p-3.5">البريد الإلكتروني</th>
-                    <th className="p-3.5">عدد الزيارات</th>
-                    <th className="p-3.5">إجمالي المنصرف</th>
-                    <th className="p-3.5">تصنيف VIP</th>
-                  </tr>
-                </thead>
-                <tbody className="divide-y divide-white/5">
-                  {customers.map((c) => (
-                    <tr key={c.id} className="hover:bg-white/5 transition">
-                      <td className="p-3.5 font-black text-white">{c.name}</td>
-                      <td className="p-3.5 font-mono text-amber-300 font-bold">{c.phone}</td>
-                      <td className="p-3.5 font-mono text-slate-400">{c.email || "غير مسجل"}</td>
-                      <td className="p-3.5 font-mono text-white font-bold">{c.totalVisits} زيارة</td>
-                      <td className="p-3.5 font-mono text-amber-400 font-black">{c.totalSpent} ج.م</td>
-                      <td className="p-3.5">
-                        <span className="py-0.5 px-2 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/40 text-[10px] font-black">
-                          {c.vipLevel}
-                        </span>
-                      </td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-          </div>
+          <CustomerCrmTab
+            currentUser={currentUser}
+            branches={branches}
+            offers={offers}
+            showToast={showToast}
+            onCustomersChanged={() => loadAllData()}
+          />
         )}
 
         {/* ========================================================

@@ -117,11 +117,28 @@ export async function POST(req: Request) {
             name: customerName ? customerName.trim() : "عميل VIP",
             phone: cleanPhone,
             email: customerEmail ? customerEmail.trim().toLowerCase() : null,
+            customerType: "SERVICE_CLIENT",
+            source: "BOOKING_OR_POS",
             isVerified: true,
+          },
+        });
+      } else if (cust.customerType === "MARKETING_LEAD") {
+        cust = await prisma.customer.update({
+          where: { id: cust.id },
+          data: {
+            customerType: "SERVICE_CLIENT",
+            name: cust.name || (customerName ? customerName.trim() : "عميل VIP"),
           },
         });
       }
       finalCustomerId = cust.id;
+    } else {
+      try {
+        await prisma.customer.update({
+          where: { id: finalCustomerId },
+          data: { customerType: "SERVICE_CLIENT" },
+        });
+      } catch {}
     }
 
     const servicesArr = Array.isArray(serviceIds) ? serviceIds : [];
