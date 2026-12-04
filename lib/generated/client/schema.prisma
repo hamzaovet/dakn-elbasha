@@ -174,23 +174,25 @@ model Booking {
 // 7. IN-CHAIR LIVE TICKETS (شاشة المتخصص والكرسي اللحظية)
 // ----------------------------------------------------
 model Ticket {
-  id               String      @id @default(cuid())
-  ticketNumber     String      @unique // CHAIR-XXXX
-  branchId         String
-  branch           Branch      @relation(fields: [branchId], references: [id], onDelete: Cascade)
-  specialistId     String?
-  specialist       Specialist? @relation(fields: [specialistId], references: [id], onDelete: SetNull)
-  customerId       String?
-  customer         Customer?   @relation(fields: [customerId], references: [id], onDelete: SetNull)
-  customerName     String
-  customerPhone    String?
-  chairNumber      Int         @default(1)
-  status           String      @default("IN_CHAIR") // IN_CHAIR, READY_FOR_CASHIER, COMPLETED, CANCELLED, REFUNDED
-  isPrepaid        Boolean     @default(false) // true for Hammam El Basha pay-before-service checks
-  prepaidEnteredAt DateTime? // when client entered service after paying beforehand
-  bookingId        String?
-  packageGroupId   String? // رابط الشيك بباكدج مشترك بين الفروع
-  offerTitle       String? // اسم الباكدج المشترك
+  id                 String      @id @default(cuid())
+  ticketNumber       String      @unique // CHAIR-XXXX
+  branchId           String
+  branch             Branch      @relation(fields: [branchId], references: [id], onDelete: Cascade)
+  specialistId       String?
+  specialist         Specialist? @relation(fields: [specialistId], references: [id], onDelete: SetNull)
+  customerId         String?
+  customer           Customer?   @relation(fields: [customerId], references: [id], onDelete: SetNull)
+  customerName       String
+  customerPhone      String?
+  chairNumber        Int         @default(1)
+  status             String      @default("IN_CHAIR") // IN_CHAIR, READY_FOR_CASHIER, COMPLETED, CANCELLED, REFUNDED
+  isPrepaid          Boolean     @default(false) // true for Hammam El Basha pay-before-service checks
+  prepaidEnteredAt   DateTime? // when client entered service after paying beforehand
+  bookingId          String?
+  parentTicketId     String? // معرّف الشيك الأساسي (عند إصدار شيك إضافي في حمام الباشا)
+  parentTicketNumber String? // رقم الشيك الأساسي (مثال: #PRE-1234)
+  packageGroupId     String? // رابط الشيك بباكدج مشترك بين الفروع
+  offerTitle         String? // اسم الباكدج المشترك
 
   services    String @default("[]") // JSON: [{ id, nameAr, price, addedAt }]
   retailItems String @default("[]") // JSON: [{ id, nameAr, price, qty, total }]

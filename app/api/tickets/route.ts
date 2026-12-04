@@ -133,18 +133,36 @@ export async function GET(req: Request) {
     const status = searchParams.get("status");
     const activeOnly = searchParams.get("activeOnly") === "true";
     const includeHistory = searchParams.get("includeHistory") === "true";
+    const prepaidQueue = searchParams.get("prepaidQueue") === "true";
+    const prepaidActive = searchParams.get("prepaidActive") === "true";
     const takeLimit = Math.min(200, Math.max(20, Number(searchParams.get("limit") || 80)));
 
     const where: any = {};
     if (branchId && branchId !== "ALL") where.branchId = branchId;
-    if (specialistId) where.specialistId = specialistId;
 
-    if (activeOnly) {
-      where.status = { in: ["WAITING", "IN_CHAIR", "READY_FOR_CASHIER"] };
-    } else if (includeHistory) {
-      where.status = { in: ["COMPLETED", "REFUNDED"] };
-    } else if (status) {
-      where.status = status.includes(",") ? { in: status.split(",") } : status;
+    if (prepaidQueue) {
+      where.status = "COMPLETED";
+      where.isPrepaid = true;
+      where.prepaidEnteredAt = null;
+      where.createdAt = { gte: new Date(Date.now() - 24 * 60 * 60 * 1000) };
+      if (specialistId) {
+        where.OR = [{ specialistId }, { specialistId: null }];
+      }
+    } else if (prepaidActive) {
+      where.status = "COMPLETED";
+      where.isPrepaid = true;
+      where.prepaidEnteredAt = { not: null };
+      where.durationMinutes = null;
+      if (specialistId) where.specialistId = specialistId;
+    } else {
+      if (specialistId) where.specialistId = specialistId;
+      if (activeOnly) {
+        where.status = { in: ["WAITING", "IN_CHAIR", "READY_FOR_CASHIER"] };
+      } else if (includeHistory) {
+        where.status = { in: ["COMPLETED", "REFUNDED"] };
+      } else if (status) {
+        where.status = status.includes(",") ? { in: status.split(",") } : status;
+      }
     }
 
     const tickets = await prisma.ticket.findMany({
@@ -176,7 +194,12 @@ export async function POST(req: Request) {
       customerPhone,
       customerId,
       bookingId,
+      parentTicketId,
+      parentTicketNumber,
+      isSupplementaryAddon,
       initialServices,
+      initialRetailItems,
+      buffetOrderItems,
       status: requestedStatus,
       waitingMode,
       isDirectRetail,
@@ -185,9 +208,11 @@ export async function POST(req: Request) {
     } = body;
 
     const prepaidMode = Boolean(isPrepaid);
+    const addonMode = Boolean(isSupplementaryAddon);
     const directSale =
-      Boolean(isDirectRetail) ||
-      (!prepaidMode && !specialistId && requestedStatus === "READY_FOR_CASHIER");
+      !addonMode &&
+      (Boolean(isDirectRetail) ||
+        (!prepaidMode && !specialistId && requestedStatus === "READY_FOR_CASHIER"));
     const resolvedCustomerName =
       typeof customerName === "string" && customerName.trim().length > 0
         ? customerName.trim()
@@ -195,7 +220,7 @@ export async function POST(req: Request) {
         ? "عميل شراء مباشر"
         : "عميل صالون";
 
-    if (!branchId || (!directSale && !prepaidMode && !specialistId)) {
+    if (!branchId || (!directSale && !prepaidMode && !addonMode && !specialistId)) {
       return NextResponse.json(
         { success: false, error: "بيانات الفرع والمتخصص مطلوبة" },
         { status: 400 }
@@ -212,22 +237,28 @@ export async function POST(req: Request) {
       }
     }
 
-    const ticketNumber = prepaidMode
+    const ticketNumber = addonMode
+      ? `ADD-${Math.floor(1000 + Math.random() * 9000)}`
+      : prepaidMode
       ? `PRE-${Math.floor(1000 + Math.random() * 9000)}`
       : directSale
       ? `POS-${Math.floor(1000 + Math.random() * 9000)}`
       : `CHAIR-${Math.floor(1000 + Math.random() * 9000)}`;
-    const isWaiting = !directSale && !prepaidMode && requestedStatus === "WAITING";
+    const isWaiting = !directSale && !prepaidMode && !addonMode && requestedStatus === "WAITING";
     const resolvedStatus =
-      directSale || prepaidMode ? "READY_FOR_CASHIER" : isWaiting ? "WAITING" : "IN_CHAIR";
+      directSale || prepaidMode || addonMode ? "READY_FOR_CASHIER" : isWaiting ? "WAITING" : "IN_CHAIR";
 
-    // Prepare initial services
+    // Prepare initial services & retail/buffet add-ons
     const servicesList = directSale ? [] : initialServices || [];
+    const retailList = Array.isArray(initialRetailItems) ? initialRetailItems : [];
     const servicesTotal = servicesList.reduce((sum: number, s: any) => sum + Number(s.price || 0), 0);
+    const retailTotal = retailList.reduce((sum: number, r: any) => sum + Number(r.total || r.price || 0), 0);
 
     const ticketNotes =
       notes ||
-      (prepaidMode
+      (addonMode
+        ? `🔗 شيك إضافي للعميلة (${resolvedCustomerName})${parentTicketNumber ? ` — تابع لشيك #${parentTicketNumber}` : ""}`
+        : prepaidMode
         ? "💳 دفع مسبق وإصدار شيك قبل دخول الخدمة (حمام الباشا)"
         : directSale
         ? "فاتورة بيع مباشر من الكاشير 🛍️"
@@ -256,12 +287,17 @@ export async function POST(req: Request) {
         status: resolvedStatus,
         isPrepaid: prepaidMode,
         bookingId: bookingId || null,
+        parentTicketId: parentTicketId || null,
+        parentTicketNumber: parentTicketNumber || null,
         packageGroupId: body.packageGroupId || linkedBooking?.packageGroupId || null,
         offerTitle: body.offerTitle || linkedBooking?.offerTitle || null,
         services: JSON.stringify(servicesList),
+        retailItems: JSON.stringify(retailList),
         servicesTotal,
-        finalAmount: servicesTotal,
+        retailTotal,
+        finalAmount: servicesTotal + retailTotal,
         startTime: new Date(),
+        ...(addonMode ? { endTime: new Date() } : {}),
         notes: ticketNotes,
       },
       include: {
@@ -274,15 +310,48 @@ export async function POST(req: Request) {
     });
 
     // Update specialist status to WITH_CLIENT only if actually seated on chair
-    if (!directSale && !isWaiting && !prepaidMode && specialistId) {
+    if (!directSale && !isWaiting && !prepaidMode && !addonMode && specialistId) {
       await prisma.specialist.update({
         where: { id: specialistId },
         data: { status: "WITH_CLIENT" },
       });
     }
 
-    // If coming from a booking, update booking status (unless prepaid-pending at cashier)
-    if (bookingId && !prepaidMode) {
+    // Record linked BuffetOrder logs when supplementary check includes Buffet / Hammam supply items
+    if (Array.isArray(buffetOrderItems) && buffetOrderItems.length > 0) {
+      for (const bi of buffetOrderItems) {
+        try {
+          const qty = Math.max(1, Number(bi.qty || 1));
+          const uCost = Number(bi.costPrice || 0);
+          const uPrice = Number(bi.price || 0);
+          await prisma.buffetOrder.create({
+            data: {
+              branchId,
+              itemId: bi.id || null,
+              itemName: bi.nameAr,
+              category: bi.category || "HOT_DRINK",
+              quantity: qty,
+              usageType: "CLIENT_CHARGED",
+              unitCost: uCost,
+              totalCost: uCost * qty,
+              unitPrice: uPrice,
+              totalPrice: uPrice * qty,
+              recipientName: resolvedCustomerName,
+              chairNumber: specialist?.chairNumber || null,
+              specialistId: specialist?.id || null,
+              specialistName: specialist?.name || null,
+              ticketId: ticket.id,
+              ticketNumber: ticket.ticketNumber,
+              recordedByName: body.recordedByName || "الكاشير / المختص",
+              notes: parentTicketNumber ? `تابع لشيك #${parentTicketNumber}` : null,
+            },
+          });
+        } catch {}
+      }
+    }
+
+    // If coming from a booking, update booking status (unless prepaid-pending at cashier or add-on)
+    if (bookingId && !prepaidMode && !addonMode) {
       await prisma.booking.update({
         where: { id: bookingId },
         data: { status: isWaiting ? "WAITING_LOUNGE" : "IN_CHAIR" },
@@ -783,11 +852,60 @@ export async function PATCH(req: Request) {
         },
       });
 
+      if (targetSpecId) {
+        await prisma.specialist.update({
+          where: { id: targetSpecId },
+          data: { status: "WITH_CLIENT" },
+        });
+        if (ticket.status === "COMPLETED" && ticket.servicesTotal > 0) {
+          await replaceCommissionAndTipLedgers({
+            ticketNumber: ticket.ticketNumber,
+            branchId: ticket.branchId,
+            specialistId: targetSpecId,
+            commissionRate: spec?.commissionRate || 20,
+            servicesTotal: ticket.servicesTotal,
+            tipAmount: Number(ticket.tipAmount || 0),
+            customerName: ticket.customerName,
+            recordedBy: spec?.name || "حمام الباشا",
+            shouldCreate: true,
+          });
+        }
+      }
+
       if (ticket.bookingId) {
         try {
           await prisma.booking.update({
             where: { id: ticket.bookingId },
             data: { status: "IN_CHAIR" },
+          });
+        } catch {}
+      }
+
+      return NextResponse.json({ success: true, ticket: updated });
+    }
+
+    // 6.1 FINISH PREPAID SERVICE AT HAMMAM (Already paid beforehand -> release specialist station)
+    if (action === "FINISH_PREPAID_SERVICE") {
+      const startRef = ticket.prepaidEnteredAt || ticket.startTime || new Date();
+      const dur = Math.max(1, Math.round((Date.now() - new Date(startRef).getTime()) / 60000));
+
+      const updated = await prisma.ticket.update({
+        where: { id: ticketId },
+        data: { durationMinutes: dur },
+      });
+
+      if (ticket.specialistId) {
+        await prisma.specialist.update({
+          where: { id: ticket.specialistId },
+          data: { status: "AVAILABLE" },
+        });
+      }
+
+      if (ticket.bookingId) {
+        try {
+          await prisma.booking.update({
+            where: { id: ticket.bookingId },
+            data: { status: "COMPLETED" },
           });
         } catch {}
       }

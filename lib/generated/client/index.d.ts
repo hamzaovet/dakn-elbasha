@@ -11541,6 +11541,8 @@ export namespace Prisma {
     isPrepaid: boolean | null
     prepaidEnteredAt: Date | null
     bookingId: string | null
+    parentTicketId: string | null
+    parentTicketNumber: string | null
     packageGroupId: string | null
     offerTitle: string | null
     services: string | null
@@ -11582,6 +11584,8 @@ export namespace Prisma {
     isPrepaid: boolean | null
     prepaidEnteredAt: Date | null
     bookingId: string | null
+    parentTicketId: string | null
+    parentTicketNumber: string | null
     packageGroupId: string | null
     offerTitle: string | null
     services: string | null
@@ -11623,6 +11627,8 @@ export namespace Prisma {
     isPrepaid: number
     prepaidEnteredAt: number
     bookingId: number
+    parentTicketId: number
+    parentTicketNumber: number
     packageGroupId: number
     offerTitle: number
     services: number
@@ -11688,6 +11694,8 @@ export namespace Prisma {
     isPrepaid?: true
     prepaidEnteredAt?: true
     bookingId?: true
+    parentTicketId?: true
+    parentTicketNumber?: true
     packageGroupId?: true
     offerTitle?: true
     services?: true
@@ -11729,6 +11737,8 @@ export namespace Prisma {
     isPrepaid?: true
     prepaidEnteredAt?: true
     bookingId?: true
+    parentTicketId?: true
+    parentTicketNumber?: true
     packageGroupId?: true
     offerTitle?: true
     services?: true
@@ -11770,6 +11780,8 @@ export namespace Prisma {
     isPrepaid?: true
     prepaidEnteredAt?: true
     bookingId?: true
+    parentTicketId?: true
+    parentTicketNumber?: true
     packageGroupId?: true
     offerTitle?: true
     services?: true
@@ -11898,6 +11910,8 @@ export namespace Prisma {
     isPrepaid: boolean
     prepaidEnteredAt: Date | null
     bookingId: string | null
+    parentTicketId: string | null
+    parentTicketNumber: string | null
     packageGroupId: string | null
     offerTitle: string | null
     services: string
@@ -11958,6 +11972,8 @@ export namespace Prisma {
     isPrepaid?: boolean
     prepaidEnteredAt?: boolean
     bookingId?: boolean
+    parentTicketId?: boolean
+    parentTicketNumber?: boolean
     packageGroupId?: boolean
     offerTitle?: boolean
     services?: boolean
@@ -12002,6 +12018,8 @@ export namespace Prisma {
     isPrepaid?: boolean
     prepaidEnteredAt?: boolean
     bookingId?: boolean
+    parentTicketId?: boolean
+    parentTicketNumber?: boolean
     packageGroupId?: boolean
     offerTitle?: boolean
     services?: boolean
@@ -12046,6 +12064,8 @@ export namespace Prisma {
     isPrepaid?: boolean
     prepaidEnteredAt?: boolean
     bookingId?: boolean
+    parentTicketId?: boolean
+    parentTicketNumber?: boolean
     packageGroupId?: boolean
     offerTitle?: boolean
     services?: boolean
@@ -12090,6 +12110,8 @@ export namespace Prisma {
     isPrepaid?: boolean
     prepaidEnteredAt?: boolean
     bookingId?: boolean
+    parentTicketId?: boolean
+    parentTicketNumber?: boolean
     packageGroupId?: boolean
     offerTitle?: boolean
     services?: boolean
@@ -12118,7 +12140,7 @@ export namespace Prisma {
     updatedAt?: boolean
   }
 
-  export type TicketOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "ticketNumber" | "branchId" | "specialistId" | "customerId" | "customerName" | "customerPhone" | "chairNumber" | "status" | "isPrepaid" | "prepaidEnteredAt" | "bookingId" | "packageGroupId" | "offerTitle" | "services" | "retailItems" | "servicesTotal" | "retailTotal" | "discount" | "discountPercent" | "discountCodeUsed" | "discountApprovedBy" | "tipAmount" | "finalAmount" | "paymentMethod" | "startTime" | "endTime" | "durationMinutes" | "cashierName" | "notes" | "refundedBy" | "refundedAt" | "refundReason" | "editedBy" | "editedAt" | "editReason" | "createdAt" | "updatedAt", ExtArgs["result"]["ticket"]>
+  export type TicketOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "ticketNumber" | "branchId" | "specialistId" | "customerId" | "customerName" | "customerPhone" | "chairNumber" | "status" | "isPrepaid" | "prepaidEnteredAt" | "bookingId" | "parentTicketId" | "parentTicketNumber" | "packageGroupId" | "offerTitle" | "services" | "retailItems" | "servicesTotal" | "retailTotal" | "discount" | "discountPercent" | "discountCodeUsed" | "discountApprovedBy" | "tipAmount" | "finalAmount" | "paymentMethod" | "startTime" | "endTime" | "durationMinutes" | "cashierName" | "notes" | "refundedBy" | "refundedAt" | "refundReason" | "editedBy" | "editedAt" | "editReason" | "createdAt" | "updatedAt", ExtArgs["result"]["ticket"]>
   export type TicketInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     branch?: boolean | BranchDefaultArgs<ExtArgs>
     specialist?: boolean | Ticket$specialistArgs<ExtArgs>
@@ -12155,6 +12177,8 @@ export namespace Prisma {
       isPrepaid: boolean
       prepaidEnteredAt: Date | null
       bookingId: string | null
+      parentTicketId: string | null
+      parentTicketNumber: string | null
       packageGroupId: string | null
       offerTitle: string | null
       services: string
@@ -12619,6 +12643,8 @@ export namespace Prisma {
     readonly isPrepaid: FieldRef<"Ticket", 'Boolean'>
     readonly prepaidEnteredAt: FieldRef<"Ticket", 'DateTime'>
     readonly bookingId: FieldRef<"Ticket", 'String'>
+    readonly parentTicketId: FieldRef<"Ticket", 'String'>
+    readonly parentTicketNumber: FieldRef<"Ticket", 'String'>
     readonly packageGroupId: FieldRef<"Ticket", 'String'>
     readonly offerTitle: FieldRef<"Ticket", 'String'>
     readonly services: FieldRef<"Ticket", 'String'>
@@ -36080,6 +36106,8 @@ export namespace Prisma {
     isPrepaid: 'isPrepaid',
     prepaidEnteredAt: 'prepaidEnteredAt',
     bookingId: 'bookingId',
+    parentTicketId: 'parentTicketId',
+    parentTicketNumber: 'parentTicketNumber',
     packageGroupId: 'packageGroupId',
     offerTitle: 'offerTitle',
     services: 'services',
@@ -37360,6 +37388,8 @@ export namespace Prisma {
     isPrepaid?: BoolFilter<"Ticket"> | boolean
     prepaidEnteredAt?: DateTimeNullableFilter<"Ticket"> | Date | string | null
     bookingId?: StringNullableFilter<"Ticket"> | string | null
+    parentTicketId?: StringNullableFilter<"Ticket"> | string | null
+    parentTicketNumber?: StringNullableFilter<"Ticket"> | string | null
     packageGroupId?: StringNullableFilter<"Ticket"> | string | null
     offerTitle?: StringNullableFilter<"Ticket"> | string | null
     services?: StringFilter<"Ticket"> | string
@@ -37404,6 +37434,8 @@ export namespace Prisma {
     isPrepaid?: SortOrder
     prepaidEnteredAt?: SortOrderInput | SortOrder
     bookingId?: SortOrderInput | SortOrder
+    parentTicketId?: SortOrderInput | SortOrder
+    parentTicketNumber?: SortOrderInput | SortOrder
     packageGroupId?: SortOrderInput | SortOrder
     offerTitle?: SortOrderInput | SortOrder
     services?: SortOrder
@@ -37451,6 +37483,8 @@ export namespace Prisma {
     isPrepaid?: BoolFilter<"Ticket"> | boolean
     prepaidEnteredAt?: DateTimeNullableFilter<"Ticket"> | Date | string | null
     bookingId?: StringNullableFilter<"Ticket"> | string | null
+    parentTicketId?: StringNullableFilter<"Ticket"> | string | null
+    parentTicketNumber?: StringNullableFilter<"Ticket"> | string | null
     packageGroupId?: StringNullableFilter<"Ticket"> | string | null
     offerTitle?: StringNullableFilter<"Ticket"> | string | null
     services?: StringFilter<"Ticket"> | string
@@ -37495,6 +37529,8 @@ export namespace Prisma {
     isPrepaid?: SortOrder
     prepaidEnteredAt?: SortOrderInput | SortOrder
     bookingId?: SortOrderInput | SortOrder
+    parentTicketId?: SortOrderInput | SortOrder
+    parentTicketNumber?: SortOrderInput | SortOrder
     packageGroupId?: SortOrderInput | SortOrder
     offerTitle?: SortOrderInput | SortOrder
     services?: SortOrder
@@ -37544,6 +37580,8 @@ export namespace Prisma {
     isPrepaid?: BoolWithAggregatesFilter<"Ticket"> | boolean
     prepaidEnteredAt?: DateTimeNullableWithAggregatesFilter<"Ticket"> | Date | string | null
     bookingId?: StringNullableWithAggregatesFilter<"Ticket"> | string | null
+    parentTicketId?: StringNullableWithAggregatesFilter<"Ticket"> | string | null
+    parentTicketNumber?: StringNullableWithAggregatesFilter<"Ticket"> | string | null
     packageGroupId?: StringNullableWithAggregatesFilter<"Ticket"> | string | null
     offerTitle?: StringNullableWithAggregatesFilter<"Ticket"> | string | null
     services?: StringWithAggregatesFilter<"Ticket"> | string
@@ -40571,6 +40609,8 @@ export namespace Prisma {
     isPrepaid?: boolean
     prepaidEnteredAt?: Date | string | null
     bookingId?: string | null
+    parentTicketId?: string | null
+    parentTicketNumber?: string | null
     packageGroupId?: string | null
     offerTitle?: string | null
     services?: string
@@ -40615,6 +40655,8 @@ export namespace Prisma {
     isPrepaid?: boolean
     prepaidEnteredAt?: Date | string | null
     bookingId?: string | null
+    parentTicketId?: string | null
+    parentTicketNumber?: string | null
     packageGroupId?: string | null
     offerTitle?: string | null
     services?: string
@@ -40653,6 +40695,8 @@ export namespace Prisma {
     isPrepaid?: BoolFieldUpdateOperationsInput | boolean
     prepaidEnteredAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     bookingId?: NullableStringFieldUpdateOperationsInput | string | null
+    parentTicketId?: NullableStringFieldUpdateOperationsInput | string | null
+    parentTicketNumber?: NullableStringFieldUpdateOperationsInput | string | null
     packageGroupId?: NullableStringFieldUpdateOperationsInput | string | null
     offerTitle?: NullableStringFieldUpdateOperationsInput | string | null
     services?: StringFieldUpdateOperationsInput | string
@@ -40697,6 +40741,8 @@ export namespace Prisma {
     isPrepaid?: BoolFieldUpdateOperationsInput | boolean
     prepaidEnteredAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     bookingId?: NullableStringFieldUpdateOperationsInput | string | null
+    parentTicketId?: NullableStringFieldUpdateOperationsInput | string | null
+    parentTicketNumber?: NullableStringFieldUpdateOperationsInput | string | null
     packageGroupId?: NullableStringFieldUpdateOperationsInput | string | null
     offerTitle?: NullableStringFieldUpdateOperationsInput | string | null
     services?: StringFieldUpdateOperationsInput | string
@@ -40738,6 +40784,8 @@ export namespace Prisma {
     isPrepaid?: boolean
     prepaidEnteredAt?: Date | string | null
     bookingId?: string | null
+    parentTicketId?: string | null
+    parentTicketNumber?: string | null
     packageGroupId?: string | null
     offerTitle?: string | null
     services?: string
@@ -40776,6 +40824,8 @@ export namespace Prisma {
     isPrepaid?: BoolFieldUpdateOperationsInput | boolean
     prepaidEnteredAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     bookingId?: NullableStringFieldUpdateOperationsInput | string | null
+    parentTicketId?: NullableStringFieldUpdateOperationsInput | string | null
+    parentTicketNumber?: NullableStringFieldUpdateOperationsInput | string | null
     packageGroupId?: NullableStringFieldUpdateOperationsInput | string | null
     offerTitle?: NullableStringFieldUpdateOperationsInput | string | null
     services?: StringFieldUpdateOperationsInput | string
@@ -40817,6 +40867,8 @@ export namespace Prisma {
     isPrepaid?: BoolFieldUpdateOperationsInput | boolean
     prepaidEnteredAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     bookingId?: NullableStringFieldUpdateOperationsInput | string | null
+    parentTicketId?: NullableStringFieldUpdateOperationsInput | string | null
+    parentTicketNumber?: NullableStringFieldUpdateOperationsInput | string | null
     packageGroupId?: NullableStringFieldUpdateOperationsInput | string | null
     offerTitle?: NullableStringFieldUpdateOperationsInput | string | null
     services?: StringFieldUpdateOperationsInput | string
@@ -44166,6 +44218,8 @@ export namespace Prisma {
     isPrepaid?: SortOrder
     prepaidEnteredAt?: SortOrder
     bookingId?: SortOrder
+    parentTicketId?: SortOrder
+    parentTicketNumber?: SortOrder
     packageGroupId?: SortOrder
     offerTitle?: SortOrder
     services?: SortOrder
@@ -44218,6 +44272,8 @@ export namespace Prisma {
     isPrepaid?: SortOrder
     prepaidEnteredAt?: SortOrder
     bookingId?: SortOrder
+    parentTicketId?: SortOrder
+    parentTicketNumber?: SortOrder
     packageGroupId?: SortOrder
     offerTitle?: SortOrder
     services?: SortOrder
@@ -44259,6 +44315,8 @@ export namespace Prisma {
     isPrepaid?: SortOrder
     prepaidEnteredAt?: SortOrder
     bookingId?: SortOrder
+    parentTicketId?: SortOrder
+    parentTicketNumber?: SortOrder
     packageGroupId?: SortOrder
     offerTitle?: SortOrder
     services?: SortOrder
@@ -47751,6 +47809,8 @@ export namespace Prisma {
     isPrepaid?: boolean
     prepaidEnteredAt?: Date | string | null
     bookingId?: string | null
+    parentTicketId?: string | null
+    parentTicketNumber?: string | null
     packageGroupId?: string | null
     offerTitle?: string | null
     services?: string
@@ -47793,6 +47853,8 @@ export namespace Prisma {
     isPrepaid?: boolean
     prepaidEnteredAt?: Date | string | null
     bookingId?: string | null
+    parentTicketId?: string | null
+    parentTicketNumber?: string | null
     packageGroupId?: string | null
     offerTitle?: string | null
     services?: string
@@ -48654,6 +48716,8 @@ export namespace Prisma {
     isPrepaid?: BoolFilter<"Ticket"> | boolean
     prepaidEnteredAt?: DateTimeNullableFilter<"Ticket"> | Date | string | null
     bookingId?: StringNullableFilter<"Ticket"> | string | null
+    parentTicketId?: StringNullableFilter<"Ticket"> | string | null
+    parentTicketNumber?: StringNullableFilter<"Ticket"> | string | null
     packageGroupId?: StringNullableFilter<"Ticket"> | string | null
     offerTitle?: StringNullableFilter<"Ticket"> | string | null
     services?: StringFilter<"Ticket"> | string
@@ -49690,6 +49754,8 @@ export namespace Prisma {
     isPrepaid?: boolean
     prepaidEnteredAt?: Date | string | null
     bookingId?: string | null
+    parentTicketId?: string | null
+    parentTicketNumber?: string | null
     packageGroupId?: string | null
     offerTitle?: string | null
     services?: string
@@ -49732,6 +49798,8 @@ export namespace Prisma {
     isPrepaid?: boolean
     prepaidEnteredAt?: Date | string | null
     bookingId?: string | null
+    parentTicketId?: string | null
+    parentTicketNumber?: string | null
     packageGroupId?: string | null
     offerTitle?: string | null
     services?: string
@@ -50030,6 +50098,8 @@ export namespace Prisma {
     isPrepaid?: boolean
     prepaidEnteredAt?: Date | string | null
     bookingId?: string | null
+    parentTicketId?: string | null
+    parentTicketNumber?: string | null
     packageGroupId?: string | null
     offerTitle?: string | null
     services?: string
@@ -50072,6 +50142,8 @@ export namespace Prisma {
     isPrepaid?: boolean
     prepaidEnteredAt?: Date | string | null
     bookingId?: string | null
+    parentTicketId?: string | null
+    parentTicketNumber?: string | null
     packageGroupId?: string | null
     offerTitle?: string | null
     services?: string
@@ -53693,6 +53765,8 @@ export namespace Prisma {
     isPrepaid?: boolean
     prepaidEnteredAt?: Date | string | null
     bookingId?: string | null
+    parentTicketId?: string | null
+    parentTicketNumber?: string | null
     packageGroupId?: string | null
     offerTitle?: string | null
     services?: string
@@ -54176,6 +54250,8 @@ export namespace Prisma {
     isPrepaid?: BoolFieldUpdateOperationsInput | boolean
     prepaidEnteredAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     bookingId?: NullableStringFieldUpdateOperationsInput | string | null
+    parentTicketId?: NullableStringFieldUpdateOperationsInput | string | null
+    parentTicketNumber?: NullableStringFieldUpdateOperationsInput | string | null
     packageGroupId?: NullableStringFieldUpdateOperationsInput | string | null
     offerTitle?: NullableStringFieldUpdateOperationsInput | string | null
     services?: StringFieldUpdateOperationsInput | string
@@ -54218,6 +54294,8 @@ export namespace Prisma {
     isPrepaid?: BoolFieldUpdateOperationsInput | boolean
     prepaidEnteredAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     bookingId?: NullableStringFieldUpdateOperationsInput | string | null
+    parentTicketId?: NullableStringFieldUpdateOperationsInput | string | null
+    parentTicketNumber?: NullableStringFieldUpdateOperationsInput | string | null
     packageGroupId?: NullableStringFieldUpdateOperationsInput | string | null
     offerTitle?: NullableStringFieldUpdateOperationsInput | string | null
     services?: StringFieldUpdateOperationsInput | string
@@ -54258,6 +54336,8 @@ export namespace Prisma {
     isPrepaid?: BoolFieldUpdateOperationsInput | boolean
     prepaidEnteredAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     bookingId?: NullableStringFieldUpdateOperationsInput | string | null
+    parentTicketId?: NullableStringFieldUpdateOperationsInput | string | null
+    parentTicketNumber?: NullableStringFieldUpdateOperationsInput | string | null
     packageGroupId?: NullableStringFieldUpdateOperationsInput | string | null
     offerTitle?: NullableStringFieldUpdateOperationsInput | string | null
     services?: StringFieldUpdateOperationsInput | string
@@ -55172,6 +55252,8 @@ export namespace Prisma {
     isPrepaid?: boolean
     prepaidEnteredAt?: Date | string | null
     bookingId?: string | null
+    parentTicketId?: string | null
+    parentTicketNumber?: string | null
     packageGroupId?: string | null
     offerTitle?: string | null
     services?: string
@@ -55293,6 +55375,8 @@ export namespace Prisma {
     isPrepaid?: BoolFieldUpdateOperationsInput | boolean
     prepaidEnteredAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     bookingId?: NullableStringFieldUpdateOperationsInput | string | null
+    parentTicketId?: NullableStringFieldUpdateOperationsInput | string | null
+    parentTicketNumber?: NullableStringFieldUpdateOperationsInput | string | null
     packageGroupId?: NullableStringFieldUpdateOperationsInput | string | null
     offerTitle?: NullableStringFieldUpdateOperationsInput | string | null
     services?: StringFieldUpdateOperationsInput | string
@@ -55335,6 +55419,8 @@ export namespace Prisma {
     isPrepaid?: BoolFieldUpdateOperationsInput | boolean
     prepaidEnteredAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     bookingId?: NullableStringFieldUpdateOperationsInput | string | null
+    parentTicketId?: NullableStringFieldUpdateOperationsInput | string | null
+    parentTicketNumber?: NullableStringFieldUpdateOperationsInput | string | null
     packageGroupId?: NullableStringFieldUpdateOperationsInput | string | null
     offerTitle?: NullableStringFieldUpdateOperationsInput | string | null
     services?: StringFieldUpdateOperationsInput | string
@@ -55375,6 +55461,8 @@ export namespace Prisma {
     isPrepaid?: BoolFieldUpdateOperationsInput | boolean
     prepaidEnteredAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     bookingId?: NullableStringFieldUpdateOperationsInput | string | null
+    parentTicketId?: NullableStringFieldUpdateOperationsInput | string | null
+    parentTicketNumber?: NullableStringFieldUpdateOperationsInput | string | null
     packageGroupId?: NullableStringFieldUpdateOperationsInput | string | null
     offerTitle?: NullableStringFieldUpdateOperationsInput | string | null
     services?: StringFieldUpdateOperationsInput | string
@@ -55472,6 +55560,8 @@ export namespace Prisma {
     isPrepaid?: boolean
     prepaidEnteredAt?: Date | string | null
     bookingId?: string | null
+    parentTicketId?: string | null
+    parentTicketNumber?: string | null
     packageGroupId?: string | null
     offerTitle?: string | null
     services?: string
@@ -55582,6 +55672,8 @@ export namespace Prisma {
     isPrepaid?: BoolFieldUpdateOperationsInput | boolean
     prepaidEnteredAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     bookingId?: NullableStringFieldUpdateOperationsInput | string | null
+    parentTicketId?: NullableStringFieldUpdateOperationsInput | string | null
+    parentTicketNumber?: NullableStringFieldUpdateOperationsInput | string | null
     packageGroupId?: NullableStringFieldUpdateOperationsInput | string | null
     offerTitle?: NullableStringFieldUpdateOperationsInput | string | null
     services?: StringFieldUpdateOperationsInput | string
@@ -55624,6 +55716,8 @@ export namespace Prisma {
     isPrepaid?: BoolFieldUpdateOperationsInput | boolean
     prepaidEnteredAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     bookingId?: NullableStringFieldUpdateOperationsInput | string | null
+    parentTicketId?: NullableStringFieldUpdateOperationsInput | string | null
+    parentTicketNumber?: NullableStringFieldUpdateOperationsInput | string | null
     packageGroupId?: NullableStringFieldUpdateOperationsInput | string | null
     offerTitle?: NullableStringFieldUpdateOperationsInput | string | null
     services?: StringFieldUpdateOperationsInput | string
@@ -55664,6 +55758,8 @@ export namespace Prisma {
     isPrepaid?: BoolFieldUpdateOperationsInput | boolean
     prepaidEnteredAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     bookingId?: NullableStringFieldUpdateOperationsInput | string | null
+    parentTicketId?: NullableStringFieldUpdateOperationsInput | string | null
+    parentTicketNumber?: NullableStringFieldUpdateOperationsInput | string | null
     packageGroupId?: NullableStringFieldUpdateOperationsInput | string | null
     offerTitle?: NullableStringFieldUpdateOperationsInput | string | null
     services?: StringFieldUpdateOperationsInput | string

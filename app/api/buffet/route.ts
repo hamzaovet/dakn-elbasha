@@ -493,6 +493,8 @@ export async function POST(req: Request) {
               specialistId: resolvedSpecId,
               chairNumber: resolvedChairNumber || 0,
               customerId: targetTicket?.customerId || null,
+              parentTicketId: targetTicket?.id || null,
+              parentTicketNumber: targetTicket?.ticketNumber || null,
               customerName:
                 resolvedRecipientName ||
                 targetTicket?.customerName ||

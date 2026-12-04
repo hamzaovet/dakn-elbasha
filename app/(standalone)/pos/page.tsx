@@ -44,6 +44,7 @@ import PrinterDiagnosticsTool from "@/components/PrinterDiagnosticsTool";
 import PwaInstallButton from "@/components/PwaInstallButton";
 import TicketManagePanel from "@/components/TicketManagePanel";
 import HammamPrepayModal from "@/components/HammamPrepayModal";
+import HammamAddonModal from "@/components/HammamAddonModal";
 
 export default function CashierPosPage() {
   const router = useRouter();
@@ -61,9 +62,12 @@ export default function CashierPosPage() {
   const [showShiftModal, setShowShiftModal] = useState<boolean>(false);
   const [showPrinterModal, setShowPrinterModal] = useState<boolean>(false);
   const [showPrepayModal, setShowPrepayModal] = useState<boolean>(false);
+  const [showAddonModal, setShowAddonModal] = useState<boolean>(false);
+  const [addonInitialParent, setAddonInitialParent] = useState<any>(null);
   const [showTicketHistoryModal, setShowTicketHistoryModal] = useState<boolean>(false);
   const [bookingsList, setBookingsList] = useState<any[]>([]);
   const [prepaidReadyTickets, setPrepaidReadyTickets] = useState<any[]>([]);
+  const [prepaidTodayTickets, setPrepaidTodayTickets] = useState<any[]>([]);
   const [showAdmitModal, setShowAdmitModal] = useState<boolean>(false);
   const [admitCustomerName, setAdmitCustomerName] = useState<string>("");
   const [admitCustomerPhone, setAdmitCustomerPhone] = useState<string>("");
@@ -478,7 +482,7 @@ export default function CashierPosPage() {
     if (isFetchingRef.current) return;
     // Pause polling if tab is hidden or modal is open to eliminate any UI lag or database lock
     if (typeof document !== "undefined" && document.hidden) return;
-    if (showReceiptModal || showCloseShiftModal || showAdmitModal || showTreasuryModal || showAdvanceModal || showCancelRequestModal || showPrepayModal || showTicketHistoryModal) return;
+    if (showReceiptModal || showCloseShiftModal || showAdmitModal || showTreasuryModal || showAdvanceModal || showCancelRequestModal || showPrepayModal || showAddonModal || showTicketHistoryModal) return;
 
     try {
       isFetchingRef.current = true;
@@ -514,6 +518,9 @@ export default function CashierPosPage() {
       if (dataPrepaid.success && dataPrepaid.tickets) {
         setPrepaidReadyTickets(
           dataPrepaid.tickets.filter((t: any) => t.isPrepaid && !t.prepaidEnteredAt)
+        );
+        setPrepaidTodayTickets(
+          dataPrepaid.tickets.filter((t: any) => t.isPrepaid)
         );
       }
       if (dataBk.success && dataBk.bookings) {
@@ -1333,6 +1340,12 @@ export default function CashierPosPage() {
             <span>التاريخ:</span>
             <span style="font-family: monospace;">${new Date().toLocaleDateString("ar-EG")} • ${new Date().toLocaleTimeString("ar-EG", { hour: "2-digit", minute: "2-digit" })}</span>
           </div>
+          ${ticket.parentTicketNumber ? `
+          <div style="display: flex; justify-content: space-between; margin-top: 2px;">
+            <span>تابع لأوردر / شيك:</span>
+            <span class="black" style="font-family: monospace;">#${ticket.parentTicketNumber}</span>
+          </div>
+          ` : ""}
           <div style="display: flex; justify-content: space-between; margin-top: 2px;">
             <span>العميل:</span>
             <span class="black">${ticket.customerName || "عميل الصالون VIP"}</span>
@@ -1650,6 +1663,7 @@ export default function CashierPosPage() {
           <div class="info-card">
             <h4>بيانات العميل والفاتورة:</h4>
             <div><strong>اسم العميل:</strong> ${ticket.customerName || "عميل الصالون VIP"}</div>
+            ${ticket.parentTicketNumber ? `<div><strong>تابع لأوردر / شيك رقم:</strong> <span style="font-family: monospace; font-weight: bold;">#${ticket.parentTicketNumber}</span></div>` : ""}
             ${ticket.customerPhone ? `<div><strong>رقم الهاتف:</strong> <span style="font-family: monospace;">${ticket.customerPhone}</span></div>` : ""}
             <div><strong>الكاشير المسئول:</strong> ${ticket.cashierName || currentUser?.name || "كاشير الباشا"}</div>
             <div><strong>طريقة الدفع:</strong> ${ticket.paymentMethod === "CASH" ? "نقداً (كاش) 💵" : ticket.paymentMethod === "CARD" ? "بطاقة بنكية (فيزا) 💳" : ticket.paymentMethod === "INSTAPAY" ? "انستاباي InstaPay ⚡" : "فودافون كاش 📱"}</div>
@@ -2344,6 +2358,23 @@ ${servicesText ? `*الخدمات:* \n${servicesText}\n` : ""}${productsText ? `
 
             <button
               type="button"
+              onClick={() => {
+                setAddonInitialParent(prepaidTodayTickets[0] || null);
+                setShowAddonModal(true);
+              }}
+              className={`py-1.5 px-3.5 rounded-xl text-xs font-black transition flex items-center gap-1.5 shadow-md whitespace-nowrap shrink-0 cursor-pointer ${
+                isWomenTheme
+                  ? "bg-purple-500 hover:bg-purple-400 text-white shadow-purple-500/25"
+                  : "bg-purple-500/15 hover:bg-purple-500/25 border border-purple-500/40 text-purple-200"
+              }`}
+              title="إصدار شيك إضافي للعميلة لمشروبات أو بشكير أو خدمات أثناء الخدمة"
+            >
+              <Plus className="w-3.5 h-3.5" />
+              <span>شيك إضافي لعميلة 🔗</span>
+            </button>
+
+            <button
+              type="button"
               onClick={() => setShowTicketHistoryModal(true)}
               className="py-1.5 px-3 rounded-xl bg-white/5 hover:bg-white/10 border border-rose-500/35 text-rose-300 text-xs font-black transition flex items-center gap-1.5 whitespace-nowrap shrink-0 cursor-pointer"
               title="مراجعة الشيكات الصادرة واسترجاع أو تعديل شيك (بصلاحية الأربعة الكبار)"
@@ -2476,13 +2507,26 @@ ${servicesText ? `*الخدمات:* \n${servicesText}\n` : ""}${productsText ? `
                               {pt.specialist?.name || "أول خبيرة متاحة"}
                             </div>
                           </div>
-                          <button
-                            type="button"
-                            onClick={() => handleMarkPrepaidEntered(pt.id)}
-                            className="py-1.5 px-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-[11px] cursor-pointer shrink-0"
-                          >
-                            دخول للخدمة 🧖‍♀️
-                          </button>
+                          <div className="flex items-center gap-1.5 shrink-0">
+                            <button
+                              type="button"
+                              onClick={() => {
+                                setAddonInitialParent(pt);
+                                setShowAddonModal(true);
+                              }}
+                              className="py-1.5 px-2.5 rounded-xl bg-purple-500/25 hover:bg-purple-500/40 border border-purple-400/50 text-purple-200 font-black text-[10px] cursor-pointer"
+                              title="إصدار شيك إضافي مرتبط بهذا الشيك"
+                            >
+                              + إضافي 🔗
+                            </button>
+                            <button
+                              type="button"
+                              onClick={() => handleMarkPrepaidEntered(pt.id)}
+                              className="py-1.5 px-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-[11px] cursor-pointer shrink-0"
+                            >
+                              دخول للخدمة 🧖‍♀️
+                            </button>
+                          </div>
                         </div>
                       ))}
                     </div>
@@ -2696,7 +2740,14 @@ ${servicesText ? `*الخدمات:* \n${servicesText}\n` : ""}${productsText ? `
                             </div>
 
                             <div>
-                              <h4 className="font-black text-sm text-white">{t.customerName}</h4>
+                              <div className="flex items-center justify-between gap-2">
+                                <h4 className="font-black text-sm text-white">{t.customerName}</h4>
+                                {t.parentTicketNumber && (
+                                  <span className="px-2 py-0.5 rounded-full bg-purple-500/20 text-purple-200 border border-purple-500/40 text-[10px] font-black font-mono shrink-0">
+                                    🔗 تابع #{t.parentTicketNumber}
+                                  </span>
+                                )}
+                              </div>
                               {isDirectRetail ? (
                                 <p className="text-xs text-slate-400">
                                   البائع: <strong className="text-sky-300">{t.cashierName || currentUser?.name || "الكاشير"}</strong> (بدون متخصص)
@@ -2842,6 +2893,14 @@ ${servicesText ? `*الخدمات:* \n${servicesText}\n` : ""}${productsText ? `
                     <span className="text-slate-400">العميل الحالي:</span>
                     <strong className="text-white font-bold">{selectedTicket.customerName}</strong>
                   </div>
+                  {selectedTicket.parentTicketNumber && (
+                    <div className="flex justify-between">
+                      <span className="text-purple-300">شيك إضافي تابع للأوردر:</span>
+                      <strong className="text-purple-200 font-mono font-black">
+                        #{selectedTicket.parentTicketNumber} 🔗
+                      </strong>
+                    </div>
+                  )}
                   {selectedTicket.specialist?.name ? (
                     <div className="flex justify-between">
                       <span className="text-slate-400">المتخصص:</span>
@@ -5144,6 +5203,27 @@ ${servicesText ? `*الخدمات:* \n${servicesText}\n` : ""}${productsText ? `
         bookings={bookingsList}
         onTicketCreated={(t) => {
           showToast("success", `تم تجهيز شيك الدفع المسبق #${t.ticketNumber} — يمكنك استلام المبلغ وطباعة الشيك الآن 💳`);
+          setTickets((prev) => [t, ...prev]);
+          handleSelectTicket(t);
+        }}
+        onError={(msg) => showToast("error", msg)}
+      />
+
+      {/* 10.5 HAMMAM SUPPLEMENTARY ADD-ON CHECK (LINKED TO PARENT ORDER) */}
+      <HammamAddonModal
+        isOpen={showAddonModal}
+        onClose={() => setShowAddonModal(false)}
+        branchId={activeBranchId}
+        currentUser={currentUser}
+        parentTickets={prepaidTodayTickets}
+        initialParentTicket={addonInitialParent}
+        services={servicesCatalog}
+        products={retailProducts}
+        onAddonCreated={(t) => {
+          showToast(
+            "success",
+            `🔗 تم إصدار الشيك الإضافي #${t.ticketNumber}${t.parentTicketNumber ? ` تابع لشيك #${t.parentTicketNumber}` : ""} — جاهز للتحصيل والطباعة!`
+          );
           setTickets((prev) => [t, ...prev]);
           handleSelectTicket(t);
         }}

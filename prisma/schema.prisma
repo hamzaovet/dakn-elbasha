@@ -189,6 +189,8 @@ model Ticket {
   isPrepaid       Boolean            @default(false) // true for Hammam El Basha pay-before-service checks
   prepaidEnteredAt DateTime?         // when client entered service after paying beforehand
   bookingId       String?
+  parentTicketId  String?            // معرّف الشيك الأساسي (عند إصدار شيك إضافي في حمام الباشا)
+  parentTicketNumber String?         // رقم الشيك الأساسي (مثال: #PRE-1234)
   packageGroupId  String?            // رابط الشيك بباكدج مشترك بين الفروع
   offerTitle      String?            // اسم الباكدج المشترك
   

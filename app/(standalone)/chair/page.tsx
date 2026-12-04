@@ -29,6 +29,9 @@ import {
   TrendingUp,
   AlertCircle,
   Users,
+  Coffee,
+  CreditCard,
+  Link2,
 } from "lucide-react";
 import { playAttendanceChime } from "@/lib/attendance-sound";
 
@@ -52,6 +55,15 @@ export default function SpecialistChairPage() {
   const [waitingBookings, setWaitingBookings] = useState<any[]>([]);
   // Waiting Lounge Queue (Walk-ins waiting for this specialist or first available)
   const [waitingLoungeTickets, setWaitingLoungeTickets] = useState<any[]>([]);
+  // Hammam El Basha Paid Prepaid Checks waiting to enter service
+  const [prepaidQueueTickets, setPrepaidQueueTickets] = useState<any[]>([]);
+  // Hammam Price-Free Add-on Request Modal (Send Supplementary Check to Cashier)
+  const [showAddonModal, setShowAddonModal] = useState(false);
+  const [buffetItems, setBuffetItems] = useState<any[]>([]);
+  const [addonServices, setAddonServices] = useState<any[]>([]);
+  const [addonBuffet, setAddonBuffet] = useState<any[]>([]);
+  const [addonNote, setAddonNote] = useState("");
+  const [submittingAddon, setSubmittingAddon] = useState(false);
 
   // Walk-in modal
   const [showWalkInModal, setShowWalkInModal] = useState(false);
@@ -244,13 +256,35 @@ export default function SpecialistChairPage() {
         setSpecialist(matched);
 
         if (matched) {
-          // Fetch active ticket for this specialist
-          const resTickets = await fetch(`/api/tickets?specialistId=${matched.id}&status=IN_CHAIR`);
-          const dataTickets = await resTickets.json();
+          // Fetch active ticket for this specialist (IN_CHAIR OR entered Prepaid Hammam session)
+          const [resTickets, resPrepaidActive, resPrepaidQ, resBuffet] = await Promise.all([
+            fetch(`/api/tickets?specialistId=${matched.id}&status=IN_CHAIR`, { cache: "no-store" }),
+            fetch(`/api/tickets?branchId=${matched.branchId}&specialistId=${matched.id}&prepaidActive=true`, { cache: "no-store" }),
+            fetch(`/api/tickets?branchId=${matched.branchId}&specialistId=${matched.id}&prepaidQueue=true`, { cache: "no-store" }),
+            fetch(`/api/buffet?branchId=${matched.branchId}`, { cache: "no-store" }),
+          ]);
+          const [dataTickets, dataPrepaidActive, dataPrepaidQ, dataBuffet] = await Promise.all([
+            resTickets.json(),
+            resPrepaidActive.json(),
+            resPrepaidQ.json(),
+            resBuffet.json(),
+          ]);
+
           if (dataTickets.success && dataTickets.tickets && dataTickets.tickets.length > 0) {
             setActiveTicket(dataTickets.tickets[0]);
+          } else if (dataPrepaidActive.success && dataPrepaidActive.tickets && dataPrepaidActive.tickets.length > 0) {
+            setActiveTicket(dataPrepaidActive.tickets[0]);
           } else {
             setActiveTicket(null);
+          }
+
+          setPrepaidQueueTickets(dataPrepaidQ.success && dataPrepaidQ.tickets ? dataPrepaidQ.tickets : []);
+          if (dataBuffet.success && dataBuffet.items) {
+            setBuffetItems(
+              dataBuffet.items.filter(
+                (it: any) => it.isActive !== false && (it.branchScope === "ALL" || it.branchScope === "HAMMAM")
+              )
+            );
           }
 
           // Fetch waiting bookings for today
@@ -427,9 +461,111 @@ export default function SpecialistChairPage() {
     }
   };
 
+  const handleStartPrepaidSession = async (pt: any) => {
+    if (!specialist) return;
+    try {
+      setStartingTicket(true);
+      const res = await fetch("/api/tickets", {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          action: "ENTER_PREPAID_SERVICE",
+          ticketId: pt.id,
+          specialistId: specialist.id,
+        }),
+      });
+      const data = await res.json();
+      if (data.success && data.ticket) {
+        setActiveTicket(data.ticket);
+        fetchChairData();
+        notify("success", `🧖‍♀️ تم استلام العميلة (${pt.customerName}) وبدء تنفيذ خدمات الشيك #${pt.ticketNumber}`);
+      } else {
+        notify("error", data.error || "تعذر استلام الشيك المدفوع");
+      }
+    } catch {
+      notify("error", "تعذر الاتصال بالخادم");
+    } finally {
+      setStartingTicket(false);
+    }
+  };
+
+  const handleSubmitHammamAddonToCashier = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!activeTicket) return;
+    if (addonServices.length === 0 && addonBuffet.length === 0) {
+      notify("error", "اختر خدمة إضافية أو مشروب / غرض حمام واحد على الأقل");
+      return;
+    }
+    setSubmittingAddon(true);
+    try {
+      const retailLines = addonBuffet.map((b) => ({
+        id: b.id,
+        nameAr: `☕ ${b.nameAr}`,
+        price: Number(b.hammamPrice || b.daknPrice || 0),
+        qty: b.qty,
+        total: Number(b.hammamPrice || b.daknPrice || 0) * b.qty,
+        isBuffet: true,
+        category: b.category,
+      }));
+      const res = await fetch("/api/tickets", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          branchId: activeTicket.branchId,
+          specialistId: specialist?.id || null,
+          customerId: activeTicket.customerId || null,
+          customerName: activeTicket.customerName,
+          customerPhone: activeTicket.customerPhone || null,
+          parentTicketId: activeTicket.id,
+          parentTicketNumber: activeTicket.ticketNumber,
+          isSupplementaryAddon: true,
+          initialServices: addonServices.map((s) => ({
+            id: s.id,
+            nameAr: s.nameAr,
+            price: Number(s.price || 0),
+            addedBy: "SPECIALIST_ADDON",
+          })),
+          initialRetailItems: retailLines,
+          buffetOrderItems: addonBuffet.map((b) => ({
+            ...b,
+            price: Number(b.hammamPrice || b.daknPrice || 0),
+          })),
+          recordedByName: specialist?.name || currentUser?.name,
+          notes: addonNote.trim()
+            ? `🔔 إبلاغ ${specialist?.name || "المختصة"}: ${addonNote.trim()} — تابع لشيك #${activeTicket.ticketNumber}`
+            : `🔔 طلب إضافي من ${specialist?.name || "المختصة"} للعميلة (${activeTicket.customerName}) تابع لشيك #${activeTicket.ticketNumber}`,
+        }),
+      });
+      const data = await res.json();
+      if (data.success && data.ticket) {
+        notify(
+          "success",
+          `🔗 تم إرسال الشيك الإضافي #${data.ticket.ticketNumber} للكاشير وربطه بشيك #${activeTicket.ticketNumber}`
+        );
+        setShowAddonModal(false);
+        setAddonServices([]);
+        setAddonBuffet([]);
+        setAddonNote("");
+      } else {
+        notify("error", data.error || "تعذر إرسال الطلب للكاشير");
+      }
+    } catch {
+      notify("error", "تعذر الاتصال بالخادم");
+    } finally {
+      setSubmittingAddon(false);
+    }
+  };
+
   // Add Service To Active Ticket (One-Tap!)
   const handleAddService = async (service: any) => {
     if (!activeTicket) return;
+    if (activeTicket.isPrepaid) {
+      setAddonServices((prev) =>
+        prev.some((x) => x.id === service.id) ? prev : [...prev, service]
+      );
+      setShowAddonModal(true);
+      return;
+    }
     try {
       setActionLoading(true);
       const res = await fetch("/api/tickets", {
@@ -458,6 +594,11 @@ export default function SpecialistChairPage() {
   // Add Royal Offer / Package To Active Ticket (One-Tap!)
   const handleAddOffer = async (offer: any) => {
     if (!activeTicket) return;
+    if (activeTicket.isPrepaid) {
+      setShowAddonModal(true);
+      notify("info", "الشيك الأساسي مدفوع مسبقاً — لإضافة خدمات أو مشروبات أرسلي شيكاً إضافياً للكاشير 🔗");
+      return;
+    }
     try {
       setActionLoading(true);
       const res = await fetch("/api/tickets", {
@@ -524,7 +665,7 @@ export default function SpecialistChairPage() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           ticketId: activeTicket.id,
-          action: "FINISH_CHAIR",
+          action: activeTicket.isPrepaid ? "FINISH_PREPAID_SERVICE" : "FINISH_CHAIR",
         }),
       });
 
@@ -533,7 +674,9 @@ export default function SpecialistChairPage() {
         setShowFinishModal(false);
         notify(
           "success",
-          `تم تصدير تذكرة (${activeTicket.customerName}) بنجاح إلى الكاشير بإجمالي: ${activeTicket.finalAmount} ج.م! تم إخلاء الكرسي 🏁`
+          activeTicket.isPrepaid
+            ? `✅ تم إتمام جلسة العميلة (${activeTicket.customerName}) بنجاح والمحطة متاحة الآن 🏁`
+            : `تم تصدير تذكرة (${activeTicket.customerName}) بنجاح إلى الكاشير بإجمالي: ${activeTicket.finalAmount} ج.م! تم إخلاء الكرسي 🏁`
         );
         setActiveTicket(null);
         fetchChairData();
@@ -581,16 +724,15 @@ export default function SpecialistChairPage() {
     ticketServices = [];
   }
 
-  // Women Theme Detection for Specialists
+  // Women Theme (Hammam El Basha) Detection — strictly hides prices from specialists
   const isWomenTheme = Boolean(
+    specialist?.branch?.code === "BR-HAMMAM-WOMEN" ||
     specialist?.branchName?.includes("حمام") ||
     specialist?.branchName?.includes("حريمي") ||
+    currentUser?.branchCode === "BR-HAMMAM-WOMEN" ||
     currentUser?.branchName?.includes("حمام") ||
-    currentUser?.username?.includes("hammam") ||
-    currentUser?.username?.includes("amina") ||
-    currentUser?.username?.includes("marwa") ||
-    currentUser?.username?.includes("yasmin") ||
-    currentUser?.username?.includes("sara")
+    ["cap-shimaa", "marwa", "magda", "dahab", "buffet-hammam"].includes(currentUser?.username || "") ||
+    currentUser?.username?.includes("hammam")
   );
 
   return (
@@ -792,6 +934,62 @@ export default function SpecialistChairPage() {
               </div>
             </div>
 
+            {/* HAMMAM PREPAID CHECKS QUEUE (Paid Upfront at Cashier -> Visible WITHOUT Prices to Specialists) */}
+            {prepaidQueueTickets.length > 0 && (
+              <div className="p-4 sm:p-5 rounded-3xl bg-gradient-to-b from-rose-950/35 to-[#12121a] border-2 border-rose-500/45 space-y-3">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <h4 className="text-sm sm:text-base font-black text-rose-300 flex items-center gap-2">
+                    <CreditCard className="w-5 h-5" />
+                    <span>💳 شيكات مدفوعة مسبقاً بالكاشير — جاهزة للتنفيذ ({prepaidQueueTickets.length})</span>
+                  </h4>
+                  <span className="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/35">
+                    مدفوعة ✅ (الخدمات بدون أسعار)
+                  </span>
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+                  {prepaidQueueTickets.map((pt) => {
+                    let ptSvcs: any[] = [];
+                    try {
+                      ptSvcs = typeof pt.services === "string" ? JSON.parse(pt.services) : pt.services || [];
+                    } catch {}
+                    return (
+                      <div
+                        key={pt.id}
+                        className="p-4 rounded-2xl bg-black/55 border border-rose-500/35 flex flex-col justify-between gap-3"
+                      >
+                        <div className="space-y-1.5">
+                          <div className="flex items-center justify-between">
+                            <span className="font-mono text-xs font-black text-rose-300">
+                              #{pt.ticketNumber}
+                            </span>
+                            <span className="text-[10px] px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 font-black">
+                              مدفوع مسبقاً ✓
+                            </span>
+                          </div>
+                          <h5 className="font-black text-sm text-white">{pt.customerName}</h5>
+                          <div className="text-[11px] text-rose-200 space-y-0.5">
+                            {ptSvcs.map((s: any, i: number) => (
+                              <div key={i}>• {s.nameAr}</div>
+                            ))}
+                          </div>
+                        </div>
+
+                        <button
+                          type="button"
+                          disabled={startingTicket}
+                          onClick={() => handleStartPrepaidSession(pt)}
+                          className="w-full py-2.5 rounded-xl bg-rose-500 hover:bg-rose-400 text-white font-black text-xs cursor-pointer disabled:opacity-50"
+                        >
+                          🧖‍♀️ استلام العميلة وبدء التنفيذ الآن
+                        </button>
+                      </div>
+                    );
+                  })}
+                </div>
+              </div>
+            )}
+
             {/* Waiting Lounge Queue for this Specialist */}
             <div className="space-y-3">
               <div className="flex items-center justify-between">
@@ -970,12 +1168,14 @@ export default function SpecialistChairPage() {
                           <span className="text-[10px] px-2 py-0.5 rounded-full bg-amber-500 text-slate-950 font-black">
                             {offer.badge || "عرض خاص"}
                           </span>
-                          <span className="font-mono text-amber-400 font-black text-sm">
-                            {offer.price} ج.م
-                          </span>
+                          {!isWomenTheme && (
+                            <span className="font-mono text-amber-400 font-black text-sm">
+                              {offer.price} ج.م
+                            </span>
+                          )}
                         </div>
                         <h4 className="font-black text-xs text-white truncate">{offer.titleAr}</h4>
-                        {offer.oldPrice && (
+                        {!isWomenTheme && offer.oldPrice && (
                           <span className="text-[10px] text-rose-400 line-through font-mono block">
                             بدلاً من {offer.oldPrice} ج
                           </span>
@@ -1046,9 +1246,11 @@ export default function SpecialistChairPage() {
                             </h4>
                           </div>
 
-                          <span className="font-mono text-amber-400 font-black text-sm block">
-                            {srv.price} ج.م
-                          </span>
+                          {!isWomenTheme && (
+                            <span className="font-mono text-amber-400 font-black text-sm block">
+                              {srv.price} ج.م
+                            </span>
+                          )}
                         </button>
                       ));
                   })()}
@@ -1122,43 +1324,73 @@ export default function SpecialistChairPage() {
                         </div>
 
                         <div className="flex items-center gap-2">
-                          <span className="font-mono font-bold text-amber-400">{it.price} ج</span>
-                          <button
-                            onClick={() => handleRemoveService(idx)}
-                            disabled={actionLoading}
-                            className="p-1 rounded-lg text-rose-400 hover:bg-rose-500/20 transition cursor-pointer"
-                            title="حذف الخدمة"
-                          >
-                            <Trash2 className="w-3.5 h-3.5" />
-                          </button>
+                          {!isWomenTheme && (
+                            <span className="font-mono font-bold text-amber-400">{it.price} ج</span>
+                          )}
+                          {!activeTicket.isPrepaid && (
+                            <button
+                              onClick={() => handleRemoveService(idx)}
+                              disabled={actionLoading}
+                              className="p-1 rounded-lg text-rose-400 hover:bg-rose-500/20 transition cursor-pointer"
+                              title="حذف الخدمة"
+                            >
+                              <Trash2 className="w-3.5 h-3.5" />
+                            </button>
+                          )}
                         </div>
                       </div>
                     ))
                   )}
                 </div>
 
-                {/* Subtotal & Summary */}
-                <div className="pt-3 border-t border-white/10 space-y-1.5 text-xs">
-                  <div className="flex justify-between text-slate-400">
-                    <span>إجمالي الخدمات:</span>
-                    <span className="font-mono text-white font-bold">
-                      {activeTicket.servicesTotal} ج.م
-                    </span>
+                {/* Subtotal & Summary (Hidden in Hammam El Basha) */}
+                {isWomenTheme ? (
+                  <div className="p-3 rounded-2xl bg-rose-500/10 border border-rose-500/30 text-xs space-y-2">
+                    <div className="font-black text-rose-200 flex items-center justify-between">
+                      <span>{activeTicket.isPrepaid ? "💳 مدفوع مسبقاً بالكاشير" : "🧖‍♀️ جلسة حمام الباشا"}</span>
+                      <span className="text-[10px] text-slate-300">{ticketServices.length} خدمات</span>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setAddonServices([]);
+                        setAddonBuffet([]);
+                        setAddonNote("");
+                        setShowAddonModal(true);
+                      }}
+                      className="w-full py-2.5 px-3 rounded-xl bg-purple-500/25 hover:bg-purple-500/35 border border-purple-400/50 text-purple-100 font-black text-xs flex items-center justify-center gap-1.5 cursor-pointer"
+                    >
+                      <Link2 className="w-3.5 h-3.5" />
+                      <span>إبلاغ الكاشير بشيك إضافي للعميلة 🔗</span>
+                    </button>
                   </div>
-                  <div className="flex justify-between text-base font-black text-amber-400 pt-1 border-t border-white/5">
-                    <span>المطلوب للكاشير:</span>
-                    <span className="font-mono text-lg">{activeTicket.finalAmount} ج.م</span>
+                ) : (
+                  <div className="pt-3 border-t border-white/10 space-y-1.5 text-xs">
+                    <div className="flex justify-between text-slate-400">
+                      <span>إجمالي الخدمات:</span>
+                      <span className="font-mono text-white font-bold">
+                        {activeTicket.servicesTotal} ج.م
+                      </span>
+                    </div>
+                    <div className="flex justify-between text-base font-black text-amber-400 pt-1 border-t border-white/5">
+                      <span>المطلوب للكاشير:</span>
+                      <span className="font-mono text-lg">{activeTicket.finalAmount} ج.م</span>
+                    </div>
                   </div>
-                </div>
+                )}
 
                 {/* BIG FINISH CHAIR BUTTON */}
                 <button
                   onClick={handleFinishChair}
-                  disabled={actionLoading || ticketServices.length === 0}
+                  disabled={actionLoading || (!activeTicket.isPrepaid && ticketServices.length === 0)}
                   className="w-full py-3.5 px-4 rounded-2xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-sm transition flex items-center justify-center gap-2 shadow-xl shadow-emerald-500/20 disabled:opacity-50"
                 >
                   <CheckCircle2 className="w-5 h-5" />
-                  <span>إنهاء الحلاقة وتصدير للحساب 🏁</span>
+                  <span>
+                    {activeTicket.isPrepaid
+                      ? "إتمام الجلسة وإتاحة المحطة 🏁"
+                      : "إنهاء الحلاقة وتصدير للحساب 🏁"}
+                  </span>
                 </button>
               </div>
             </div>
@@ -1269,14 +1501,18 @@ export default function SpecialistChairPage() {
                 <span className="text-slate-400 font-medium">الخدمات المنفذة:</span>
                 <span className="text-slate-200 font-bold">{ticketServices.length} خدمات وبكجات</span>
               </div>
-              <div className="flex justify-between items-center border-t border-white/10 pt-2.5 font-black">
-                <span className="text-slate-300 text-xs">المطلوب تحصيله عند الكاشير:</span>
-                <span className="font-mono text-lg text-amber-400">{activeTicket.finalAmount} ج.م</span>
-              </div>
+              {!isWomenTheme && (
+                <div className="flex justify-between items-center border-t border-white/10 pt-2.5 font-black">
+                  <span className="text-slate-300 text-xs">المطلوب تحصيله عند الكاشير:</span>
+                  <span className="font-mono text-lg text-amber-400">{activeTicket.finalAmount} ج.م</span>
+                </div>
+              )}
             </div>
 
             <p className="text-xs text-slate-300 leading-relaxed">
-              هل انتهيت من كافة متطلبات الحلاقة والعناية للزبون وتريد تصدير التذكرة فوراً لشاشة الكاشير للتحصيل وإعادة حالة الكرسي إلى متاح لاستقبال الزبون التالي؟
+              {activeTicket.isPrepaid
+                ? "تم تحصيل هذا الشيك مسبقاً عند الدخول. بالضغط على تأكيد سيتم إنهاء الجلسة وإتاحة محطتك لاستقبال العميلة التالية."
+                : "هل انتهيت من كافة متطلبات الحلاقة والعناية للزبون وتريد تصدير التذكرة فوراً لشاشة الكاشير للتحصيل وإعادة حالة الكرسي إلى متاح لاستقبال الزبون التالي؟"}
             </p>
 
             {/* Actions */}
@@ -1287,7 +1523,13 @@ export default function SpecialistChairPage() {
                 onClick={executeFinishChair}
                 className="flex-1 py-3 px-4 rounded-2xl bg-gradient-to-r from-emerald-600 via-emerald-500 to-emerald-600 hover:from-emerald-500 hover:to-emerald-400 text-white font-black text-xs transition shadow-lg shadow-emerald-600/30 flex items-center justify-center gap-2 active:scale-95 disabled:opacity-50 cursor-pointer"
               >
-                <span>{actionLoading ? "جارٍ التصدير للكاشير..." : "تأكيد وتصدير للكاشير 🚀"}</span>
+                <span>
+                  {actionLoading
+                    ? "جارٍ الحفظ..."
+                    : activeTicket.isPrepaid
+                    ? "تأكيد إتمام الجلسة 🏁"
+                    : "تأكيد وتصدير للكاشير 🚀"}
+                </span>
               </button>
               <button
                 type="button"
@@ -1298,6 +1540,135 @@ export default function SpecialistChairPage() {
                 تراجع / استمرار الحلاقة ❌
               </button>
             </div>
+          </div>
+        </div>
+      )}
+
+      {/* PRICE-FREE HAMMAM SUPPLEMENTARY CHECK REQUEST MODAL */}
+      {showAddonModal && activeTicket && (
+        <div
+          className="fixed inset-0 z-50 bg-black/85 backdrop-blur-md flex items-center justify-center p-4"
+          onClick={() => !submittingAddon && setShowAddonModal(false)}
+        >
+          <div
+            className="w-full max-w-2xl rounded-3xl bg-[#131018] border-2 border-purple-500/45 p-6 space-y-4 max-h-[90vh] overflow-y-auto"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="flex items-center justify-between border-b border-white/10 pb-3">
+              <div>
+                <h4 className="text-base font-black text-purple-300">
+                  🔗 إبلاغ الكاشير بشيك إضافي للعميلة ({activeTicket.customerName})
+                </h4>
+                <p className="text-[11px] text-slate-400">
+                  تابع للشيك الأساسي <span className="font-mono text-rose-300">#{activeTicket.ticketNumber}</span> • دون عرض أسعار للمختصة
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={() => setShowAddonModal(false)}
+                className="p-1.5 rounded-xl bg-white/10 text-slate-300 cursor-pointer"
+              >
+                ✕
+              </button>
+            </div>
+
+            <form onSubmit={handleSubmitHammamAddonToCashier} className="space-y-4 text-xs">
+              <div>
+                <div className="font-black text-amber-300 mb-2">☕ مشروبات وأغراض حمام (بشكير / ليفة / مشروبات):</div>
+                <div className="grid grid-cols-2 sm:grid-cols-3 gap-2 max-h-40 overflow-y-auto pr-1">
+                  {buffetItems.map((it) => {
+                    const count = addonBuffet.find((x) => x.id === it.id)?.qty || 0;
+                    return (
+                      <button
+                        key={it.id}
+                        type="button"
+                        onClick={() =>
+                          setAddonBuffet((prev) => {
+                            const idx = prev.findIndex((x) => x.id === it.id);
+                            if (idx >= 0) {
+                              return prev.map((x, i) => (i === idx ? { ...x, qty: x.qty + 1 } : x));
+                            }
+                            return [...prev, { ...it, qty: 1 }];
+                          })
+                        }
+                        className={`p-2.5 rounded-xl border text-right cursor-pointer ${
+                          count > 0
+                            ? "bg-amber-500/20 border-amber-400 text-amber-200 font-black"
+                            : "bg-black/50 border-white/10 text-white"
+                        }`}
+                      >
+                        <div className="line-clamp-2">{it.nameAr}</div>
+                        {count > 0 && <div className="text-[10px] text-amber-300 mt-1">الكمية: ×{count}</div>}
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+
+              <div>
+                <div className="font-black text-rose-300 mb-2">🧖‍♀️ خدمات إضافية طلبتها العميلة:</div>
+                <div className="grid grid-cols-2 sm:grid-cols-3 gap-1.5 max-h-40 overflow-y-auto pr-1">
+                  {services
+                    .filter((s) =>
+                      [
+                        "LADIES_SPA",
+                        "BODY_MASKS",
+                        "LADIES_HAIR",
+                        "LADIES_COLOR",
+                        "LADIES_SKIN",
+                        "BROWS_LASHES",
+                        "NAILS",
+                        "EXTENSIONS",
+                        "WAX_SWEET",
+                        "MAKEUP",
+                        "MASSAGE",
+                      ].includes(s.category)
+                    )
+                    .map((srv) => {
+                      const picked = addonServices.some((x) => x.id === srv.id);
+                      return (
+                        <button
+                          key={srv.id}
+                          type="button"
+                          onClick={() =>
+                            setAddonServices((prev) =>
+                              picked ? prev.filter((x) => x.id !== srv.id) : [...prev, srv]
+                            )
+                          }
+                          className={`p-2 rounded-xl border text-right cursor-pointer ${
+                            picked
+                              ? "bg-rose-500/25 border-rose-400 text-rose-100 font-black"
+                              : "bg-black/50 border-white/10 text-slate-300"
+                          }`}
+                        >
+                          {srv.nameAr}
+                        </button>
+                      );
+                    })}
+                </div>
+              </div>
+
+              <div>
+                <label className="font-bold text-slate-300 block mb-1">ملاحظة للكاشير (اختياري):</label>
+                <input
+                  type="text"
+                  value={addonNote}
+                  onChange={(e) => setAddonNote(e.target.value)}
+                  placeholder="مثال: بشكير إضافي + 1 قهوة تركي للعميلة..."
+                  className="w-full bg-black/60 border border-white/15 rounded-xl px-3 py-2 text-white outline-none"
+                />
+              </div>
+
+              <button
+                type="submit"
+                disabled={submittingAddon}
+                className="w-full py-3 rounded-2xl bg-purple-500 hover:bg-purple-400 text-white font-black text-sm cursor-pointer"
+              >
+                {submittingAddon
+                  ? "جاري الإرسال للكاشير..."
+                  : `📤 إرسال شيك إضافي للكاشير باسم (${activeTicket.customerName}) #${activeTicket.ticketNumber}`}
+              </button>
+            </form>
           </div>
         </div>
       )}
