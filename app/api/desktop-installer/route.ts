@@ -100,6 +100,18 @@ try {
 $posProfileDir = Join-Path $dirApp "PosProfile"
 if (-not (Test-Path $posProfileDir)) { New-Item -ItemType Directory -Force -Path $posProfileDir | Out-Null }
 
+# Clear Chrome/Edge sticky Microsoft Print to PDF preference if cached
+try {
+    $prefFile = Join-Path $posProfileDir "Default\\Preferences"
+    if (Test-Path $prefFile) {
+        $prefJson = Get-Content -Path $prefFile -Raw | ConvertFrom-Json
+        if ($prefJson.printing) {
+            $prefJson.PSObject.Properties.Remove("printing")
+            $prefJson | ConvertTo-Json -Depth 16 -Compress | Set-Content -Path $prefFile -Encoding UTF8
+        }
+    }
+} catch {}
+
 Write-Host "[4/4] Creating Desktop & Start Menu shortcuts..." -ForegroundColor Cyan
 $apps = @(
     @{ name = "Dakn El Basha VIP.lnk"; url = "${cleanOrigin}/"; desc = "Dakn El Basha VIP Salon & Spa"; args = "" },
