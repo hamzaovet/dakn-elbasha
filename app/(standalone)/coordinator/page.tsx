@@ -2008,6 +2008,11 @@ export default function CoordinatorControlPage() {
                               <p className="text-[11px] text-sky-300 font-bold pt-0.5">
                                 📍 {bk.branch?.name} • ⏰ {bk.bookingDate} — {bk.timeSlot}
                               </p>
+                              {bk.createdByName && (
+                                <span className="mt-1 inline-block py-0.5 px-2 rounded-lg bg-amber-500/15 border border-amber-500/30 text-[10px] text-amber-300 font-bold">
+                                  👤 حجز بواسطة: {bk.createdByName}
+                                </span>
+                              )}
                             </div>
                             <div className="text-left shrink-0">
                               <span className="text-[10px] text-amber-300 font-bold block">

@@ -138,6 +138,13 @@ export function getDefaultRouteForRole(role: string): string {
   return "/admin";
 }
 
+export const BIG_FOUR_ROLES = ["owner", "general_manager", "operations_manager"] as const;
+
+export function isBigFourRole(role?: string | null): boolean {
+  if (!role) return false;
+  return (BIG_FOUR_ROLES as readonly string[]).includes(role);
+}
+
 export function saveKioskBranchBinding(binding: KioskBranchBinding): void {
   if (typeof window === "undefined") return;
   const serialized = JSON.stringify(binding);

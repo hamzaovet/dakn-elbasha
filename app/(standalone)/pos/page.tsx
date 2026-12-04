@@ -41,6 +41,8 @@ import { generateCode128Svg } from "@/lib/barcode-svg";
 import { playAttendanceChime } from "@/lib/attendance-sound";
 import PrinterDiagnosticsTool from "@/components/PrinterDiagnosticsTool";
 import PwaInstallButton from "@/components/PwaInstallButton";
+import TicketManagePanel from "@/components/TicketManagePanel";
+import HammamPrepayModal from "@/components/HammamPrepayModal";
 
 export default function CashierPosPage() {
   const router = useRouter();
@@ -57,6 +59,10 @@ export default function CashierPosPage() {
   const [settings, setSettings] = useState<any>(null);
   const [showShiftModal, setShowShiftModal] = useState<boolean>(false);
   const [showPrinterModal, setShowPrinterModal] = useState<boolean>(false);
+  const [showPrepayModal, setShowPrepayModal] = useState<boolean>(false);
+  const [showTicketHistoryModal, setShowTicketHistoryModal] = useState<boolean>(false);
+  const [bookingsList, setBookingsList] = useState<any[]>([]);
+  const [prepaidReadyTickets, setPrepaidReadyTickets] = useState<any[]>([]);
   const [showAdmitModal, setShowAdmitModal] = useState<boolean>(false);
   const [admitCustomerName, setAdmitCustomerName] = useState<string>("");
   const [admitCustomerPhone, setAdmitCustomerPhone] = useState<string>("");
@@ -471,16 +477,24 @@ export default function CashierPosPage() {
     if (isFetchingRef.current) return;
     // Pause polling if tab is hidden or modal is open to eliminate any UI lag or database lock
     if (typeof document !== "undefined" && document.hidden) return;
-    if (showReceiptModal || showCloseShiftModal || showAdmitModal || showTreasuryModal || showAdvanceModal || showCancelRequestModal) return;
+    if (showReceiptModal || showCloseShiftModal || showAdmitModal || showTreasuryModal || showAdvanceModal || showCancelRequestModal || showPrepayModal || showTicketHistoryModal) return;
 
     try {
       isFetchingRef.current = true;
-      const [resT, resSpec] = await Promise.all([
-        fetch(`/api/tickets?branchId=${activeBranchId || "ALL"}&activeOnly=true`, { cache: "no-store" }),
-        fetch(`/api/specialists?branchId=${activeBranchId || "ALL"}`, { cache: "no-store" }),
+      const bq = activeBranchId || "ALL";
+      const [resT, resSpec, resPrepaid, resBk] = await Promise.all([
+        fetch(`/api/tickets?branchId=${bq}&activeOnly=true`, { cache: "no-store" }),
+        fetch(`/api/specialists?branchId=${bq}`, { cache: "no-store" }),
+        fetch(`/api/tickets?branchId=${bq}&status=COMPLETED&limit=40`, { cache: "no-store" }),
+        fetch(`/api/bookings?branchId=${bq}`, { cache: "no-store" }),
       ]);
 
-      const [dataT, dataSpec] = await Promise.all([resT.json(), resSpec.json()]);
+      const [dataT, dataSpec, dataPrepaid, dataBk] = await Promise.all([
+        resT.json(),
+        resSpec.json(),
+        resPrepaid.json(),
+        resBk.json(),
+      ]);
 
       if (dataT.success && dataT.tickets) {
         setTickets(dataT.tickets);
@@ -495,6 +509,14 @@ export default function CashierPosPage() {
 
       if (dataSpec.success && dataSpec.specialists) {
         setSpecialists(dataSpec.specialists);
+      }
+      if (dataPrepaid.success && dataPrepaid.tickets) {
+        setPrepaidReadyTickets(
+          dataPrepaid.tickets.filter((t: any) => t.isPrepaid && !t.prepaidEnteredAt)
+        );
+      }
+      if (dataBk.success && dataBk.bookings) {
+        setBookingsList(dataBk.bookings);
       }
     } catch (e) {
       console.error("Dynamic POS fetch error:", e);
@@ -525,6 +547,28 @@ export default function CashierPosPage() {
         await fetchPosData();
       } else {
         showToast("error", data.error || "فشل تحديث الوردية");
+      }
+    } catch {
+      showToast("error", "تعذر الاتصال بالخادم");
+    }
+  };
+
+  const handleMarkPrepaidEntered = async (ticketId: string) => {
+    try {
+      const res = await fetch("/api/tickets", {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          ticketId,
+          action: "ENTER_PREPAID_SERVICE",
+        }),
+      });
+      const data = await res.json();
+      if (data.success) {
+        showToast("success", "تم تأكيد دخول العميلة للخدمة (الشيك مدفوع مسبقاً ✅)");
+        await fetchPosData();
+      } else {
+        showToast("error", data.error || "تعذر تأكيد الدخول");
       }
     } catch {
       showToast("error", "تعذر الاتصال بالخادم");
@@ -2283,6 +2327,30 @@ ${servicesText ? `*الخدمات:* \n${servicesText}\n` : ""}${productsText ? `
               <span>{isWomenTheme ? "إجلاس عميلة 🧖‍♀️" : "إجلاس زبون 💺"}</span>
             </button>
 
+            <button
+              type="button"
+              onClick={() => setShowPrepayModal(true)}
+              className={`py-1.5 px-3.5 rounded-xl text-xs font-black transition flex items-center gap-1.5 shadow-md whitespace-nowrap shrink-0 cursor-pointer ${
+                isWomenTheme
+                  ? "bg-amber-500 hover:bg-amber-400 text-slate-950 shadow-amber-500/25"
+                  : "bg-rose-500/15 hover:bg-rose-500/25 border border-rose-500/40 text-rose-300"
+              }`}
+              title="تحصيل المبلغ وإصدار الشيك أولاً قبل دخول الخدمة (نظام حمام الباشا)"
+            >
+              <CreditCard className="w-3.5 h-3.5" />
+              <span>تحصيل مسبق (قبل الخدمة) 💳</span>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => setShowTicketHistoryModal(true)}
+              className="py-1.5 px-3 rounded-xl bg-white/5 hover:bg-white/10 border border-rose-500/35 text-rose-300 text-xs font-black transition flex items-center gap-1.5 whitespace-nowrap shrink-0 cursor-pointer"
+              title="مراجعة الشيكات الصادرة واسترجاع أو تعديل شيك (بصلاحية الأربعة الكبار)"
+            >
+              <Receipt className="w-3.5 h-3.5 text-rose-400" />
+              <span>الشيكات (استرجاع / تعديل) ↩️</span>
+            </button>
+
             {lastPrintedTicket && (
               <button
                 onClick={() => setShowReceiptModal(true)}
@@ -2376,6 +2444,41 @@ ${servicesText ? `*الخدمات:* \n${servicesText}\n` : ""}${productsText ? `
 
             return (
               <>
+                {/* 0. PREPAID CHECKS READY TO ENTER SERVICE (Hammam El Basha Pay-First Flow) */}
+                {prepaidReadyTickets.length > 0 && (
+                  <div className="p-4 rounded-3xl bg-rose-500/10 border-2 border-rose-500/40 space-y-2.5">
+                    <div className="flex items-center justify-between">
+                      <span className="text-xs font-black text-rose-300 flex items-center gap-2">
+                        <span>💳 شيكات مدفوعة مسبقاً — جاهزة لدخول الخدمة ({prepaidReadyTickets.length})</span>
+                      </span>
+                      <span className="text-[10px] text-rose-200">مدفوعة ومختومة</span>
+                    </div>
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                      {prepaidReadyTickets.map((pt) => (
+                        <div
+                          key={pt.id}
+                          className="p-3 rounded-2xl bg-black/50 border border-rose-500/30 flex items-center justify-between gap-2 text-xs"
+                        >
+                          <div>
+                            <div className="font-mono font-black text-amber-300">#{pt.ticketNumber} • {pt.finalAmount} ج</div>
+                            <div className="font-bold text-white">{pt.customerName}</div>
+                            <div className="text-[10px] text-slate-400">
+                              {pt.specialist?.name || "أول خبيرة متاحة"}
+                            </div>
+                          </div>
+                          <button
+                            type="button"
+                            onClick={() => handleMarkPrepaidEntered(pt.id)}
+                            className="py-1.5 px-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-[11px] cursor-pointer shrink-0"
+                          >
+                            دخول للخدمة 🧖‍♀️
+                          </button>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                )}
+
                 {/* ─────────────────────────────────────────────────────────────
                     1. WAITING LOUNGE & QUEUE (صالة الاستراحة وقائمة الانتظار بالصالون)
                    ───────────────────────────────────────────────────────────── */}
@@ -4466,6 +4569,20 @@ ${servicesText ? `*الخدمات:* \n${servicesText}\n` : ""}${productsText ? `
                   </span>
                 </div>
 
+                {shiftStats?.refundedCount > 0 && (
+                  <div className="p-3 rounded-xl bg-rose-500/15 border border-rose-500/35 space-y-1 text-[11px]">
+                    <div className="flex items-center justify-between font-black text-rose-300">
+                      <span>↩️ شيكات مسترجعة بالوردية (مخصومة من الدرج): {shiftStats.refundedCount}</span>
+                      <span className="font-mono">-{shiftStats.refundedTotal || 0} ج.م</span>
+                    </div>
+                    <div className="text-[10px] text-slate-300">
+                      {(shiftStats.refundedTickets || [])
+                        .map((r: any) => `#${r.ticketNumber} (${r.finalAmount} ج • ${r.refundedBy})`)
+                        .join(" | ")}
+                    </div>
+                  </div>
+                )}
+
                 {/* Shift Discounts Audit Report (For End-of-Day Handover) */}
                 {(shiftStats?.discountsTotal > 0 || (shiftStats?.approvedDiscounts?.length || 0) > 0) && (
                   <div className="p-3 rounded-xl bg-rose-500/10 border border-rose-500/30 space-y-1.5 text-[11px]">
@@ -5005,6 +5122,52 @@ ${servicesText ? `*الخدمات:* \n${servicesText}\n` : ""}${productsText ? `
           onClose={() => setShowPrinterModal(false)}
           defaultBranch={activeBranchId}
         />
+      )}
+
+      {/* 10. HAMMAM EL BASHA PRE-PAY BEFORE SERVICE MODAL */}
+      <HammamPrepayModal
+        isOpen={showPrepayModal}
+        onClose={() => setShowPrepayModal(false)}
+        branchId={activeBranchId}
+        specialists={filteredSpecialists}
+        services={servicesCatalog}
+        bookings={bookingsList}
+        onTicketCreated={(t) => {
+          showToast("success", `تم تجهيز شيك الدفع المسبق #${t.ticketNumber} — يمكنك استلام المبلغ وطباعة الشيك الآن 💳`);
+          setTickets((prev) => [t, ...prev]);
+          handleSelectTicket(t);
+        }}
+        onError={(msg) => showToast("error", msg)}
+      />
+
+      {/* 11. ISSUED CHECKS HISTORY (REFUND & EDIT FOR BIG FOUR) */}
+      {showTicketHistoryModal && (
+        <div
+          className="fixed inset-0 z-50 overflow-y-auto bg-black/85 backdrop-blur-md flex items-center justify-center p-4 no-print"
+          onClick={() => setShowTicketHistoryModal(false)}
+        >
+          <div
+            className="w-full max-w-5xl my-auto bg-[#12121a] border-2 border-rose-500/40 rounded-3xl p-5 sm:p-6 shadow-2xl space-y-4 max-h-[92vh] overflow-y-auto relative"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <button
+              type="button"
+              onClick={() => setShowTicketHistoryModal(false)}
+              className="absolute top-4 left-4 p-2 rounded-xl bg-white/5 hover:bg-white/10 text-slate-300 cursor-pointer"
+            >
+              ✕
+            </button>
+            <TicketManagePanel
+              currentUser={currentUser}
+              branchId={activeBranchId}
+              specialists={specialists}
+              services={servicesCatalog}
+              products={retailProducts}
+              onRefreshParent={() => fetchPosData()}
+              onNotify={(type, msg) => showToast(type, msg)}
+            />
+          </div>
+        </div>
       )}
     </div>
   );

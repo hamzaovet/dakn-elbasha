@@ -173,7 +173,10 @@ model Ticket {
   customerName    String
   customerPhone   String?
   chairNumber     Int                @default(1)
-  status          String             @default("IN_CHAIR") // IN_CHAIR, READY_FOR_CASHIER, COMPLETED, CANCELLED
+  status          String             @default("IN_CHAIR") // IN_CHAIR, READY_FOR_CASHIER, COMPLETED, CANCELLED, REFUNDED
+  isPrepaid       Boolean            @default(false) // true for Hammam El Basha pay-before-service checks
+  prepaidEnteredAt DateTime?         // when client entered service after paying beforehand
+  bookingId       String?
   
   services        String             @default("[]") // JSON: [{ id, nameAr, price, addedAt }]
   retailItems     String             @default("[]") // JSON: [{ id, nameAr, price, qty, total }]
@@ -194,6 +197,12 @@ model Ticket {
   
   cashierName     String?
   notes           String?
+  refundedBy      String?
+  refundedAt      DateTime?
+  refundReason    String?
+  editedBy        String?
+  editedAt        DateTime?
+  editReason      String?
   createdAt       DateTime           @default(now())
   updatedAt       DateTime           @updatedAt
 }

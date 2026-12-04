@@ -119,11 +119,17 @@ export async function GET(req: Request) {
         }),
       ]);
 
-    // 1. Sales Team Bookings Summary (Who booked what, which branch, and when)
+    // 1. Sales Team & Big Four Managers Bookings Summary (Who booked what, which branch, and when)
     const salesUsers = users.filter((u) =>
-      ["sales", "booking_dispatcher", "coordinator", "receptionist", "operations_manager"].includes(
-        u.role
-      )
+      [
+        "sales",
+        "booking_dispatcher",
+        "coordinator",
+        "receptionist",
+        "operations_manager",
+        "general_manager",
+        "owner",
+      ].includes(u.role)
     );
 
     const salesReportMap = new Map<string, any>();

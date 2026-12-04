@@ -138,6 +138,31 @@ export async function GET(req: Request) {
         finalAmount: t.finalAmount,
       }));
 
+    // Refunded checks during this shift (already excluded from COMPLETED revenue/expectedCash, tracked here for audit transparency)
+    const refundedWhere: any = {
+      status: "REFUNDED",
+      refundedAt: { gte: shiftSince },
+    };
+    if (branchId && branchId !== "ALL") {
+      refundedWhere.branchId = branchId;
+    }
+
+    const refundedList = await prisma.ticket.findMany({
+      where: refundedWhere,
+      select: {
+        id: true,
+        ticketNumber: true,
+        customerName: true,
+        finalAmount: true,
+        paymentMethod: true,
+        refundedBy: true,
+        refundReason: true,
+        refundedAt: true,
+      },
+      orderBy: { refundedAt: "desc" },
+    });
+    const refundedTotal = refundedList.reduce((sum, r) => sum + Number(r.finalAmount || 0), 0);
+
     const liveStats = {
       ticketsCount: completedTickets.length,
       servicesTotal,
@@ -145,6 +170,9 @@ export async function GET(req: Request) {
       tipsTotal,
       discountsTotal,
       approvedDiscounts,
+      refundedCount: refundedList.length,
+      refundedTotal,
+      refundedTickets: refundedList,
       totalRevenue: servicesTotal + retailTotal - discountsTotal + tipsTotal,
       cashCollected,
       visaCollected,

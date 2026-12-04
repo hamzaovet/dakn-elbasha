@@ -1,6 +1,130 @@
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 
+const BIG_FOUR_ROLES = new Set(["owner", "general_manager", "operations_manager"]);
+
+async function verifyBigFourActor(body: any) {
+  const { actorUserId, authUsername, authPassword, authPin } = body;
+
+  if (actorUserId) {
+    const actor = await prisma.user.findUnique({ where: { id: actorUserId } });
+    if (actor && actor.isActive && BIG_FOUR_ROLES.has(actor.role)) {
+      return actor;
+    }
+  }
+
+  if (authUsername?.trim() && authPassword?.trim()) {
+    const clean = authUsername.trim().toLowerCase();
+    const aliasMap: Record<string, string[]> = {
+      bibo: ["ahmed-bibo", "bibo", "bebo"],
+      bebo: ["ahmed-bibo", "bebo", "bibo"],
+      "ahmed-bibo": ["ahmed-bibo"],
+      shimaa: ["shimaa", "madam-shimaa"],
+    };
+    const candidates = aliasMap[clean] || [clean];
+    const actor = await prisma.user.findFirst({
+      where: { username: { in: candidates } },
+    });
+    if (
+      actor &&
+      actor.isActive &&
+      BIG_FOUR_ROLES.has(actor.role) &&
+      actor.passwordHash === authPassword.trim() &&
+      (!actor.pin || actor.pin === authPin?.trim())
+    ) {
+      return actor;
+    }
+  }
+
+  return null;
+}
+
+async function adjustRetailInventoryDelta(oldItems: any[], newItems: any[]) {
+  const deltaByProduct = new Map<string, number>();
+
+  for (const item of oldItems) {
+    if (!item?.id || String(item.id).startsWith("prod-")) continue;
+    const qty = Number(item.qty || 1);
+    deltaByProduct.set(item.id, (deltaByProduct.get(item.id) || 0) + qty);
+  }
+  for (const item of newItems) {
+    if (!item?.id || String(item.id).startsWith("prod-")) continue;
+    const qty = Number(item.qty || 1);
+    deltaByProduct.set(item.id, (deltaByProduct.get(item.id) || 0) - qty);
+  }
+
+  for (const [productId, stockDelta] of deltaByProduct.entries()) {
+    if (stockDelta === 0) continue;
+    try {
+      await prisma.product.update({
+        where: { id: productId },
+        data: {
+          stockQty:
+            stockDelta > 0
+              ? { increment: stockDelta }
+              : { decrement: Math.abs(stockDelta) },
+        },
+      });
+    } catch {}
+  }
+}
+
+async function replaceCommissionAndTipLedgers(params: {
+  ticketNumber: string;
+  branchId: string;
+  specialistId: string | null;
+  commissionRate: number;
+  servicesTotal: number;
+  tipAmount: number;
+  customerName: string;
+  recordedBy: string;
+  shouldCreate: boolean;
+}) {
+  try {
+    await prisma.specialistLedger.deleteMany({
+      where: {
+        type: { in: ["COMMISSION_EARNED", "TIP_EARNED"] },
+        notes: { contains: `#${params.ticketNumber}` },
+      },
+    });
+  } catch {}
+
+  if (!params.shouldCreate || !params.specialistId) return;
+
+  if (params.servicesTotal > 0) {
+    const commAmount = Math.round((params.servicesTotal * (params.commissionRate || 20)) / 100);
+    if (commAmount > 0) {
+      try {
+        await prisma.specialistLedger.create({
+          data: {
+            specialistId: params.specialistId,
+            branchId: params.branchId,
+            type: "COMMISSION_EARNED",
+            amount: commAmount,
+            notes: `عمولة تذكرة رقم #${params.ticketNumber} للعميل (${params.customerName}) - خدمات ${params.servicesTotal} ج.م بنسبة (${params.commissionRate || 20}%)`,
+            recordedBy: params.recordedBy,
+          },
+        });
+      } catch {}
+    }
+  }
+
+  if (params.tipAmount > 0) {
+    try {
+      await prisma.specialistLedger.create({
+        data: {
+          specialistId: params.specialistId,
+          branchId: params.branchId,
+          type: "TIP_EARNED",
+          amount: params.tipAmount,
+          notes: `إكرامية / Tip من العميل (${params.customerName}) لتذكرة #${params.ticketNumber}`,
+          recordedBy: params.recordedBy,
+        },
+      });
+    } catch {}
+  }
+}
+
 export async function GET(req: Request) {
   try {
     const { searchParams } = new URL(req.url);
@@ -8,6 +132,8 @@ export async function GET(req: Request) {
     const specialistId = searchParams.get("specialistId");
     const status = searchParams.get("status");
     const activeOnly = searchParams.get("activeOnly") === "true";
+    const includeHistory = searchParams.get("includeHistory") === "true";
+    const takeLimit = Math.min(200, Math.max(20, Number(searchParams.get("limit") || 80)));
 
     const where: any = {};
     if (branchId && branchId !== "ALL") where.branchId = branchId;
@@ -15,8 +141,10 @@ export async function GET(req: Request) {
 
     if (activeOnly) {
       where.status = { in: ["WAITING", "IN_CHAIR", "READY_FOR_CASHIER"] };
+    } else if (includeHistory) {
+      where.status = { in: ["COMPLETED", "REFUNDED"] };
     } else if (status) {
-      where.status = status;
+      where.status = status.includes(",") ? { in: status.split(",") } : status;
     }
 
     const tickets = await prisma.ticket.findMany({
@@ -29,7 +157,7 @@ export async function GET(req: Request) {
         branch: { select: { id: true, name: true, code: true } },
         customer: { select: { id: true, name: true, phone: true, vipLevel: true } },
       },
-      take: 60,
+      take: takeLimit,
     });
 
     return NextResponse.json({ success: true, tickets });
@@ -52,10 +180,14 @@ export async function POST(req: Request) {
       status: requestedStatus,
       waitingMode,
       isDirectRetail,
+      isPrepaid,
       notes,
     } = body;
 
-    const directSale = Boolean(isDirectRetail) || (!specialistId && requestedStatus === "READY_FOR_CASHIER");
+    const prepaidMode = Boolean(isPrepaid);
+    const directSale =
+      Boolean(isDirectRetail) ||
+      (!prepaidMode && !specialistId && requestedStatus === "READY_FOR_CASHIER");
     const resolvedCustomerName =
       typeof customerName === "string" && customerName.trim().length > 0
         ? customerName.trim()
@@ -63,7 +195,7 @@ export async function POST(req: Request) {
         ? "عميل شراء مباشر"
         : "عميل صالون";
 
-    if (!branchId || (!directSale && !specialistId)) {
+    if (!branchId || (!directSale && !prepaidMode && !specialistId)) {
       return NextResponse.json(
         { success: false, error: "بيانات الفرع والمتخصص مطلوبة" },
         { status: 400 }
@@ -80,11 +212,14 @@ export async function POST(req: Request) {
       }
     }
 
-    const ticketNumber = directSale
+    const ticketNumber = prepaidMode
+      ? `PRE-${Math.floor(1000 + Math.random() * 9000)}`
+      : directSale
       ? `POS-${Math.floor(1000 + Math.random() * 9000)}`
       : `CHAIR-${Math.floor(1000 + Math.random() * 9000)}`;
-    const isWaiting = !directSale && requestedStatus === "WAITING";
-    const resolvedStatus = directSale ? "READY_FOR_CASHIER" : isWaiting ? "WAITING" : "IN_CHAIR";
+    const isWaiting = !directSale && !prepaidMode && requestedStatus === "WAITING";
+    const resolvedStatus =
+      directSale || prepaidMode ? "READY_FOR_CASHIER" : isWaiting ? "WAITING" : "IN_CHAIR";
 
     // Prepare initial services
     const servicesList = directSale ? [] : initialServices || [];
@@ -92,7 +227,9 @@ export async function POST(req: Request) {
 
     const ticketNotes =
       notes ||
-      (directSale
+      (prepaidMode
+        ? "💳 دفع مسبق وإصدار شيك قبل دخول الخدمة (حمام الباشا)"
+        : directSale
         ? "فاتورة بيع مباشر من الكاشير 🛍️"
         : isWaiting
         ? waitingMode === "FIRST_AVAILABLE"
@@ -104,12 +241,14 @@ export async function POST(req: Request) {
       data: {
         ticketNumber,
         branchId,
-        specialistId: directSale ? null : specialistId,
-        chairNumber: directSale ? 0 : specialist?.chairNumber || 1,
+        specialistId: directSale ? null : specialistId || null,
+        chairNumber: directSale ? 0 : specialist?.chairNumber || 0,
         customerId: customerId || null,
         customerName: resolvedCustomerName,
         customerPhone: customerPhone?.trim() || null,
         status: resolvedStatus,
+        isPrepaid: prepaidMode,
+        bookingId: bookingId || null,
         services: JSON.stringify(servicesList),
         servicesTotal,
         finalAmount: servicesTotal,
@@ -126,15 +265,15 @@ export async function POST(req: Request) {
     });
 
     // Update specialist status to WITH_CLIENT only if actually seated on chair
-    if (!directSale && !isWaiting && specialistId) {
+    if (!directSale && !isWaiting && !prepaidMode && specialistId) {
       await prisma.specialist.update({
         where: { id: specialistId },
         data: { status: "WITH_CLIENT" },
       });
     }
 
-    // If coming from a booking, update booking status
-    if (bookingId) {
+    // If coming from a booking, update booking status (unless prepaid-pending at cashier)
+    if (bookingId && !prepaidMode) {
       await prisma.booking.update({
         where: { id: bookingId },
         data: { status: isWaiting ? "WAITING_LOUNGE" : "IN_CHAIR" },
@@ -509,41 +648,35 @@ export async function PATCH(req: Request) {
         } catch {}
       }
 
-      // Record commission ONLY when a specialist actually performed salon services (never on direct retail sales)
-      if (ticket.specialist && ticket.specialistId && ticket.servicesTotal > 0) {
-        const commRate = ticket.specialist.commissionRate || 20;
-        const commAmount = Math.round((ticket.servicesTotal * commRate) / 100);
-
-        if (commAmount > 0) {
-          try {
-            await prisma.specialistLedger.create({
-              data: {
-                specialistId: ticket.specialistId,
-                branchId: ticket.branchId,
-                type: "COMMISSION_EARNED",
-                amount: commAmount,
-                notes: `عمولة تذكرة رقم #${ticket.ticketNumber} للعميل (${ticket.customerName}) - خدمات ${ticket.servicesTotal} ج.م بنسبة (${commRate}%)`,
-                recordedBy: cashierName || "الكاشير",
-              },
-            });
-          } catch {}
-        }
-
-        if (tipNum > 0) {
-          try {
-            await prisma.specialistLedger.create({
-              data: {
-                specialistId: ticket.specialistId,
-                branchId: ticket.branchId,
-                type: "TIP_EARNED",
-                amount: tipNum,
-                notes: `إكرامية / Tip من العميل (${ticket.customerName}) لتذكرة #${ticket.ticketNumber}`,
-                recordedBy: cashierName || "الكاشير",
-              },
-            });
-          } catch {}
-        }
+      // Mark linked booking as CONFIRMED/COMPLETED note if prepaid
+      if (ticket.isPrepaid && ticket.bookingId) {
+        try {
+          await prisma.booking.update({
+            where: { id: ticket.bookingId },
+            data: {
+              status: "CONFIRMED",
+              notes: `💳 تم الدفع المسبق بشيك رقم #${ticket.ticketNumber} (${finalTotal} ج.م)`,
+            },
+          });
+        } catch {}
       }
+
+      // Record commission ONLY when a specialist actually performed salon services (never on direct retail sales)
+      let settledSpec = ticket.specialist;
+      if (resolvedSpecId && (!settledSpec || settledSpec.id !== resolvedSpecId)) {
+        settledSpec = await prisma.specialist.findUnique({ where: { id: resolvedSpecId } });
+      }
+      await replaceCommissionAndTipLedgers({
+        ticketNumber: ticket.ticketNumber,
+        branchId: ticket.branchId,
+        specialistId: settledSpec?.id || null,
+        commissionRate: settledSpec?.commissionRate || 20,
+        servicesTotal: ticket.servicesTotal,
+        tipAmount: tipNum,
+        customerName: finalCustName,
+        recordedBy: cashierName || "الكاشير",
+        shouldCreate: Boolean(settledSpec && resolvedSpecId && ticket.servicesTotal > 0),
+      });
 
       // ----------------------------------------------------
       // AUTOMATIC RAW MATERIAL CONSUMPTION (خصم استهلاك الخامات الذكي)
@@ -615,6 +748,264 @@ export async function PATCH(req: Request) {
       }
 
       return NextResponse.json({ success: true, ticket: updated });
+    }
+
+    // 6. MARK PREPAID HAMMAM CLIENT AS ENTERED SERVICE STATION
+    if (action === "ENTER_PREPAID_SERVICE") {
+      const targetSpecId = body.specialistId || ticket.specialistId;
+      const spec = targetSpecId
+        ? await prisma.specialist.findUnique({ where: { id: targetSpecId } })
+        : null;
+
+      const updated = await prisma.ticket.update({
+        where: { id: ticketId },
+        data: {
+          prepaidEnteredAt: new Date(),
+          specialistId: targetSpecId || null,
+          chairNumber: spec?.chairNumber || ticket.chairNumber,
+        },
+        include: {
+          specialist: {
+            select: { id: true, name: true, photo: true, chairNumber: true, status: true, commissionRate: true },
+          },
+          branch: { select: { id: true, name: true, code: true, address: true, phone: true } },
+          customer: { select: { id: true, name: true, phone: true } },
+        },
+      });
+
+      if (ticket.bookingId) {
+        try {
+          await prisma.booking.update({
+            where: { id: ticket.bookingId },
+            data: { status: "IN_CHAIR" },
+          });
+        } catch {}
+      }
+
+      return NextResponse.json({ success: true, ticket: updated });
+    }
+
+    // 7. BIG FOUR ONLY: REFUND AN ISSUED CHECK (استرجاع شيك بعد الدفع)
+    if (action === "REFUND_TICKET") {
+      const actor = await verifyBigFourActor(body);
+      if (!actor) {
+        return NextResponse.json(
+          { success: false, error: "غير مصرح: استرجاع الشيكات متاح فقط للإدارة العليا (الأربعة الكبار)" },
+          { status: 403 }
+        );
+      }
+
+      if (ticket.status !== "COMPLETED") {
+        return NextResponse.json(
+          { success: false, error: "يمكن استرجاع الشيكات المكتملة/المدفوعة فقط" },
+          { status: 400 }
+        );
+      }
+
+      const reasonText = (body.reason || "استرجاع شيك بناءً على طلب العميل").trim();
+
+      // Restore retail product inventory
+      await adjustRetailInventoryDelta(retailItems, []);
+
+      // Remove earned commissions/tips for this refunded check
+      await replaceCommissionAndTipLedgers({
+        ticketNumber: ticket.ticketNumber,
+        branchId: ticket.branchId,
+        specialistId: null,
+        commissionRate: 20,
+        servicesTotal: 0,
+        tipAmount: 0,
+        customerName: ticket.customerName,
+        recordedBy: actor.name,
+        shouldCreate: false,
+      });
+
+      // Reverse any auto raw-material consumption for this check
+      try {
+        const logs = await prisma.materialConsumptionLog.findMany({
+          where: { ticketId: ticket.id },
+        });
+        for (const log of logs) {
+          await prisma.product.update({
+            where: { id: log.productId },
+            data: { stockQty: { increment: log.quantityConsumed } },
+          });
+        }
+        await prisma.materialConsumptionLog.deleteMany({ where: { ticketId: ticket.id } });
+      } catch {}
+
+      // Adjust customer loyalty stats
+      if (ticket.customerId) {
+        try {
+          const cust = await prisma.customer.findUnique({ where: { id: ticket.customerId } });
+          if (cust) {
+            await prisma.customer.update({
+              where: { id: cust.id },
+              data: {
+                totalVisits: Math.max(0, (cust.totalVisits || 0) - 1),
+                totalSpent: Math.max(0, (cust.totalSpent || 0) - Number(ticket.finalAmount || 0)),
+              },
+            });
+          }
+        } catch {}
+      }
+
+      if (ticket.bookingId) {
+        try {
+          await prisma.booking.update({
+            where: { id: ticket.bookingId },
+            data: {
+              status: "CANCELLED",
+              notes: `↩️ تم استرجاع الشيك #${ticket.ticketNumber} (${ticket.finalAmount} ج.م) بواسطة ${actor.name} • السبب: ${reasonText}`,
+            },
+          });
+        } catch {}
+      }
+
+      const refundAuditNote = `↩️ [شيك مسترجع (-${ticket.finalAmount} ج.م) بواسطة: ${actor.name} • السبب: ${reasonText}]`;
+      const updated = await prisma.ticket.update({
+        where: { id: ticketId },
+        data: {
+          status: "REFUNDED",
+          refundedBy: actor.name,
+          refundedAt: new Date(),
+          refundReason: reasonText,
+          notes: ticket.notes ? `${ticket.notes} | ${refundAuditNote}` : refundAuditNote,
+        },
+        include: {
+          specialist: {
+            select: { id: true, name: true, photo: true, chairNumber: true, status: true, commissionRate: true },
+          },
+          branch: { select: { id: true, name: true, code: true, address: true, phone: true } },
+          customer: { select: { id: true, name: true, phone: true } },
+        },
+      });
+
+      return NextResponse.json({
+        success: true,
+        ticket: updated,
+        message: `تم استرجاع الشيك #${ticket.ticketNumber} بمبلغ ${ticket.finalAmount} ج.م وخصمه من الدرج والإحصاءات ↩️`,
+      });
+    }
+
+    // 8. BIG FOUR ONLY: EDIT AN ISSUED CHECK AFTER COMPLETION (تعديل شيك بعد إصداره)
+    if (action === "EDIT_TICKET") {
+      const actor = await verifyBigFourActor(body);
+      if (!actor) {
+        return NextResponse.json(
+          { success: false, error: "غير مصرح: تعديل الشيكات بعد الإصدار متاح فقط للأربعة الكبار" },
+          { status: 403 }
+        );
+      }
+
+      if (ticket.status !== "COMPLETED" && ticket.status !== "READY_FOR_CASHIER") {
+        return NextResponse.json(
+          { success: false, error: "لا يمكن تعديل شيك ملغي أو مسترجع" },
+          { status: 400 }
+        );
+      }
+
+      const newServices = Array.isArray(body.services) ? body.services : services;
+      const newRetail = Array.isArray(body.retailItems)
+        ? body.retailItems.map((it: any) => {
+            const qty = Math.max(1, Number(it.qty || 1));
+            const price = Number(it.price || 0);
+            return { ...it, qty, price, total: price * qty };
+          })
+        : retailItems;
+
+      const newServicesTotal = newServices.reduce((sum: number, s: any) => sum + Number(s.price || 0), 0);
+      const newRetailTotal = newRetail.reduce((sum: number, r: any) => sum + Number(r.total || 0), 0);
+      const newDiscount =
+        body.discount !== undefined ? Math.max(0, Number(body.discount || 0)) : Number(ticket.discount || 0);
+      const newTipAmount =
+        body.tipAmount !== undefined ? Math.max(0, Number(body.tipAmount || 0)) : Number(ticket.tipAmount || 0);
+      const newFinalAmount = Math.max(0, newServicesTotal + newRetailTotal - newDiscount + newTipAmount);
+
+      const resolvedSpecId =
+        body.specialistId !== undefined ? (body.specialistId || null) : ticket.specialistId;
+      const targetSpec = resolvedSpecId
+        ? await prisma.specialist.findUnique({ where: { id: resolvedSpecId } })
+        : null;
+
+      const finalCustomerName =
+        typeof body.customerName === "string" && body.customerName.trim()
+          ? body.customerName.trim()
+          : ticket.customerName;
+      const finalCustomerPhone =
+        body.customerPhone !== undefined ? (body.customerPhone?.trim() || null) : ticket.customerPhone;
+      const finalPaymentMethod = body.paymentMethod || ticket.paymentMethod;
+      const reasonText = (body.reason || "تصحيح بيانات الشيك بعد الإصدار").trim();
+
+      // Reconcile retail stock delta
+      await adjustRetailInventoryDelta(retailItems, newRetail);
+
+      // Re-sync commission & tip ledgers if ticket was completed
+      if (ticket.status === "COMPLETED") {
+        await replaceCommissionAndTipLedgers({
+          ticketNumber: ticket.ticketNumber,
+          branchId: ticket.branchId,
+          specialistId: targetSpec?.id || null,
+          commissionRate: targetSpec?.commissionRate || 20,
+          servicesTotal: newServicesTotal,
+          tipAmount: newTipAmount,
+          customerName: finalCustomerName,
+          recordedBy: actor.name,
+          shouldCreate: Boolean(targetSpec && resolvedSpecId && newServicesTotal > 0),
+        });
+
+        // Adjust customer totalSpent delta
+        const spentDiff = newFinalAmount - Number(ticket.finalAmount || 0);
+        if (ticket.customerId && spentDiff !== 0) {
+          try {
+            const cust = await prisma.customer.findUnique({ where: { id: ticket.customerId } });
+            if (cust) {
+              await prisma.customer.update({
+                where: { id: cust.id },
+                data: { totalSpent: Math.max(0, (cust.totalSpent || 0) + spentDiff) },
+              });
+            }
+          } catch {}
+        }
+      }
+
+      const editAuditTag = `✏️ [تم تعديل الشيك (${ticket.finalAmount} ← ${newFinalAmount} ج.م) بواسطة: ${actor.name} • السبب: ${reasonText}]`;
+      const baseNotes = body.notes !== undefined ? body.notes : ticket.notes;
+
+      const updated = await prisma.ticket.update({
+        where: { id: ticketId },
+        data: {
+          customerName: finalCustomerName,
+          customerPhone: finalCustomerPhone,
+          specialistId: resolvedSpecId,
+          chairNumber: targetSpec?.chairNumber ?? ticket.chairNumber,
+          paymentMethod: finalPaymentMethod,
+          services: JSON.stringify(newServices),
+          retailItems: JSON.stringify(newRetail),
+          servicesTotal: newServicesTotal,
+          retailTotal: newRetailTotal,
+          discount: newDiscount,
+          tipAmount: newTipAmount,
+          finalAmount: newFinalAmount,
+          editedBy: actor.name,
+          editedAt: new Date(),
+          editReason: reasonText,
+          notes: baseNotes ? `${baseNotes} | ${editAuditTag}` : editAuditTag,
+        },
+        include: {
+          specialist: {
+            select: { id: true, name: true, photo: true, chairNumber: true, status: true, commissionRate: true },
+          },
+          branch: { select: { id: true, name: true, code: true, address: true, phone: true } },
+          customer: { select: { id: true, name: true, phone: true } },
+        },
+      });
+
+      return NextResponse.json({
+        success: true,
+        ticket: updated,
+        message: `تم تعديل الشيك #${ticket.ticketNumber} بنجاح إلى ${newFinalAmount} ج.م وتحديث الدرج والتقارير ✅`,
+      });
     }
 
     return NextResponse.json({ success: false, error: "عملية غير صالحة" }, { status: 400 });

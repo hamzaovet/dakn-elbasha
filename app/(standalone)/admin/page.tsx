@@ -11,7 +11,9 @@ import StaffArchiveManagementTab from "@/components/StaffArchiveManagementTab";
 import PrinterDiagnosticsTool from "@/components/PrinterDiagnosticsTool";
 import PwaInstallButton from "@/components/PwaInstallButton";
 import StaffReportsTab from "@/components/StaffReportsTab";
-import { clearStaffSession, readStaffSession } from "@/lib/staff-session";
+import TicketManagePanel from "@/components/TicketManagePanel";
+import AdminNewBookingModal from "@/components/AdminNewBookingModal";
+import { clearStaffSession, isBigFourRole, readStaffSession } from "@/lib/staff-session";
 import {
   FolderArchive,
   Video,
@@ -293,6 +295,7 @@ export default function AdminPage() {
 
   // Modals States
   const [showQrModal, setShowQrModal] = useState(false);
+  const [showAdminNewBookingModal, setShowAdminNewBookingModal] = useState(false);
 
   // Specialist Modal (Create/Edit)
   const [showSpecialistModal, setShowSpecialistModal] = useState(false);
@@ -2975,6 +2978,19 @@ export default function AdminPage() {
                 </div>
               </div>
 
+              {/* SECTION A2: Issued Checks Review, Edit & Refund (Big Four Only) */}
+              <div className="p-5 rounded-3xl bg-[#14141e] border border-rose-500/25 shadow-xl">
+                <TicketManagePanel
+                  currentUser={currentUser}
+                  branchId={activeBranchId}
+                  specialists={specialists}
+                  services={services}
+                  products={products}
+                  onRefreshParent={() => loadAllData()}
+                  onNotify={(type, msg) => showToast(type, msg)}
+                />
+              </div>
+
               {/* SECTION B: Closed Shifts & Cash Handover Archive (مين استلم الفلوس) */}
               <div className="p-5 rounded-3xl bg-[#14141e] border border-amber-500/25 space-y-4 shadow-xl">
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-white/10 pb-3">
@@ -3083,8 +3099,21 @@ export default function AdminPage() {
                 </p>
               </div>
 
-              {/* Status Filter */}
-              <div className="flex items-center gap-1.5 overflow-x-auto text-xs">
+              {/* Status Filter + New Booking for Big Four / Managers */}
+              <div className="flex items-center gap-2 flex-wrap text-xs">
+                {(isBigFourRole(currentUser?.role) ||
+                  currentUser?.role === "manager" ||
+                  currentUser?.role === "booking_dispatcher") && (
+                  <button
+                    type="button"
+                    onClick={() => setShowAdminNewBookingModal(true)}
+                    className="py-1.5 px-3.5 rounded-xl bg-gradient-to-r from-amber-500 to-yellow-400 hover:brightness-110 text-slate-950 font-black flex items-center gap-1.5 shadow-lg shadow-amber-500/20 cursor-pointer whitespace-nowrap"
+                  >
+                    <Plus className="w-3.5 h-3.5" />
+                    <span>إضافة حجز لعميل 📅</span>
+                  </button>
+                )}
+                <div className="flex items-center gap-1.5 overflow-x-auto">
                 {["ALL", "PENDING", "CONFIRMED", "IN_CHAIR", "COMPLETED", "CANCELLED"].map((st) => (
                   <button
                     key={st}
@@ -3103,6 +3132,7 @@ export default function AdminPage() {
                     {st === "CANCELLED" && "ملغي ❌"}
                   </button>
                 ))}
+                </div>
               </div>
             </div>
 
@@ -3274,6 +3304,11 @@ export default function AdminPage() {
                         <span className="block text-[10px] text-slate-400 font-mono">
                           {bk.customer?.phone}
                         </span>
+                        {bk.createdByName && (
+                          <span className="mt-0.5 inline-block py-0.5 px-1.5 rounded bg-amber-500/15 border border-amber-500/30 text-[9px] text-amber-300 font-bold">
+                            👤 حجز: {bk.createdByName}
+                          </span>
+                        )}
                       </td>
                       <td className="p-3.5">{bk.branch?.name}</td>
                       <td className="p-3.5 max-w-[220px]">
@@ -7639,6 +7674,7 @@ export default function AdminPage() {
                     {bk.createdAt
                       ? new Date(bk.createdAt).toLocaleString("ar-EG")
                       : bk.bookingDate}
+                    {bk.createdByName ? ` • 👤 بواسطة: ${bk.createdByName}` : ""}
                   </p>
                 </div>
                 <button
@@ -7886,6 +7922,25 @@ export default function AdminPage() {
           defaultBranch={activeBranchId}
         />
       )}
+
+      {/* 10. ADMIN & BIG FOUR NEW BOOKING MODAL */}
+      <AdminNewBookingModal
+        isOpen={showAdminNewBookingModal}
+        onClose={() => setShowAdminNewBookingModal(false)}
+        currentUser={currentUser}
+        branches={branches}
+        specialists={specialists}
+        services={services}
+        defaultBranchId={activeBranchId}
+        onSuccess={(bk) => {
+          showToast(
+            "success",
+            `تم تسجيل الحجز #${bk.bookingNumber} باسم (${currentUser?.name}) في ${bk.branch?.name || "الفرع"} ✅`
+          );
+          loadAllData();
+        }}
+        onError={(msg) => showToast("error", msg)}
+      />
     </div>
   );
 }
