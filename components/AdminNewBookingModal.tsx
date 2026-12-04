@@ -18,6 +18,7 @@ interface AdminNewBookingModalProps {
   branches: any[];
   specialists: any[];
   services: any[];
+  offers?: any[];
   defaultBranchId?: string;
   onSuccess: (booking: any) => void;
   onError: (msg: string) => void;
@@ -30,10 +31,26 @@ export default function AdminNewBookingModal({
   branches,
   specialists,
   services,
+  offers = [],
   defaultBranchId,
   onSuccess,
   onError,
 }: AdminNewBookingModalProps) {
+  const crossOffers = useMemo(() => offers.filter((o) => o.isCrossBranch && o.isActive), [offers]);
+  const [bookingMode, setBookingMode] = useState<"SINGLE" | "CROSS_BRANCH">("SINGLE");
+  const [selectedOfferId, setSelectedOfferId] = useState("");
+  const [crossLegs, setCrossLegs] = useState<
+    {
+      enabled: boolean;
+      branchId: string;
+      branchName: string;
+      shareAmount: number;
+      servicesSummary: string;
+      bookingDate: string;
+      timeSlot: string;
+      specialistId: string;
+    }[]
+  >([]);
   const initialBranch =
     defaultBranchId && defaultBranchId !== "ALL"
       ? defaultBranchId
@@ -83,8 +100,84 @@ export default function AdminNewBookingModal({
 
   const totalAmount = selectedServices.reduce((s, x) => s + Number(x.price || 0), 0);
 
+  const handlePickCrossOffer = (offerId: string) => {
+    setSelectedOfferId(offerId);
+    const offer = crossOffers.find((o) => o.id === offerId);
+    if (!offer) {
+      setCrossLegs([]);
+      return;
+    }
+    let allocs: any[] = [];
+    try {
+      allocs =
+        typeof offer.branchAllocations === "string"
+          ? JSON.parse(offer.branchAllocations || "[]")
+          : offer.branchAllocations || [];
+    } catch {
+      allocs = [];
+    }
+    const today = bookingDate || new Date().toISOString().split("T")[0];
+    setCrossLegs(
+      allocs.map((a: any, i: number) => ({
+        enabled: true,
+        branchId: a.branchId,
+        branchName: a.branchName || branches.find((b) => b.id === a.branchId)?.name || "",
+        shareAmount: Number(a.shareAmount || 0),
+        servicesSummary: a.servicesSummary || offer.titleAr,
+        bookingDate: today,
+        timeSlot: i === 0 ? "04:00 PM" : "06:30 PM",
+        specialistId: "",
+      }))
+    );
+  };
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (bookingMode === "CROSS_BRANCH") {
+      const activeLegs = crossLegs.filter((l) => l.enabled);
+      const offer = crossOffers.find((o) => o.id === selectedOfferId);
+      if (!offer || !customerPhone.trim() || activeLegs.length === 0) {
+        onError("يرجى اختيار الباكدج المشترك وإدخال هاتف العميل وتحديد الفروع المطلوبة");
+        return;
+      }
+      try {
+        setSubmitting(true);
+        const res = await fetch("/api/bookings", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            action: "CREATE_CROSS_BRANCH_BOOKING",
+            customerName: customerName.trim() || undefined,
+            customerPhone: customerPhone.trim(),
+            offerId: offer.id,
+            offerTitle: offer.titleAr,
+            totalPackagePrice: offer.price,
+            legs: activeLegs,
+            notes: notes.trim() || null,
+            createdByUserId: currentUser?.id,
+            createdByName: currentUser?.name,
+            createdByRole: currentUser?.role,
+          }),
+        });
+        const data = await res.json();
+        if (data.success) {
+          onSuccess(data.booking);
+          setCustomerName("");
+          setCustomerPhone("");
+          setNotes("");
+          setBookingMode("SINGLE");
+          onClose();
+        } else {
+          onError(data.error || "فشل تسجيل الحجز المشترك");
+        }
+      } catch {
+        onError("تعذر الاتصال بالخادم");
+      } finally {
+        setSubmitting(false);
+      }
+      return;
+    }
+
     if (!branchId || !customerPhone.trim()) {
       onError("يرجى اختيار الفرع وإدخال رقم هاتف العميل");
       return;
@@ -157,6 +250,150 @@ export default function AdminNewBookingModal({
         </div>
 
         <form onSubmit={handleSubmit} className="overflow-y-auto pr-1 space-y-3.5 text-xs flex-1">
+          {crossOffers.length > 0 && (
+            <div className="grid grid-cols-2 gap-2 p-1 rounded-2xl bg-black/60 border border-white/10">
+              <button
+                type="button"
+                onClick={() => setBookingMode("SINGLE")}
+                className={`py-2 px-3 rounded-xl font-black transition cursor-pointer ${
+                  bookingMode === "SINGLE" ? "bg-amber-500 text-slate-950" : "text-slate-300"
+                }`}
+              >
+                📅 حجز فرع واحد
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  setBookingMode("CROSS_BRANCH");
+                  if (!selectedOfferId && crossOffers[0]) {
+                    handlePickCrossOffer(crossOffers[0].id);
+                  }
+                }}
+                className={`py-2 px-3 rounded-xl font-black transition cursor-pointer ${
+                  bookingMode === "CROSS_BRANCH"
+                    ? "bg-purple-500 text-white"
+                    : "text-purple-200 hover:bg-white/5"
+                }`}
+              >
+                🎁 حجز عرض مشترك بين الفروع
+              </button>
+            </div>
+          )}
+
+          {bookingMode === "CROSS_BRANCH" ? (
+            <div className="space-y-3">
+              <div>
+                <label className="text-purple-300 font-bold block mb-1">اختر العرض / الباكدج المشترك *:</label>
+                <select
+                  value={selectedOfferId}
+                  onChange={(e) => handlePickCrossOffer(e.target.value)}
+                  className="w-full py-2.5 px-3 rounded-xl bg-black/60 border border-purple-500/40 text-white font-bold"
+                >
+                  <option value="">— اختر الباكدج المشترك —</option>
+                  {crossOffers.map((o) => (
+                    <option key={o.id} value={o.id}>
+                      {o.titleAr} ({o.price} ج.م)
+                    </option>
+                  ))}
+                </select>
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                  <label className="text-slate-300 font-bold block mb-1">رقم هاتف العميل *:</label>
+                  <input
+                    type="tel"
+                    required
+                    value={customerPhone}
+                    onChange={(e) => setCustomerPhone(e.target.value)}
+                    placeholder="010XXXXXXXX"
+                    className="w-full py-2.5 px-3 rounded-xl bg-black/60 border border-white/15 text-white font-mono"
+                  />
+                </div>
+                <div>
+                  <label className="text-slate-300 font-bold block mb-1">اسم العميل:</label>
+                  <input
+                    type="text"
+                    value={customerName}
+                    onChange={(e) => setCustomerName(e.target.value)}
+                    placeholder="اسم العميل"
+                    className="w-full py-2.5 px-3 rounded-xl bg-black/60 border border-white/15 text-white"
+                  />
+                </div>
+              </div>
+
+              <div className="space-y-2">
+                {crossLegs.map((leg, idx) => {
+                  const specs = specialists.filter((s) => s.branchId === leg.branchId);
+                  return (
+                    <div key={leg.branchId} className="p-3 rounded-2xl bg-black/45 border border-purple-500/30 space-y-2">
+                      <div className="flex items-center justify-between">
+                        <label className="flex items-center gap-2 font-black text-white cursor-pointer">
+                          <input
+                            type="checkbox"
+                            checked={leg.enabled}
+                            onChange={(e) =>
+                              setCrossLegs((prev) =>
+                                prev.map((x, i) => (i === idx ? { ...x, enabled: e.target.checked } : x))
+                              )
+                            }
+                          />
+                          <span>{leg.branchName}</span>
+                        </label>
+                        <span className="font-mono text-emerald-300 font-black">رصيد الفرع: {leg.shareAmount} ج</span>
+                      </div>
+                      {leg.enabled && (
+                        <div className="grid grid-cols-3 gap-2">
+                          <input
+                            type="date"
+                            value={leg.bookingDate}
+                            onChange={(e) =>
+                              setCrossLegs((prev) =>
+                                prev.map((x, i) => (i === idx ? { ...x, bookingDate: e.target.value } : x))
+                              )
+                            }
+                            className="bg-black/60 border border-white/15 rounded-xl px-2 py-1.5 font-mono text-white"
+                          />
+                          <select
+                            value={leg.timeSlot}
+                            onChange={(e) =>
+                              setCrossLegs((prev) =>
+                                prev.map((x, i) => (i === idx ? { ...x, timeSlot: e.target.value } : x))
+                              )
+                            }
+                            className="bg-black/60 border border-white/15 rounded-xl px-2 py-1.5 font-mono text-white"
+                          >
+                            {TIME_SLOTS.map((t) => (
+                              <option key={t} value={t}>
+                                {t}
+                              </option>
+                            ))}
+                          </select>
+                          <select
+                            value={leg.specialistId}
+                            onChange={(e) =>
+                              setCrossLegs((prev) =>
+                                prev.map((x, i) => (i === idx ? { ...x, specialistId: e.target.value } : x))
+                              )
+                            }
+                            className="bg-black/60 border border-white/15 rounded-xl px-2 py-1.5 text-white"
+                          >
+                            <option value="">أول متاح</option>
+                            {specs.map((s) => (
+                              <option key={s.id} value={s.id}>
+                                {s.name}
+                              </option>
+                            ))}
+                          </select>
+                        </div>
+                      )}
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
+          ) : (
+            <>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
               <label className="text-slate-300 font-bold block mb-1">الفرع المطلوب *:</label>
@@ -268,6 +505,8 @@ export default function AdminNewBookingModal({
               })}
             </div>
           </div>
+            </>
+          )}
 
           <div>
             <label className="text-slate-300 font-bold block mb-1">ملاحظات الحجز:</label>

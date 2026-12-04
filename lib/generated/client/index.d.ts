@@ -10151,10 +10151,12 @@ export namespace Prisma {
 
   export type BookingAvgAggregateOutputType = {
     totalAmount: number | null
+    allocatedAmount: number | null
   }
 
   export type BookingSumAggregateOutputType = {
     totalAmount: number | null
+    allocatedAmount: number | null
   }
 
   export type BookingMinAggregateOutputType = {
@@ -10169,6 +10171,10 @@ export namespace Prisma {
     status: string | null
     notes: string | null
     totalAmount: number | null
+    allocatedAmount: number | null
+    packageGroupId: string | null
+    offerId: string | null
+    offerTitle: string | null
     createdByUserId: string | null
     createdByName: string | null
     createdByRole: string | null
@@ -10190,6 +10196,10 @@ export namespace Prisma {
     status: string | null
     notes: string | null
     totalAmount: number | null
+    allocatedAmount: number | null
+    packageGroupId: string | null
+    offerId: string | null
+    offerTitle: string | null
     createdByUserId: string | null
     createdByName: string | null
     createdByRole: string | null
@@ -10211,6 +10221,10 @@ export namespace Prisma {
     status: number
     notes: number
     totalAmount: number
+    allocatedAmount: number
+    packageGroupId: number
+    offerId: number
+    offerTitle: number
     createdByUserId: number
     createdByName: number
     createdByRole: number
@@ -10224,10 +10238,12 @@ export namespace Prisma {
 
   export type BookingAvgAggregateInputType = {
     totalAmount?: true
+    allocatedAmount?: true
   }
 
   export type BookingSumAggregateInputType = {
     totalAmount?: true
+    allocatedAmount?: true
   }
 
   export type BookingMinAggregateInputType = {
@@ -10242,6 +10258,10 @@ export namespace Prisma {
     status?: true
     notes?: true
     totalAmount?: true
+    allocatedAmount?: true
+    packageGroupId?: true
+    offerId?: true
+    offerTitle?: true
     createdByUserId?: true
     createdByName?: true
     createdByRole?: true
@@ -10263,6 +10283,10 @@ export namespace Prisma {
     status?: true
     notes?: true
     totalAmount?: true
+    allocatedAmount?: true
+    packageGroupId?: true
+    offerId?: true
+    offerTitle?: true
     createdByUserId?: true
     createdByName?: true
     createdByRole?: true
@@ -10284,6 +10308,10 @@ export namespace Prisma {
     status?: true
     notes?: true
     totalAmount?: true
+    allocatedAmount?: true
+    packageGroupId?: true
+    offerId?: true
+    offerTitle?: true
     createdByUserId?: true
     createdByName?: true
     createdByRole?: true
@@ -10392,6 +10420,10 @@ export namespace Prisma {
     status: string
     notes: string | null
     totalAmount: number
+    allocatedAmount: number
+    packageGroupId: string | null
+    offerId: string | null
+    offerTitle: string | null
     createdByUserId: string | null
     createdByName: string | null
     createdByRole: string | null
@@ -10432,6 +10464,10 @@ export namespace Prisma {
     status?: boolean
     notes?: boolean
     totalAmount?: boolean
+    allocatedAmount?: boolean
+    packageGroupId?: boolean
+    offerId?: boolean
+    offerTitle?: boolean
     createdByUserId?: boolean
     createdByName?: boolean
     createdByRole?: boolean
@@ -10456,6 +10492,10 @@ export namespace Prisma {
     status?: boolean
     notes?: boolean
     totalAmount?: boolean
+    allocatedAmount?: boolean
+    packageGroupId?: boolean
+    offerId?: boolean
+    offerTitle?: boolean
     createdByUserId?: boolean
     createdByName?: boolean
     createdByRole?: boolean
@@ -10480,6 +10520,10 @@ export namespace Prisma {
     status?: boolean
     notes?: boolean
     totalAmount?: boolean
+    allocatedAmount?: boolean
+    packageGroupId?: boolean
+    offerId?: boolean
+    offerTitle?: boolean
     createdByUserId?: boolean
     createdByName?: boolean
     createdByRole?: boolean
@@ -10504,6 +10548,10 @@ export namespace Prisma {
     status?: boolean
     notes?: boolean
     totalAmount?: boolean
+    allocatedAmount?: boolean
+    packageGroupId?: boolean
+    offerId?: boolean
+    offerTitle?: boolean
     createdByUserId?: boolean
     createdByName?: boolean
     createdByRole?: boolean
@@ -10513,7 +10561,7 @@ export namespace Prisma {
     updatedAt?: boolean
   }
 
-  export type BookingOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "bookingNumber" | "customerId" | "branchId" | "specialistId" | "serviceIds" | "bookingDate" | "timeSlot" | "status" | "notes" | "totalAmount" | "createdByUserId" | "createdByName" | "createdByRole" | "reminderSentAt" | "overdueAlertSentAt" | "createdAt" | "updatedAt", ExtArgs["result"]["booking"]>
+  export type BookingOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "bookingNumber" | "customerId" | "branchId" | "specialistId" | "serviceIds" | "bookingDate" | "timeSlot" | "status" | "notes" | "totalAmount" | "allocatedAmount" | "packageGroupId" | "offerId" | "offerTitle" | "createdByUserId" | "createdByName" | "createdByRole" | "reminderSentAt" | "overdueAlertSentAt" | "createdAt" | "updatedAt", ExtArgs["result"]["booking"]>
   export type BookingInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     customer?: boolean | CustomerDefaultArgs<ExtArgs>
     branch?: boolean | BranchDefaultArgs<ExtArgs>
@@ -10549,6 +10597,10 @@ export namespace Prisma {
       status: string
       notes: string | null
       totalAmount: number
+      allocatedAmount: number
+      packageGroupId: string | null
+      offerId: string | null
+      offerTitle: string | null
       createdByUserId: string | null
       createdByName: string | null
       createdByRole: string | null
@@ -10993,6 +11045,10 @@ export namespace Prisma {
     readonly status: FieldRef<"Booking", 'String'>
     readonly notes: FieldRef<"Booking", 'String'>
     readonly totalAmount: FieldRef<"Booking", 'Float'>
+    readonly allocatedAmount: FieldRef<"Booking", 'Float'>
+    readonly packageGroupId: FieldRef<"Booking", 'String'>
+    readonly offerId: FieldRef<"Booking", 'String'>
+    readonly offerTitle: FieldRef<"Booking", 'String'>
     readonly createdByUserId: FieldRef<"Booking", 'String'>
     readonly createdByName: FieldRef<"Booking", 'String'>
     readonly createdByRole: FieldRef<"Booking", 'String'>
@@ -11485,6 +11541,8 @@ export namespace Prisma {
     isPrepaid: boolean | null
     prepaidEnteredAt: Date | null
     bookingId: string | null
+    packageGroupId: string | null
+    offerTitle: string | null
     services: string | null
     retailItems: string | null
     servicesTotal: number | null
@@ -11524,6 +11582,8 @@ export namespace Prisma {
     isPrepaid: boolean | null
     prepaidEnteredAt: Date | null
     bookingId: string | null
+    packageGroupId: string | null
+    offerTitle: string | null
     services: string | null
     retailItems: string | null
     servicesTotal: number | null
@@ -11563,6 +11623,8 @@ export namespace Prisma {
     isPrepaid: number
     prepaidEnteredAt: number
     bookingId: number
+    packageGroupId: number
+    offerTitle: number
     services: number
     retailItems: number
     servicesTotal: number
@@ -11626,6 +11688,8 @@ export namespace Prisma {
     isPrepaid?: true
     prepaidEnteredAt?: true
     bookingId?: true
+    packageGroupId?: true
+    offerTitle?: true
     services?: true
     retailItems?: true
     servicesTotal?: true
@@ -11665,6 +11729,8 @@ export namespace Prisma {
     isPrepaid?: true
     prepaidEnteredAt?: true
     bookingId?: true
+    packageGroupId?: true
+    offerTitle?: true
     services?: true
     retailItems?: true
     servicesTotal?: true
@@ -11704,6 +11770,8 @@ export namespace Prisma {
     isPrepaid?: true
     prepaidEnteredAt?: true
     bookingId?: true
+    packageGroupId?: true
+    offerTitle?: true
     services?: true
     retailItems?: true
     servicesTotal?: true
@@ -11830,6 +11898,8 @@ export namespace Prisma {
     isPrepaid: boolean
     prepaidEnteredAt: Date | null
     bookingId: string | null
+    packageGroupId: string | null
+    offerTitle: string | null
     services: string
     retailItems: string
     servicesTotal: number
@@ -11888,6 +11958,8 @@ export namespace Prisma {
     isPrepaid?: boolean
     prepaidEnteredAt?: boolean
     bookingId?: boolean
+    packageGroupId?: boolean
+    offerTitle?: boolean
     services?: boolean
     retailItems?: boolean
     servicesTotal?: boolean
@@ -11930,6 +12002,8 @@ export namespace Prisma {
     isPrepaid?: boolean
     prepaidEnteredAt?: boolean
     bookingId?: boolean
+    packageGroupId?: boolean
+    offerTitle?: boolean
     services?: boolean
     retailItems?: boolean
     servicesTotal?: boolean
@@ -11972,6 +12046,8 @@ export namespace Prisma {
     isPrepaid?: boolean
     prepaidEnteredAt?: boolean
     bookingId?: boolean
+    packageGroupId?: boolean
+    offerTitle?: boolean
     services?: boolean
     retailItems?: boolean
     servicesTotal?: boolean
@@ -12014,6 +12090,8 @@ export namespace Prisma {
     isPrepaid?: boolean
     prepaidEnteredAt?: boolean
     bookingId?: boolean
+    packageGroupId?: boolean
+    offerTitle?: boolean
     services?: boolean
     retailItems?: boolean
     servicesTotal?: boolean
@@ -12040,7 +12118,7 @@ export namespace Prisma {
     updatedAt?: boolean
   }
 
-  export type TicketOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "ticketNumber" | "branchId" | "specialistId" | "customerId" | "customerName" | "customerPhone" | "chairNumber" | "status" | "isPrepaid" | "prepaidEnteredAt" | "bookingId" | "services" | "retailItems" | "servicesTotal" | "retailTotal" | "discount" | "discountPercent" | "discountCodeUsed" | "discountApprovedBy" | "tipAmount" | "finalAmount" | "paymentMethod" | "startTime" | "endTime" | "durationMinutes" | "cashierName" | "notes" | "refundedBy" | "refundedAt" | "refundReason" | "editedBy" | "editedAt" | "editReason" | "createdAt" | "updatedAt", ExtArgs["result"]["ticket"]>
+  export type TicketOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "ticketNumber" | "branchId" | "specialistId" | "customerId" | "customerName" | "customerPhone" | "chairNumber" | "status" | "isPrepaid" | "prepaidEnteredAt" | "bookingId" | "packageGroupId" | "offerTitle" | "services" | "retailItems" | "servicesTotal" | "retailTotal" | "discount" | "discountPercent" | "discountCodeUsed" | "discountApprovedBy" | "tipAmount" | "finalAmount" | "paymentMethod" | "startTime" | "endTime" | "durationMinutes" | "cashierName" | "notes" | "refundedBy" | "refundedAt" | "refundReason" | "editedBy" | "editedAt" | "editReason" | "createdAt" | "updatedAt", ExtArgs["result"]["ticket"]>
   export type TicketInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     branch?: boolean | BranchDefaultArgs<ExtArgs>
     specialist?: boolean | Ticket$specialistArgs<ExtArgs>
@@ -12077,6 +12155,8 @@ export namespace Prisma {
       isPrepaid: boolean
       prepaidEnteredAt: Date | null
       bookingId: string | null
+      packageGroupId: string | null
+      offerTitle: string | null
       services: string
       retailItems: string
       servicesTotal: number
@@ -12539,6 +12619,8 @@ export namespace Prisma {
     readonly isPrepaid: FieldRef<"Ticket", 'Boolean'>
     readonly prepaidEnteredAt: FieldRef<"Ticket", 'DateTime'>
     readonly bookingId: FieldRef<"Ticket", 'String'>
+    readonly packageGroupId: FieldRef<"Ticket", 'String'>
+    readonly offerTitle: FieldRef<"Ticket", 'String'>
     readonly services: FieldRef<"Ticket", 'String'>
     readonly retailItems: FieldRef<"Ticket", 'String'>
     readonly servicesTotal: FieldRef<"Ticket", 'Float'>
@@ -16881,6 +16963,8 @@ export namespace Prisma {
     description: string | null
     features: string | null
     branchId: string | null
+    isCrossBranch: boolean | null
+    branchAllocations: string | null
     isActive: boolean | null
     sortOrder: number | null
     createdAt: Date | null
@@ -16898,6 +16982,8 @@ export namespace Prisma {
     description: string | null
     features: string | null
     branchId: string | null
+    isCrossBranch: boolean | null
+    branchAllocations: string | null
     isActive: boolean | null
     sortOrder: number | null
     createdAt: Date | null
@@ -16915,6 +17001,8 @@ export namespace Prisma {
     description: number
     features: number
     branchId: number
+    isCrossBranch: number
+    branchAllocations: number
     isActive: number
     sortOrder: number
     createdAt: number
@@ -16948,6 +17036,8 @@ export namespace Prisma {
     description?: true
     features?: true
     branchId?: true
+    isCrossBranch?: true
+    branchAllocations?: true
     isActive?: true
     sortOrder?: true
     createdAt?: true
@@ -16965,6 +17055,8 @@ export namespace Prisma {
     description?: true
     features?: true
     branchId?: true
+    isCrossBranch?: true
+    branchAllocations?: true
     isActive?: true
     sortOrder?: true
     createdAt?: true
@@ -16982,6 +17074,8 @@ export namespace Prisma {
     description?: true
     features?: true
     branchId?: true
+    isCrossBranch?: true
+    branchAllocations?: true
     isActive?: true
     sortOrder?: true
     createdAt?: true
@@ -17086,6 +17180,8 @@ export namespace Prisma {
     description: string | null
     features: string
     branchId: string | null
+    isCrossBranch: boolean
+    branchAllocations: string
     isActive: boolean
     sortOrder: number
     createdAt: Date
@@ -17122,6 +17218,8 @@ export namespace Prisma {
     description?: boolean
     features?: boolean
     branchId?: boolean
+    isCrossBranch?: boolean
+    branchAllocations?: boolean
     isActive?: boolean
     sortOrder?: boolean
     createdAt?: boolean
@@ -17140,6 +17238,8 @@ export namespace Prisma {
     description?: boolean
     features?: boolean
     branchId?: boolean
+    isCrossBranch?: boolean
+    branchAllocations?: boolean
     isActive?: boolean
     sortOrder?: boolean
     createdAt?: boolean
@@ -17158,6 +17258,8 @@ export namespace Prisma {
     description?: boolean
     features?: boolean
     branchId?: boolean
+    isCrossBranch?: boolean
+    branchAllocations?: boolean
     isActive?: boolean
     sortOrder?: boolean
     createdAt?: boolean
@@ -17176,13 +17278,15 @@ export namespace Prisma {
     description?: boolean
     features?: boolean
     branchId?: boolean
+    isCrossBranch?: boolean
+    branchAllocations?: boolean
     isActive?: boolean
     sortOrder?: boolean
     createdAt?: boolean
     updatedAt?: boolean
   }
 
-  export type OfferOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "titleAr" | "badge" | "price" | "oldPrice" | "discountPercent" | "image" | "description" | "features" | "branchId" | "isActive" | "sortOrder" | "createdAt" | "updatedAt", ExtArgs["result"]["offer"]>
+  export type OfferOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "titleAr" | "badge" | "price" | "oldPrice" | "discountPercent" | "image" | "description" | "features" | "branchId" | "isCrossBranch" | "branchAllocations" | "isActive" | "sortOrder" | "createdAt" | "updatedAt", ExtArgs["result"]["offer"]>
   export type OfferInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     branch?: boolean | Offer$branchArgs<ExtArgs>
   }
@@ -17209,6 +17313,8 @@ export namespace Prisma {
       description: string | null
       features: string
       branchId: string | null
+      isCrossBranch: boolean
+      branchAllocations: string
       isActive: boolean
       sortOrder: number
       createdAt: Date
@@ -17647,6 +17753,8 @@ export namespace Prisma {
     readonly description: FieldRef<"Offer", 'String'>
     readonly features: FieldRef<"Offer", 'String'>
     readonly branchId: FieldRef<"Offer", 'String'>
+    readonly isCrossBranch: FieldRef<"Offer", 'Boolean'>
+    readonly branchAllocations: FieldRef<"Offer", 'String'>
     readonly isActive: FieldRef<"Offer", 'Boolean'>
     readonly sortOrder: FieldRef<"Offer", 'Int'>
     readonly createdAt: FieldRef<"Offer", 'DateTime'>
@@ -33224,6 +33332,7 @@ export namespace Prisma {
     totalCost: number | null
     unitPrice: number | null
     totalPrice: number | null
+    chairNumber: number | null
   }
 
   export type BuffetOrderSumAggregateOutputType = {
@@ -33232,6 +33341,7 @@ export namespace Prisma {
     totalCost: number | null
     unitPrice: number | null
     totalPrice: number | null
+    chairNumber: number | null
   }
 
   export type BuffetOrderMinAggregateOutputType = {
@@ -33248,6 +33358,10 @@ export namespace Prisma {
     totalPrice: number | null
     recipientName: string | null
     recipientUserId: string | null
+    chairNumber: number | null
+    specialistId: string | null
+    specialistName: string | null
+    isCompanionOrder: boolean | null
     ticketId: string | null
     ticketNumber: string | null
     recordedByUserId: string | null
@@ -33270,6 +33384,10 @@ export namespace Prisma {
     totalPrice: number | null
     recipientName: string | null
     recipientUserId: string | null
+    chairNumber: number | null
+    specialistId: string | null
+    specialistName: string | null
+    isCompanionOrder: boolean | null
     ticketId: string | null
     ticketNumber: string | null
     recordedByUserId: string | null
@@ -33292,6 +33410,10 @@ export namespace Prisma {
     totalPrice: number
     recipientName: number
     recipientUserId: number
+    chairNumber: number
+    specialistId: number
+    specialistName: number
+    isCompanionOrder: number
     ticketId: number
     ticketNumber: number
     recordedByUserId: number
@@ -33308,6 +33430,7 @@ export namespace Prisma {
     totalCost?: true
     unitPrice?: true
     totalPrice?: true
+    chairNumber?: true
   }
 
   export type BuffetOrderSumAggregateInputType = {
@@ -33316,6 +33439,7 @@ export namespace Prisma {
     totalCost?: true
     unitPrice?: true
     totalPrice?: true
+    chairNumber?: true
   }
 
   export type BuffetOrderMinAggregateInputType = {
@@ -33332,6 +33456,10 @@ export namespace Prisma {
     totalPrice?: true
     recipientName?: true
     recipientUserId?: true
+    chairNumber?: true
+    specialistId?: true
+    specialistName?: true
+    isCompanionOrder?: true
     ticketId?: true
     ticketNumber?: true
     recordedByUserId?: true
@@ -33354,6 +33482,10 @@ export namespace Prisma {
     totalPrice?: true
     recipientName?: true
     recipientUserId?: true
+    chairNumber?: true
+    specialistId?: true
+    specialistName?: true
+    isCompanionOrder?: true
     ticketId?: true
     ticketNumber?: true
     recordedByUserId?: true
@@ -33376,6 +33508,10 @@ export namespace Prisma {
     totalPrice?: true
     recipientName?: true
     recipientUserId?: true
+    chairNumber?: true
+    specialistId?: true
+    specialistName?: true
+    isCompanionOrder?: true
     ticketId?: true
     ticketNumber?: true
     recordedByUserId?: true
@@ -33485,6 +33621,10 @@ export namespace Prisma {
     totalPrice: number
     recipientName: string | null
     recipientUserId: string | null
+    chairNumber: number | null
+    specialistId: string | null
+    specialistName: string | null
+    isCompanionOrder: boolean
     ticketId: string | null
     ticketNumber: string | null
     recordedByUserId: string | null
@@ -33526,6 +33666,10 @@ export namespace Prisma {
     totalPrice?: boolean
     recipientName?: boolean
     recipientUserId?: boolean
+    chairNumber?: boolean
+    specialistId?: boolean
+    specialistName?: boolean
+    isCompanionOrder?: boolean
     ticketId?: boolean
     ticketNumber?: boolean
     recordedByUserId?: boolean
@@ -33550,6 +33694,10 @@ export namespace Prisma {
     totalPrice?: boolean
     recipientName?: boolean
     recipientUserId?: boolean
+    chairNumber?: boolean
+    specialistId?: boolean
+    specialistName?: boolean
+    isCompanionOrder?: boolean
     ticketId?: boolean
     ticketNumber?: boolean
     recordedByUserId?: boolean
@@ -33574,6 +33722,10 @@ export namespace Prisma {
     totalPrice?: boolean
     recipientName?: boolean
     recipientUserId?: boolean
+    chairNumber?: boolean
+    specialistId?: boolean
+    specialistName?: boolean
+    isCompanionOrder?: boolean
     ticketId?: boolean
     ticketNumber?: boolean
     recordedByUserId?: boolean
@@ -33598,6 +33750,10 @@ export namespace Prisma {
     totalPrice?: boolean
     recipientName?: boolean
     recipientUserId?: boolean
+    chairNumber?: boolean
+    specialistId?: boolean
+    specialistName?: boolean
+    isCompanionOrder?: boolean
     ticketId?: boolean
     ticketNumber?: boolean
     recordedByUserId?: boolean
@@ -33606,7 +33762,7 @@ export namespace Prisma {
     createdAt?: boolean
   }
 
-  export type BuffetOrderOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "branchId" | "itemId" | "itemName" | "category" | "quantity" | "usageType" | "unitCost" | "totalCost" | "unitPrice" | "totalPrice" | "recipientName" | "recipientUserId" | "ticketId" | "ticketNumber" | "recordedByUserId" | "recordedByName" | "notes" | "createdAt", ExtArgs["result"]["buffetOrder"]>
+  export type BuffetOrderOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "branchId" | "itemId" | "itemName" | "category" | "quantity" | "usageType" | "unitCost" | "totalCost" | "unitPrice" | "totalPrice" | "recipientName" | "recipientUserId" | "chairNumber" | "specialistId" | "specialistName" | "isCompanionOrder" | "ticketId" | "ticketNumber" | "recordedByUserId" | "recordedByName" | "notes" | "createdAt", ExtArgs["result"]["buffetOrder"]>
   export type BuffetOrderInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     branch?: boolean | BranchDefaultArgs<ExtArgs>
     item?: boolean | BuffetOrder$itemArgs<ExtArgs>
@@ -33640,6 +33796,10 @@ export namespace Prisma {
       totalPrice: number
       recipientName: string | null
       recipientUserId: string | null
+      chairNumber: number | null
+      specialistId: string | null
+      specialistName: string | null
+      isCompanionOrder: boolean
       ticketId: string | null
       ticketNumber: string | null
       recordedByUserId: string | null
@@ -34084,6 +34244,10 @@ export namespace Prisma {
     readonly totalPrice: FieldRef<"BuffetOrder", 'Float'>
     readonly recipientName: FieldRef<"BuffetOrder", 'String'>
     readonly recipientUserId: FieldRef<"BuffetOrder", 'String'>
+    readonly chairNumber: FieldRef<"BuffetOrder", 'Int'>
+    readonly specialistId: FieldRef<"BuffetOrder", 'String'>
+    readonly specialistName: FieldRef<"BuffetOrder", 'String'>
+    readonly isCompanionOrder: FieldRef<"BuffetOrder", 'Boolean'>
     readonly ticketId: FieldRef<"BuffetOrder", 'String'>
     readonly ticketNumber: FieldRef<"BuffetOrder", 'String'>
     readonly recordedByUserId: FieldRef<"BuffetOrder", 'String'>
@@ -35887,6 +36051,10 @@ export namespace Prisma {
     status: 'status',
     notes: 'notes',
     totalAmount: 'totalAmount',
+    allocatedAmount: 'allocatedAmount',
+    packageGroupId: 'packageGroupId',
+    offerId: 'offerId',
+    offerTitle: 'offerTitle',
     createdByUserId: 'createdByUserId',
     createdByName: 'createdByName',
     createdByRole: 'createdByRole',
@@ -35912,6 +36080,8 @@ export namespace Prisma {
     isPrepaid: 'isPrepaid',
     prepaidEnteredAt: 'prepaidEnteredAt',
     bookingId: 'bookingId',
+    packageGroupId: 'packageGroupId',
+    offerTitle: 'offerTitle',
     services: 'services',
     retailItems: 'retailItems',
     servicesTotal: 'servicesTotal',
@@ -36020,6 +36190,8 @@ export namespace Prisma {
     description: 'description',
     features: 'features',
     branchId: 'branchId',
+    isCrossBranch: 'isCrossBranch',
+    branchAllocations: 'branchAllocations',
     isActive: 'isActive',
     sortOrder: 'sortOrder',
     createdAt: 'createdAt',
@@ -36319,6 +36491,10 @@ export namespace Prisma {
     totalPrice: 'totalPrice',
     recipientName: 'recipientName',
     recipientUserId: 'recipientUserId',
+    chairNumber: 'chairNumber',
+    specialistId: 'specialistId',
+    specialistName: 'specialistName',
+    isCompanionOrder: 'isCompanionOrder',
     ticketId: 'ticketId',
     ticketNumber: 'ticketNumber',
     recordedByUserId: 'recordedByUserId',
@@ -37035,6 +37211,10 @@ export namespace Prisma {
     status?: StringFilter<"Booking"> | string
     notes?: StringNullableFilter<"Booking"> | string | null
     totalAmount?: FloatFilter<"Booking"> | number
+    allocatedAmount?: FloatFilter<"Booking"> | number
+    packageGroupId?: StringNullableFilter<"Booking"> | string | null
+    offerId?: StringNullableFilter<"Booking"> | string | null
+    offerTitle?: StringNullableFilter<"Booking"> | string | null
     createdByUserId?: StringNullableFilter<"Booking"> | string | null
     createdByName?: StringNullableFilter<"Booking"> | string | null
     createdByRole?: StringNullableFilter<"Booking"> | string | null
@@ -37059,6 +37239,10 @@ export namespace Prisma {
     status?: SortOrder
     notes?: SortOrderInput | SortOrder
     totalAmount?: SortOrder
+    allocatedAmount?: SortOrder
+    packageGroupId?: SortOrderInput | SortOrder
+    offerId?: SortOrderInput | SortOrder
+    offerTitle?: SortOrderInput | SortOrder
     createdByUserId?: SortOrderInput | SortOrder
     createdByName?: SortOrderInput | SortOrder
     createdByRole?: SortOrderInput | SortOrder
@@ -37086,6 +37270,10 @@ export namespace Prisma {
     status?: StringFilter<"Booking"> | string
     notes?: StringNullableFilter<"Booking"> | string | null
     totalAmount?: FloatFilter<"Booking"> | number
+    allocatedAmount?: FloatFilter<"Booking"> | number
+    packageGroupId?: StringNullableFilter<"Booking"> | string | null
+    offerId?: StringNullableFilter<"Booking"> | string | null
+    offerTitle?: StringNullableFilter<"Booking"> | string | null
     createdByUserId?: StringNullableFilter<"Booking"> | string | null
     createdByName?: StringNullableFilter<"Booking"> | string | null
     createdByRole?: StringNullableFilter<"Booking"> | string | null
@@ -37110,6 +37298,10 @@ export namespace Prisma {
     status?: SortOrder
     notes?: SortOrderInput | SortOrder
     totalAmount?: SortOrder
+    allocatedAmount?: SortOrder
+    packageGroupId?: SortOrderInput | SortOrder
+    offerId?: SortOrderInput | SortOrder
+    offerTitle?: SortOrderInput | SortOrder
     createdByUserId?: SortOrderInput | SortOrder
     createdByName?: SortOrderInput | SortOrder
     createdByRole?: SortOrderInput | SortOrder
@@ -37139,6 +37331,10 @@ export namespace Prisma {
     status?: StringWithAggregatesFilter<"Booking"> | string
     notes?: StringNullableWithAggregatesFilter<"Booking"> | string | null
     totalAmount?: FloatWithAggregatesFilter<"Booking"> | number
+    allocatedAmount?: FloatWithAggregatesFilter<"Booking"> | number
+    packageGroupId?: StringNullableWithAggregatesFilter<"Booking"> | string | null
+    offerId?: StringNullableWithAggregatesFilter<"Booking"> | string | null
+    offerTitle?: StringNullableWithAggregatesFilter<"Booking"> | string | null
     createdByUserId?: StringNullableWithAggregatesFilter<"Booking"> | string | null
     createdByName?: StringNullableWithAggregatesFilter<"Booking"> | string | null
     createdByRole?: StringNullableWithAggregatesFilter<"Booking"> | string | null
@@ -37164,6 +37360,8 @@ export namespace Prisma {
     isPrepaid?: BoolFilter<"Ticket"> | boolean
     prepaidEnteredAt?: DateTimeNullableFilter<"Ticket"> | Date | string | null
     bookingId?: StringNullableFilter<"Ticket"> | string | null
+    packageGroupId?: StringNullableFilter<"Ticket"> | string | null
+    offerTitle?: StringNullableFilter<"Ticket"> | string | null
     services?: StringFilter<"Ticket"> | string
     retailItems?: StringFilter<"Ticket"> | string
     servicesTotal?: FloatFilter<"Ticket"> | number
@@ -37206,6 +37404,8 @@ export namespace Prisma {
     isPrepaid?: SortOrder
     prepaidEnteredAt?: SortOrderInput | SortOrder
     bookingId?: SortOrderInput | SortOrder
+    packageGroupId?: SortOrderInput | SortOrder
+    offerTitle?: SortOrderInput | SortOrder
     services?: SortOrder
     retailItems?: SortOrder
     servicesTotal?: SortOrder
@@ -37251,6 +37451,8 @@ export namespace Prisma {
     isPrepaid?: BoolFilter<"Ticket"> | boolean
     prepaidEnteredAt?: DateTimeNullableFilter<"Ticket"> | Date | string | null
     bookingId?: StringNullableFilter<"Ticket"> | string | null
+    packageGroupId?: StringNullableFilter<"Ticket"> | string | null
+    offerTitle?: StringNullableFilter<"Ticket"> | string | null
     services?: StringFilter<"Ticket"> | string
     retailItems?: StringFilter<"Ticket"> | string
     servicesTotal?: FloatFilter<"Ticket"> | number
@@ -37293,6 +37495,8 @@ export namespace Prisma {
     isPrepaid?: SortOrder
     prepaidEnteredAt?: SortOrderInput | SortOrder
     bookingId?: SortOrderInput | SortOrder
+    packageGroupId?: SortOrderInput | SortOrder
+    offerTitle?: SortOrderInput | SortOrder
     services?: SortOrder
     retailItems?: SortOrder
     servicesTotal?: SortOrder
@@ -37340,6 +37544,8 @@ export namespace Prisma {
     isPrepaid?: BoolWithAggregatesFilter<"Ticket"> | boolean
     prepaidEnteredAt?: DateTimeNullableWithAggregatesFilter<"Ticket"> | Date | string | null
     bookingId?: StringNullableWithAggregatesFilter<"Ticket"> | string | null
+    packageGroupId?: StringNullableWithAggregatesFilter<"Ticket"> | string | null
+    offerTitle?: StringNullableWithAggregatesFilter<"Ticket"> | string | null
     services?: StringWithAggregatesFilter<"Ticket"> | string
     retailItems?: StringWithAggregatesFilter<"Ticket"> | string
     servicesTotal?: FloatWithAggregatesFilter<"Ticket"> | number
@@ -37735,6 +37941,8 @@ export namespace Prisma {
     description?: StringNullableFilter<"Offer"> | string | null
     features?: StringFilter<"Offer"> | string
     branchId?: StringNullableFilter<"Offer"> | string | null
+    isCrossBranch?: BoolFilter<"Offer"> | boolean
+    branchAllocations?: StringFilter<"Offer"> | string
     isActive?: BoolFilter<"Offer"> | boolean
     sortOrder?: IntFilter<"Offer"> | number
     createdAt?: DateTimeFilter<"Offer"> | Date | string
@@ -37753,6 +37961,8 @@ export namespace Prisma {
     description?: SortOrderInput | SortOrder
     features?: SortOrder
     branchId?: SortOrderInput | SortOrder
+    isCrossBranch?: SortOrder
+    branchAllocations?: SortOrder
     isActive?: SortOrder
     sortOrder?: SortOrder
     createdAt?: SortOrder
@@ -37774,6 +37984,8 @@ export namespace Prisma {
     description?: StringNullableFilter<"Offer"> | string | null
     features?: StringFilter<"Offer"> | string
     branchId?: StringNullableFilter<"Offer"> | string | null
+    isCrossBranch?: BoolFilter<"Offer"> | boolean
+    branchAllocations?: StringFilter<"Offer"> | string
     isActive?: BoolFilter<"Offer"> | boolean
     sortOrder?: IntFilter<"Offer"> | number
     createdAt?: DateTimeFilter<"Offer"> | Date | string
@@ -37792,6 +38004,8 @@ export namespace Prisma {
     description?: SortOrderInput | SortOrder
     features?: SortOrder
     branchId?: SortOrderInput | SortOrder
+    isCrossBranch?: SortOrder
+    branchAllocations?: SortOrder
     isActive?: SortOrder
     sortOrder?: SortOrder
     createdAt?: SortOrder
@@ -37817,6 +38031,8 @@ export namespace Prisma {
     description?: StringNullableWithAggregatesFilter<"Offer"> | string | null
     features?: StringWithAggregatesFilter<"Offer"> | string
     branchId?: StringNullableWithAggregatesFilter<"Offer"> | string | null
+    isCrossBranch?: BoolWithAggregatesFilter<"Offer"> | boolean
+    branchAllocations?: StringWithAggregatesFilter<"Offer"> | string
     isActive?: BoolWithAggregatesFilter<"Offer"> | boolean
     sortOrder?: IntWithAggregatesFilter<"Offer"> | number
     createdAt?: DateTimeWithAggregatesFilter<"Offer"> | Date | string
@@ -39246,6 +39462,10 @@ export namespace Prisma {
     totalPrice?: FloatFilter<"BuffetOrder"> | number
     recipientName?: StringNullableFilter<"BuffetOrder"> | string | null
     recipientUserId?: StringNullableFilter<"BuffetOrder"> | string | null
+    chairNumber?: IntNullableFilter<"BuffetOrder"> | number | null
+    specialistId?: StringNullableFilter<"BuffetOrder"> | string | null
+    specialistName?: StringNullableFilter<"BuffetOrder"> | string | null
+    isCompanionOrder?: BoolFilter<"BuffetOrder"> | boolean
     ticketId?: StringNullableFilter<"BuffetOrder"> | string | null
     ticketNumber?: StringNullableFilter<"BuffetOrder"> | string | null
     recordedByUserId?: StringNullableFilter<"BuffetOrder"> | string | null
@@ -39270,6 +39490,10 @@ export namespace Prisma {
     totalPrice?: SortOrder
     recipientName?: SortOrderInput | SortOrder
     recipientUserId?: SortOrderInput | SortOrder
+    chairNumber?: SortOrderInput | SortOrder
+    specialistId?: SortOrderInput | SortOrder
+    specialistName?: SortOrderInput | SortOrder
+    isCompanionOrder?: SortOrder
     ticketId?: SortOrderInput | SortOrder
     ticketNumber?: SortOrderInput | SortOrder
     recordedByUserId?: SortOrderInput | SortOrder
@@ -39297,6 +39521,10 @@ export namespace Prisma {
     totalPrice?: FloatFilter<"BuffetOrder"> | number
     recipientName?: StringNullableFilter<"BuffetOrder"> | string | null
     recipientUserId?: StringNullableFilter<"BuffetOrder"> | string | null
+    chairNumber?: IntNullableFilter<"BuffetOrder"> | number | null
+    specialistId?: StringNullableFilter<"BuffetOrder"> | string | null
+    specialistName?: StringNullableFilter<"BuffetOrder"> | string | null
+    isCompanionOrder?: BoolFilter<"BuffetOrder"> | boolean
     ticketId?: StringNullableFilter<"BuffetOrder"> | string | null
     ticketNumber?: StringNullableFilter<"BuffetOrder"> | string | null
     recordedByUserId?: StringNullableFilter<"BuffetOrder"> | string | null
@@ -39321,6 +39549,10 @@ export namespace Prisma {
     totalPrice?: SortOrder
     recipientName?: SortOrderInput | SortOrder
     recipientUserId?: SortOrderInput | SortOrder
+    chairNumber?: SortOrderInput | SortOrder
+    specialistId?: SortOrderInput | SortOrder
+    specialistName?: SortOrderInput | SortOrder
+    isCompanionOrder?: SortOrder
     ticketId?: SortOrderInput | SortOrder
     ticketNumber?: SortOrderInput | SortOrder
     recordedByUserId?: SortOrderInput | SortOrder
@@ -39351,6 +39583,10 @@ export namespace Prisma {
     totalPrice?: FloatWithAggregatesFilter<"BuffetOrder"> | number
     recipientName?: StringNullableWithAggregatesFilter<"BuffetOrder"> | string | null
     recipientUserId?: StringNullableWithAggregatesFilter<"BuffetOrder"> | string | null
+    chairNumber?: IntNullableWithAggregatesFilter<"BuffetOrder"> | number | null
+    specialistId?: StringNullableWithAggregatesFilter<"BuffetOrder"> | string | null
+    specialistName?: StringNullableWithAggregatesFilter<"BuffetOrder"> | string | null
+    isCompanionOrder?: BoolWithAggregatesFilter<"BuffetOrder"> | boolean
     ticketId?: StringNullableWithAggregatesFilter<"BuffetOrder"> | string | null
     ticketNumber?: StringNullableWithAggregatesFilter<"BuffetOrder"> | string | null
     recordedByUserId?: StringNullableWithAggregatesFilter<"BuffetOrder"> | string | null
@@ -40162,6 +40398,10 @@ export namespace Prisma {
     status?: string
     notes?: string | null
     totalAmount?: number
+    allocatedAmount?: number
+    packageGroupId?: string | null
+    offerId?: string | null
+    offerTitle?: string | null
     createdByUserId?: string | null
     createdByName?: string | null
     createdByRole?: string | null
@@ -40186,6 +40426,10 @@ export namespace Prisma {
     status?: string
     notes?: string | null
     totalAmount?: number
+    allocatedAmount?: number
+    packageGroupId?: string | null
+    offerId?: string | null
+    offerTitle?: string | null
     createdByUserId?: string | null
     createdByName?: string | null
     createdByRole?: string | null
@@ -40204,6 +40448,10 @@ export namespace Prisma {
     status?: StringFieldUpdateOperationsInput | string
     notes?: NullableStringFieldUpdateOperationsInput | string | null
     totalAmount?: FloatFieldUpdateOperationsInput | number
+    allocatedAmount?: FloatFieldUpdateOperationsInput | number
+    packageGroupId?: NullableStringFieldUpdateOperationsInput | string | null
+    offerId?: NullableStringFieldUpdateOperationsInput | string | null
+    offerTitle?: NullableStringFieldUpdateOperationsInput | string | null
     createdByUserId?: NullableStringFieldUpdateOperationsInput | string | null
     createdByName?: NullableStringFieldUpdateOperationsInput | string | null
     createdByRole?: NullableStringFieldUpdateOperationsInput | string | null
@@ -40228,6 +40476,10 @@ export namespace Prisma {
     status?: StringFieldUpdateOperationsInput | string
     notes?: NullableStringFieldUpdateOperationsInput | string | null
     totalAmount?: FloatFieldUpdateOperationsInput | number
+    allocatedAmount?: FloatFieldUpdateOperationsInput | number
+    packageGroupId?: NullableStringFieldUpdateOperationsInput | string | null
+    offerId?: NullableStringFieldUpdateOperationsInput | string | null
+    offerTitle?: NullableStringFieldUpdateOperationsInput | string | null
     createdByUserId?: NullableStringFieldUpdateOperationsInput | string | null
     createdByName?: NullableStringFieldUpdateOperationsInput | string | null
     createdByRole?: NullableStringFieldUpdateOperationsInput | string | null
@@ -40249,6 +40501,10 @@ export namespace Prisma {
     status?: string
     notes?: string | null
     totalAmount?: number
+    allocatedAmount?: number
+    packageGroupId?: string | null
+    offerId?: string | null
+    offerTitle?: string | null
     createdByUserId?: string | null
     createdByName?: string | null
     createdByRole?: string | null
@@ -40267,6 +40523,10 @@ export namespace Prisma {
     status?: StringFieldUpdateOperationsInput | string
     notes?: NullableStringFieldUpdateOperationsInput | string | null
     totalAmount?: FloatFieldUpdateOperationsInput | number
+    allocatedAmount?: FloatFieldUpdateOperationsInput | number
+    packageGroupId?: NullableStringFieldUpdateOperationsInput | string | null
+    offerId?: NullableStringFieldUpdateOperationsInput | string | null
+    offerTitle?: NullableStringFieldUpdateOperationsInput | string | null
     createdByUserId?: NullableStringFieldUpdateOperationsInput | string | null
     createdByName?: NullableStringFieldUpdateOperationsInput | string | null
     createdByRole?: NullableStringFieldUpdateOperationsInput | string | null
@@ -40288,6 +40548,10 @@ export namespace Prisma {
     status?: StringFieldUpdateOperationsInput | string
     notes?: NullableStringFieldUpdateOperationsInput | string | null
     totalAmount?: FloatFieldUpdateOperationsInput | number
+    allocatedAmount?: FloatFieldUpdateOperationsInput | number
+    packageGroupId?: NullableStringFieldUpdateOperationsInput | string | null
+    offerId?: NullableStringFieldUpdateOperationsInput | string | null
+    offerTitle?: NullableStringFieldUpdateOperationsInput | string | null
     createdByUserId?: NullableStringFieldUpdateOperationsInput | string | null
     createdByName?: NullableStringFieldUpdateOperationsInput | string | null
     createdByRole?: NullableStringFieldUpdateOperationsInput | string | null
@@ -40307,6 +40571,8 @@ export namespace Prisma {
     isPrepaid?: boolean
     prepaidEnteredAt?: Date | string | null
     bookingId?: string | null
+    packageGroupId?: string | null
+    offerTitle?: string | null
     services?: string
     retailItems?: string
     servicesTotal?: number
@@ -40349,6 +40615,8 @@ export namespace Prisma {
     isPrepaid?: boolean
     prepaidEnteredAt?: Date | string | null
     bookingId?: string | null
+    packageGroupId?: string | null
+    offerTitle?: string | null
     services?: string
     retailItems?: string
     servicesTotal?: number
@@ -40385,6 +40653,8 @@ export namespace Prisma {
     isPrepaid?: BoolFieldUpdateOperationsInput | boolean
     prepaidEnteredAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     bookingId?: NullableStringFieldUpdateOperationsInput | string | null
+    packageGroupId?: NullableStringFieldUpdateOperationsInput | string | null
+    offerTitle?: NullableStringFieldUpdateOperationsInput | string | null
     services?: StringFieldUpdateOperationsInput | string
     retailItems?: StringFieldUpdateOperationsInput | string
     servicesTotal?: FloatFieldUpdateOperationsInput | number
@@ -40427,6 +40697,8 @@ export namespace Prisma {
     isPrepaid?: BoolFieldUpdateOperationsInput | boolean
     prepaidEnteredAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     bookingId?: NullableStringFieldUpdateOperationsInput | string | null
+    packageGroupId?: NullableStringFieldUpdateOperationsInput | string | null
+    offerTitle?: NullableStringFieldUpdateOperationsInput | string | null
     services?: StringFieldUpdateOperationsInput | string
     retailItems?: StringFieldUpdateOperationsInput | string
     servicesTotal?: FloatFieldUpdateOperationsInput | number
@@ -40466,6 +40738,8 @@ export namespace Prisma {
     isPrepaid?: boolean
     prepaidEnteredAt?: Date | string | null
     bookingId?: string | null
+    packageGroupId?: string | null
+    offerTitle?: string | null
     services?: string
     retailItems?: string
     servicesTotal?: number
@@ -40502,6 +40776,8 @@ export namespace Prisma {
     isPrepaid?: BoolFieldUpdateOperationsInput | boolean
     prepaidEnteredAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     bookingId?: NullableStringFieldUpdateOperationsInput | string | null
+    packageGroupId?: NullableStringFieldUpdateOperationsInput | string | null
+    offerTitle?: NullableStringFieldUpdateOperationsInput | string | null
     services?: StringFieldUpdateOperationsInput | string
     retailItems?: StringFieldUpdateOperationsInput | string
     servicesTotal?: FloatFieldUpdateOperationsInput | number
@@ -40541,6 +40817,8 @@ export namespace Prisma {
     isPrepaid?: BoolFieldUpdateOperationsInput | boolean
     prepaidEnteredAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     bookingId?: NullableStringFieldUpdateOperationsInput | string | null
+    packageGroupId?: NullableStringFieldUpdateOperationsInput | string | null
+    offerTitle?: NullableStringFieldUpdateOperationsInput | string | null
     services?: StringFieldUpdateOperationsInput | string
     retailItems?: StringFieldUpdateOperationsInput | string
     servicesTotal?: FloatFieldUpdateOperationsInput | number
@@ -40999,6 +41277,8 @@ export namespace Prisma {
     image: string
     description?: string | null
     features?: string
+    isCrossBranch?: boolean
+    branchAllocations?: string
     isActive?: boolean
     sortOrder?: number
     createdAt?: Date | string
@@ -41017,6 +41297,8 @@ export namespace Prisma {
     description?: string | null
     features?: string
     branchId?: string | null
+    isCrossBranch?: boolean
+    branchAllocations?: string
     isActive?: boolean
     sortOrder?: number
     createdAt?: Date | string
@@ -41033,6 +41315,8 @@ export namespace Prisma {
     image?: StringFieldUpdateOperationsInput | string
     description?: NullableStringFieldUpdateOperationsInput | string | null
     features?: StringFieldUpdateOperationsInput | string
+    isCrossBranch?: BoolFieldUpdateOperationsInput | boolean
+    branchAllocations?: StringFieldUpdateOperationsInput | string
     isActive?: BoolFieldUpdateOperationsInput | boolean
     sortOrder?: IntFieldUpdateOperationsInput | number
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -41051,6 +41335,8 @@ export namespace Prisma {
     description?: NullableStringFieldUpdateOperationsInput | string | null
     features?: StringFieldUpdateOperationsInput | string
     branchId?: NullableStringFieldUpdateOperationsInput | string | null
+    isCrossBranch?: BoolFieldUpdateOperationsInput | boolean
+    branchAllocations?: StringFieldUpdateOperationsInput | string
     isActive?: BoolFieldUpdateOperationsInput | boolean
     sortOrder?: IntFieldUpdateOperationsInput | number
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -41068,6 +41354,8 @@ export namespace Prisma {
     description?: string | null
     features?: string
     branchId?: string | null
+    isCrossBranch?: boolean
+    branchAllocations?: string
     isActive?: boolean
     sortOrder?: number
     createdAt?: Date | string
@@ -41084,6 +41372,8 @@ export namespace Prisma {
     image?: StringFieldUpdateOperationsInput | string
     description?: NullableStringFieldUpdateOperationsInput | string | null
     features?: StringFieldUpdateOperationsInput | string
+    isCrossBranch?: BoolFieldUpdateOperationsInput | boolean
+    branchAllocations?: StringFieldUpdateOperationsInput | string
     isActive?: BoolFieldUpdateOperationsInput | boolean
     sortOrder?: IntFieldUpdateOperationsInput | number
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -41101,6 +41391,8 @@ export namespace Prisma {
     description?: NullableStringFieldUpdateOperationsInput | string | null
     features?: StringFieldUpdateOperationsInput | string
     branchId?: NullableStringFieldUpdateOperationsInput | string | null
+    isCrossBranch?: BoolFieldUpdateOperationsInput | boolean
+    branchAllocations?: StringFieldUpdateOperationsInput | string
     isActive?: BoolFieldUpdateOperationsInput | boolean
     sortOrder?: IntFieldUpdateOperationsInput | number
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -42790,6 +43082,10 @@ export namespace Prisma {
     totalPrice?: number
     recipientName?: string | null
     recipientUserId?: string | null
+    chairNumber?: number | null
+    specialistId?: string | null
+    specialistName?: string | null
+    isCompanionOrder?: boolean
     ticketId?: string | null
     ticketNumber?: string | null
     recordedByUserId?: string | null
@@ -42814,6 +43110,10 @@ export namespace Prisma {
     totalPrice?: number
     recipientName?: string | null
     recipientUserId?: string | null
+    chairNumber?: number | null
+    specialistId?: string | null
+    specialistName?: string | null
+    isCompanionOrder?: boolean
     ticketId?: string | null
     ticketNumber?: string | null
     recordedByUserId?: string | null
@@ -42834,6 +43134,10 @@ export namespace Prisma {
     totalPrice?: FloatFieldUpdateOperationsInput | number
     recipientName?: NullableStringFieldUpdateOperationsInput | string | null
     recipientUserId?: NullableStringFieldUpdateOperationsInput | string | null
+    chairNumber?: NullableIntFieldUpdateOperationsInput | number | null
+    specialistId?: NullableStringFieldUpdateOperationsInput | string | null
+    specialistName?: NullableStringFieldUpdateOperationsInput | string | null
+    isCompanionOrder?: BoolFieldUpdateOperationsInput | boolean
     ticketId?: NullableStringFieldUpdateOperationsInput | string | null
     ticketNumber?: NullableStringFieldUpdateOperationsInput | string | null
     recordedByUserId?: NullableStringFieldUpdateOperationsInput | string | null
@@ -42858,6 +43162,10 @@ export namespace Prisma {
     totalPrice?: FloatFieldUpdateOperationsInput | number
     recipientName?: NullableStringFieldUpdateOperationsInput | string | null
     recipientUserId?: NullableStringFieldUpdateOperationsInput | string | null
+    chairNumber?: NullableIntFieldUpdateOperationsInput | number | null
+    specialistId?: NullableStringFieldUpdateOperationsInput | string | null
+    specialistName?: NullableStringFieldUpdateOperationsInput | string | null
+    isCompanionOrder?: BoolFieldUpdateOperationsInput | boolean
     ticketId?: NullableStringFieldUpdateOperationsInput | string | null
     ticketNumber?: NullableStringFieldUpdateOperationsInput | string | null
     recordedByUserId?: NullableStringFieldUpdateOperationsInput | string | null
@@ -42880,6 +43188,10 @@ export namespace Prisma {
     totalPrice?: number
     recipientName?: string | null
     recipientUserId?: string | null
+    chairNumber?: number | null
+    specialistId?: string | null
+    specialistName?: string | null
+    isCompanionOrder?: boolean
     ticketId?: string | null
     ticketNumber?: string | null
     recordedByUserId?: string | null
@@ -42900,6 +43212,10 @@ export namespace Prisma {
     totalPrice?: FloatFieldUpdateOperationsInput | number
     recipientName?: NullableStringFieldUpdateOperationsInput | string | null
     recipientUserId?: NullableStringFieldUpdateOperationsInput | string | null
+    chairNumber?: NullableIntFieldUpdateOperationsInput | number | null
+    specialistId?: NullableStringFieldUpdateOperationsInput | string | null
+    specialistName?: NullableStringFieldUpdateOperationsInput | string | null
+    isCompanionOrder?: BoolFieldUpdateOperationsInput | boolean
     ticketId?: NullableStringFieldUpdateOperationsInput | string | null
     ticketNumber?: NullableStringFieldUpdateOperationsInput | string | null
     recordedByUserId?: NullableStringFieldUpdateOperationsInput | string | null
@@ -42922,6 +43238,10 @@ export namespace Prisma {
     totalPrice?: FloatFieldUpdateOperationsInput | number
     recipientName?: NullableStringFieldUpdateOperationsInput | string | null
     recipientUserId?: NullableStringFieldUpdateOperationsInput | string | null
+    chairNumber?: NullableIntFieldUpdateOperationsInput | number | null
+    specialistId?: NullableStringFieldUpdateOperationsInput | string | null
+    specialistName?: NullableStringFieldUpdateOperationsInput | string | null
+    isCompanionOrder?: BoolFieldUpdateOperationsInput | boolean
     ticketId?: NullableStringFieldUpdateOperationsInput | string | null
     ticketNumber?: NullableStringFieldUpdateOperationsInput | string | null
     recordedByUserId?: NullableStringFieldUpdateOperationsInput | string | null
@@ -43744,6 +44064,10 @@ export namespace Prisma {
     status?: SortOrder
     notes?: SortOrder
     totalAmount?: SortOrder
+    allocatedAmount?: SortOrder
+    packageGroupId?: SortOrder
+    offerId?: SortOrder
+    offerTitle?: SortOrder
     createdByUserId?: SortOrder
     createdByName?: SortOrder
     createdByRole?: SortOrder
@@ -43755,6 +44079,7 @@ export namespace Prisma {
 
   export type BookingAvgOrderByAggregateInput = {
     totalAmount?: SortOrder
+    allocatedAmount?: SortOrder
   }
 
   export type BookingMaxOrderByAggregateInput = {
@@ -43769,6 +44094,10 @@ export namespace Prisma {
     status?: SortOrder
     notes?: SortOrder
     totalAmount?: SortOrder
+    allocatedAmount?: SortOrder
+    packageGroupId?: SortOrder
+    offerId?: SortOrder
+    offerTitle?: SortOrder
     createdByUserId?: SortOrder
     createdByName?: SortOrder
     createdByRole?: SortOrder
@@ -43790,6 +44119,10 @@ export namespace Prisma {
     status?: SortOrder
     notes?: SortOrder
     totalAmount?: SortOrder
+    allocatedAmount?: SortOrder
+    packageGroupId?: SortOrder
+    offerId?: SortOrder
+    offerTitle?: SortOrder
     createdByUserId?: SortOrder
     createdByName?: SortOrder
     createdByRole?: SortOrder
@@ -43801,6 +44134,7 @@ export namespace Prisma {
 
   export type BookingSumOrderByAggregateInput = {
     totalAmount?: SortOrder
+    allocatedAmount?: SortOrder
   }
 
   export type IntNullableFilter<$PrismaModel = never> = {
@@ -43832,6 +44166,8 @@ export namespace Prisma {
     isPrepaid?: SortOrder
     prepaidEnteredAt?: SortOrder
     bookingId?: SortOrder
+    packageGroupId?: SortOrder
+    offerTitle?: SortOrder
     services?: SortOrder
     retailItems?: SortOrder
     servicesTotal?: SortOrder
@@ -43882,6 +44218,8 @@ export namespace Prisma {
     isPrepaid?: SortOrder
     prepaidEnteredAt?: SortOrder
     bookingId?: SortOrder
+    packageGroupId?: SortOrder
+    offerTitle?: SortOrder
     services?: SortOrder
     retailItems?: SortOrder
     servicesTotal?: SortOrder
@@ -43921,6 +44259,8 @@ export namespace Prisma {
     isPrepaid?: SortOrder
     prepaidEnteredAt?: SortOrder
     bookingId?: SortOrder
+    packageGroupId?: SortOrder
+    offerTitle?: SortOrder
     services?: SortOrder
     retailItems?: SortOrder
     servicesTotal?: SortOrder
@@ -44226,6 +44566,8 @@ export namespace Prisma {
     description?: SortOrder
     features?: SortOrder
     branchId?: SortOrder
+    isCrossBranch?: SortOrder
+    branchAllocations?: SortOrder
     isActive?: SortOrder
     sortOrder?: SortOrder
     createdAt?: SortOrder
@@ -44250,6 +44592,8 @@ export namespace Prisma {
     description?: SortOrder
     features?: SortOrder
     branchId?: SortOrder
+    isCrossBranch?: SortOrder
+    branchAllocations?: SortOrder
     isActive?: SortOrder
     sortOrder?: SortOrder
     createdAt?: SortOrder
@@ -44267,6 +44611,8 @@ export namespace Prisma {
     description?: SortOrder
     features?: SortOrder
     branchId?: SortOrder
+    isCrossBranch?: SortOrder
+    branchAllocations?: SortOrder
     isActive?: SortOrder
     sortOrder?: SortOrder
     createdAt?: SortOrder
@@ -45175,6 +45521,10 @@ export namespace Prisma {
     totalPrice?: SortOrder
     recipientName?: SortOrder
     recipientUserId?: SortOrder
+    chairNumber?: SortOrder
+    specialistId?: SortOrder
+    specialistName?: SortOrder
+    isCompanionOrder?: SortOrder
     ticketId?: SortOrder
     ticketNumber?: SortOrder
     recordedByUserId?: SortOrder
@@ -45189,6 +45539,7 @@ export namespace Prisma {
     totalCost?: SortOrder
     unitPrice?: SortOrder
     totalPrice?: SortOrder
+    chairNumber?: SortOrder
   }
 
   export type BuffetOrderMaxOrderByAggregateInput = {
@@ -45205,6 +45556,10 @@ export namespace Prisma {
     totalPrice?: SortOrder
     recipientName?: SortOrder
     recipientUserId?: SortOrder
+    chairNumber?: SortOrder
+    specialistId?: SortOrder
+    specialistName?: SortOrder
+    isCompanionOrder?: SortOrder
     ticketId?: SortOrder
     ticketNumber?: SortOrder
     recordedByUserId?: SortOrder
@@ -45227,6 +45582,10 @@ export namespace Prisma {
     totalPrice?: SortOrder
     recipientName?: SortOrder
     recipientUserId?: SortOrder
+    chairNumber?: SortOrder
+    specialistId?: SortOrder
+    specialistName?: SortOrder
+    isCompanionOrder?: SortOrder
     ticketId?: SortOrder
     ticketNumber?: SortOrder
     recordedByUserId?: SortOrder
@@ -45241,6 +45600,7 @@ export namespace Prisma {
     totalCost?: SortOrder
     unitPrice?: SortOrder
     totalPrice?: SortOrder
+    chairNumber?: SortOrder
   }
 
   export type OwnerLedgerEntryCountOrderByAggregateInput = {
@@ -47332,6 +47692,10 @@ export namespace Prisma {
     status?: string
     notes?: string | null
     totalAmount?: number
+    allocatedAmount?: number
+    packageGroupId?: string | null
+    offerId?: string | null
+    offerTitle?: string | null
     createdByUserId?: string | null
     createdByName?: string | null
     createdByRole?: string | null
@@ -47354,6 +47718,10 @@ export namespace Prisma {
     status?: string
     notes?: string | null
     totalAmount?: number
+    allocatedAmount?: number
+    packageGroupId?: string | null
+    offerId?: string | null
+    offerTitle?: string | null
     createdByUserId?: string | null
     createdByName?: string | null
     createdByRole?: string | null
@@ -47383,6 +47751,8 @@ export namespace Prisma {
     isPrepaid?: boolean
     prepaidEnteredAt?: Date | string | null
     bookingId?: string | null
+    packageGroupId?: string | null
+    offerTitle?: string | null
     services?: string
     retailItems?: string
     servicesTotal?: number
@@ -47423,6 +47793,8 @@ export namespace Prisma {
     isPrepaid?: boolean
     prepaidEnteredAt?: Date | string | null
     bookingId?: string | null
+    packageGroupId?: string | null
+    offerTitle?: string | null
     services?: string
     retailItems?: string
     servicesTotal?: number
@@ -47561,6 +47933,8 @@ export namespace Prisma {
     image: string
     description?: string | null
     features?: string
+    isCrossBranch?: boolean
+    branchAllocations?: string
     isActive?: boolean
     sortOrder?: number
     createdAt?: Date | string
@@ -47577,6 +47951,8 @@ export namespace Prisma {
     image: string
     description?: string | null
     features?: string
+    isCrossBranch?: boolean
+    branchAllocations?: string
     isActive?: boolean
     sortOrder?: number
     createdAt?: Date | string
@@ -48039,6 +48415,10 @@ export namespace Prisma {
     totalPrice?: number
     recipientName?: string | null
     recipientUserId?: string | null
+    chairNumber?: number | null
+    specialistId?: string | null
+    specialistName?: string | null
+    isCompanionOrder?: boolean
     ticketId?: string | null
     ticketNumber?: string | null
     recordedByUserId?: string | null
@@ -48061,6 +48441,10 @@ export namespace Prisma {
     totalPrice?: number
     recipientName?: string | null
     recipientUserId?: string | null
+    chairNumber?: number | null
+    specialistId?: string | null
+    specialistName?: string | null
+    isCompanionOrder?: boolean
     ticketId?: string | null
     ticketNumber?: string | null
     recordedByUserId?: string | null
@@ -48225,6 +48609,10 @@ export namespace Prisma {
     status?: StringFilter<"Booking"> | string
     notes?: StringNullableFilter<"Booking"> | string | null
     totalAmount?: FloatFilter<"Booking"> | number
+    allocatedAmount?: FloatFilter<"Booking"> | number
+    packageGroupId?: StringNullableFilter<"Booking"> | string | null
+    offerId?: StringNullableFilter<"Booking"> | string | null
+    offerTitle?: StringNullableFilter<"Booking"> | string | null
     createdByUserId?: StringNullableFilter<"Booking"> | string | null
     createdByName?: StringNullableFilter<"Booking"> | string | null
     createdByRole?: StringNullableFilter<"Booking"> | string | null
@@ -48266,6 +48654,8 @@ export namespace Prisma {
     isPrepaid?: BoolFilter<"Ticket"> | boolean
     prepaidEnteredAt?: DateTimeNullableFilter<"Ticket"> | Date | string | null
     bookingId?: StringNullableFilter<"Ticket"> | string | null
+    packageGroupId?: StringNullableFilter<"Ticket"> | string | null
+    offerTitle?: StringNullableFilter<"Ticket"> | string | null
     services?: StringFilter<"Ticket"> | string
     retailItems?: StringFilter<"Ticket"> | string
     servicesTotal?: FloatFilter<"Ticket"> | number
@@ -48395,6 +48785,8 @@ export namespace Prisma {
     description?: StringNullableFilter<"Offer"> | string | null
     features?: StringFilter<"Offer"> | string
     branchId?: StringNullableFilter<"Offer"> | string | null
+    isCrossBranch?: BoolFilter<"Offer"> | boolean
+    branchAllocations?: StringFilter<"Offer"> | string
     isActive?: BoolFilter<"Offer"> | boolean
     sortOrder?: IntFilter<"Offer"> | number
     createdAt?: DateTimeFilter<"Offer"> | Date | string
@@ -48786,6 +49178,10 @@ export namespace Prisma {
     totalPrice?: FloatFilter<"BuffetOrder"> | number
     recipientName?: StringNullableFilter<"BuffetOrder"> | string | null
     recipientUserId?: StringNullableFilter<"BuffetOrder"> | string | null
+    chairNumber?: IntNullableFilter<"BuffetOrder"> | number | null
+    specialistId?: StringNullableFilter<"BuffetOrder"> | string | null
+    specialistName?: StringNullableFilter<"BuffetOrder"> | string | null
+    isCompanionOrder?: BoolFilter<"BuffetOrder"> | boolean
     ticketId?: StringNullableFilter<"BuffetOrder"> | string | null
     ticketNumber?: StringNullableFilter<"BuffetOrder"> | string | null
     recordedByUserId?: StringNullableFilter<"BuffetOrder"> | string | null
@@ -49235,6 +49631,10 @@ export namespace Prisma {
     status?: string
     notes?: string | null
     totalAmount?: number
+    allocatedAmount?: number
+    packageGroupId?: string | null
+    offerId?: string | null
+    offerTitle?: string | null
     createdByUserId?: string | null
     createdByName?: string | null
     createdByRole?: string | null
@@ -49257,6 +49657,10 @@ export namespace Prisma {
     status?: string
     notes?: string | null
     totalAmount?: number
+    allocatedAmount?: number
+    packageGroupId?: string | null
+    offerId?: string | null
+    offerTitle?: string | null
     createdByUserId?: string | null
     createdByName?: string | null
     createdByRole?: string | null
@@ -49286,6 +49690,8 @@ export namespace Prisma {
     isPrepaid?: boolean
     prepaidEnteredAt?: Date | string | null
     bookingId?: string | null
+    packageGroupId?: string | null
+    offerTitle?: string | null
     services?: string
     retailItems?: string
     servicesTotal?: number
@@ -49326,6 +49732,8 @@ export namespace Prisma {
     isPrepaid?: boolean
     prepaidEnteredAt?: Date | string | null
     bookingId?: string | null
+    packageGroupId?: string | null
+    offerTitle?: string | null
     services?: string
     retailItems?: string
     servicesTotal?: number
@@ -49563,6 +49971,10 @@ export namespace Prisma {
     status?: string
     notes?: string | null
     totalAmount?: number
+    allocatedAmount?: number
+    packageGroupId?: string | null
+    offerId?: string | null
+    offerTitle?: string | null
     createdByUserId?: string | null
     createdByName?: string | null
     createdByRole?: string | null
@@ -49585,6 +49997,10 @@ export namespace Prisma {
     status?: string
     notes?: string | null
     totalAmount?: number
+    allocatedAmount?: number
+    packageGroupId?: string | null
+    offerId?: string | null
+    offerTitle?: string | null
     createdByUserId?: string | null
     createdByName?: string | null
     createdByRole?: string | null
@@ -49614,6 +50030,8 @@ export namespace Prisma {
     isPrepaid?: boolean
     prepaidEnteredAt?: Date | string | null
     bookingId?: string | null
+    packageGroupId?: string | null
+    offerTitle?: string | null
     services?: string
     retailItems?: string
     servicesTotal?: number
@@ -49654,6 +50072,8 @@ export namespace Prisma {
     isPrepaid?: boolean
     prepaidEnteredAt?: Date | string | null
     bookingId?: string | null
+    packageGroupId?: string | null
+    offerTitle?: string | null
     services?: string
     retailItems?: string
     servicesTotal?: number
@@ -52788,6 +53208,10 @@ export namespace Prisma {
     totalPrice?: number
     recipientName?: string | null
     recipientUserId?: string | null
+    chairNumber?: number | null
+    specialistId?: string | null
+    specialistName?: string | null
+    isCompanionOrder?: boolean
     ticketId?: string | null
     ticketNumber?: string | null
     recordedByUserId?: string | null
@@ -52810,6 +53234,10 @@ export namespace Prisma {
     totalPrice?: number
     recipientName?: string | null
     recipientUserId?: string | null
+    chairNumber?: number | null
+    specialistId?: string | null
+    specialistName?: string | null
+    isCompanionOrder?: boolean
     ticketId?: string | null
     ticketNumber?: string | null
     recordedByUserId?: string | null
@@ -53240,6 +53668,10 @@ export namespace Prisma {
     status?: string
     notes?: string | null
     totalAmount?: number
+    allocatedAmount?: number
+    packageGroupId?: string | null
+    offerId?: string | null
+    offerTitle?: string | null
     createdByUserId?: string | null
     createdByName?: string | null
     createdByRole?: string | null
@@ -53261,6 +53693,8 @@ export namespace Prisma {
     isPrepaid?: boolean
     prepaidEnteredAt?: Date | string | null
     bookingId?: string | null
+    packageGroupId?: string | null
+    offerTitle?: string | null
     services?: string
     retailItems?: string
     servicesTotal?: number
@@ -53330,6 +53764,8 @@ export namespace Prisma {
     image: string
     description?: string | null
     features?: string
+    isCrossBranch?: boolean
+    branchAllocations?: string
     isActive?: boolean
     sortOrder?: number
     createdAt?: Date | string
@@ -53521,6 +53957,10 @@ export namespace Prisma {
     totalPrice?: number
     recipientName?: string | null
     recipientUserId?: string | null
+    chairNumber?: number | null
+    specialistId?: string | null
+    specialistName?: string | null
+    isCompanionOrder?: boolean
     ticketId?: string | null
     ticketNumber?: string | null
     recordedByUserId?: string | null
@@ -53663,6 +54103,10 @@ export namespace Prisma {
     status?: StringFieldUpdateOperationsInput | string
     notes?: NullableStringFieldUpdateOperationsInput | string | null
     totalAmount?: FloatFieldUpdateOperationsInput | number
+    allocatedAmount?: FloatFieldUpdateOperationsInput | number
+    packageGroupId?: NullableStringFieldUpdateOperationsInput | string | null
+    offerId?: NullableStringFieldUpdateOperationsInput | string | null
+    offerTitle?: NullableStringFieldUpdateOperationsInput | string | null
     createdByUserId?: NullableStringFieldUpdateOperationsInput | string | null
     createdByName?: NullableStringFieldUpdateOperationsInput | string | null
     createdByRole?: NullableStringFieldUpdateOperationsInput | string | null
@@ -53685,6 +54129,10 @@ export namespace Prisma {
     status?: StringFieldUpdateOperationsInput | string
     notes?: NullableStringFieldUpdateOperationsInput | string | null
     totalAmount?: FloatFieldUpdateOperationsInput | number
+    allocatedAmount?: FloatFieldUpdateOperationsInput | number
+    packageGroupId?: NullableStringFieldUpdateOperationsInput | string | null
+    offerId?: NullableStringFieldUpdateOperationsInput | string | null
+    offerTitle?: NullableStringFieldUpdateOperationsInput | string | null
     createdByUserId?: NullableStringFieldUpdateOperationsInput | string | null
     createdByName?: NullableStringFieldUpdateOperationsInput | string | null
     createdByRole?: NullableStringFieldUpdateOperationsInput | string | null
@@ -53705,6 +54153,10 @@ export namespace Prisma {
     status?: StringFieldUpdateOperationsInput | string
     notes?: NullableStringFieldUpdateOperationsInput | string | null
     totalAmount?: FloatFieldUpdateOperationsInput | number
+    allocatedAmount?: FloatFieldUpdateOperationsInput | number
+    packageGroupId?: NullableStringFieldUpdateOperationsInput | string | null
+    offerId?: NullableStringFieldUpdateOperationsInput | string | null
+    offerTitle?: NullableStringFieldUpdateOperationsInput | string | null
     createdByUserId?: NullableStringFieldUpdateOperationsInput | string | null
     createdByName?: NullableStringFieldUpdateOperationsInput | string | null
     createdByRole?: NullableStringFieldUpdateOperationsInput | string | null
@@ -53724,6 +54176,8 @@ export namespace Prisma {
     isPrepaid?: BoolFieldUpdateOperationsInput | boolean
     prepaidEnteredAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     bookingId?: NullableStringFieldUpdateOperationsInput | string | null
+    packageGroupId?: NullableStringFieldUpdateOperationsInput | string | null
+    offerTitle?: NullableStringFieldUpdateOperationsInput | string | null
     services?: StringFieldUpdateOperationsInput | string
     retailItems?: StringFieldUpdateOperationsInput | string
     servicesTotal?: FloatFieldUpdateOperationsInput | number
@@ -53764,6 +54218,8 @@ export namespace Prisma {
     isPrepaid?: BoolFieldUpdateOperationsInput | boolean
     prepaidEnteredAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     bookingId?: NullableStringFieldUpdateOperationsInput | string | null
+    packageGroupId?: NullableStringFieldUpdateOperationsInput | string | null
+    offerTitle?: NullableStringFieldUpdateOperationsInput | string | null
     services?: StringFieldUpdateOperationsInput | string
     retailItems?: StringFieldUpdateOperationsInput | string
     servicesTotal?: FloatFieldUpdateOperationsInput | number
@@ -53802,6 +54258,8 @@ export namespace Prisma {
     isPrepaid?: BoolFieldUpdateOperationsInput | boolean
     prepaidEnteredAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     bookingId?: NullableStringFieldUpdateOperationsInput | string | null
+    packageGroupId?: NullableStringFieldUpdateOperationsInput | string | null
+    offerTitle?: NullableStringFieldUpdateOperationsInput | string | null
     services?: StringFieldUpdateOperationsInput | string
     retailItems?: StringFieldUpdateOperationsInput | string
     servicesTotal?: FloatFieldUpdateOperationsInput | number
@@ -53943,6 +54401,8 @@ export namespace Prisma {
     image?: StringFieldUpdateOperationsInput | string
     description?: NullableStringFieldUpdateOperationsInput | string | null
     features?: StringFieldUpdateOperationsInput | string
+    isCrossBranch?: BoolFieldUpdateOperationsInput | boolean
+    branchAllocations?: StringFieldUpdateOperationsInput | string
     isActive?: BoolFieldUpdateOperationsInput | boolean
     sortOrder?: IntFieldUpdateOperationsInput | number
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -53959,6 +54419,8 @@ export namespace Prisma {
     image?: StringFieldUpdateOperationsInput | string
     description?: NullableStringFieldUpdateOperationsInput | string | null
     features?: StringFieldUpdateOperationsInput | string
+    isCrossBranch?: BoolFieldUpdateOperationsInput | boolean
+    branchAllocations?: StringFieldUpdateOperationsInput | string
     isActive?: BoolFieldUpdateOperationsInput | boolean
     sortOrder?: IntFieldUpdateOperationsInput | number
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -53975,6 +54437,8 @@ export namespace Prisma {
     image?: StringFieldUpdateOperationsInput | string
     description?: NullableStringFieldUpdateOperationsInput | string | null
     features?: StringFieldUpdateOperationsInput | string
+    isCrossBranch?: BoolFieldUpdateOperationsInput | boolean
+    branchAllocations?: StringFieldUpdateOperationsInput | string
     isActive?: BoolFieldUpdateOperationsInput | boolean
     sortOrder?: IntFieldUpdateOperationsInput | number
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -54509,6 +54973,10 @@ export namespace Prisma {
     totalPrice?: FloatFieldUpdateOperationsInput | number
     recipientName?: NullableStringFieldUpdateOperationsInput | string | null
     recipientUserId?: NullableStringFieldUpdateOperationsInput | string | null
+    chairNumber?: NullableIntFieldUpdateOperationsInput | number | null
+    specialistId?: NullableStringFieldUpdateOperationsInput | string | null
+    specialistName?: NullableStringFieldUpdateOperationsInput | string | null
+    isCompanionOrder?: BoolFieldUpdateOperationsInput | boolean
     ticketId?: NullableStringFieldUpdateOperationsInput | string | null
     ticketNumber?: NullableStringFieldUpdateOperationsInput | string | null
     recordedByUserId?: NullableStringFieldUpdateOperationsInput | string | null
@@ -54531,6 +54999,10 @@ export namespace Prisma {
     totalPrice?: FloatFieldUpdateOperationsInput | number
     recipientName?: NullableStringFieldUpdateOperationsInput | string | null
     recipientUserId?: NullableStringFieldUpdateOperationsInput | string | null
+    chairNumber?: NullableIntFieldUpdateOperationsInput | number | null
+    specialistId?: NullableStringFieldUpdateOperationsInput | string | null
+    specialistName?: NullableStringFieldUpdateOperationsInput | string | null
+    isCompanionOrder?: BoolFieldUpdateOperationsInput | boolean
     ticketId?: NullableStringFieldUpdateOperationsInput | string | null
     ticketNumber?: NullableStringFieldUpdateOperationsInput | string | null
     recordedByUserId?: NullableStringFieldUpdateOperationsInput | string | null
@@ -54552,6 +55024,10 @@ export namespace Prisma {
     totalPrice?: FloatFieldUpdateOperationsInput | number
     recipientName?: NullableStringFieldUpdateOperationsInput | string | null
     recipientUserId?: NullableStringFieldUpdateOperationsInput | string | null
+    chairNumber?: NullableIntFieldUpdateOperationsInput | number | null
+    specialistId?: NullableStringFieldUpdateOperationsInput | string | null
+    specialistName?: NullableStringFieldUpdateOperationsInput | string | null
+    isCompanionOrder?: BoolFieldUpdateOperationsInput | boolean
     ticketId?: NullableStringFieldUpdateOperationsInput | string | null
     ticketNumber?: NullableStringFieldUpdateOperationsInput | string | null
     recordedByUserId?: NullableStringFieldUpdateOperationsInput | string | null
@@ -54671,6 +55147,10 @@ export namespace Prisma {
     status?: string
     notes?: string | null
     totalAmount?: number
+    allocatedAmount?: number
+    packageGroupId?: string | null
+    offerId?: string | null
+    offerTitle?: string | null
     createdByUserId?: string | null
     createdByName?: string | null
     createdByRole?: string | null
@@ -54692,6 +55172,8 @@ export namespace Prisma {
     isPrepaid?: boolean
     prepaidEnteredAt?: Date | string | null
     bookingId?: string | null
+    packageGroupId?: string | null
+    offerTitle?: string | null
     services?: string
     retailItems?: string
     servicesTotal?: number
@@ -54738,6 +55220,10 @@ export namespace Prisma {
     status?: StringFieldUpdateOperationsInput | string
     notes?: NullableStringFieldUpdateOperationsInput | string | null
     totalAmount?: FloatFieldUpdateOperationsInput | number
+    allocatedAmount?: FloatFieldUpdateOperationsInput | number
+    packageGroupId?: NullableStringFieldUpdateOperationsInput | string | null
+    offerId?: NullableStringFieldUpdateOperationsInput | string | null
+    offerTitle?: NullableStringFieldUpdateOperationsInput | string | null
     createdByUserId?: NullableStringFieldUpdateOperationsInput | string | null
     createdByName?: NullableStringFieldUpdateOperationsInput | string | null
     createdByRole?: NullableStringFieldUpdateOperationsInput | string | null
@@ -54760,6 +55246,10 @@ export namespace Prisma {
     status?: StringFieldUpdateOperationsInput | string
     notes?: NullableStringFieldUpdateOperationsInput | string | null
     totalAmount?: FloatFieldUpdateOperationsInput | number
+    allocatedAmount?: FloatFieldUpdateOperationsInput | number
+    packageGroupId?: NullableStringFieldUpdateOperationsInput | string | null
+    offerId?: NullableStringFieldUpdateOperationsInput | string | null
+    offerTitle?: NullableStringFieldUpdateOperationsInput | string | null
     createdByUserId?: NullableStringFieldUpdateOperationsInput | string | null
     createdByName?: NullableStringFieldUpdateOperationsInput | string | null
     createdByRole?: NullableStringFieldUpdateOperationsInput | string | null
@@ -54780,6 +55270,10 @@ export namespace Prisma {
     status?: StringFieldUpdateOperationsInput | string
     notes?: NullableStringFieldUpdateOperationsInput | string | null
     totalAmount?: FloatFieldUpdateOperationsInput | number
+    allocatedAmount?: FloatFieldUpdateOperationsInput | number
+    packageGroupId?: NullableStringFieldUpdateOperationsInput | string | null
+    offerId?: NullableStringFieldUpdateOperationsInput | string | null
+    offerTitle?: NullableStringFieldUpdateOperationsInput | string | null
     createdByUserId?: NullableStringFieldUpdateOperationsInput | string | null
     createdByName?: NullableStringFieldUpdateOperationsInput | string | null
     createdByRole?: NullableStringFieldUpdateOperationsInput | string | null
@@ -54799,6 +55293,8 @@ export namespace Prisma {
     isPrepaid?: BoolFieldUpdateOperationsInput | boolean
     prepaidEnteredAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     bookingId?: NullableStringFieldUpdateOperationsInput | string | null
+    packageGroupId?: NullableStringFieldUpdateOperationsInput | string | null
+    offerTitle?: NullableStringFieldUpdateOperationsInput | string | null
     services?: StringFieldUpdateOperationsInput | string
     retailItems?: StringFieldUpdateOperationsInput | string
     servicesTotal?: FloatFieldUpdateOperationsInput | number
@@ -54839,6 +55335,8 @@ export namespace Prisma {
     isPrepaid?: BoolFieldUpdateOperationsInput | boolean
     prepaidEnteredAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     bookingId?: NullableStringFieldUpdateOperationsInput | string | null
+    packageGroupId?: NullableStringFieldUpdateOperationsInput | string | null
+    offerTitle?: NullableStringFieldUpdateOperationsInput | string | null
     services?: StringFieldUpdateOperationsInput | string
     retailItems?: StringFieldUpdateOperationsInput | string
     servicesTotal?: FloatFieldUpdateOperationsInput | number
@@ -54877,6 +55375,8 @@ export namespace Prisma {
     isPrepaid?: BoolFieldUpdateOperationsInput | boolean
     prepaidEnteredAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     bookingId?: NullableStringFieldUpdateOperationsInput | string | null
+    packageGroupId?: NullableStringFieldUpdateOperationsInput | string | null
+    offerTitle?: NullableStringFieldUpdateOperationsInput | string | null
     services?: StringFieldUpdateOperationsInput | string
     retailItems?: StringFieldUpdateOperationsInput | string
     servicesTotal?: FloatFieldUpdateOperationsInput | number
@@ -54947,6 +55447,10 @@ export namespace Prisma {
     status?: string
     notes?: string | null
     totalAmount?: number
+    allocatedAmount?: number
+    packageGroupId?: string | null
+    offerId?: string | null
+    offerTitle?: string | null
     createdByUserId?: string | null
     createdByName?: string | null
     createdByRole?: string | null
@@ -54968,6 +55472,8 @@ export namespace Prisma {
     isPrepaid?: boolean
     prepaidEnteredAt?: Date | string | null
     bookingId?: string | null
+    packageGroupId?: string | null
+    offerTitle?: string | null
     services?: string
     retailItems?: string
     servicesTotal?: number
@@ -55003,6 +55509,10 @@ export namespace Prisma {
     status?: StringFieldUpdateOperationsInput | string
     notes?: NullableStringFieldUpdateOperationsInput | string | null
     totalAmount?: FloatFieldUpdateOperationsInput | number
+    allocatedAmount?: FloatFieldUpdateOperationsInput | number
+    packageGroupId?: NullableStringFieldUpdateOperationsInput | string | null
+    offerId?: NullableStringFieldUpdateOperationsInput | string | null
+    offerTitle?: NullableStringFieldUpdateOperationsInput | string | null
     createdByUserId?: NullableStringFieldUpdateOperationsInput | string | null
     createdByName?: NullableStringFieldUpdateOperationsInput | string | null
     createdByRole?: NullableStringFieldUpdateOperationsInput | string | null
@@ -55025,6 +55535,10 @@ export namespace Prisma {
     status?: StringFieldUpdateOperationsInput | string
     notes?: NullableStringFieldUpdateOperationsInput | string | null
     totalAmount?: FloatFieldUpdateOperationsInput | number
+    allocatedAmount?: FloatFieldUpdateOperationsInput | number
+    packageGroupId?: NullableStringFieldUpdateOperationsInput | string | null
+    offerId?: NullableStringFieldUpdateOperationsInput | string | null
+    offerTitle?: NullableStringFieldUpdateOperationsInput | string | null
     createdByUserId?: NullableStringFieldUpdateOperationsInput | string | null
     createdByName?: NullableStringFieldUpdateOperationsInput | string | null
     createdByRole?: NullableStringFieldUpdateOperationsInput | string | null
@@ -55045,6 +55559,10 @@ export namespace Prisma {
     status?: StringFieldUpdateOperationsInput | string
     notes?: NullableStringFieldUpdateOperationsInput | string | null
     totalAmount?: FloatFieldUpdateOperationsInput | number
+    allocatedAmount?: FloatFieldUpdateOperationsInput | number
+    packageGroupId?: NullableStringFieldUpdateOperationsInput | string | null
+    offerId?: NullableStringFieldUpdateOperationsInput | string | null
+    offerTitle?: NullableStringFieldUpdateOperationsInput | string | null
     createdByUserId?: NullableStringFieldUpdateOperationsInput | string | null
     createdByName?: NullableStringFieldUpdateOperationsInput | string | null
     createdByRole?: NullableStringFieldUpdateOperationsInput | string | null
@@ -55064,6 +55582,8 @@ export namespace Prisma {
     isPrepaid?: BoolFieldUpdateOperationsInput | boolean
     prepaidEnteredAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     bookingId?: NullableStringFieldUpdateOperationsInput | string | null
+    packageGroupId?: NullableStringFieldUpdateOperationsInput | string | null
+    offerTitle?: NullableStringFieldUpdateOperationsInput | string | null
     services?: StringFieldUpdateOperationsInput | string
     retailItems?: StringFieldUpdateOperationsInput | string
     servicesTotal?: FloatFieldUpdateOperationsInput | number
@@ -55104,6 +55624,8 @@ export namespace Prisma {
     isPrepaid?: BoolFieldUpdateOperationsInput | boolean
     prepaidEnteredAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     bookingId?: NullableStringFieldUpdateOperationsInput | string | null
+    packageGroupId?: NullableStringFieldUpdateOperationsInput | string | null
+    offerTitle?: NullableStringFieldUpdateOperationsInput | string | null
     services?: StringFieldUpdateOperationsInput | string
     retailItems?: StringFieldUpdateOperationsInput | string
     servicesTotal?: FloatFieldUpdateOperationsInput | number
@@ -55142,6 +55664,8 @@ export namespace Prisma {
     isPrepaid?: BoolFieldUpdateOperationsInput | boolean
     prepaidEnteredAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     bookingId?: NullableStringFieldUpdateOperationsInput | string | null
+    packageGroupId?: NullableStringFieldUpdateOperationsInput | string | null
+    offerTitle?: NullableStringFieldUpdateOperationsInput | string | null
     services?: StringFieldUpdateOperationsInput | string
     retailItems?: StringFieldUpdateOperationsInput | string
     servicesTotal?: FloatFieldUpdateOperationsInput | number
@@ -55345,6 +55869,10 @@ export namespace Prisma {
     totalPrice?: number
     recipientName?: string | null
     recipientUserId?: string | null
+    chairNumber?: number | null
+    specialistId?: string | null
+    specialistName?: string | null
+    isCompanionOrder?: boolean
     ticketId?: string | null
     ticketNumber?: string | null
     recordedByUserId?: string | null
@@ -55365,6 +55893,10 @@ export namespace Prisma {
     totalPrice?: FloatFieldUpdateOperationsInput | number
     recipientName?: NullableStringFieldUpdateOperationsInput | string | null
     recipientUserId?: NullableStringFieldUpdateOperationsInput | string | null
+    chairNumber?: NullableIntFieldUpdateOperationsInput | number | null
+    specialistId?: NullableStringFieldUpdateOperationsInput | string | null
+    specialistName?: NullableStringFieldUpdateOperationsInput | string | null
+    isCompanionOrder?: BoolFieldUpdateOperationsInput | boolean
     ticketId?: NullableStringFieldUpdateOperationsInput | string | null
     ticketNumber?: NullableStringFieldUpdateOperationsInput | string | null
     recordedByUserId?: NullableStringFieldUpdateOperationsInput | string | null
@@ -55387,6 +55919,10 @@ export namespace Prisma {
     totalPrice?: FloatFieldUpdateOperationsInput | number
     recipientName?: NullableStringFieldUpdateOperationsInput | string | null
     recipientUserId?: NullableStringFieldUpdateOperationsInput | string | null
+    chairNumber?: NullableIntFieldUpdateOperationsInput | number | null
+    specialistId?: NullableStringFieldUpdateOperationsInput | string | null
+    specialistName?: NullableStringFieldUpdateOperationsInput | string | null
+    isCompanionOrder?: BoolFieldUpdateOperationsInput | boolean
     ticketId?: NullableStringFieldUpdateOperationsInput | string | null
     ticketNumber?: NullableStringFieldUpdateOperationsInput | string | null
     recordedByUserId?: NullableStringFieldUpdateOperationsInput | string | null
@@ -55408,6 +55944,10 @@ export namespace Prisma {
     totalPrice?: FloatFieldUpdateOperationsInput | number
     recipientName?: NullableStringFieldUpdateOperationsInput | string | null
     recipientUserId?: NullableStringFieldUpdateOperationsInput | string | null
+    chairNumber?: NullableIntFieldUpdateOperationsInput | number | null
+    specialistId?: NullableStringFieldUpdateOperationsInput | string | null
+    specialistName?: NullableStringFieldUpdateOperationsInput | string | null
+    isCompanionOrder?: BoolFieldUpdateOperationsInput | boolean
     ticketId?: NullableStringFieldUpdateOperationsInput | string | null
     ticketNumber?: NullableStringFieldUpdateOperationsInput | string | null
     recordedByUserId?: NullableStringFieldUpdateOperationsInput | string | null

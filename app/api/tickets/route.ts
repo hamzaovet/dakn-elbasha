@@ -237,6 +237,13 @@ export async function POST(req: Request) {
           : `🛋️ صالة الاستراحة: طلب كابتن (${specialist?.name}) بالاسم`
         : null);
 
+    const linkedBooking = bookingId
+      ? await prisma.booking.findUnique({
+          where: { id: bookingId },
+          select: { packageGroupId: true, offerTitle: true },
+        })
+      : null;
+
     const ticket = await prisma.ticket.create({
       data: {
         ticketNumber,
@@ -249,6 +256,8 @@ export async function POST(req: Request) {
         status: resolvedStatus,
         isPrepaid: prepaidMode,
         bookingId: bookingId || null,
+        packageGroupId: body.packageGroupId || linkedBooking?.packageGroupId || null,
+        offerTitle: body.offerTitle || linkedBooking?.offerTitle || null,
         services: JSON.stringify(servicesList),
         servicesTotal,
         finalAmount: servicesTotal,

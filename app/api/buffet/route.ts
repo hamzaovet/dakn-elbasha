@@ -39,8 +39,16 @@ export async function GET(req: Request) {
     if (branchId && branchId !== "ALL") ownerWhere.branchId = branchId;
     if (Object.keys(dateFilter).length > 0) ownerWhere.entryDate = dateFilter;
 
-    const [items, branches, orders, ownerEntries, staffUsers, activeTickets, ownerUser] =
-      await Promise.all([
+    const [
+      items,
+      branches,
+      orders,
+      ownerEntries,
+      staffUsers,
+      activeTickets,
+      branchSpecialists,
+      ownerUser,
+    ] = await Promise.all([
         prisma.buffetItem.findMany({
           where: includeInactive ? {} : { isActive: true },
           orderBy: [{ sortOrder: "asc" }, { createdAt: "asc" }],
@@ -93,10 +101,39 @@ export async function GET(req: Request) {
             status: true,
             finalAmount: true,
             branchId: true,
+            specialistId: true,
+            chairNumber: true,
             createdAt: true,
           },
           orderBy: { createdAt: "desc" },
           take: 100,
+        }),
+        prisma.specialist.findMany({
+          where: {
+            isActive: true,
+            ...(branchId && branchId !== "ALL" ? { branchId } : {}),
+          },
+          select: {
+            id: true,
+            name: true,
+            chairNumber: true,
+            branchId: true,
+            status: true,
+            tickets: {
+              where: { status: { in: ["IN_CHAIR", "WAITING", "READY_FOR_CASHIER"] } },
+              orderBy: { createdAt: "desc" },
+              take: 3,
+              select: {
+                id: true,
+                ticketNumber: true,
+                customerName: true,
+                customerPhone: true,
+                status: true,
+                finalAmount: true,
+              },
+            },
+          },
+          orderBy: [{ branchId: "asc" }, { chairNumber: "asc" }],
         }),
         prisma.user.findFirst({
           where: {
@@ -119,6 +156,8 @@ export async function GET(req: Request) {
         clientChargedQty: number;
         clientChargedCost: number;
         clientChargedRevenue: number;
+        companionChargedQty: number;
+        companionChargedRevenue: number;
         ownerBuffetPurchases: number;
         ownerOtherDebit: number;
         ownerCredit: number;
@@ -137,6 +176,8 @@ export async function GET(req: Request) {
         clientChargedQty: 0,
         clientChargedCost: 0,
         clientChargedRevenue: 0,
+        companionChargedQty: 0,
+        companionChargedRevenue: 0,
         ownerBuffetPurchases: 0,
         ownerOtherDebit: 0,
         ownerCredit: 0,
@@ -156,6 +197,10 @@ export async function GET(req: Request) {
         entry.clientChargedQty += ord.quantity;
         entry.clientChargedCost += ord.totalCost;
         entry.clientChargedRevenue += ord.totalPrice;
+        if (ord.isCompanionOrder) {
+          entry.companionChargedQty += ord.quantity;
+          entry.companionChargedRevenue += ord.totalPrice;
+        }
       }
     }
 
@@ -190,6 +235,8 @@ export async function GET(req: Request) {
       clientChargedQty: byBranch.reduce((s, b) => s + b.clientChargedQty, 0),
       clientChargedCost: byBranch.reduce((s, b) => s + b.clientChargedCost, 0),
       clientChargedRevenue: byBranch.reduce((s, b) => s + b.clientChargedRevenue, 0),
+      companionChargedQty: byBranch.reduce((s, b) => s + b.companionChargedQty, 0),
+      companionChargedRevenue: byBranch.reduce((s, b) => s + b.companionChargedRevenue, 0),
       ownerBuffetPurchases:
         byBranch.reduce((s, b) => s + b.ownerBuffetPurchases, 0) + unallocatedOwnerDebit,
       ownerOtherDebit: byBranch.reduce((s, b) => s + b.ownerOtherDebit, 0),
@@ -206,6 +253,7 @@ export async function GET(req: Request) {
       ownerEntries,
       staffUsers,
       activeTickets,
+      branchSpecialists,
       ownerAccount: ownerUser || {
         id: "gm-basha",
         name: "كابتن الباشا (المدير العام والمالك)",
@@ -243,6 +291,10 @@ export async function POST(req: Request) {
         usageType, // GUEST_HOSPITALITY | STAFF_DRINK | CLIENT_CHARGED
         recipientName,
         recipientUserId,
+        chairNumber,
+        specialistId,
+        specialistName,
+        isCompanionOrder = false,
         ticketId,
         recordedByUserId,
         recordedByName,
@@ -288,9 +340,14 @@ export async function POST(req: Request) {
       const isDakn =
         branch.code === "BR-DAKN-MEN" || branch.name.includes("دقن");
 
+      const companionFlag = Boolean(isCompanionOrder);
+
       let normalizedUsage = String(usageType);
-      if (isDakn && normalizedUsage === "CLIENT_CHARGED") {
-        // Dakn client drinks are always complimentary hospitality
+      if (companionFlag) {
+        // Companion / friend waiting for seated client is ALWAYS paid on the client's check
+        normalizedUsage = "CLIENT_CHARGED";
+      } else if (isDakn && normalizedUsage === "CLIENT_CHARGED") {
+        // Direct client hospitality in Dakn El Basha is complimentary
         normalizedUsage = "GUEST_HOSPITALITY";
       }
 
@@ -299,6 +356,25 @@ export async function POST(req: Request) {
           { success: false, error: "يرجى تحديد اسم الموظف أو المختص لصرف مشروب الطاقم" },
           { status: 400 }
         );
+      }
+
+      // Resolve chairNumber & specialistName if specialistId is provided
+      let resolvedChairNumber =
+        chairNumber !== undefined && chairNumber !== null && chairNumber !== ""
+          ? Number(chairNumber)
+          : null;
+      let resolvedSpecId = specialistId || null;
+      let resolvedSpecName = specialistName?.trim() || null;
+
+      if (resolvedSpecId) {
+        const spec = await prisma.specialist.findUnique({
+          where: { id: resolvedSpecId },
+          select: { id: true, name: true, chairNumber: true },
+        });
+        if (spec) {
+          if (!resolvedSpecName) resolvedSpecName = spec.name;
+          if (!resolvedChairNumber) resolvedChairNumber = spec.chairNumber;
+        }
       }
 
       let resolvedRecipientName = recipientName?.trim() || null;
@@ -317,7 +393,9 @@ export async function POST(req: Request) {
             ? Math.max(0, Number(customUnitPrice))
             : isHammam
             ? Number(item?.hammamPrice || 0)
-            : Number(item?.daknPrice || item?.hammamPrice || 0);
+            : Number(
+                (item?.daknPrice && item.daknPrice > 0 ? item.daknPrice : item?.hammamPrice) || 20
+              );
       }
 
       const totalCost = unitCost * qty;
@@ -328,21 +406,39 @@ export async function POST(req: Request) {
       let ticketActionMode: "APPENDED_TO_OPEN_TICKET" | "CREATED_SUPPLEMENTARY_TICKET" | "NONE" =
         "NONE";
 
-      // Charge onto client ticket if CLIENT_CHARGED in Hammam (or charged item)
+      // Charge onto client ticket if CLIENT_CHARGED (Hammam client OR Dakn/Care Companion)
       if (normalizedUsage === "CLIENT_CHARGED" && totalPrice > 0) {
+        const linePrefix = companionFlag ? "🤝 مرافق:" : "☕";
         const lineEntry = {
           id: item?.id || `buffet-${Date.now()}`,
-          nameAr: `☕ ${itemName}`,
+          nameAr: `${linePrefix} ${itemName}`,
           price: unitPrice,
           qty,
           total: totalPrice,
           isBuffet: true,
+          isCompanion: companionFlag,
+          chairNumber: resolvedChairNumber,
+          specialistName: resolvedSpecName,
           category,
         };
 
-        const targetTicket = ticketId
+        let targetTicket = ticketId
           ? await prisma.ticket.findUnique({ where: { id: ticketId } })
           : null;
+
+        // If no explicit ticketId chosen, auto-locate live open ticket by specialistId or chairNumber
+        if (!targetTicket && (resolvedSpecId || resolvedChairNumber)) {
+          targetTicket = await prisma.ticket.findFirst({
+            where: {
+              branchId,
+              status: { in: ["IN_CHAIR", "READY_FOR_CASHIER", "WAITING"] },
+              ...(resolvedSpecId
+                ? { specialistId: resolvedSpecId }
+                : { chairNumber: resolvedChairNumber! }),
+            },
+            orderBy: { createdAt: "desc" },
+          });
+        }
 
         if (
           targetTicket &&
@@ -394,11 +490,15 @@ export async function POST(req: Request) {
             data: {
               ticketNumber: bufNumber,
               branchId,
+              specialistId: resolvedSpecId,
+              chairNumber: resolvedChairNumber || 0,
               customerId: targetTicket?.customerId || null,
               customerName:
                 resolvedRecipientName ||
                 targetTicket?.customerName ||
-                "عميلة حمام الباشا",
+                (companionFlag
+                  ? `مرافق كرسي ${resolvedChairNumber || ""} (${resolvedSpecName || "عميل"})`
+                  : branch.name),
               customerPhone: targetTicket?.customerPhone || null,
               status: "READY_FOR_CASHIER",
               services: "[]",
@@ -409,7 +509,9 @@ export async function POST(req: Request) {
               tipAmount: 0,
               finalAmount: totalPrice,
               notes: targetTicket
-                ? `☕ طلب بوفيه / أغراض حمام تابع لشيك #${targetTicket.ticketNumber}`
+                ? `☕ طلب بوفيه / مرافق تابع لشيك #${targetTicket.ticketNumber}`
+                : companionFlag
+                ? `🤝 طلب مرافق كرسي #${resolvedChairNumber || "-"} (${resolvedSpecName || ""}): ${itemName}`
                 : `☕ فاتورة بوفيه / أغراض حمام (${itemName})`,
               endTime: new Date(),
             },
@@ -435,6 +537,10 @@ export async function POST(req: Request) {
           totalPrice,
           recipientName: resolvedRecipientName,
           recipientUserId: recipientUserId || null,
+          chairNumber: resolvedChairNumber,
+          specialistId: resolvedSpecId,
+          specialistName: resolvedSpecName,
+          isCompanionOrder: companionFlag,
           ticketId: linkedTicketId,
           ticketNumber: linkedTicketNumber,
           recordedByUserId: recordedByUserId || null,

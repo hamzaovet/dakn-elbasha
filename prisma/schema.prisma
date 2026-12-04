@@ -157,6 +157,10 @@ model Booking {
   status          String             @default("CONFIRMED") // PENDING, CONFIRMED, IN_CHAIR, COMPLETED, CANCELLED, NO_SHOW
   notes           String?
   totalAmount     Float              @default(0)
+  allocatedAmount Float              @default(0) // نصيب الفرع الإحصائي من باكدج مشترك
+  packageGroupId  String?            // معرّف المجموعة لربط الحجوزات المشتركة بين الفروع
+  offerId         String?            // معرّف العرض / الباكدج
+  offerTitle      String?            // اسم العرض / الباكدج
   createdByUserId String?
   createdByName   String?
   createdByRole   String?
@@ -185,6 +189,8 @@ model Ticket {
   isPrepaid       Boolean            @default(false) // true for Hammam El Basha pay-before-service checks
   prepaidEnteredAt DateTime?         // when client entered service after paying beforehand
   bookingId       String?
+  packageGroupId  String?            // رابط الشيك بباكدج مشترك بين الفروع
+  offerTitle      String?            // اسم الباكدج المشترك
   
   services        String             @default("[]") // JSON: [{ id, nameAr, price, addedAt }]
   retailItems     String             @default("[]") // JSON: [{ id, nameAr, price, qty, total }]
@@ -308,6 +314,8 @@ model Offer {
   features        String             @default("[]") // JSON array of bullet points
   branchId        String?            // null = متاح في كل الفروع
   branch          Branch?            @relation(fields: [branchId], references: [id], onDelete: SetNull)
+  isCrossBranch   Boolean            @default(false) // true = باكدج مشترك بين أكتر من فرع (عريس / عروسة)
+  branchAllocations String           @default("[]") // JSON: [{ branchId, branchName, shareAmount, servicesSummary }]
   isActive        Boolean            @default(true)
   sortOrder       Int                @default(0)
   createdAt       DateTime           @default(now())
@@ -631,6 +639,10 @@ model BuffetOrder {
   totalPrice       Float       @default(0)
   recipientName    String?
   recipientUserId  String?
+  chairNumber      Int?
+  specialistId     String?
+  specialistName   String?
+  isCompanionOrder Boolean     @default(false) // true = مرافق/صديق العميل (يُضاف مدفوعاً على الشيك)
   ticketId         String?
   ticketNumber     String?
   recordedByUserId String?

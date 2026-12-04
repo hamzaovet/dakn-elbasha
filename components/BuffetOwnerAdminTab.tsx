@@ -427,11 +427,19 @@ export default function BuffetOwnerAdminTab({
                     </span>
                   </div>
                   <div className="flex justify-between p-2 rounded-xl bg-rose-500/10 border border-rose-500/20">
-                    <span className="text-rose-200">مشروبات وبشكير على الشيك</span>
+                    <span className="text-rose-200">مضاف على الشيكات (عملاء / مرافقين / حمام)</span>
                     <span className="font-black text-amber-300 font-mono">
                       {b.clientChargedQty} طلب = {b.clientChargedRevenue} ج
                     </span>
                   </div>
+                  {(b.companionChargedQty || 0) > 0 && (
+                    <div className="flex justify-between p-2 rounded-xl bg-amber-500/10 border border-amber-500/25">
+                      <span className="text-amber-200">منها طلبات مرافقين (صديق العميل)</span>
+                      <span className="font-black text-amber-300 font-mono">
+                        {b.companionChargedQty} طلب = {b.companionChargedRevenue} ج
+                      </span>
+                    </div>
+                  )}
                   <div className="flex justify-between p-2.5 rounded-xl bg-amber-500/15 border border-amber-500/35">
                     <span className="text-amber-200 font-bold">مشتريات البوفيه (جاري المالك)</span>
                     <span className="font-black text-amber-300 font-mono">
@@ -658,6 +666,7 @@ export default function BuffetOwnerAdminTab({
                 <th className="p-3">الصنف</th>
                 <th className="p-3">الكمية</th>
                 <th className="p-3">التصنيف</th>
+                <th className="p-3">الكرسي / المختص</th>
                 <th className="p-3">المستلم</th>
                 <th className="p-3">رقم الشيك</th>
                 <th className="p-3">تكلفة الخامة</th>
@@ -668,7 +677,7 @@ export default function BuffetOwnerAdminTab({
             <tbody className="divide-y divide-white/5">
               {orders.length === 0 ? (
                 <tr>
-                  <td colSpan={10} className="p-8 text-center text-slate-500">
+                  <td colSpan={11} className="p-8 text-center text-slate-500">
                     لا توجد طلبات مسجلة
                   </td>
                 </tr>
@@ -687,7 +696,11 @@ export default function BuffetOwnerAdminTab({
                     <td className="p-3 font-black text-white">{o.itemName}</td>
                     <td className="p-3 font-mono text-amber-300">×{o.quantity}</td>
                     <td className="p-3">
-                      {o.usageType === "CLIENT_CHARGED" ? (
+                      {o.isCompanionOrder ? (
+                        <span className="px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300 text-[10px] font-black">
+                          🤝 مرافق على الشيك
+                        </span>
+                      ) : o.usageType === "CLIENT_CHARGED" ? (
                         <span className="px-2 py-0.5 rounded-full bg-rose-500/20 text-rose-300 text-[10px] font-black">
                           على شيك العميل
                         </span>
@@ -700,6 +713,10 @@ export default function BuffetOwnerAdminTab({
                           ضيافة عملاء
                         </span>
                       )}
+                    </td>
+                    <td className="p-3 text-slate-300 text-[11px]">
+                      {o.chairNumber ? `كرسي #${o.chairNumber}` : ""}{" "}
+                      {o.specialistName ? `• ${o.specialistName}` : !o.chairNumber ? "—" : ""}
                     </td>
                     <td className="p-3 text-slate-200">{o.recipientName || "—"}</td>
                     <td className="p-3 font-mono text-amber-300">

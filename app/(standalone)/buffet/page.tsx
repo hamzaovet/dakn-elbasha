@@ -40,6 +40,7 @@ export default function BuffetWorkspacePage() {
   const [orders, setOrders] = useState<any[]>([]);
   const [staffUsers, setStaffUsers] = useState<any[]>([]);
   const [activeTickets, setActiveTickets] = useState<any[]>([]);
+  const [branchSpecialists, setBranchSpecialists] = useState<any[]>([]);
   const [loading, setLoading] = useState(true);
   const [submitting, setSubmitting] = useState(false);
 
@@ -60,6 +61,9 @@ export default function BuffetWorkspacePage() {
   const [usageType, setUsageType] = useState<"GUEST_HOSPITALITY" | "STAFF_DRINK" | "CLIENT_CHARGED">(
     "GUEST_HOSPITALITY"
   );
+  const [isCompanionOrder, setIsCompanionOrder] = useState(false);
+  const [selectedSpecialistId, setSelectedSpecialistId] = useState("");
+  const [selectedChairNumber, setSelectedChairNumber] = useState("");
   const [recipientUserId, setRecipientUserId] = useState("");
   const [recipientName, setRecipientName] = useState("");
   const [ticketId, setTicketId] = useState("");
@@ -108,8 +112,9 @@ export default function BuffetWorkspacePage() {
     if (!activeBranch) return;
     if (isHammam) {
       setUsageType((prev) => (prev === "GUEST_HOSPITALITY" ? "CLIENT_CHARGED" : prev));
+      setIsCompanionOrder(false);
     } else {
-      setUsageType((prev) => (prev === "CLIENT_CHARGED" ? "GUEST_HOSPITALITY" : prev));
+      setUsageType((prev) => (prev === "CLIENT_CHARGED" && !isCompanionOrder ? "GUEST_HOSPITALITY" : prev));
     }
   }, [activeBranch, isHammam]);
 
@@ -129,6 +134,7 @@ export default function BuffetWorkspacePage() {
         setOrders(data.orders || []);
         setStaffUsers(data.staffUsers || []);
         setActiveTickets(data.activeTickets || []);
+        setBranchSpecialists(data.branchSpecialists || []);
         if (!selectedBranchId && data.branches?.length > 0) {
           const fallback =
             (currentUser?.branchId &&
@@ -226,6 +232,12 @@ export default function BuffetWorkspacePage() {
       notify("error", "يرجى تحديد اسم الموظف أو المختص");
       return;
     }
+    if (isCompanionOrder && !ticketId && !selectedSpecialistId && !selectedChairNumber.trim()) {
+      notify("error", "يرجى تحديد رقم الكرسي أو المختص أو الشيك لتحميل طلب المرافق عليه");
+      return;
+    }
+
+    const pickedSpec = branchSpecialists.find((s) => s.id === selectedSpecialistId);
 
     setSubmitting(true);
     try {
@@ -238,12 +250,21 @@ export default function BuffetWorkspacePage() {
           itemId: selectedItem?.id || null,
           customItemName: !selectedItem ? customItemName.trim() : undefined,
           quantity,
-          usageType,
+          usageType: isCompanionOrder ? "CLIENT_CHARGED" : usageType,
+          isCompanionOrder,
+          specialistId: selectedSpecialistId || null,
+          specialistName: pickedSpec?.name || undefined,
+          chairNumber:
+            selectedChairNumber.trim() !== ""
+              ? Number(selectedChairNumber)
+              : pickedSpec?.chairNumber || null,
           recipientUserId: usageType === "STAFF_DRINK" ? recipientUserId || null : null,
           recipientName: recipientName.trim() || undefined,
-          ticketId: usageType === "CLIENT_CHARGED" && ticketId ? ticketId : null,
+          ticketId: (usageType === "CLIENT_CHARGED" || isCompanionOrder) && ticketId ? ticketId : null,
           customUnitPrice:
-            usageType === "CLIENT_CHARGED" && customPrice !== "" ? Number(customPrice) : undefined,
+            (usageType === "CLIENT_CHARGED" || isCompanionOrder) && customPrice !== ""
+              ? Number(customPrice)
+              : undefined,
           recordedByUserId: currentUser?.id,
           recordedByName: currentUser?.name,
           notes,
@@ -271,6 +292,8 @@ export default function BuffetWorkspacePage() {
         setRecipientUserId("");
         setRecipientName("");
         setTicketId("");
+        setSelectedSpecialistId("");
+        setSelectedChairNumber("");
         setCustomPrice("");
         setNotes("");
         await loadData(true);
@@ -544,7 +567,13 @@ export default function BuffetWorkspacePage() {
                       onClick={() => {
                         setSelectedItem(it);
                         setCustomItemName("");
-                        setCustomPrice(isHammam ? String(it.hammamPrice || 0) : "0");
+                        if (isHammam) {
+                          setCustomPrice(String(it.hammamPrice || 0));
+                        } else if (isCompanionOrder) {
+                          setCustomPrice(String((it.daknPrice > 0 ? it.daknPrice : it.hammamPrice) || 20));
+                        } else {
+                          setCustomPrice("0");
+                        }
                       }}
                       className={`p-3 rounded-2xl border text-right transition cursor-pointer flex flex-col justify-between gap-2 ${
                         isSel
@@ -562,6 +591,10 @@ export default function BuffetWorkspacePage() {
                         {isHammam ? (
                           <span className="text-xs font-black text-rose-300 font-mono">
                             {usageType === "STAFF_DRINK" ? "طاقم (0 ج)" : `${it.hammamPrice} ج.م`}
+                          </span>
+                        ) : isCompanionOrder ? (
+                          <span className="text-xs font-black text-amber-300 font-mono">
+                            مرافق: {(it.daknPrice > 0 ? it.daknPrice : it.hammamPrice) || 20} ج.م
                           </span>
                         ) : (
                           <span className="text-[11px] font-black text-emerald-300">
@@ -609,43 +642,77 @@ export default function BuffetWorkspacePage() {
               {/* Usage Type Split */}
               <div className="space-y-1.5">
                 <label className="text-[11px] font-bold text-slate-300 block">نوع الطلب / التوجيه *</label>
-                <div className="grid grid-cols-2 gap-2">
+                <div className={`grid gap-2 ${!isHammam ? "grid-cols-3" : "grid-cols-2"}`}>
                   {!isHammam ? (
-                    <button
-                      type="button"
-                      onClick={() => setUsageType("GUEST_HOSPITALITY")}
-                      className={`p-3 rounded-2xl border text-xs font-black transition cursor-pointer ${
-                        usageType === "GUEST_HOSPITALITY"
-                          ? "bg-emerald-500/20 border-emerald-400 text-emerald-200"
-                          : "bg-black/40 border-white/10 text-slate-400"
-                      }`}
-                    >
-                      ✨ ضيافة عميل (مجاني)
-                    </button>
+                    <>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setUsageType("GUEST_HOSPITALITY");
+                          setIsCompanionOrder(false);
+                          setCustomPrice("0");
+                        }}
+                        className={`p-2.5 rounded-2xl border text-[11px] font-black transition cursor-pointer ${
+                          usageType === "GUEST_HOSPITALITY" && !isCompanionOrder
+                            ? "bg-emerald-500/20 border-emerald-400 text-emerald-200"
+                            : "bg-black/40 border-white/10 text-slate-400"
+                        }`}
+                      >
+                        ✨ ضيافة عميل (مجاني)
+                      </button>
+
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setUsageType("CLIENT_CHARGED");
+                          setIsCompanionOrder(true);
+                          if (selectedItem) {
+                            setCustomPrice(
+                              String((selectedItem.daknPrice > 0 ? selectedItem.daknPrice : selectedItem.hammamPrice) || 20)
+                            );
+                          } else if (!customPrice || customPrice === "0") {
+                            setCustomPrice("20");
+                          }
+                        }}
+                        className={`p-2.5 rounded-2xl border text-[11px] font-black transition cursor-pointer ${
+                          isCompanionOrder
+                            ? "bg-amber-500/20 border-amber-400 text-amber-200"
+                            : "bg-black/40 border-white/10 text-slate-400"
+                        }`}
+                      >
+                        🤝 مرافق عميل (مدفوع)
+                      </button>
+                    </>
                   ) : (
                     <button
                       type="button"
-                      onClick={() => setUsageType("CLIENT_CHARGED")}
+                      onClick={() => {
+                        setUsageType("CLIENT_CHARGED");
+                        setIsCompanionOrder(false);
+                      }}
                       className={`p-3 rounded-2xl border text-xs font-black transition cursor-pointer ${
                         usageType === "CLIENT_CHARGED"
                           ? "bg-rose-500/20 border-rose-400 text-rose-200"
                           : "bg-black/40 border-white/10 text-slate-400"
                       }`}
                     >
-                      💳 لعميلة (على الشيك)
+                      💳 لعميلة / مرافق (على الشيك)
                     </button>
                   )}
 
                   <button
                     type="button"
-                    onClick={() => setUsageType("STAFF_DRINK")}
-                    className={`p-3 rounded-2xl border text-xs font-black transition cursor-pointer ${
+                    onClick={() => {
+                      setUsageType("STAFF_DRINK");
+                      setIsCompanionOrder(false);
+                    }}
+                    className={`p-2.5 rounded-2xl border text-[11px] font-black transition cursor-pointer ${
                       usageType === "STAFF_DRINK"
                         ? "bg-sky-500/20 border-sky-400 text-sky-200"
                         : "bg-black/40 border-white/10 text-slate-400"
                     }`}
                   >
-                    👷 مشروب طاقم (بدون مقابل)
+                    👷 مشروب طاقم (مجاني)
                   </button>
                 </div>
               </div>
@@ -710,28 +777,115 @@ export default function BuffetWorkspacePage() {
                 </div>
               )}
 
-              {/* Guest Hospitality Name (optional) */}
-              {usageType === "GUEST_HOSPITALITY" && (
-                <div>
-                  <label className="text-[11px] font-bold text-slate-300 block mb-1">
-                    اسم الضيف / رقم الكرسي (اختياري)
+              {/* Guest Hospitality -> Chair & Specialist Tracking */}
+              {usageType === "GUEST_HOSPITALITY" && !isCompanionOrder && (
+                <div className="space-y-2.5 p-3 rounded-2xl bg-emerald-500/10 border border-emerald-500/30">
+                  <label className="text-[11px] font-bold text-emerald-300 block">
+                    تحديد الكرسي / المختص (للرقابة والإحصاء)
                   </label>
-                  <input
-                    type="text"
-                    value={recipientName}
-                    onChange={(e) => setRecipientName(e.target.value)}
-                    placeholder="مثال: كرسي 2 / أ. محمد"
-                    className="w-full bg-black/50 border border-white/15 rounded-xl px-3 py-2 text-xs text-white outline-none"
-                  />
+                  <select
+                    value={selectedSpecialistId}
+                    onChange={(e) => {
+                      const sid = e.target.value;
+                      setSelectedSpecialistId(sid);
+                      const sp = branchSpecialists.find((x) => x.id === sid);
+                      if (sp) {
+                        setSelectedChairNumber(String(sp.chairNumber || ""));
+                        if (sp.tickets?.[0]?.customerName && !recipientName.trim()) {
+                          setRecipientName(sp.tickets[0].customerName);
+                        }
+                      }
+                    }}
+                    className="w-full bg-black/60 border border-white/15 rounded-xl px-3 py-2 text-xs text-white outline-none"
+                  >
+                    <option value="">— اختر الكرسي / المختص —</option>
+                    {branchSpecialists.map((s) => (
+                      <option key={s.id} value={s.id}>
+                        كرسي #{s.chairNumber} — {s.name}
+                        {s.tickets?.[0] ? ` (العميل: ${s.tickets[0].customerName})` : ""}
+                      </option>
+                    ))}
+                  </select>
+                  <div className="grid grid-cols-3 gap-2">
+                    <div>
+                      <label className="text-[10px] text-emerald-200 block mb-1">رقم الكرسي</label>
+                      <input
+                        type="number"
+                        min="1"
+                        value={selectedChairNumber}
+                        onChange={(e) => setSelectedChairNumber(e.target.value)}
+                        placeholder="مثال: 2"
+                        className="w-full bg-black/60 border border-white/15 rounded-xl px-2.5 py-1.5 text-xs font-mono text-white outline-none"
+                      />
+                    </div>
+                    <div className="col-span-2">
+                      <label className="text-[10px] text-emerald-200 block mb-1">اسم العميل (اختياري)</label>
+                      <input
+                        type="text"
+                        value={recipientName}
+                        onChange={(e) => setRecipientName(e.target.value)}
+                        placeholder="أ. محمد"
+                        className="w-full bg-black/60 border border-white/15 rounded-xl px-2.5 py-1.5 text-xs text-white outline-none"
+                      />
+                    </div>
+                  </div>
                 </div>
               )}
 
-              {/* Hammam Client Charged -> Link Ticket + Price */}
-              {usageType === "CLIENT_CHARGED" && (
+              {/* Client Charged (Hammam OR Companion / Friend on Chair's Check) */}
+              {(usageType === "CLIENT_CHARGED" || isCompanionOrder) && (
                 <div className="space-y-3 p-3.5 rounded-2xl bg-rose-500/10 border border-rose-500/30">
+                  {isHammam && (
+                    <label className="flex items-center gap-2 text-[11px] font-bold text-amber-200 cursor-pointer">
+                      <input
+                        type="checkbox"
+                        checked={isCompanionOrder}
+                        onChange={(e) => setIsCompanionOrder(e.target.checked)}
+                      />
+                      <span>🤝 طلب مرافق / صديق منتظر للعميلة</span>
+                    </label>
+                  )}
+
+                  <div>
+                    <label className="text-[11px] font-bold text-amber-300 block mb-1">
+                      💺 اختر الكرسي / المختص (لتحميل الحساب على شيك العميل تلقائياً)
+                    </label>
+                    <select
+                      value={selectedSpecialistId}
+                      onChange={(e) => {
+                        const sid = e.target.value;
+                        setSelectedSpecialistId(sid);
+                        const sp = branchSpecialists.find((x) => x.id === sid);
+                        if (sp) {
+                          setSelectedChairNumber(String(sp.chairNumber || ""));
+                          const liveTicket = sp.tickets?.[0];
+                          if (liveTicket) {
+                            setTicketId(liveTicket.id);
+                            setRecipientName(
+                              isCompanionOrder
+                                ? `مرافق ${liveTicket.customerName}`
+                                : liveTicket.customerName || ""
+                            );
+                          }
+                        }
+                      }}
+                      className="w-full bg-black/60 border border-amber-500/35 rounded-xl px-3 py-2 text-xs text-white outline-none"
+                    >
+                      <option value="">— اختر الكرسي / المختص أو الشيك بالأسفل —</option>
+                      {branchSpecialists.map((s) => (
+                        <option key={s.id} value={s.id}>
+                          كرسي #{s.chairNumber} — {s.name}
+                          {s.tickets?.[0]
+                            ? ` (شيك #${s.tickets[0].ticketNumber} • ${s.tickets[0].customerName})`
+                            : " (بدون شيك مفتوح)"}
+                        </option>
+                      ))}
+                    </select>
+                  </div>
+
                   <div>
                     <label className="text-[11px] font-bold text-rose-200 block mb-1">
-                      ربط بشيك العميلة (أو إصدار فاتورة كاشير جديدة)
+                      أو اختر رقم الشيك يدوياً (أو إصدار فاتورة كاشير جديدة)
                     </label>
                     <div className="relative mb-1.5">
                       <Search className="w-3.5 h-3.5 text-slate-400 absolute right-3 top-2.5" />
@@ -835,6 +989,7 @@ export default function BuffetWorkspacePage() {
                   <th className="p-2.5">الصنف</th>
                   <th className="p-2.5">الكمية</th>
                   <th className="p-2.5">التوجيه</th>
+                  <th className="p-2.5">الكرسي / المختص</th>
                   <th className="p-2.5">المستلم / العميل</th>
                   <th className="p-2.5">الشيك</th>
                   <th className="p-2.5">السعر للعميل</th>
@@ -859,7 +1014,11 @@ export default function BuffetWorkspacePage() {
                       <td className="p-2.5 font-black text-white">{ord.itemName}</td>
                       <td className="p-2.5 font-mono font-bold text-amber-300">×{ord.quantity}</td>
                       <td className="p-2.5">
-                        {ord.usageType === "CLIENT_CHARGED" ? (
+                        {ord.isCompanionOrder ? (
+                          <span className="px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/35 text-[10px] font-black">
+                            🤝 مرافق (على الشيك)
+                          </span>
+                        ) : ord.usageType === "CLIENT_CHARGED" ? (
                           <span className="px-2 py-0.5 rounded-full bg-rose-500/20 text-rose-300 border border-rose-500/30 text-[10px] font-black">
                             عميلة (على الشيك)
                           </span>
@@ -872,6 +1031,10 @@ export default function BuffetWorkspacePage() {
                             ضيافة عميل (مجاني)
                           </span>
                         )}
+                      </td>
+                      <td className="p-2.5 text-slate-300 text-[11px]">
+                        {ord.chairNumber ? `كرسي #${ord.chairNumber}` : ""}{" "}
+                        {ord.specialistName ? `• ${ord.specialistName}` : !ord.chairNumber ? "—" : ""}
                       </td>
                       <td className="p-2.5 text-slate-200">{ord.recipientName || "—"}</td>
                       <td className="p-2.5 font-mono text-amber-300">

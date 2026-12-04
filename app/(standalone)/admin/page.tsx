@@ -15,6 +15,7 @@ import TicketManagePanel from "@/components/TicketManagePanel";
 import AdminNewBookingModal from "@/components/AdminNewBookingModal";
 import BuffetOwnerAdminTab from "@/components/BuffetOwnerAdminTab";
 import CustomerCrmTab from "@/components/CustomerCrmTab";
+import CrossBranchPackagesPanel from "@/components/CrossBranchPackagesPanel";
 import { clearStaffSession, isBigFourRole, readStaffSession } from "@/lib/staff-session";
 import {
   FolderArchive,
@@ -71,6 +72,7 @@ import {
   Receipt,
   Wallet,
   Coffee,
+  Layers,
 } from "lucide-react";
 import { computeBookingTiming } from "@/lib/booking-time";
 
@@ -300,6 +302,7 @@ export default function AdminPage() {
   // Modals States
   const [showQrModal, setShowQrModal] = useState(false);
   const [showAdminNewBookingModal, setShowAdminNewBookingModal] = useState(false);
+  const [showCrossBranchPackages, setShowCrossBranchPackages] = useState(false);
 
   // Specialist Modal (Create/Edit)
   const [showSpecialistModal, setShowSpecialistModal] = useState(false);
@@ -3495,19 +3498,47 @@ export default function AdminPage() {
                 </p>
               </div>
 
-              <button
-                onClick={handleOpenCreateOffer}
-                className={`py-2.5 px-4 rounded-2xl font-black text-xs transition flex items-center gap-1.5 shadow-md shrink-0 ${
-                  isWomenTheme
-                    ? "bg-gradient-to-r from-rose-500 to-pink-500 hover:from-rose-400 hover:to-pink-400 text-white shadow-rose-500/25"
-                    : "bg-amber-500 hover:bg-amber-400 text-slate-950 shadow-amber-500/20"
-                }`}
-              >
-                <Plus className="w-4 h-4" />
-                <span>{isWomenTheme ? "إضافة عرض سبا جديد 🧖‍♀️" : "إضافة عرض جديد 👑"}</span>
-              </button>
+              <div className="flex flex-wrap items-center gap-2 shrink-0">
+                <button
+                  type="button"
+                  onClick={() => setShowCrossBranchPackages((prev) => !prev)}
+                  className={`py-2.5 px-4 rounded-2xl font-black text-xs transition flex items-center gap-1.5 shadow-md cursor-pointer border ${
+                    showCrossBranchPackages
+                      ? "bg-purple-500 text-white border-purple-400 shadow-purple-500/30"
+                      : "bg-purple-500/15 hover:bg-purple-500/25 text-purple-200 border-purple-500/40"
+                  }`}
+                >
+                  <Layers className="w-4 h-4" />
+                  <span>
+                    {showCrossBranchPackages
+                      ? "عرض جميع العروض العادية ↩"
+                      : `🎁 باكدجات مشتركة بين الفروع (${offers.filter((o) => o.isCrossBranch).length})`}
+                  </span>
+                </button>
+
+                <button
+                  onClick={handleOpenCreateOffer}
+                  className={`py-2.5 px-4 rounded-2xl font-black text-xs transition flex items-center gap-1.5 shadow-md shrink-0 cursor-pointer ${
+                    isWomenTheme
+                      ? "bg-gradient-to-r from-rose-500 to-pink-500 hover:from-rose-400 hover:to-pink-400 text-white shadow-rose-500/25"
+                      : "bg-amber-500 hover:bg-amber-400 text-slate-950 shadow-amber-500/20"
+                  }`}
+                >
+                  <Plus className="w-4 h-4" />
+                  <span>{isWomenTheme ? "إضافة عرض سبا جديد 🧖‍♀️" : "إضافة عرض جديد 👑"}</span>
+                </button>
+              </div>
             </div>
 
+            {showCrossBranchPackages ? (
+              <CrossBranchPackagesPanel
+                currentUser={currentUser}
+                branches={branches}
+                specialists={specialists}
+                showToast={showToast}
+                onRefreshParent={() => loadAllData()}
+              />
+            ) : (
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
               {filteredOffers.map((offer) => {
                 let featuresList: string[] = [];
@@ -3629,6 +3660,7 @@ export default function AdminPage() {
                 );
               })}
             </div>
+            )}
           </div>
         )}
 
@@ -7915,6 +7947,7 @@ export default function AdminPage() {
         branches={branches}
         specialists={specialists}
         services={services}
+        offers={offers}
         defaultBranchId={activeBranchId}
         onSuccess={(bk) => {
           showToast(

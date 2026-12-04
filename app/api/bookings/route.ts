@@ -38,6 +38,148 @@ export async function GET(req: Request) {
 export async function POST(req: Request) {
   try {
     const body = await req.json();
+
+    // ----------------------------------------------------
+    // CROSS-BRANCH PACKAGE BOOKING (باكدج مشترك بين الفروع + إشعارات فورية لكل فرع)
+    // ----------------------------------------------------
+    if (body.action === "CREATE_CROSS_BRANCH_BOOKING") {
+      const {
+        customerName,
+        customerPhone,
+        customerEmail,
+        offerId,
+        offerTitle,
+        totalPackagePrice,
+        legs, // [{ branchId, bookingDate, timeSlot, specialistId, shareAmount, servicesSummary }]
+        notes,
+        createdByUserId,
+        createdByName,
+        createdByRole,
+      } = body;
+
+      if (!customerPhone?.trim() || !Array.isArray(legs) || legs.length === 0) {
+        return NextResponse.json(
+          { success: false, error: "رقم هاتف العميل والفروع المشتركة بالباكدج مطلوبان" },
+          { status: 400 }
+        );
+      }
+
+      const cleanPhone = customerPhone.trim().replace(/\s+/g, "");
+      let cust = await prisma.customer.findUnique({ where: { phone: cleanPhone } });
+      if (!cust) {
+        cust = await prisma.customer.create({
+          data: {
+            name: customerName?.trim() || "عميل VIP (باكدج مشترك)",
+            phone: cleanPhone,
+            email: customerEmail?.trim()?.toLowerCase() || null,
+            customerType: "SERVICE_CLIENT",
+            source: "CROSS_BRANCH_PACKAGE",
+            isVerified: true,
+          },
+        });
+      } else {
+        cust = await prisma.customer.update({
+          where: { id: cust.id },
+          data: {
+            customerType: "SERVICE_CLIENT",
+            ...(customerName?.trim() && cust.name === "عميل VIP" ? { name: customerName.trim() } : {}),
+          },
+        });
+      }
+
+      const packageGroupId = `PKGGRP-${Math.floor(10000 + Math.random() * 90000)}`;
+      const createdBookings: any[] = [];
+
+      for (const leg of legs) {
+        if (!leg.branchId || !leg.bookingDate || !leg.timeSlot) continue;
+        const bookingNumber = `BASHA-${Math.floor(1000 + Math.random() * 9000)}`;
+        const shareAmt = Math.max(0, Number(leg.shareAmount || 0));
+        const srvSummary = leg.servicesSummary?.trim() || offerTitle || "خدمات الباكدج المشترك";
+
+        const legServices = [
+          {
+            id: `pkg-${leg.branchId}`,
+            nameAr: `🎁 ${srvSummary}`,
+            price: shareAmt,
+            durationMinutes: 60,
+          },
+        ];
+
+        const legNote = [
+          `🎁 باكدج مشترك: ${offerTitle || "عرض VIP"}`,
+          `نصيب هذا الفرع الإحصائي: ${shareAmt} ج.م (من إجمالي ${Number(totalPackagePrice || shareAmt)} ج.م)`,
+          notes?.trim() ? `ملاحظات: ${notes.trim()}` : null,
+        ]
+          .filter(Boolean)
+          .join(" • ");
+
+        const bk = await prisma.booking.create({
+          data: {
+            bookingNumber,
+            customerId: cust.id,
+            branchId: leg.branchId,
+            specialistId: leg.specialistId || null,
+            serviceIds: JSON.stringify(legServices),
+            bookingDate: leg.bookingDate,
+            timeSlot: leg.timeSlot,
+            status: "CONFIRMED",
+            totalAmount: shareAmt,
+            allocatedAmount: shareAmt,
+            packageGroupId,
+            offerId: offerId || null,
+            offerTitle: offerTitle || null,
+            notes: legNote,
+            createdByUserId: createdByUserId || null,
+            createdByName: createdByName?.trim() || null,
+            createdByRole: createdByRole || null,
+          },
+          include: {
+            branch: true,
+            specialist: true,
+            customer: true,
+          },
+        });
+
+        createdBookings.push(bk);
+
+        // Push Notification to EACH participating branch's Coordinator + Admin + Owner
+        await sendPushNotifications(
+          { roles: ["COORDINATOR", "ADMIN", "OWNER"], branchId: bk.branchId },
+          {
+            title: `🎁 حجز باكدج مشترك جديد في ${bk.branch?.name || "الفرع"} (#${bk.bookingNumber})`,
+            body: `${cust.name} • ${offerTitle || "باكدج مشترك"} • ${bk.bookingDate} الساعة ${bk.timeSlot} • رصيد الفرع: ${shareAmt} ج.م`,
+            url: "/coordinator",
+            tag: `basha-pkg-${packageGroupId}-${bk.branchId}`,
+            requireInteraction: true,
+          }
+        );
+      }
+
+      if (createdBookings.length === 0) {
+        return NextResponse.json(
+          { success: false, error: "يرجى استكمال بيانات فرع واحد على الأقل بتاريخ وموعد صحيحين" },
+          { status: 400 }
+        );
+      }
+
+      await sendPushNotifications(
+        { customerPhone: cleanPhone },
+        {
+          title: `👑 تم تأكيد الباكدج المشترك (${packageGroupId})`,
+          body: `${offerTitle || "باكدج VIP"}: تم حجز مواعيدك في (${createdBookings.map((b) => b.branch?.name).join(" + ")}) بنجاح ✨`,
+          url: "/",
+          tag: `basha-cust-pkg-${packageGroupId}`,
+        }
+      );
+
+      return NextResponse.json({
+        success: true,
+        packageGroupId,
+        bookings: createdBookings,
+        booking: createdBookings[0],
+      });
+    }
+
     const {
       customerId,
       customerName,
@@ -203,6 +345,148 @@ export async function POST(req: Request) {
 export async function PATCH(req: Request) {
   try {
     const body = await req.json();
+
+    // ----------------------------------------------------
+    // CROSS-BRANCH PACKAGE BOOKING (باكدج مشترك بين الفروع + إشعارات فورية لكل فرع)
+    // ----------------------------------------------------
+    if (body.action === "CREATE_CROSS_BRANCH_BOOKING") {
+      const {
+        customerName,
+        customerPhone,
+        customerEmail,
+        offerId,
+        offerTitle,
+        totalPackagePrice,
+        legs, // [{ branchId, bookingDate, timeSlot, specialistId, shareAmount, servicesSummary }]
+        notes,
+        createdByUserId,
+        createdByName,
+        createdByRole,
+      } = body;
+
+      if (!customerPhone?.trim() || !Array.isArray(legs) || legs.length === 0) {
+        return NextResponse.json(
+          { success: false, error: "رقم هاتف العميل والفروع المشتركة بالباكدج مطلوبان" },
+          { status: 400 }
+        );
+      }
+
+      const cleanPhone = customerPhone.trim().replace(/\s+/g, "");
+      let cust = await prisma.customer.findUnique({ where: { phone: cleanPhone } });
+      if (!cust) {
+        cust = await prisma.customer.create({
+          data: {
+            name: customerName?.trim() || "عميل VIP (باكدج مشترك)",
+            phone: cleanPhone,
+            email: customerEmail?.trim()?.toLowerCase() || null,
+            customerType: "SERVICE_CLIENT",
+            source: "CROSS_BRANCH_PACKAGE",
+            isVerified: true,
+          },
+        });
+      } else {
+        cust = await prisma.customer.update({
+          where: { id: cust.id },
+          data: {
+            customerType: "SERVICE_CLIENT",
+            ...(customerName?.trim() && cust.name === "عميل VIP" ? { name: customerName.trim() } : {}),
+          },
+        });
+      }
+
+      const packageGroupId = `PKGGRP-${Math.floor(10000 + Math.random() * 90000)}`;
+      const createdBookings: any[] = [];
+
+      for (const leg of legs) {
+        if (!leg.branchId || !leg.bookingDate || !leg.timeSlot) continue;
+        const bookingNumber = `BASHA-${Math.floor(1000 + Math.random() * 9000)}`;
+        const shareAmt = Math.max(0, Number(leg.shareAmount || 0));
+        const srvSummary = leg.servicesSummary?.trim() || offerTitle || "خدمات الباكدج المشترك";
+
+        const legServices = [
+          {
+            id: `pkg-${leg.branchId}`,
+            nameAr: `🎁 ${srvSummary}`,
+            price: shareAmt,
+            durationMinutes: 60,
+          },
+        ];
+
+        const legNote = [
+          `🎁 باكدج مشترك: ${offerTitle || "عرض VIP"}`,
+          `نصيب هذا الفرع الإحصائي: ${shareAmt} ج.م (من إجمالي ${Number(totalPackagePrice || shareAmt)} ج.م)`,
+          notes?.trim() ? `ملاحظات: ${notes.trim()}` : null,
+        ]
+          .filter(Boolean)
+          .join(" • ");
+
+        const bk = await prisma.booking.create({
+          data: {
+            bookingNumber,
+            customerId: cust.id,
+            branchId: leg.branchId,
+            specialistId: leg.specialistId || null,
+            serviceIds: JSON.stringify(legServices),
+            bookingDate: leg.bookingDate,
+            timeSlot: leg.timeSlot,
+            status: "CONFIRMED",
+            totalAmount: shareAmt,
+            allocatedAmount: shareAmt,
+            packageGroupId,
+            offerId: offerId || null,
+            offerTitle: offerTitle || null,
+            notes: legNote,
+            createdByUserId: createdByUserId || null,
+            createdByName: createdByName?.trim() || null,
+            createdByRole: createdByRole || null,
+          },
+          include: {
+            branch: true,
+            specialist: true,
+            customer: true,
+          },
+        });
+
+        createdBookings.push(bk);
+
+        // Push Notification to EACH participating branch's Coordinator + Admin + Owner
+        await sendPushNotifications(
+          { roles: ["COORDINATOR", "ADMIN", "OWNER"], branchId: bk.branchId },
+          {
+            title: `🎁 حجز باكدج مشترك جديد في ${bk.branch?.name || "الفرع"} (#${bk.bookingNumber})`,
+            body: `${cust.name} • ${offerTitle || "باكدج مشترك"} • ${bk.bookingDate} الساعة ${bk.timeSlot} • رصيد الفرع: ${shareAmt} ج.م`,
+            url: "/coordinator",
+            tag: `basha-pkg-${packageGroupId}-${bk.branchId}`,
+            requireInteraction: true,
+          }
+        );
+      }
+
+      if (createdBookings.length === 0) {
+        return NextResponse.json(
+          { success: false, error: "يرجى استكمال بيانات فرع واحد على الأقل بتاريخ وموعد صحيحين" },
+          { status: 400 }
+        );
+      }
+
+      await sendPushNotifications(
+        { customerPhone: cleanPhone },
+        {
+          title: `👑 تم تأكيد الباكدج المشترك (${packageGroupId})`,
+          body: `${offerTitle || "باكدج VIP"}: تم حجز مواعيدك في (${createdBookings.map((b) => b.branch?.name).join(" + ")}) بنجاح ✨`,
+          url: "/",
+          tag: `basha-cust-pkg-${packageGroupId}`,
+        }
+      );
+
+      return NextResponse.json({
+        success: true,
+        packageGroupId,
+        bookings: createdBookings,
+        booking: createdBookings[0],
+      });
+    }
+
     const { id, action, status, notes, timeSlot, bookingDate, specialistId, notifyCustomer } = body;
 
     if (!id) {
@@ -265,6 +549,8 @@ export async function PATCH(req: Request) {
             servicesTotal,
             finalAmount: servicesTotal,
             startTime: new Date(),
+            packageGroupId: existing.packageGroupId || null,
+            offerTitle: existing.offerTitle || null,
             notes: lateNote,
           },
         });
