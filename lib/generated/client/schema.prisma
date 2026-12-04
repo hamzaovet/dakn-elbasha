@@ -37,6 +37,7 @@ model Branch {
   cameras            SecurityCamera[]
   staffDossiers      StaffDossier[]
   discountRequests   DiscountRequest[]
+  approvalRequests   ApprovalRequest[]
   buffetOrders       BuffetOrder[]
   ownerLedgerEntries OwnerLedgerEntry[]
 }
@@ -682,4 +683,35 @@ model UploadedImage {
   mimeType  String   @default("image/jpeg")
   data      String
   createdAt DateTime @default(now())
+}
+
+// ----------------------------------------------------
+// 26. LIVE CASHIER APPROVALS (موافقات السلف والاسترجاع وتعديل الشيكات)
+// ----------------------------------------------------
+model ApprovalRequest {
+  id               String    @id @default(cuid())
+  requestType      String // TICKET_REFUND | TICKET_EDIT | ADVANCE_REQUEST
+  branchId         String
+  branch           Branch    @relation(fields: [branchId], references: [id], onDelete: Cascade)
+  cashierId        String?
+  cashierName      String
+  ticketId         String?
+  ticketNumber     String?
+  customerName     String?
+  originalAmount   Float?
+  proposedAmount   Float?
+  specialistId     String?
+  specialistName   String?
+  requestedAmount  Float?
+  approvedAmount   Float?
+  reason           String
+  payload          String    @default("{}")
+  status           String    @default("PENDING") // PENDING | APPROVED | MODIFIED | REJECTED | EXECUTED
+  reviewedByUserId String?
+  reviewedByName   String?
+  managerNotes     String?
+  reviewedAt       DateTime?
+  executedAt       DateTime?
+  createdAt        DateTime  @default(now())
+  updatedAt        DateTime  @updatedAt
 }

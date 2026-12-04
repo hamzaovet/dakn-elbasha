@@ -77,10 +77,9 @@ export default function TicketManagePanel({
   const [addProductId, setAddProductId] = useState("");
   const [editSubmitting, setEditSubmitting] = useState(false);
 
-  // Inline Big-Four authorization (only required if logged-in user is NOT one of the Big Four)
-  const [authUsername, setAuthUsername] = useState("");
-  const [authPassword, setAuthPassword] = useState("");
-  const [authPin, setAuthPin] = useState("");
+  // Live approval requests for checks (Refund / Edit)
+  const [approvals, setApprovals] = useState<any[]>([]);
+  const [executingReqId, setExecutingReqId] = useState<string | null>(null);
   const [localError, setLocalError] = useState("");
 
   const toast = (type: "success" | "error" | "info", msg: string) => {
@@ -91,12 +90,20 @@ export default function TicketManagePanel({
     try {
       setLoading(true);
       const bq = branchId && branchId !== "ALL" ? `&branchId=${encodeURIComponent(branchId)}` : "";
-      const res = await fetch(`/api/tickets?includeHistory=true&limit=100${bq}`, {
-        cache: "no-store",
-      });
-      const data = await res.json();
-      if (data.success && data.tickets) {
-        setTickets(data.tickets);
+      const [resT, resApp] = await Promise.all([
+        fetch(`/api/tickets?includeHistory=true&limit=100${bq}`, { cache: "no-store" }),
+        fetch(`/api/approvals?status=PENDING,APPROVED,MODIFIED,REJECTED${bq}`, { cache: "no-store" }),
+      ]);
+      const [dataT, dataApp] = await Promise.all([resT.json(), resApp.json()]);
+      if (dataT.success && dataT.tickets) {
+        setTickets(dataT.tickets);
+      }
+      if (dataApp.success && dataApp.requests) {
+        setApprovals(
+          dataApp.requests.filter(
+            (r: any) => r.requestType === "TICKET_REFUND" || r.requestType === "TICKET_EDIT"
+          )
+        );
       }
     } catch {} finally {
       setLoading(false);
@@ -105,12 +112,11 @@ export default function TicketManagePanel({
 
   useEffect(() => {
     fetchHistory();
+    const timer = setInterval(fetchHistory, 5000);
+    return () => clearInterval(timer);
   }, [fetchHistory]);
 
   const resetAuthFields = () => {
-    setAuthUsername("");
-    setAuthPassword("");
-    setAuthPin("");
     setLocalError("");
   };
 
@@ -136,17 +142,6 @@ export default function TicketManagePanel({
     setAddProductId("");
   };
 
-  const buildActorPayload = () => {
-    if (isBigFour) {
-      return { actorUserId: currentUser.id };
-    }
-    return {
-      authUsername: authUsername.trim(),
-      authPassword: authPassword.trim(),
-      authPin: authPin.trim(),
-    };
-  };
-
   const handleConfirmRefund = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!refundTarget) return;
@@ -154,32 +149,57 @@ export default function TicketManagePanel({
       setLocalError("يرجى كتابة سبب استرجاع الشيك");
       return;
     }
-    if (!isBigFour && (!authUsername.trim() || !authPassword.trim())) {
-      setLocalError("مطلوب اعتماد أحد الأربعة الكبار لتنفيذ الاسترجاع");
-      return;
-    }
 
     try {
       setRefundSubmitting(true);
       setLocalError("");
-      const res = await fetch("/api/tickets", {
-        method: "PATCH",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          ticketId: refundTarget.id,
-          action: "REFUND_TICKET",
-          reason: refundReason.trim(),
-          ...buildActorPayload(),
-        }),
-      });
-      const data = await res.json();
-      if (data.success) {
-        toast("success", data.message || "تم استرجاع الشيك بنجاح");
-        setRefundTarget(null);
-        await fetchHistory();
-        if (onRefreshParent) onRefreshParent();
+
+      if (isBigFour) {
+        const res = await fetch("/api/tickets", {
+          method: "PATCH",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            ticketId: refundTarget.id,
+            action: "REFUND_TICKET",
+            reason: refundReason.trim(),
+            actorUserId: currentUser.id,
+          }),
+        });
+        const data = await res.json();
+        if (data.success) {
+          toast("success", data.message || "تم استرجاع الشيك بنجاح");
+          setRefundTarget(null);
+          await fetchHistory();
+          if (onRefreshParent) onRefreshParent();
+        } else {
+          setLocalError(data.error || "تعذر استرجاع الشيك");
+        }
       } else {
-        setLocalError(data.error || "تعذر استرجاع الشيك");
+        const res = await fetch("/api/approvals", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            requestType: "TICKET_REFUND",
+            branchId: refundTarget.branchId || branchId,
+            cashierId: currentUser?.id,
+            cashierName: currentUser?.name || "الكاشير",
+            ticketId: refundTarget.id,
+            ticketNumber: refundTarget.ticketNumber,
+            customerName: refundTarget.customerName,
+            originalAmount: Number(refundTarget.finalAmount || 0),
+            proposedAmount: 0,
+            reason: refundReason.trim(),
+          }),
+        });
+        const data = await res.json();
+        if (data.success) {
+          toast("info", `🔔 تم إرسال طلب استرجاع الشيك #${refundTarget.ticketNumber} للأربعة الكبار — بانتظار القرار`);
+          setRefundTarget(null);
+          await fetchHistory();
+          if (onRefreshParent) onRefreshParent();
+        } else {
+          setLocalError(data.error || "تعذر إرسال طلب الاسترجاع");
+        }
       }
     } catch {
       setLocalError("تعذر الاتصال بالخادم");
@@ -229,45 +249,101 @@ export default function TicketManagePanel({
   const handleConfirmEdit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!editTarget) return;
-    if (!isBigFour && (!authUsername.trim() || !authPassword.trim())) {
-      setLocalError("مطلوب اعتماد أحد الأربعة الكبار لتعديل الشيك بعد الإصدار");
-      return;
-    }
+
+    const editPayload = {
+      customerName: editCustomerName.trim(),
+      customerPhone: editCustomerPhone.trim(),
+      specialistId: editSpecialistId || null,
+      paymentMethod: editPaymentMethod,
+      services: editServices,
+      retailItems: editRetail,
+      discount: Number(editDiscount || 0),
+      tipAmount: Number(editTip || 0),
+    };
 
     try {
       setEditSubmitting(true);
       setLocalError("");
-      const res = await fetch("/api/tickets", {
-        method: "PATCH",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          ticketId: editTarget.id,
-          action: "EDIT_TICKET",
-          customerName: editCustomerName.trim(),
-          customerPhone: editCustomerPhone.trim(),
-          specialistId: editSpecialistId || null,
-          paymentMethod: editPaymentMethod,
-          services: editServices,
-          retailItems: editRetail,
-          discount: Number(editDiscount || 0),
-          tipAmount: Number(editTip || 0),
-          reason: editReason.trim() || "تصحيح بيانات الشيك",
-          ...buildActorPayload(),
-        }),
-      });
-      const data = await res.json();
-      if (data.success) {
-        toast("success", data.message || "تم تعديل الشيك بنجاح");
-        setEditTarget(null);
-        await fetchHistory();
-        if (onRefreshParent) onRefreshParent();
+
+      if (isBigFour) {
+        const res = await fetch("/api/tickets", {
+          method: "PATCH",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            ticketId: editTarget.id,
+            action: "EDIT_TICKET",
+            ...editPayload,
+            reason: editReason.trim() || "تصحيح بيانات الشيك",
+            actorUserId: currentUser.id,
+          }),
+        });
+        const data = await res.json();
+        if (data.success) {
+          toast("success", data.message || "تم تعديل الشيك بنجاح");
+          setEditTarget(null);
+          await fetchHistory();
+          if (onRefreshParent) onRefreshParent();
+        } else {
+          setLocalError(data.error || "تعذر تعديل الشيك");
+        }
       } else {
-        setLocalError(data.error || "تعذر تعديل الشيك");
+        const res = await fetch("/api/approvals", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            requestType: "TICKET_EDIT",
+            branchId: editTarget.branchId || branchId,
+            cashierId: currentUser?.id,
+            cashierName: currentUser?.name || "الكاشير",
+            ticketId: editTarget.id,
+            ticketNumber: editTarget.ticketNumber,
+            customerName: editCustomerName.trim() || editTarget.customerName,
+            originalAmount: Number(editTarget.finalAmount || 0),
+            proposedAmount: editFinalTotal,
+            reason: editReason.trim() || "تصحيح بيانات الشيك بعد الإصدار",
+            payload: editPayload,
+          }),
+        });
+        const data = await res.json();
+        if (data.success) {
+          toast(
+            "info",
+            `🔔 تم إرسال طلب تعديل الشيك #${editTarget.ticketNumber} (${editTarget.finalAmount} ← ${editFinalTotal} ج.م) للأربعة الكبار`
+          );
+          setEditTarget(null);
+          await fetchHistory();
+          if (onRefreshParent) onRefreshParent();
+        } else {
+          setLocalError(data.error || "تعذر إرسال طلب التعديل");
+        }
       }
     } catch {
       setLocalError("تعذر الاتصال بالخادم");
     } finally {
       setEditSubmitting(false);
+    }
+  };
+
+  const handleExecuteApproved = async (reqId: string) => {
+    try {
+      setExecutingReqId(reqId);
+      const res = await fetch("/api/approvals", {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ id: reqId, action: "EXECUTE" }),
+      });
+      const data = await res.json();
+      if (data.success) {
+        toast("success", data.message || "تم التنفيذ بنجاح وتحديث الدرج ✅");
+        await fetchHistory();
+        if (onRefreshParent) onRefreshParent();
+      } else {
+        toast("error", data.error || "تعذر التنفيذ");
+      }
+    } catch {
+      toast("error", "تعذر الاتصال بالخادم");
+    } finally {
+      setExecutingReqId(null);
     }
   };
 
@@ -285,50 +361,14 @@ export default function TicketManagePanel({
     return true;
   });
 
-  const renderBigFourAuthGate = () => {
+  const renderApprovalNoticeBanner = () => {
     if (isBigFour) return null;
     return (
-      <div className="p-3 rounded-2xl bg-amber-500/10 border border-amber-500/35 space-y-2 text-xs">
-        <div className="font-black text-amber-300 flex items-center gap-1.5">
-          <Lock className="w-3.5 h-3.5" />
-          <span>اعتماد أحد الأربعة الكبار مطلوب (المايسترو / كابتن الباشا / مدام شيماء / أحمد بيبو):</span>
-        </div>
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
-          <input
-            type="text"
-            autoComplete="off"
-            readOnly
-            onFocus={(e) => e.target.removeAttribute("readonly")}
-            value={authUsername}
-            onChange={(e) => setAuthUsername(e.target.value)}
-            placeholder="اسم المستخدم"
-            className="py-2 px-2.5 rounded-xl bg-black/60 border border-white/15 text-white font-mono text-[11px]"
-          />
-          <input
-            type="text"
-            autoComplete="off"
-            readOnly
-            onFocus={(e) => e.target.removeAttribute("readonly")}
-            value={authPassword}
-            onChange={(e) => setAuthPassword(e.target.value)}
-            placeholder="كلمة المرور"
-            style={{ WebkitTextSecurity: "disc" } as React.CSSProperties}
-            className="py-2 px-2.5 rounded-xl bg-black/60 border border-white/15 text-white font-mono text-[11px]"
-          />
-          <input
-            type="text"
-            inputMode="numeric"
-            autoComplete="off"
-            readOnly
-            onFocus={(e) => e.target.removeAttribute("readonly")}
-            maxLength={6}
-            value={authPin}
-            onChange={(e) => setAuthPin(e.target.value)}
-            placeholder="PIN"
-            style={{ WebkitTextSecurity: "disc" } as React.CSSProperties}
-            className="py-2 px-2.5 rounded-xl bg-black/60 border border-white/15 text-amber-300 font-mono text-[11px] text-center"
-          />
-        </div>
+      <div className="p-3 rounded-2xl bg-amber-500/10 border border-amber-500/35 text-xs text-amber-200 flex items-center gap-2">
+        <ShieldAlert className="w-4 h-4 text-amber-400 shrink-0" />
+        <span>
+          سيتم إرسال هذا الطلب فوراً كإشعار للأربعة الكبار — وبمجرد الموافقة سيُفتح لكِ زر التنفيذ مباشرة بدون الحاجة لإدخال كلمة مرور.
+        </span>
       </div>
     );
   };
@@ -468,30 +508,62 @@ export default function TicketManagePanel({
                       )}
                     </td>
                     <td className="p-3 text-center">
-                      {!isRefunded ? (
-                        <div className="flex items-center justify-center gap-1.5">
-                          <button
-                            type="button"
-                            onClick={() => openEditModal(t)}
-                            className="py-1.5 px-2.5 rounded-xl bg-sky-500/15 hover:bg-sky-500/25 border border-sky-500/35 text-sky-300 text-[11px] font-black flex items-center gap-1 cursor-pointer"
-                            title="تعديل الشيك بعد الإصدار"
-                          >
-                            <Edit3 className="w-3.5 h-3.5" />
-                            <span>تعديل</span>
-                          </button>
-                          <button
-                            type="button"
-                            onClick={() => openRefundModal(t)}
-                            className="py-1.5 px-2.5 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 border border-rose-500/35 text-rose-300 text-[11px] font-black flex items-center gap-1 cursor-pointer"
-                            title="استرجاع الشيك وخصمه من الدرج"
-                          >
-                            <RotateCcw className="w-3.5 h-3.5" />
-                            <span>استرجاع</span>
-                          </button>
-                        </div>
-                      ) : (
-                        <span className="text-[10px] text-slate-500 font-bold">مقفل مسترجع</span>
-                      )}
+                      {(() => {
+                        if (isRefunded) {
+                          return <span className="text-[10px] text-slate-500 font-bold">مقفل مسترجع</span>;
+                        }
+                        const ticketReq = approvals.find((r) => r.ticketId === t.id);
+                        if (!isBigFour && ticketReq?.status === "PENDING") {
+                          return (
+                            <span className="py-1 px-2.5 rounded-xl bg-amber-500/20 border border-amber-500/40 text-amber-200 text-[10px] font-black inline-block animate-pulse">
+                              ⏳ بانتظار موافقة الأربعة الكبار
+                            </span>
+                          );
+                        }
+                        if (!isBigFour && (ticketReq?.status === "APPROVED" || ticketReq?.status === "MODIFIED")) {
+                          return (
+                            <button
+                              type="button"
+                              disabled={executingReqId === ticketReq.id}
+                              onClick={() => handleExecuteApproved(ticketReq.id)}
+                              className="py-1.5 px-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-[11px] cursor-pointer shadow-md"
+                            >
+                              {executingReqId === ticketReq.id
+                                ? "جاري التنفيذ..."
+                                : `🚀 تنفيذ ${ticketReq.requestType === "TICKET_REFUND" ? "الاسترجاع" : "التعديل"} (معتمد ✓)`}
+                            </button>
+                          );
+                        }
+                        return (
+                          <div className="space-y-1">
+                            <div className="flex items-center justify-center gap-1.5">
+                              <button
+                                type="button"
+                                onClick={() => openEditModal(t)}
+                                className="py-1.5 px-2.5 rounded-xl bg-sky-500/15 hover:bg-sky-500/25 border border-sky-500/35 text-sky-300 text-[11px] font-black flex items-center gap-1 cursor-pointer"
+                                title="تعديل الشيك بعد الإصدار"
+                              >
+                                <Edit3 className="w-3.5 h-3.5" />
+                                <span>تعديل</span>
+                              </button>
+                              <button
+                                type="button"
+                                onClick={() => openRefundModal(t)}
+                                className="py-1.5 px-2.5 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 border border-rose-500/35 text-rose-300 text-[11px] font-black flex items-center gap-1 cursor-pointer"
+                                title="استرجاع الشيك وخصمه من الدرج"
+                              >
+                                <RotateCcw className="w-3.5 h-3.5" />
+                                <span>استرجاع</span>
+                              </button>
+                            </div>
+                            {!isBigFour && ticketReq?.status === "REJECTED" && (
+                              <div className="text-[10px] text-rose-400 font-bold">
+                                ❌ رفضه {ticketReq.reviewedByName}
+                              </div>
+                            )}
+                          </div>
+                        );
+                      })()}
                     </td>
                   </tr>
                 );
@@ -543,7 +615,7 @@ export default function TicketManagePanel({
             )}
 
             <form onSubmit={handleConfirmRefund} className="space-y-3 text-xs">
-              {renderBigFourAuthGate()}
+              {renderApprovalNoticeBanner()}
               <div>
                 <label className="text-slate-300 font-bold block mb-1">سبب استرجاع الشيك *:</label>
                 <input
@@ -577,7 +649,13 @@ export default function TicketManagePanel({
                 className="w-full py-3 rounded-2xl bg-rose-500 hover:bg-rose-400 text-white font-black text-xs cursor-pointer disabled:opacity-50 flex items-center justify-center gap-2"
               >
                 <RotateCcw className="w-4 h-4" />
-                <span>{refundSubmitting ? "جاري الاسترجاع..." : "تأكيد استرجاع الشيك وخصمه من الدرج ↩️"}</span>
+                <span>
+                  {refundSubmitting
+                    ? "جاري المعالجة..."
+                    : isBigFour
+                    ? "تأكيد استرجاع الشيك وخصمه من الدرج ↩️"
+                    : "إرسال طلب الاسترجاع للأربعة الكبار 🔔"}
+                </span>
               </button>
             </form>
           </div>
@@ -615,7 +693,7 @@ export default function TicketManagePanel({
                 </div>
               )}
 
-              {renderBigFourAuthGate()}
+              {renderApprovalNoticeBanner()}
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
@@ -841,7 +919,13 @@ export default function TicketManagePanel({
                 className="w-full py-3 rounded-2xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-black text-xs cursor-pointer disabled:opacity-50 flex items-center justify-center gap-2"
               >
                 <CheckCircle2 className="w-4 h-4" />
-                <span>{editSubmitting ? "جاري الحفظ..." : "اعتماد تعديل الشيك وتحديث الدرج والتقارير ✅"}</span>
+                <span>
+                  {editSubmitting
+                    ? "جاري الحفظ..."
+                    : isBigFour
+                    ? "اعتماد تعديل الشيك وتحديث الدرج والتقارير ✅"
+                    : "إرسال طلب التعديل للأربعة الكبار 🔔"}
+                </span>
               </button>
             </form>
           </div>

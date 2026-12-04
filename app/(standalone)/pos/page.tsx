@@ -300,6 +300,12 @@ export default function CashierPosPage() {
   const [advanceNotes, setAdvanceNotes] = useState<string>("سلفة نقدية من درج الكاشير");
   const [savingAdvance, setSavingAdvance] = useState<boolean>(false);
 
+  // Live Big-Four Approval Requests State (Advance / Refund / Ticket Edit)
+  const [approvalRequests, setApprovalRequests] = useState<any[]>([]);
+  const [executingApprovalId, setExecutingApprovalId] = useState<string | null>(null);
+  const [dismissedApprovalIds, setDismissedApprovalIds] = useState<string[]>([]);
+  const prevApprovalDecidedRef = useRef<number>(-1);
+
   // Quick Treasury / Safe Modal State
   const [showTreasuryModal, setShowTreasuryModal] = useState<boolean>(false);
   const [treasurySummary, setTreasurySummary] = useState<any>(null);
@@ -487,18 +493,20 @@ export default function CashierPosPage() {
     try {
       isFetchingRef.current = true;
       const bq = activeBranchId || "ALL";
-      const [resT, resSpec, resPrepaid, resBk] = await Promise.all([
+      const [resT, resSpec, resPrepaid, resBk, resApp] = await Promise.all([
         fetch(`/api/tickets?branchId=${bq}&activeOnly=true`, { cache: "no-store" }),
         fetch(`/api/specialists?branchId=${bq}`, { cache: "no-store" }),
         fetch(`/api/tickets?branchId=${bq}&status=COMPLETED&limit=40`, { cache: "no-store" }),
         fetch(`/api/bookings?branchId=${bq}`, { cache: "no-store" }),
+        fetch(`/api/approvals?branchId=${bq}&status=PENDING,APPROVED,MODIFIED,REJECTED`, { cache: "no-store" }),
       ]);
 
-      const [dataT, dataSpec, dataPrepaid, dataBk] = await Promise.all([
+      const [dataT, dataSpec, dataPrepaid, dataBk, dataApp] = await Promise.all([
         resT.json(),
         resSpec.json(),
         resPrepaid.json(),
         resBk.json(),
+        resApp.json().catch(() => ({ success: false })),
       ]);
 
       if (dataT.success && dataT.tickets) {
@@ -525,6 +533,17 @@ export default function CashierPosPage() {
       }
       if (dataBk.success && dataBk.bookings) {
         setBookingsList(dataBk.bookings);
+      }
+      if (dataApp?.success && Array.isArray(dataApp.requests)) {
+        setApprovalRequests(dataApp.requests);
+        const decidedCount = dataApp.requests.filter(
+          (r: any) => r.status === "APPROVED" || r.status === "MODIFIED" || r.status === "REJECTED"
+        ).length;
+        if (prevApprovalDecidedRef.current !== -1 && decidedCount > prevApprovalDecidedRef.current) {
+          playAttendanceChime();
+          showToast("info", "🔔 وصلك رد جديد من الأربعة الكبار على طلب معلق!");
+        }
+        prevApprovalDecidedRef.current = decidedCount;
       }
     } catch (e) {
       console.error("Dynamic POS fetch error:", e);
@@ -818,31 +837,85 @@ export default function CashierPosPage() {
     try {
       setSavingAdvance(true);
       const chosen = specialists.find((s) => s.id === advanceSpecId);
-      const res = await fetch("/api/ledgers", {
+      const targetBranchId = chosen?.branchId || (activeBranchId !== "ALL" ? activeBranchId : branches[0]?.id);
+
+      // Big Four execute immediately without waiting for approval
+      if (isOwnerOrGM) {
+        const res = await fetch("/api/ledgers", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            specialistId: advanceSpecId,
+            branchId: targetBranchId,
+            type: "ADVANCE_WITHDRAWAL",
+            amount: Number(advanceAmount),
+            notes: advanceNotes,
+            recordedBy: currentUser?.name || "الكاشير",
+          }),
+        });
+        const data = await res.json();
+        if (data.success) {
+          showToast("success", `تم صرف سلفة نقدية بمبلغ ${advanceAmount} ج.م لـ (${chosen?.name}) وخصمها من الدرج 💸`);
+          setShowAdvanceModal(false);
+          setAdvanceAmount(200);
+          await fetchPosData();
+        } else {
+          showToast("error", data.error || "فشل تسجيل السلفة");
+        }
+        return;
+      }
+
+      // Cashiers submit an ApprovalRequest to the Big Four
+      const res = await fetch("/api/approvals", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
+          requestType: "ADVANCE_REQUEST",
+          branchId: targetBranchId,
+          cashierId: currentUser?.id,
+          cashierName: currentUser?.name || "الكاشير",
           specialistId: advanceSpecId,
-          branchId: chosen?.branchId || (activeBranchId !== "ALL" ? activeBranchId : branches[0]?.id),
-          type: "ADVANCE_WITHDRAWAL",
-          amount: Number(advanceAmount),
-          notes: advanceNotes,
-          recordedBy: currentUser?.name || "الكاشير",
+          specialistName: chosen?.name || "",
+          requestedAmount: Number(advanceAmount),
+          reason: advanceNotes || "سلفة نقدية من درج الكاشير",
         }),
       });
       const data = await res.json();
       if (data.success) {
-        showToast("success", `تم صرف سلفة نقدية بمبلغ ${advanceAmount} ج.م لـ (${chosen?.name}) وخصمها من الدرج 💸`);
+        showToast("info", `🔔 تم إرسال طلب السلفة (${advanceAmount} ج.م لـ ${chosen?.name}) للأربعة الكبار — بانتظار الموافقة`);
         setShowAdvanceModal(false);
         setAdvanceAmount(200);
         await fetchPosData();
       } else {
-        showToast("error", data.error || "فشل تسجيل السلفة");
+        showToast("error", data.error || "فشل إرسال طلب السلفة");
       }
     } catch {
       showToast("error", "تعذر الاتصال بالخادم");
     } finally {
       setSavingAdvance(false);
+    }
+  };
+
+  // Execute a Big-Four-Approved Advance / Refund / Ticket Edit
+  const handleExecuteApproval = async (reqId: string) => {
+    try {
+      setExecutingApprovalId(reqId);
+      const res = await fetch("/api/approvals", {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ id: reqId, action: "EXECUTE" }),
+      });
+      const data = await res.json();
+      if (data.success) {
+        showToast("success", data.message || "✅ تم تنفيذ الطلب المعتمد وتحديث الدرج!");
+        await fetchPosData();
+      } else {
+        showToast("error", data.error || "تعذر تنفيذ الطلب");
+      }
+    } catch {
+      showToast("error", "تعذر الاتصال بالخادم");
+    } finally {
+      setExecutingApprovalId(null);
     }
   };
 
@@ -2472,6 +2545,112 @@ ${servicesText ? `*الخدمات:* \n${servicesText}\n` : ""}${productsText ? `
           </div>
         </div>
       </header>
+
+      {/* LIVE BIG-FOUR APPROVAL STRIP FOR CASHIER (Advance / Refund / Ticket Edit) */}
+      {approvalRequests.filter((r) => !dismissedApprovalIds.includes(r.id)).length > 0 && (
+        <div className="max-w-7xl w-full mx-auto px-4 sm:px-6 pt-3 no-print">
+          <div className="p-3 rounded-2xl bg-[#12121a] border border-amber-500/35 shadow-xl space-y-2 text-xs">
+            <div className="flex items-center justify-between gap-2">
+              <span className="font-black text-amber-300 flex items-center gap-1.5">
+                🔔 متابعة طلبات الموافقة مع الأربعة الكبار (سُلف • استرجاع • تعديل شيك)
+              </span>
+              <span className="text-[10px] text-slate-400">يتم التحديث تلقائياً</span>
+            </div>
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-2">
+              {approvalRequests
+                .filter((r) => !dismissedApprovalIds.includes(r.id))
+                .map((req) => {
+                  const isApproved = req.status === "APPROVED" || req.status === "MODIFIED";
+                  const isRejected = req.status === "REJECTED";
+                  const typeLabel =
+                    req.requestType === "ADVANCE_REQUEST"
+                      ? `💸 سلفة (${req.specialistName || "متخصص"})`
+                      : req.requestType === "TICKET_REFUND"
+                      ? `↩️ استرجاع شيك #${req.ticketNumber || ""}`
+                      : `✏️ تعديل شيك #${req.ticketNumber || ""}`;
+
+                  const amountText =
+                    req.requestType === "ADVANCE_REQUEST"
+                      ? req.status === "MODIFIED" && req.approvedAmount != null
+                        ? `${req.requestedAmount} ← معدل إلى ${req.approvedAmount} ج`
+                        : `${req.approvedAmount ?? req.requestedAmount ?? 0} ج`
+                      : req.requestType === "TICKET_REFUND"
+                      ? `-${req.originalAmount ?? 0} ج`
+                      : `${req.originalAmount ?? 0} ← ${req.proposedAmount ?? 0} ج`;
+
+                  return (
+                    <div
+                      key={`pos-app-${req.id}`}
+                      className={`p-2.5 rounded-xl border flex flex-col justify-between gap-2 ${
+                        isApproved
+                          ? "bg-emerald-500/10 border-emerald-500/45"
+                          : isRejected
+                          ? "bg-rose-500/10 border-rose-500/40"
+                          : "bg-amber-500/10 border-amber-500/30"
+                      }`}
+                    >
+                      <div className="flex items-start justify-between gap-2">
+                        <div>
+                          <div className="font-black text-white">{typeLabel}</div>
+                          <div className="text-[11px] font-mono text-amber-300 font-bold">{amountText}</div>
+                          <div className="text-[10px] text-slate-400 truncate max-w-[230px]">
+                            {req.reason}
+                          </div>
+                        </div>
+                        <span
+                          className={`px-2 py-0.5 rounded-full text-[10px] font-black shrink-0 ${
+                            isApproved
+                              ? "bg-emerald-500/20 text-emerald-300"
+                              : isRejected
+                              ? "bg-rose-500/20 text-rose-300"
+                              : "bg-amber-500/20 text-amber-300 animate-pulse"
+                          }`}
+                        >
+                          {req.status === "MODIFIED"
+                            ? "موافقة بتعديل ✏️"
+                            : isApproved
+                            ? "موافق عليه ✓"
+                            : isRejected
+                            ? "مرفوض ❌"
+                            : "بانتظار الرد ⏳"}
+                        </span>
+                      </div>
+
+                      {isApproved && (
+                        <button
+                          type="button"
+                          disabled={executingApprovalId === req.id}
+                          onClick={() => handleExecuteApproval(req.id)}
+                          className="w-full py-1.5 px-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-[11px] transition cursor-pointer disabled:opacity-50"
+                        >
+                          {executingApprovalId === req.id
+                            ? "جاري التنفيذ..."
+                            : `🚀 تنفيذ وتحديث الدرج (${req.reviewedByName || "الإدارة"} ✓)`}
+                        </button>
+                      )}
+
+                      {isRejected && (
+                        <div className="flex items-center justify-between gap-2 text-[10px] text-rose-300">
+                          <span>
+                            رفض بواسطة: {req.reviewedByName || "الإدارة"}
+                            {req.managerNotes ? ` (${req.managerNotes})` : ""}
+                          </span>
+                          <button
+                            type="button"
+                            onClick={() => setDismissedApprovalIds((prev) => [...prev, req.id])}
+                            className="px-2 py-0.5 rounded-lg bg-white/10 hover:bg-white/20 text-slate-200 cursor-pointer"
+                          >
+                            إخفاء
+                          </button>
+                        </div>
+                      )}
+                    </div>
+                  );
+                })}
+            </div>
+          </div>
+        </div>
+      )}
 
       {/* ─────────────────────────────────────────────────────────────
           2. POS MAIN WORKSPACE (SPLIT: CHAIRS BOARD / CHECKOUT PANEL)
@@ -4929,7 +5108,9 @@ ${servicesText ? `*الخدمات:* \n${servicesText}\n` : ""}${productsText ? `
               </div>
 
               <div className="p-3 rounded-xl bg-amber-500/10 border border-amber-500/20 text-[11px] text-amber-300">
-                ⚡ سيتم خصم هذا المبلغ فورياً من نقدية الدرج الحالية، وتسجيله في كشف حساب المتخصص كحركة سلفة مدينة (-).
+                {isOwnerOrGM
+                  ? "⚡ بصلاحية الأربعة الكبار: سيتم خصم السلفة فوراً من الدرج وتسجيلها في كشف حساب المتخصص."
+                  : "🔔 سيتم إرسال طلب السلفة أولاً للأربعة الكبار للموافقة أو الرفض أو تعديل المبلغ، ثم يظهر لك زر التنفيذ والخصم من الدرج."}
               </div>
 
               <button
@@ -4937,7 +5118,11 @@ ${servicesText ? `*الخدمات:* \n${servicesText}\n` : ""}${productsText ? `
                 disabled={savingAdvance}
                 className="w-full py-3 rounded-2xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-black text-xs transition shadow-lg shadow-sky-500/20 cursor-pointer disabled:opacity-50"
               >
-                {savingAdvance ? "جاري التسجيل..." : "تأكيد صرف السلفة وتحديث الدرج 💸"}
+                {savingAdvance
+                  ? "جاري الإرسال..."
+                  : isOwnerOrGM
+                  ? "تأكيد صرف السلفة وتحديث الدرج 💸"
+                  : "🔔 إرسال طلب السلفة للأربعة الكبار"}
               </button>
             </form>
           </div>

@@ -213,6 +213,13 @@ export default function AdminPage() {
   const [discountRequests, setDiscountRequests] = useState<any[]>([]);
   const [modifyPercentMap, setModifyPercentMap] = useState<Record<string, number>>({});
   const prevPendingDiscountsRef = useRef<number>(-1);
+
+  // Cashier Advance / Ticket Refund / Ticket Edit Approval State
+  const [approvalRequests, setApprovalRequests] = useState<any[]>([]);
+  const [modifyAdvanceAmountMap, setModifyAdvanceAmountMap] = useState<Record<string, number>>({});
+  const [approvalNotesMap, setApprovalNotesMap] = useState<Record<string, string>>({});
+  const [reviewingApprovalId, setReviewingApprovalId] = useState<string | null>(null);
+  const prevPendingApprovalsRef = useRef<number>(-1);
   const [editingBranchCodeId, setEditingBranchCodeId] = useState<string | null>(null);
   const [editingBranchCodeVal, setEditingBranchCodeVal] = useState<string>("");
 
@@ -599,6 +606,7 @@ export default function AdminPage() {
         resShifts,
         resWatchdog,
         resDiscounts,
+        resApprovals,
       ] = await Promise.all([
         fetch("/api/settings"),
         fetch("/api/branches"),
@@ -616,6 +624,7 @@ export default function AdminPage() {
         fetch(`/api/shifts?branchId=${activeBranchId}`),
         fetch(`/api/bookings/watchdog?branchId=${activeBranchId}`),
         fetch(`/api/discounts?branchId=${activeBranchId}`),
+        fetch(`/api/approvals?branchId=${activeBranchId}&status=PENDING`),
       ]);
 
       const [
@@ -635,6 +644,7 @@ export default function AdminPage() {
         dataShifts,
         dataWatchdog,
         dataDiscounts,
+        dataApprovals,
       ] = await Promise.all([
         resSet.json(),
         resB.json(),
@@ -652,6 +662,7 @@ export default function AdminPage() {
         resShifts.json(),
         resWatchdog.json().catch(() => ({ success: false })),
         resDiscounts.json().catch(() => ({ success: false })),
+        resApprovals.json().catch(() => ({ success: false })),
       ]);
 
       if (dataSet.success && dataSet.settings) {
@@ -738,6 +749,16 @@ export default function AdminPage() {
           playWatchdogChime();
         }
         prevPendingDiscountsRef.current = pendingCnt;
+      }
+
+      // Advance / Refund / Ticket Edit Approval Requests (Live for Big Four)
+      if (dataApprovals?.success && Array.isArray(dataApprovals.requests)) {
+        setApprovalRequests(dataApprovals.requests);
+        const pendingAppCnt = dataApprovals.requests.filter((r: any) => r.status === "PENDING").length;
+        if (prevPendingApprovalsRef.current !== -1 && pendingAppCnt > prevPendingApprovalsRef.current) {
+          playWatchdogChime();
+        }
+        prevPendingApprovalsRef.current = pendingAppCnt;
       }
 
       // Chat Data
@@ -1879,6 +1900,45 @@ export default function AdminPage() {
     }
   };
 
+  // Big Four Approval Handler for Advances, Ticket Refunds, and Post-Issue Ticket Edits
+  const handleReviewApprovalRequest = async (
+    reqId: string,
+    decision: "ACCEPT" | "MODIFY" | "REJECT",
+    customAmount?: number
+  ) => {
+    try {
+      setReviewingApprovalId(reqId);
+      const res = await fetch("/api/approvals", {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          id: reqId,
+          decision,
+          actorUserId: currentUser?.id,
+          approvedAmount: customAmount,
+          managerNotes: approvalNotesMap[reqId]?.trim() || undefined,
+        }),
+      });
+      const data = await res.json();
+      if (data.success) {
+        showToast(
+          decision === "REJECT" ? "info" : "success",
+          data.message ||
+            (decision === "REJECT"
+              ? "تم رفض الطلب وإشعار الكاشير ❌"
+              : "✅ تم اعتماد الطلب وإتاحة التنفيذ للكاشير فوراً!")
+        );
+        await loadAllData();
+      } else {
+        showToast("error", data.error || "فشل معالجة طلب الموافقة");
+      }
+    } catch {
+      showToast("error", "تعذر الاتصال بالخادم");
+    } finally {
+      setReviewingApprovalId(null);
+    }
+  };
+
   // Branch Actions
   const handleSaveBranch = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -2329,6 +2389,161 @@ export default function AdminPage() {
                           type="button"
                           onClick={() => handleReviewDiscountRequest(req.id, "REJECT")}
                           className="py-1.5 px-3 rounded-xl bg-rose-600/25 hover:bg-rose-600/40 text-rose-200 border border-rose-500/40 font-bold cursor-pointer"
+                        >
+                          رفض ❌
+                        </button>
+                      </div>
+                    </div>
+                  );
+                })}
+            </div>
+          </div>
+        )}
+
+      {/* ─────────────────────────────────────────────────────────────
+          1.75 LIVE CASHIER ADVANCE / REFUND / TICKET-EDIT APPROVAL BANNER
+         ───────────────────────────────────────────────────────────── */}
+      {canSwitchBranches &&
+        approvalRequests.filter((r) => r.status === "PENDING").length > 0 && (
+          <div className="bg-gradient-to-r from-sky-950/95 via-[#0f172a] to-rose-950/95 text-white px-4 py-3 z-40 border-b-2 border-sky-400 shadow-2xl space-y-2.5 text-xs">
+            <div className="flex items-center justify-between flex-wrap gap-2">
+              <div className="flex items-center gap-2 font-black text-sky-300">
+                <Bell className="w-4 h-4 animate-bounce" />
+                <span>
+                  🛡️ طلبات موافقة الأربعة الكبار (سُلف نقدية • استرجاع شيك • تعديل شيك) بانتظار قرارك (
+                  {approvalRequests.filter((r) => r.status === "PENDING").length})
+                </span>
+              </div>
+              <span className="text-[11px] text-slate-300">
+                بعد قرارك يظهر زر التنفيذ مباشرة عند الكاشير
+              </span>
+            </div>
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-2.5">
+              {approvalRequests
+                .filter((r) => r.status === "PENDING")
+                .map((req) => {
+                  const isAdvance = req.requestType === "ADVANCE_REQUEST";
+                  const isRefund = req.requestType === "TICKET_REFUND";
+                  const chosenAmount =
+                    modifyAdvanceAmountMap[req.id] ?? Number(req.requestedAmount ?? 0);
+                  const isBusy = reviewingApprovalId === req.id;
+
+                  return (
+                    <div
+                      key={`banner-app-${req.id}`}
+                      className={`p-3 rounded-2xl bg-black/60 border space-y-2 ${
+                        isAdvance
+                          ? "border-sky-500/50"
+                          : isRefund
+                          ? "border-rose-500/50"
+                          : "border-cyan-500/50"
+                      }`}
+                    >
+                      <div className="flex flex-wrap items-center justify-between gap-2">
+                        <div>
+                          <span
+                            className={`px-2 py-0.5 rounded-full font-black text-[10px] mr-1 ${
+                              isAdvance
+                                ? "bg-sky-500/20 text-sky-300 border border-sky-500/40"
+                                : isRefund
+                                ? "bg-rose-500/20 text-rose-300 border border-rose-500/40"
+                                : "bg-cyan-500/20 text-cyan-300 border border-cyan-500/40"
+                            }`}
+                          >
+                            {isAdvance
+                              ? "💸 طلب سلفة نقدية"
+                              : isRefund
+                              ? "↩️ استرجاع شيك"
+                              : "✏️ تعديل شيك"}
+                          </span>{" "}
+                          {req.ticketNumber && (
+                            <span className="font-mono font-black text-amber-400">
+                              #{req.ticketNumber}
+                            </span>
+                          )}{" "}
+                          • <strong className="text-white">{req.branch?.name || "الفرع"}</strong> •
+                          الكاشير: <strong className="text-sky-300">{req.cashierName}</strong>
+                        </div>
+                        <span className="py-0.5 px-2.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/40 font-mono font-black">
+                          {isAdvance
+                            ? `طلب: ${req.requestedAmount ?? 0} ج`
+                            : isRefund
+                            ? `-${req.originalAmount ?? 0} ج`
+                            : `${req.originalAmount ?? 0} ← ${req.proposedAmount ?? 0} ج`}
+                        </span>
+                      </div>
+
+                      <div className="text-[11px] text-slate-300 space-y-0.5">
+                        {isAdvance ? (
+                          <div>
+                            المتخصص: <strong className="text-white">{req.specialistName || "—"}</strong>
+                          </div>
+                        ) : (
+                          <div>
+                            العميل: <strong className="text-white">{req.customerName || "—"}</strong>
+                          </div>
+                        )}
+                        <div className="text-slate-400">السبب: {req.reason}</div>
+                      </div>
+
+                      <input
+                        type="text"
+                        value={approvalNotesMap[req.id] || ""}
+                        onChange={(e) =>
+                          setApprovalNotesMap((prev) => ({ ...prev, [req.id]: e.target.value }))
+                        }
+                        placeholder="ملاحظة اختيارية للكاشير (سبب الرفض أو التعديل)..."
+                        className="w-full py-1 px-2.5 rounded-lg bg-black/50 border border-white/10 text-[11px] text-white"
+                      />
+
+                      <div className="flex flex-wrap items-center gap-1.5 pt-0.5">
+                        <button
+                          type="button"
+                          disabled={isBusy}
+                          onClick={() => handleReviewApprovalRequest(req.id, "ACCEPT")}
+                          className="py-1.5 px-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black cursor-pointer disabled:opacity-50"
+                        >
+                          {isAdvance
+                            ? `اعتماد ${req.requestedAmount ?? 0} ج ✅`
+                            : isRefund
+                            ? "اعتماد الاسترجاع ✅"
+                            : "اعتماد التعديل ✅"}
+                        </button>
+
+                        {isAdvance && (
+                          <div className="flex items-center gap-1 bg-black/60 border border-white/15 rounded-xl px-2 py-1">
+                            <span className="text-[10px] text-slate-400">تعديل إلى:</span>
+                            <input
+                              type="number"
+                              min={1}
+                              value={chosenAmount}
+                              onChange={(e) =>
+                                setModifyAdvanceAmountMap((prev) => ({
+                                  ...prev,
+                                  [req.id]: Number(e.target.value),
+                                }))
+                              }
+                              className="w-16 bg-transparent text-amber-300 font-mono font-black text-xs text-center focus:outline-none"
+                            />
+                            <span className="text-[10px] text-slate-400">ج</span>
+                            <button
+                              type="button"
+                              disabled={isBusy || chosenAmount <= 0}
+                              onClick={() =>
+                                handleReviewApprovalRequest(req.id, "MODIFY", chosenAmount)
+                              }
+                              className="py-0.5 px-2 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 font-black text-[10px] cursor-pointer disabled:opacity-50"
+                            >
+                              تعديل واعتماد ✏️
+                            </button>
+                          </div>
+                        )}
+
+                        <button
+                          type="button"
+                          disabled={isBusy}
+                          onClick={() => handleReviewApprovalRequest(req.id, "REJECT")}
+                          className="py-1.5 px-3 rounded-xl bg-rose-600/25 hover:bg-rose-600/40 text-rose-200 border border-rose-500/40 font-bold cursor-pointer disabled:opacity-50"
                         >
                           رفض ❌
                         </button>

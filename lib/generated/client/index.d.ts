@@ -143,6 +143,11 @@ export type OwnerLedgerEntry = $Result.DefaultSelection<Prisma.$OwnerLedgerEntry
  * 
  */
 export type UploadedImage = $Result.DefaultSelection<Prisma.$UploadedImagePayload>
+/**
+ * Model ApprovalRequest
+ * 
+ */
+export type ApprovalRequest = $Result.DefaultSelection<Prisma.$ApprovalRequestPayload>
 
 /**
  * ##  Prisma Client ʲˢ
@@ -524,6 +529,16 @@ export class PrismaClient<
     * ```
     */
   get uploadedImage(): Prisma.UploadedImageDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.approvalRequest`: Exposes CRUD operations for the **ApprovalRequest** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more ApprovalRequests
+    * const approvalRequests = await prisma.approvalRequest.findMany()
+    * ```
+    */
+  get approvalRequest(): Prisma.ApprovalRequestDelegate<ExtArgs, ClientOptions>;
 }
 
 export namespace Prisma {
@@ -996,7 +1011,8 @@ export namespace Prisma {
     BuffetItem: 'BuffetItem',
     BuffetOrder: 'BuffetOrder',
     OwnerLedgerEntry: 'OwnerLedgerEntry',
-    UploadedImage: 'UploadedImage'
+    UploadedImage: 'UploadedImage',
+    ApprovalRequest: 'ApprovalRequest'
   };
 
   export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -1012,7 +1028,7 @@ export namespace Prisma {
       omit: GlobalOmitOptions
     }
     meta: {
-      modelProps: "branch" | "user" | "specialist" | "service" | "customer" | "booking" | "ticket" | "product" | "specialistLedger" | "systemSettings" | "offer" | "chatMessage" | "cashShift" | "treasuryExpense" | "attendanceRecord" | "stockPurchase" | "stockTransfer" | "materialConsumptionLog" | "securityCamera" | "staffDossier" | "jobApplication" | "discountRequest" | "buffetItem" | "buffetOrder" | "ownerLedgerEntry" | "uploadedImage"
+      modelProps: "branch" | "user" | "specialist" | "service" | "customer" | "booking" | "ticket" | "product" | "specialistLedger" | "systemSettings" | "offer" | "chatMessage" | "cashShift" | "treasuryExpense" | "attendanceRecord" | "stockPurchase" | "stockTransfer" | "materialConsumptionLog" | "securityCamera" | "staffDossier" | "jobApplication" | "discountRequest" | "buffetItem" | "buffetOrder" | "ownerLedgerEntry" | "uploadedImage" | "approvalRequest"
       txIsolationLevel: Prisma.TransactionIsolationLevel
     }
     model: {
@@ -2940,6 +2956,80 @@ export namespace Prisma {
           }
         }
       }
+      ApprovalRequest: {
+        payload: Prisma.$ApprovalRequestPayload<ExtArgs>
+        fields: Prisma.ApprovalRequestFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.ApprovalRequestFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ApprovalRequestPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.ApprovalRequestFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ApprovalRequestPayload>
+          }
+          findFirst: {
+            args: Prisma.ApprovalRequestFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ApprovalRequestPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.ApprovalRequestFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ApprovalRequestPayload>
+          }
+          findMany: {
+            args: Prisma.ApprovalRequestFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ApprovalRequestPayload>[]
+          }
+          create: {
+            args: Prisma.ApprovalRequestCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ApprovalRequestPayload>
+          }
+          createMany: {
+            args: Prisma.ApprovalRequestCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.ApprovalRequestCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ApprovalRequestPayload>[]
+          }
+          delete: {
+            args: Prisma.ApprovalRequestDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ApprovalRequestPayload>
+          }
+          update: {
+            args: Prisma.ApprovalRequestUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ApprovalRequestPayload>
+          }
+          deleteMany: {
+            args: Prisma.ApprovalRequestDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.ApprovalRequestUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.ApprovalRequestUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ApprovalRequestPayload>[]
+          }
+          upsert: {
+            args: Prisma.ApprovalRequestUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ApprovalRequestPayload>
+          }
+          aggregate: {
+            args: Prisma.ApprovalRequestAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateApprovalRequest>
+          }
+          groupBy: {
+            args: Prisma.ApprovalRequestGroupByArgs<ExtArgs>
+            result: $Utils.Optional<ApprovalRequestGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.ApprovalRequestCountArgs<ExtArgs>
+            result: $Utils.Optional<ApprovalRequestCountAggregateOutputType> | number
+          }
+        }
+      }
     }
   } & {
     other: {
@@ -3089,6 +3179,7 @@ export namespace Prisma {
     buffetOrder?: BuffetOrderOmit
     ownerLedgerEntry?: OwnerLedgerEntryOmit
     uploadedImage?: UploadedImageOmit
+    approvalRequest?: ApprovalRequestOmit
   }
 
   /* Types for Logging */
@@ -3185,6 +3276,7 @@ export namespace Prisma {
     cameras: number
     staffDossiers: number
     discountRequests: number
+    approvalRequests: number
     buffetOrders: number
     ownerLedgerEntries: number
   }
@@ -3206,6 +3298,7 @@ export namespace Prisma {
     cameras?: boolean | BranchCountOutputTypeCountCamerasArgs
     staffDossiers?: boolean | BranchCountOutputTypeCountStaffDossiersArgs
     discountRequests?: boolean | BranchCountOutputTypeCountDiscountRequestsArgs
+    approvalRequests?: boolean | BranchCountOutputTypeCountApprovalRequestsArgs
     buffetOrders?: boolean | BranchCountOutputTypeCountBuffetOrdersArgs
     ownerLedgerEntries?: boolean | BranchCountOutputTypeCountOwnerLedgerEntriesArgs
   }
@@ -3331,6 +3424,13 @@ export namespace Prisma {
    */
   export type BranchCountOutputTypeCountDiscountRequestsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: DiscountRequestWhereInput
+  }
+
+  /**
+   * BranchCountOutputType without action
+   */
+  export type BranchCountOutputTypeCountApprovalRequestsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: ApprovalRequestWhereInput
   }
 
   /**
@@ -3772,6 +3872,7 @@ export namespace Prisma {
     cameras?: boolean | Branch$camerasArgs<ExtArgs>
     staffDossiers?: boolean | Branch$staffDossiersArgs<ExtArgs>
     discountRequests?: boolean | Branch$discountRequestsArgs<ExtArgs>
+    approvalRequests?: boolean | Branch$approvalRequestsArgs<ExtArgs>
     buffetOrders?: boolean | Branch$buffetOrdersArgs<ExtArgs>
     ownerLedgerEntries?: boolean | Branch$ownerLedgerEntriesArgs<ExtArgs>
     _count?: boolean | BranchCountOutputTypeDefaultArgs<ExtArgs>
@@ -3834,6 +3935,7 @@ export namespace Prisma {
     cameras?: boolean | Branch$camerasArgs<ExtArgs>
     staffDossiers?: boolean | Branch$staffDossiersArgs<ExtArgs>
     discountRequests?: boolean | Branch$discountRequestsArgs<ExtArgs>
+    approvalRequests?: boolean | Branch$approvalRequestsArgs<ExtArgs>
     buffetOrders?: boolean | Branch$buffetOrdersArgs<ExtArgs>
     ownerLedgerEntries?: boolean | Branch$ownerLedgerEntriesArgs<ExtArgs>
     _count?: boolean | BranchCountOutputTypeDefaultArgs<ExtArgs>
@@ -3860,6 +3962,7 @@ export namespace Prisma {
       cameras: Prisma.$SecurityCameraPayload<ExtArgs>[]
       staffDossiers: Prisma.$StaffDossierPayload<ExtArgs>[]
       discountRequests: Prisma.$DiscountRequestPayload<ExtArgs>[]
+      approvalRequests: Prisma.$ApprovalRequestPayload<ExtArgs>[]
       buffetOrders: Prisma.$BuffetOrderPayload<ExtArgs>[]
       ownerLedgerEntries: Prisma.$OwnerLedgerEntryPayload<ExtArgs>[]
     }
@@ -4284,6 +4387,7 @@ export namespace Prisma {
     cameras<T extends Branch$camerasArgs<ExtArgs> = {}>(args?: Subset<T, Branch$camerasArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$SecurityCameraPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     staffDossiers<T extends Branch$staffDossiersArgs<ExtArgs> = {}>(args?: Subset<T, Branch$staffDossiersArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$StaffDossierPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     discountRequests<T extends Branch$discountRequestsArgs<ExtArgs> = {}>(args?: Subset<T, Branch$discountRequestsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$DiscountRequestPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    approvalRequests<T extends Branch$approvalRequestsArgs<ExtArgs> = {}>(args?: Subset<T, Branch$approvalRequestsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ApprovalRequestPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     buffetOrders<T extends Branch$buffetOrdersArgs<ExtArgs> = {}>(args?: Subset<T, Branch$buffetOrdersArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$BuffetOrderPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     ownerLedgerEntries<T extends Branch$ownerLedgerEntriesArgs<ExtArgs> = {}>(args?: Subset<T, Branch$ownerLedgerEntriesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$OwnerLedgerEntryPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     /**
@@ -5099,6 +5203,30 @@ export namespace Prisma {
     take?: number
     skip?: number
     distinct?: DiscountRequestScalarFieldEnum | DiscountRequestScalarFieldEnum[]
+  }
+
+  /**
+   * Branch.approvalRequests
+   */
+  export type Branch$approvalRequestsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ApprovalRequest
+     */
+    select?: ApprovalRequestSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ApprovalRequest
+     */
+    omit?: ApprovalRequestOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ApprovalRequestInclude<ExtArgs> | null
+    where?: ApprovalRequestWhereInput
+    orderBy?: ApprovalRequestOrderByWithRelationInput | ApprovalRequestOrderByWithRelationInput[]
+    cursor?: ApprovalRequestWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: ApprovalRequestScalarFieldEnum | ApprovalRequestScalarFieldEnum[]
   }
 
   /**
@@ -37030,6 +37158,1362 @@ export namespace Prisma {
 
 
   /**
+   * Model ApprovalRequest
+   */
+
+  export type AggregateApprovalRequest = {
+    _count: ApprovalRequestCountAggregateOutputType | null
+    _avg: ApprovalRequestAvgAggregateOutputType | null
+    _sum: ApprovalRequestSumAggregateOutputType | null
+    _min: ApprovalRequestMinAggregateOutputType | null
+    _max: ApprovalRequestMaxAggregateOutputType | null
+  }
+
+  export type ApprovalRequestAvgAggregateOutputType = {
+    originalAmount: number | null
+    proposedAmount: number | null
+    requestedAmount: number | null
+    approvedAmount: number | null
+  }
+
+  export type ApprovalRequestSumAggregateOutputType = {
+    originalAmount: number | null
+    proposedAmount: number | null
+    requestedAmount: number | null
+    approvedAmount: number | null
+  }
+
+  export type ApprovalRequestMinAggregateOutputType = {
+    id: string | null
+    requestType: string | null
+    branchId: string | null
+    cashierId: string | null
+    cashierName: string | null
+    ticketId: string | null
+    ticketNumber: string | null
+    customerName: string | null
+    originalAmount: number | null
+    proposedAmount: number | null
+    specialistId: string | null
+    specialistName: string | null
+    requestedAmount: number | null
+    approvedAmount: number | null
+    reason: string | null
+    payload: string | null
+    status: string | null
+    reviewedByUserId: string | null
+    reviewedByName: string | null
+    managerNotes: string | null
+    reviewedAt: Date | null
+    executedAt: Date | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type ApprovalRequestMaxAggregateOutputType = {
+    id: string | null
+    requestType: string | null
+    branchId: string | null
+    cashierId: string | null
+    cashierName: string | null
+    ticketId: string | null
+    ticketNumber: string | null
+    customerName: string | null
+    originalAmount: number | null
+    proposedAmount: number | null
+    specialistId: string | null
+    specialistName: string | null
+    requestedAmount: number | null
+    approvedAmount: number | null
+    reason: string | null
+    payload: string | null
+    status: string | null
+    reviewedByUserId: string | null
+    reviewedByName: string | null
+    managerNotes: string | null
+    reviewedAt: Date | null
+    executedAt: Date | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type ApprovalRequestCountAggregateOutputType = {
+    id: number
+    requestType: number
+    branchId: number
+    cashierId: number
+    cashierName: number
+    ticketId: number
+    ticketNumber: number
+    customerName: number
+    originalAmount: number
+    proposedAmount: number
+    specialistId: number
+    specialistName: number
+    requestedAmount: number
+    approvedAmount: number
+    reason: number
+    payload: number
+    status: number
+    reviewedByUserId: number
+    reviewedByName: number
+    managerNotes: number
+    reviewedAt: number
+    executedAt: number
+    createdAt: number
+    updatedAt: number
+    _all: number
+  }
+
+
+  export type ApprovalRequestAvgAggregateInputType = {
+    originalAmount?: true
+    proposedAmount?: true
+    requestedAmount?: true
+    approvedAmount?: true
+  }
+
+  export type ApprovalRequestSumAggregateInputType = {
+    originalAmount?: true
+    proposedAmount?: true
+    requestedAmount?: true
+    approvedAmount?: true
+  }
+
+  export type ApprovalRequestMinAggregateInputType = {
+    id?: true
+    requestType?: true
+    branchId?: true
+    cashierId?: true
+    cashierName?: true
+    ticketId?: true
+    ticketNumber?: true
+    customerName?: true
+    originalAmount?: true
+    proposedAmount?: true
+    specialistId?: true
+    specialistName?: true
+    requestedAmount?: true
+    approvedAmount?: true
+    reason?: true
+    payload?: true
+    status?: true
+    reviewedByUserId?: true
+    reviewedByName?: true
+    managerNotes?: true
+    reviewedAt?: true
+    executedAt?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type ApprovalRequestMaxAggregateInputType = {
+    id?: true
+    requestType?: true
+    branchId?: true
+    cashierId?: true
+    cashierName?: true
+    ticketId?: true
+    ticketNumber?: true
+    customerName?: true
+    originalAmount?: true
+    proposedAmount?: true
+    specialistId?: true
+    specialistName?: true
+    requestedAmount?: true
+    approvedAmount?: true
+    reason?: true
+    payload?: true
+    status?: true
+    reviewedByUserId?: true
+    reviewedByName?: true
+    managerNotes?: true
+    reviewedAt?: true
+    executedAt?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type ApprovalRequestCountAggregateInputType = {
+    id?: true
+    requestType?: true
+    branchId?: true
+    cashierId?: true
+    cashierName?: true
+    ticketId?: true
+    ticketNumber?: true
+    customerName?: true
+    originalAmount?: true
+    proposedAmount?: true
+    specialistId?: true
+    specialistName?: true
+    requestedAmount?: true
+    approvedAmount?: true
+    reason?: true
+    payload?: true
+    status?: true
+    reviewedByUserId?: true
+    reviewedByName?: true
+    managerNotes?: true
+    reviewedAt?: true
+    executedAt?: true
+    createdAt?: true
+    updatedAt?: true
+    _all?: true
+  }
+
+  export type ApprovalRequestAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which ApprovalRequest to aggregate.
+     */
+    where?: ApprovalRequestWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of ApprovalRequests to fetch.
+     */
+    orderBy?: ApprovalRequestOrderByWithRelationInput | ApprovalRequestOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: ApprovalRequestWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` ApprovalRequests from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` ApprovalRequests.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned ApprovalRequests
+    **/
+    _count?: true | ApprovalRequestCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: ApprovalRequestAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: ApprovalRequestSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: ApprovalRequestMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: ApprovalRequestMaxAggregateInputType
+  }
+
+  export type GetApprovalRequestAggregateType<T extends ApprovalRequestAggregateArgs> = {
+        [P in keyof T & keyof AggregateApprovalRequest]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateApprovalRequest[P]>
+      : GetScalarType<T[P], AggregateApprovalRequest[P]>
+  }
+
+
+
+
+  export type ApprovalRequestGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: ApprovalRequestWhereInput
+    orderBy?: ApprovalRequestOrderByWithAggregationInput | ApprovalRequestOrderByWithAggregationInput[]
+    by: ApprovalRequestScalarFieldEnum[] | ApprovalRequestScalarFieldEnum
+    having?: ApprovalRequestScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: ApprovalRequestCountAggregateInputType | true
+    _avg?: ApprovalRequestAvgAggregateInputType
+    _sum?: ApprovalRequestSumAggregateInputType
+    _min?: ApprovalRequestMinAggregateInputType
+    _max?: ApprovalRequestMaxAggregateInputType
+  }
+
+  export type ApprovalRequestGroupByOutputType = {
+    id: string
+    requestType: string
+    branchId: string
+    cashierId: string | null
+    cashierName: string
+    ticketId: string | null
+    ticketNumber: string | null
+    customerName: string | null
+    originalAmount: number | null
+    proposedAmount: number | null
+    specialistId: string | null
+    specialistName: string | null
+    requestedAmount: number | null
+    approvedAmount: number | null
+    reason: string
+    payload: string
+    status: string
+    reviewedByUserId: string | null
+    reviewedByName: string | null
+    managerNotes: string | null
+    reviewedAt: Date | null
+    executedAt: Date | null
+    createdAt: Date
+    updatedAt: Date
+    _count: ApprovalRequestCountAggregateOutputType | null
+    _avg: ApprovalRequestAvgAggregateOutputType | null
+    _sum: ApprovalRequestSumAggregateOutputType | null
+    _min: ApprovalRequestMinAggregateOutputType | null
+    _max: ApprovalRequestMaxAggregateOutputType | null
+  }
+
+  type GetApprovalRequestGroupByPayload<T extends ApprovalRequestGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<ApprovalRequestGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof ApprovalRequestGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], ApprovalRequestGroupByOutputType[P]>
+            : GetScalarType<T[P], ApprovalRequestGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type ApprovalRequestSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    requestType?: boolean
+    branchId?: boolean
+    cashierId?: boolean
+    cashierName?: boolean
+    ticketId?: boolean
+    ticketNumber?: boolean
+    customerName?: boolean
+    originalAmount?: boolean
+    proposedAmount?: boolean
+    specialistId?: boolean
+    specialistName?: boolean
+    requestedAmount?: boolean
+    approvedAmount?: boolean
+    reason?: boolean
+    payload?: boolean
+    status?: boolean
+    reviewedByUserId?: boolean
+    reviewedByName?: boolean
+    managerNotes?: boolean
+    reviewedAt?: boolean
+    executedAt?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    branch?: boolean | BranchDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["approvalRequest"]>
+
+  export type ApprovalRequestSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    requestType?: boolean
+    branchId?: boolean
+    cashierId?: boolean
+    cashierName?: boolean
+    ticketId?: boolean
+    ticketNumber?: boolean
+    customerName?: boolean
+    originalAmount?: boolean
+    proposedAmount?: boolean
+    specialistId?: boolean
+    specialistName?: boolean
+    requestedAmount?: boolean
+    approvedAmount?: boolean
+    reason?: boolean
+    payload?: boolean
+    status?: boolean
+    reviewedByUserId?: boolean
+    reviewedByName?: boolean
+    managerNotes?: boolean
+    reviewedAt?: boolean
+    executedAt?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    branch?: boolean | BranchDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["approvalRequest"]>
+
+  export type ApprovalRequestSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    requestType?: boolean
+    branchId?: boolean
+    cashierId?: boolean
+    cashierName?: boolean
+    ticketId?: boolean
+    ticketNumber?: boolean
+    customerName?: boolean
+    originalAmount?: boolean
+    proposedAmount?: boolean
+    specialistId?: boolean
+    specialistName?: boolean
+    requestedAmount?: boolean
+    approvedAmount?: boolean
+    reason?: boolean
+    payload?: boolean
+    status?: boolean
+    reviewedByUserId?: boolean
+    reviewedByName?: boolean
+    managerNotes?: boolean
+    reviewedAt?: boolean
+    executedAt?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    branch?: boolean | BranchDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["approvalRequest"]>
+
+  export type ApprovalRequestSelectScalar = {
+    id?: boolean
+    requestType?: boolean
+    branchId?: boolean
+    cashierId?: boolean
+    cashierName?: boolean
+    ticketId?: boolean
+    ticketNumber?: boolean
+    customerName?: boolean
+    originalAmount?: boolean
+    proposedAmount?: boolean
+    specialistId?: boolean
+    specialistName?: boolean
+    requestedAmount?: boolean
+    approvedAmount?: boolean
+    reason?: boolean
+    payload?: boolean
+    status?: boolean
+    reviewedByUserId?: boolean
+    reviewedByName?: boolean
+    managerNotes?: boolean
+    reviewedAt?: boolean
+    executedAt?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+  }
+
+  export type ApprovalRequestOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "requestType" | "branchId" | "cashierId" | "cashierName" | "ticketId" | "ticketNumber" | "customerName" | "originalAmount" | "proposedAmount" | "specialistId" | "specialistName" | "requestedAmount" | "approvedAmount" | "reason" | "payload" | "status" | "reviewedByUserId" | "reviewedByName" | "managerNotes" | "reviewedAt" | "executedAt" | "createdAt" | "updatedAt", ExtArgs["result"]["approvalRequest"]>
+  export type ApprovalRequestInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    branch?: boolean | BranchDefaultArgs<ExtArgs>
+  }
+  export type ApprovalRequestIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    branch?: boolean | BranchDefaultArgs<ExtArgs>
+  }
+  export type ApprovalRequestIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    branch?: boolean | BranchDefaultArgs<ExtArgs>
+  }
+
+  export type $ApprovalRequestPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "ApprovalRequest"
+    objects: {
+      branch: Prisma.$BranchPayload<ExtArgs>
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      requestType: string
+      branchId: string
+      cashierId: string | null
+      cashierName: string
+      ticketId: string | null
+      ticketNumber: string | null
+      customerName: string | null
+      originalAmount: number | null
+      proposedAmount: number | null
+      specialistId: string | null
+      specialistName: string | null
+      requestedAmount: number | null
+      approvedAmount: number | null
+      reason: string
+      payload: string
+      status: string
+      reviewedByUserId: string | null
+      reviewedByName: string | null
+      managerNotes: string | null
+      reviewedAt: Date | null
+      executedAt: Date | null
+      createdAt: Date
+      updatedAt: Date
+    }, ExtArgs["result"]["approvalRequest"]>
+    composites: {}
+  }
+
+  type ApprovalRequestGetPayload<S extends boolean | null | undefined | ApprovalRequestDefaultArgs> = $Result.GetResult<Prisma.$ApprovalRequestPayload, S>
+
+  type ApprovalRequestCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<ApprovalRequestFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: ApprovalRequestCountAggregateInputType | true
+    }
+
+  export interface ApprovalRequestDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['ApprovalRequest'], meta: { name: 'ApprovalRequest' } }
+    /**
+     * Find zero or one ApprovalRequest that matches the filter.
+     * @param {ApprovalRequestFindUniqueArgs} args - Arguments to find a ApprovalRequest
+     * @example
+     * // Get one ApprovalRequest
+     * const approvalRequest = await prisma.approvalRequest.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends ApprovalRequestFindUniqueArgs>(args: SelectSubset<T, ApprovalRequestFindUniqueArgs<ExtArgs>>): Prisma__ApprovalRequestClient<$Result.GetResult<Prisma.$ApprovalRequestPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one ApprovalRequest that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {ApprovalRequestFindUniqueOrThrowArgs} args - Arguments to find a ApprovalRequest
+     * @example
+     * // Get one ApprovalRequest
+     * const approvalRequest = await prisma.approvalRequest.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends ApprovalRequestFindUniqueOrThrowArgs>(args: SelectSubset<T, ApprovalRequestFindUniqueOrThrowArgs<ExtArgs>>): Prisma__ApprovalRequestClient<$Result.GetResult<Prisma.$ApprovalRequestPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first ApprovalRequest that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ApprovalRequestFindFirstArgs} args - Arguments to find a ApprovalRequest
+     * @example
+     * // Get one ApprovalRequest
+     * const approvalRequest = await prisma.approvalRequest.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends ApprovalRequestFindFirstArgs>(args?: SelectSubset<T, ApprovalRequestFindFirstArgs<ExtArgs>>): Prisma__ApprovalRequestClient<$Result.GetResult<Prisma.$ApprovalRequestPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first ApprovalRequest that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ApprovalRequestFindFirstOrThrowArgs} args - Arguments to find a ApprovalRequest
+     * @example
+     * // Get one ApprovalRequest
+     * const approvalRequest = await prisma.approvalRequest.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends ApprovalRequestFindFirstOrThrowArgs>(args?: SelectSubset<T, ApprovalRequestFindFirstOrThrowArgs<ExtArgs>>): Prisma__ApprovalRequestClient<$Result.GetResult<Prisma.$ApprovalRequestPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more ApprovalRequests that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ApprovalRequestFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all ApprovalRequests
+     * const approvalRequests = await prisma.approvalRequest.findMany()
+     * 
+     * // Get first 10 ApprovalRequests
+     * const approvalRequests = await prisma.approvalRequest.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const approvalRequestWithIdOnly = await prisma.approvalRequest.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends ApprovalRequestFindManyArgs>(args?: SelectSubset<T, ApprovalRequestFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ApprovalRequestPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a ApprovalRequest.
+     * @param {ApprovalRequestCreateArgs} args - Arguments to create a ApprovalRequest.
+     * @example
+     * // Create one ApprovalRequest
+     * const ApprovalRequest = await prisma.approvalRequest.create({
+     *   data: {
+     *     // ... data to create a ApprovalRequest
+     *   }
+     * })
+     * 
+     */
+    create<T extends ApprovalRequestCreateArgs>(args: SelectSubset<T, ApprovalRequestCreateArgs<ExtArgs>>): Prisma__ApprovalRequestClient<$Result.GetResult<Prisma.$ApprovalRequestPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many ApprovalRequests.
+     * @param {ApprovalRequestCreateManyArgs} args - Arguments to create many ApprovalRequests.
+     * @example
+     * // Create many ApprovalRequests
+     * const approvalRequest = await prisma.approvalRequest.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends ApprovalRequestCreateManyArgs>(args?: SelectSubset<T, ApprovalRequestCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many ApprovalRequests and returns the data saved in the database.
+     * @param {ApprovalRequestCreateManyAndReturnArgs} args - Arguments to create many ApprovalRequests.
+     * @example
+     * // Create many ApprovalRequests
+     * const approvalRequest = await prisma.approvalRequest.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many ApprovalRequests and only return the `id`
+     * const approvalRequestWithIdOnly = await prisma.approvalRequest.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends ApprovalRequestCreateManyAndReturnArgs>(args?: SelectSubset<T, ApprovalRequestCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ApprovalRequestPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a ApprovalRequest.
+     * @param {ApprovalRequestDeleteArgs} args - Arguments to delete one ApprovalRequest.
+     * @example
+     * // Delete one ApprovalRequest
+     * const ApprovalRequest = await prisma.approvalRequest.delete({
+     *   where: {
+     *     // ... filter to delete one ApprovalRequest
+     *   }
+     * })
+     * 
+     */
+    delete<T extends ApprovalRequestDeleteArgs>(args: SelectSubset<T, ApprovalRequestDeleteArgs<ExtArgs>>): Prisma__ApprovalRequestClient<$Result.GetResult<Prisma.$ApprovalRequestPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one ApprovalRequest.
+     * @param {ApprovalRequestUpdateArgs} args - Arguments to update one ApprovalRequest.
+     * @example
+     * // Update one ApprovalRequest
+     * const approvalRequest = await prisma.approvalRequest.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends ApprovalRequestUpdateArgs>(args: SelectSubset<T, ApprovalRequestUpdateArgs<ExtArgs>>): Prisma__ApprovalRequestClient<$Result.GetResult<Prisma.$ApprovalRequestPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more ApprovalRequests.
+     * @param {ApprovalRequestDeleteManyArgs} args - Arguments to filter ApprovalRequests to delete.
+     * @example
+     * // Delete a few ApprovalRequests
+     * const { count } = await prisma.approvalRequest.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends ApprovalRequestDeleteManyArgs>(args?: SelectSubset<T, ApprovalRequestDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more ApprovalRequests.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ApprovalRequestUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many ApprovalRequests
+     * const approvalRequest = await prisma.approvalRequest.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends ApprovalRequestUpdateManyArgs>(args: SelectSubset<T, ApprovalRequestUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more ApprovalRequests and returns the data updated in the database.
+     * @param {ApprovalRequestUpdateManyAndReturnArgs} args - Arguments to update many ApprovalRequests.
+     * @example
+     * // Update many ApprovalRequests
+     * const approvalRequest = await prisma.approvalRequest.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more ApprovalRequests and only return the `id`
+     * const approvalRequestWithIdOnly = await prisma.approvalRequest.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends ApprovalRequestUpdateManyAndReturnArgs>(args: SelectSubset<T, ApprovalRequestUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ApprovalRequestPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one ApprovalRequest.
+     * @param {ApprovalRequestUpsertArgs} args - Arguments to update or create a ApprovalRequest.
+     * @example
+     * // Update or create a ApprovalRequest
+     * const approvalRequest = await prisma.approvalRequest.upsert({
+     *   create: {
+     *     // ... data to create a ApprovalRequest
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the ApprovalRequest we want to update
+     *   }
+     * })
+     */
+    upsert<T extends ApprovalRequestUpsertArgs>(args: SelectSubset<T, ApprovalRequestUpsertArgs<ExtArgs>>): Prisma__ApprovalRequestClient<$Result.GetResult<Prisma.$ApprovalRequestPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of ApprovalRequests.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ApprovalRequestCountArgs} args - Arguments to filter ApprovalRequests to count.
+     * @example
+     * // Count the number of ApprovalRequests
+     * const count = await prisma.approvalRequest.count({
+     *   where: {
+     *     // ... the filter for the ApprovalRequests we want to count
+     *   }
+     * })
+    **/
+    count<T extends ApprovalRequestCountArgs>(
+      args?: Subset<T, ApprovalRequestCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], ApprovalRequestCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a ApprovalRequest.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ApprovalRequestAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends ApprovalRequestAggregateArgs>(args: Subset<T, ApprovalRequestAggregateArgs>): Prisma.PrismaPromise<GetApprovalRequestAggregateType<T>>
+
+    /**
+     * Group by ApprovalRequest.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ApprovalRequestGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends ApprovalRequestGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: ApprovalRequestGroupByArgs['orderBy'] }
+        : { orderBy?: ApprovalRequestGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, ApprovalRequestGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetApprovalRequestGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the ApprovalRequest model
+   */
+  readonly fields: ApprovalRequestFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for ApprovalRequest.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__ApprovalRequestClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    branch<T extends BranchDefaultArgs<ExtArgs> = {}>(args?: Subset<T, BranchDefaultArgs<ExtArgs>>): Prisma__BranchClient<$Result.GetResult<Prisma.$BranchPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the ApprovalRequest model
+   */
+  interface ApprovalRequestFieldRefs {
+    readonly id: FieldRef<"ApprovalRequest", 'String'>
+    readonly requestType: FieldRef<"ApprovalRequest", 'String'>
+    readonly branchId: FieldRef<"ApprovalRequest", 'String'>
+    readonly cashierId: FieldRef<"ApprovalRequest", 'String'>
+    readonly cashierName: FieldRef<"ApprovalRequest", 'String'>
+    readonly ticketId: FieldRef<"ApprovalRequest", 'String'>
+    readonly ticketNumber: FieldRef<"ApprovalRequest", 'String'>
+    readonly customerName: FieldRef<"ApprovalRequest", 'String'>
+    readonly originalAmount: FieldRef<"ApprovalRequest", 'Float'>
+    readonly proposedAmount: FieldRef<"ApprovalRequest", 'Float'>
+    readonly specialistId: FieldRef<"ApprovalRequest", 'String'>
+    readonly specialistName: FieldRef<"ApprovalRequest", 'String'>
+    readonly requestedAmount: FieldRef<"ApprovalRequest", 'Float'>
+    readonly approvedAmount: FieldRef<"ApprovalRequest", 'Float'>
+    readonly reason: FieldRef<"ApprovalRequest", 'String'>
+    readonly payload: FieldRef<"ApprovalRequest", 'String'>
+    readonly status: FieldRef<"ApprovalRequest", 'String'>
+    readonly reviewedByUserId: FieldRef<"ApprovalRequest", 'String'>
+    readonly reviewedByName: FieldRef<"ApprovalRequest", 'String'>
+    readonly managerNotes: FieldRef<"ApprovalRequest", 'String'>
+    readonly reviewedAt: FieldRef<"ApprovalRequest", 'DateTime'>
+    readonly executedAt: FieldRef<"ApprovalRequest", 'DateTime'>
+    readonly createdAt: FieldRef<"ApprovalRequest", 'DateTime'>
+    readonly updatedAt: FieldRef<"ApprovalRequest", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * ApprovalRequest findUnique
+   */
+  export type ApprovalRequestFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ApprovalRequest
+     */
+    select?: ApprovalRequestSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ApprovalRequest
+     */
+    omit?: ApprovalRequestOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ApprovalRequestInclude<ExtArgs> | null
+    /**
+     * Filter, which ApprovalRequest to fetch.
+     */
+    where: ApprovalRequestWhereUniqueInput
+  }
+
+  /**
+   * ApprovalRequest findUniqueOrThrow
+   */
+  export type ApprovalRequestFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ApprovalRequest
+     */
+    select?: ApprovalRequestSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ApprovalRequest
+     */
+    omit?: ApprovalRequestOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ApprovalRequestInclude<ExtArgs> | null
+    /**
+     * Filter, which ApprovalRequest to fetch.
+     */
+    where: ApprovalRequestWhereUniqueInput
+  }
+
+  /**
+   * ApprovalRequest findFirst
+   */
+  export type ApprovalRequestFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ApprovalRequest
+     */
+    select?: ApprovalRequestSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ApprovalRequest
+     */
+    omit?: ApprovalRequestOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ApprovalRequestInclude<ExtArgs> | null
+    /**
+     * Filter, which ApprovalRequest to fetch.
+     */
+    where?: ApprovalRequestWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of ApprovalRequests to fetch.
+     */
+    orderBy?: ApprovalRequestOrderByWithRelationInput | ApprovalRequestOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for ApprovalRequests.
+     */
+    cursor?: ApprovalRequestWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` ApprovalRequests from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` ApprovalRequests.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of ApprovalRequests.
+     */
+    distinct?: ApprovalRequestScalarFieldEnum | ApprovalRequestScalarFieldEnum[]
+  }
+
+  /**
+   * ApprovalRequest findFirstOrThrow
+   */
+  export type ApprovalRequestFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ApprovalRequest
+     */
+    select?: ApprovalRequestSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ApprovalRequest
+     */
+    omit?: ApprovalRequestOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ApprovalRequestInclude<ExtArgs> | null
+    /**
+     * Filter, which ApprovalRequest to fetch.
+     */
+    where?: ApprovalRequestWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of ApprovalRequests to fetch.
+     */
+    orderBy?: ApprovalRequestOrderByWithRelationInput | ApprovalRequestOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for ApprovalRequests.
+     */
+    cursor?: ApprovalRequestWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` ApprovalRequests from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` ApprovalRequests.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of ApprovalRequests.
+     */
+    distinct?: ApprovalRequestScalarFieldEnum | ApprovalRequestScalarFieldEnum[]
+  }
+
+  /**
+   * ApprovalRequest findMany
+   */
+  export type ApprovalRequestFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ApprovalRequest
+     */
+    select?: ApprovalRequestSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ApprovalRequest
+     */
+    omit?: ApprovalRequestOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ApprovalRequestInclude<ExtArgs> | null
+    /**
+     * Filter, which ApprovalRequests to fetch.
+     */
+    where?: ApprovalRequestWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of ApprovalRequests to fetch.
+     */
+    orderBy?: ApprovalRequestOrderByWithRelationInput | ApprovalRequestOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing ApprovalRequests.
+     */
+    cursor?: ApprovalRequestWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` ApprovalRequests from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` ApprovalRequests.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of ApprovalRequests.
+     */
+    distinct?: ApprovalRequestScalarFieldEnum | ApprovalRequestScalarFieldEnum[]
+  }
+
+  /**
+   * ApprovalRequest create
+   */
+  export type ApprovalRequestCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ApprovalRequest
+     */
+    select?: ApprovalRequestSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ApprovalRequest
+     */
+    omit?: ApprovalRequestOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ApprovalRequestInclude<ExtArgs> | null
+    /**
+     * The data needed to create a ApprovalRequest.
+     */
+    data: XOR<ApprovalRequestCreateInput, ApprovalRequestUncheckedCreateInput>
+  }
+
+  /**
+   * ApprovalRequest createMany
+   */
+  export type ApprovalRequestCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many ApprovalRequests.
+     */
+    data: ApprovalRequestCreateManyInput | ApprovalRequestCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * ApprovalRequest createManyAndReturn
+   */
+  export type ApprovalRequestCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ApprovalRequest
+     */
+    select?: ApprovalRequestSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the ApprovalRequest
+     */
+    omit?: ApprovalRequestOmit<ExtArgs> | null
+    /**
+     * The data used to create many ApprovalRequests.
+     */
+    data: ApprovalRequestCreateManyInput | ApprovalRequestCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ApprovalRequestIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * ApprovalRequest update
+   */
+  export type ApprovalRequestUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ApprovalRequest
+     */
+    select?: ApprovalRequestSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ApprovalRequest
+     */
+    omit?: ApprovalRequestOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ApprovalRequestInclude<ExtArgs> | null
+    /**
+     * The data needed to update a ApprovalRequest.
+     */
+    data: XOR<ApprovalRequestUpdateInput, ApprovalRequestUncheckedUpdateInput>
+    /**
+     * Choose, which ApprovalRequest to update.
+     */
+    where: ApprovalRequestWhereUniqueInput
+  }
+
+  /**
+   * ApprovalRequest updateMany
+   */
+  export type ApprovalRequestUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update ApprovalRequests.
+     */
+    data: XOR<ApprovalRequestUpdateManyMutationInput, ApprovalRequestUncheckedUpdateManyInput>
+    /**
+     * Filter which ApprovalRequests to update
+     */
+    where?: ApprovalRequestWhereInput
+    /**
+     * Limit how many ApprovalRequests to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * ApprovalRequest updateManyAndReturn
+   */
+  export type ApprovalRequestUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ApprovalRequest
+     */
+    select?: ApprovalRequestSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the ApprovalRequest
+     */
+    omit?: ApprovalRequestOmit<ExtArgs> | null
+    /**
+     * The data used to update ApprovalRequests.
+     */
+    data: XOR<ApprovalRequestUpdateManyMutationInput, ApprovalRequestUncheckedUpdateManyInput>
+    /**
+     * Filter which ApprovalRequests to update
+     */
+    where?: ApprovalRequestWhereInput
+    /**
+     * Limit how many ApprovalRequests to update.
+     */
+    limit?: number
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ApprovalRequestIncludeUpdateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * ApprovalRequest upsert
+   */
+  export type ApprovalRequestUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ApprovalRequest
+     */
+    select?: ApprovalRequestSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ApprovalRequest
+     */
+    omit?: ApprovalRequestOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ApprovalRequestInclude<ExtArgs> | null
+    /**
+     * The filter to search for the ApprovalRequest to update in case it exists.
+     */
+    where: ApprovalRequestWhereUniqueInput
+    /**
+     * In case the ApprovalRequest found by the `where` argument doesn't exist, create a new ApprovalRequest with this data.
+     */
+    create: XOR<ApprovalRequestCreateInput, ApprovalRequestUncheckedCreateInput>
+    /**
+     * In case the ApprovalRequest was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<ApprovalRequestUpdateInput, ApprovalRequestUncheckedUpdateInput>
+  }
+
+  /**
+   * ApprovalRequest delete
+   */
+  export type ApprovalRequestDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ApprovalRequest
+     */
+    select?: ApprovalRequestSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ApprovalRequest
+     */
+    omit?: ApprovalRequestOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ApprovalRequestInclude<ExtArgs> | null
+    /**
+     * Filter which ApprovalRequest to delete.
+     */
+    where: ApprovalRequestWhereUniqueInput
+  }
+
+  /**
+   * ApprovalRequest deleteMany
+   */
+  export type ApprovalRequestDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which ApprovalRequests to delete
+     */
+    where?: ApprovalRequestWhereInput
+    /**
+     * Limit how many ApprovalRequests to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * ApprovalRequest without action
+   */
+  export type ApprovalRequestDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ApprovalRequest
+     */
+    select?: ApprovalRequestSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ApprovalRequest
+     */
+    omit?: ApprovalRequestOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ApprovalRequestInclude<ExtArgs> | null
+  }
+
+
+  /**
    * Enums
    */
 
@@ -37642,6 +39126,36 @@ export namespace Prisma {
   export type UploadedImageScalarFieldEnum = (typeof UploadedImageScalarFieldEnum)[keyof typeof UploadedImageScalarFieldEnum]
 
 
+  export const ApprovalRequestScalarFieldEnum: {
+    id: 'id',
+    requestType: 'requestType',
+    branchId: 'branchId',
+    cashierId: 'cashierId',
+    cashierName: 'cashierName',
+    ticketId: 'ticketId',
+    ticketNumber: 'ticketNumber',
+    customerName: 'customerName',
+    originalAmount: 'originalAmount',
+    proposedAmount: 'proposedAmount',
+    specialistId: 'specialistId',
+    specialistName: 'specialistName',
+    requestedAmount: 'requestedAmount',
+    approvedAmount: 'approvedAmount',
+    reason: 'reason',
+    payload: 'payload',
+    status: 'status',
+    reviewedByUserId: 'reviewedByUserId',
+    reviewedByName: 'reviewedByName',
+    managerNotes: 'managerNotes',
+    reviewedAt: 'reviewedAt',
+    executedAt: 'executedAt',
+    createdAt: 'createdAt',
+    updatedAt: 'updatedAt'
+  };
+
+  export type ApprovalRequestScalarFieldEnum = (typeof ApprovalRequestScalarFieldEnum)[keyof typeof ApprovalRequestScalarFieldEnum]
+
+
   export const SortOrder: {
     asc: 'asc',
     desc: 'desc'
@@ -37767,6 +39281,7 @@ export namespace Prisma {
     cameras?: SecurityCameraListRelationFilter
     staffDossiers?: StaffDossierListRelationFilter
     discountRequests?: DiscountRequestListRelationFilter
+    approvalRequests?: ApprovalRequestListRelationFilter
     buffetOrders?: BuffetOrderListRelationFilter
     ownerLedgerEntries?: OwnerLedgerEntryListRelationFilter
   }
@@ -37798,6 +39313,7 @@ export namespace Prisma {
     cameras?: SecurityCameraOrderByRelationAggregateInput
     staffDossiers?: StaffDossierOrderByRelationAggregateInput
     discountRequests?: DiscountRequestOrderByRelationAggregateInput
+    approvalRequests?: ApprovalRequestOrderByRelationAggregateInput
     buffetOrders?: BuffetOrderOrderByRelationAggregateInput
     ownerLedgerEntries?: OwnerLedgerEntryOrderByRelationAggregateInput
   }
@@ -37832,6 +39348,7 @@ export namespace Prisma {
     cameras?: SecurityCameraListRelationFilter
     staffDossiers?: StaffDossierListRelationFilter
     discountRequests?: DiscountRequestListRelationFilter
+    approvalRequests?: ApprovalRequestListRelationFilter
     buffetOrders?: BuffetOrderListRelationFilter
     ownerLedgerEntries?: OwnerLedgerEntryListRelationFilter
   }, "id" | "code">
@@ -40870,6 +42387,158 @@ export namespace Prisma {
     createdAt?: DateTimeWithAggregatesFilter<"UploadedImage"> | Date | string
   }
 
+  export type ApprovalRequestWhereInput = {
+    AND?: ApprovalRequestWhereInput | ApprovalRequestWhereInput[]
+    OR?: ApprovalRequestWhereInput[]
+    NOT?: ApprovalRequestWhereInput | ApprovalRequestWhereInput[]
+    id?: StringFilter<"ApprovalRequest"> | string
+    requestType?: StringFilter<"ApprovalRequest"> | string
+    branchId?: StringFilter<"ApprovalRequest"> | string
+    cashierId?: StringNullableFilter<"ApprovalRequest"> | string | null
+    cashierName?: StringFilter<"ApprovalRequest"> | string
+    ticketId?: StringNullableFilter<"ApprovalRequest"> | string | null
+    ticketNumber?: StringNullableFilter<"ApprovalRequest"> | string | null
+    customerName?: StringNullableFilter<"ApprovalRequest"> | string | null
+    originalAmount?: FloatNullableFilter<"ApprovalRequest"> | number | null
+    proposedAmount?: FloatNullableFilter<"ApprovalRequest"> | number | null
+    specialistId?: StringNullableFilter<"ApprovalRequest"> | string | null
+    specialistName?: StringNullableFilter<"ApprovalRequest"> | string | null
+    requestedAmount?: FloatNullableFilter<"ApprovalRequest"> | number | null
+    approvedAmount?: FloatNullableFilter<"ApprovalRequest"> | number | null
+    reason?: StringFilter<"ApprovalRequest"> | string
+    payload?: StringFilter<"ApprovalRequest"> | string
+    status?: StringFilter<"ApprovalRequest"> | string
+    reviewedByUserId?: StringNullableFilter<"ApprovalRequest"> | string | null
+    reviewedByName?: StringNullableFilter<"ApprovalRequest"> | string | null
+    managerNotes?: StringNullableFilter<"ApprovalRequest"> | string | null
+    reviewedAt?: DateTimeNullableFilter<"ApprovalRequest"> | Date | string | null
+    executedAt?: DateTimeNullableFilter<"ApprovalRequest"> | Date | string | null
+    createdAt?: DateTimeFilter<"ApprovalRequest"> | Date | string
+    updatedAt?: DateTimeFilter<"ApprovalRequest"> | Date | string
+    branch?: XOR<BranchScalarRelationFilter, BranchWhereInput>
+  }
+
+  export type ApprovalRequestOrderByWithRelationInput = {
+    id?: SortOrder
+    requestType?: SortOrder
+    branchId?: SortOrder
+    cashierId?: SortOrderInput | SortOrder
+    cashierName?: SortOrder
+    ticketId?: SortOrderInput | SortOrder
+    ticketNumber?: SortOrderInput | SortOrder
+    customerName?: SortOrderInput | SortOrder
+    originalAmount?: SortOrderInput | SortOrder
+    proposedAmount?: SortOrderInput | SortOrder
+    specialistId?: SortOrderInput | SortOrder
+    specialistName?: SortOrderInput | SortOrder
+    requestedAmount?: SortOrderInput | SortOrder
+    approvedAmount?: SortOrderInput | SortOrder
+    reason?: SortOrder
+    payload?: SortOrder
+    status?: SortOrder
+    reviewedByUserId?: SortOrderInput | SortOrder
+    reviewedByName?: SortOrderInput | SortOrder
+    managerNotes?: SortOrderInput | SortOrder
+    reviewedAt?: SortOrderInput | SortOrder
+    executedAt?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    branch?: BranchOrderByWithRelationInput
+  }
+
+  export type ApprovalRequestWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    AND?: ApprovalRequestWhereInput | ApprovalRequestWhereInput[]
+    OR?: ApprovalRequestWhereInput[]
+    NOT?: ApprovalRequestWhereInput | ApprovalRequestWhereInput[]
+    requestType?: StringFilter<"ApprovalRequest"> | string
+    branchId?: StringFilter<"ApprovalRequest"> | string
+    cashierId?: StringNullableFilter<"ApprovalRequest"> | string | null
+    cashierName?: StringFilter<"ApprovalRequest"> | string
+    ticketId?: StringNullableFilter<"ApprovalRequest"> | string | null
+    ticketNumber?: StringNullableFilter<"ApprovalRequest"> | string | null
+    customerName?: StringNullableFilter<"ApprovalRequest"> | string | null
+    originalAmount?: FloatNullableFilter<"ApprovalRequest"> | number | null
+    proposedAmount?: FloatNullableFilter<"ApprovalRequest"> | number | null
+    specialistId?: StringNullableFilter<"ApprovalRequest"> | string | null
+    specialistName?: StringNullableFilter<"ApprovalRequest"> | string | null
+    requestedAmount?: FloatNullableFilter<"ApprovalRequest"> | number | null
+    approvedAmount?: FloatNullableFilter<"ApprovalRequest"> | number | null
+    reason?: StringFilter<"ApprovalRequest"> | string
+    payload?: StringFilter<"ApprovalRequest"> | string
+    status?: StringFilter<"ApprovalRequest"> | string
+    reviewedByUserId?: StringNullableFilter<"ApprovalRequest"> | string | null
+    reviewedByName?: StringNullableFilter<"ApprovalRequest"> | string | null
+    managerNotes?: StringNullableFilter<"ApprovalRequest"> | string | null
+    reviewedAt?: DateTimeNullableFilter<"ApprovalRequest"> | Date | string | null
+    executedAt?: DateTimeNullableFilter<"ApprovalRequest"> | Date | string | null
+    createdAt?: DateTimeFilter<"ApprovalRequest"> | Date | string
+    updatedAt?: DateTimeFilter<"ApprovalRequest"> | Date | string
+    branch?: XOR<BranchScalarRelationFilter, BranchWhereInput>
+  }, "id">
+
+  export type ApprovalRequestOrderByWithAggregationInput = {
+    id?: SortOrder
+    requestType?: SortOrder
+    branchId?: SortOrder
+    cashierId?: SortOrderInput | SortOrder
+    cashierName?: SortOrder
+    ticketId?: SortOrderInput | SortOrder
+    ticketNumber?: SortOrderInput | SortOrder
+    customerName?: SortOrderInput | SortOrder
+    originalAmount?: SortOrderInput | SortOrder
+    proposedAmount?: SortOrderInput | SortOrder
+    specialistId?: SortOrderInput | SortOrder
+    specialistName?: SortOrderInput | SortOrder
+    requestedAmount?: SortOrderInput | SortOrder
+    approvedAmount?: SortOrderInput | SortOrder
+    reason?: SortOrder
+    payload?: SortOrder
+    status?: SortOrder
+    reviewedByUserId?: SortOrderInput | SortOrder
+    reviewedByName?: SortOrderInput | SortOrder
+    managerNotes?: SortOrderInput | SortOrder
+    reviewedAt?: SortOrderInput | SortOrder
+    executedAt?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    _count?: ApprovalRequestCountOrderByAggregateInput
+    _avg?: ApprovalRequestAvgOrderByAggregateInput
+    _max?: ApprovalRequestMaxOrderByAggregateInput
+    _min?: ApprovalRequestMinOrderByAggregateInput
+    _sum?: ApprovalRequestSumOrderByAggregateInput
+  }
+
+  export type ApprovalRequestScalarWhereWithAggregatesInput = {
+    AND?: ApprovalRequestScalarWhereWithAggregatesInput | ApprovalRequestScalarWhereWithAggregatesInput[]
+    OR?: ApprovalRequestScalarWhereWithAggregatesInput[]
+    NOT?: ApprovalRequestScalarWhereWithAggregatesInput | ApprovalRequestScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"ApprovalRequest"> | string
+    requestType?: StringWithAggregatesFilter<"ApprovalRequest"> | string
+    branchId?: StringWithAggregatesFilter<"ApprovalRequest"> | string
+    cashierId?: StringNullableWithAggregatesFilter<"ApprovalRequest"> | string | null
+    cashierName?: StringWithAggregatesFilter<"ApprovalRequest"> | string
+    ticketId?: StringNullableWithAggregatesFilter<"ApprovalRequest"> | string | null
+    ticketNumber?: StringNullableWithAggregatesFilter<"ApprovalRequest"> | string | null
+    customerName?: StringNullableWithAggregatesFilter<"ApprovalRequest"> | string | null
+    originalAmount?: FloatNullableWithAggregatesFilter<"ApprovalRequest"> | number | null
+    proposedAmount?: FloatNullableWithAggregatesFilter<"ApprovalRequest"> | number | null
+    specialistId?: StringNullableWithAggregatesFilter<"ApprovalRequest"> | string | null
+    specialistName?: StringNullableWithAggregatesFilter<"ApprovalRequest"> | string | null
+    requestedAmount?: FloatNullableWithAggregatesFilter<"ApprovalRequest"> | number | null
+    approvedAmount?: FloatNullableWithAggregatesFilter<"ApprovalRequest"> | number | null
+    reason?: StringWithAggregatesFilter<"ApprovalRequest"> | string
+    payload?: StringWithAggregatesFilter<"ApprovalRequest"> | string
+    status?: StringWithAggregatesFilter<"ApprovalRequest"> | string
+    reviewedByUserId?: StringNullableWithAggregatesFilter<"ApprovalRequest"> | string | null
+    reviewedByName?: StringNullableWithAggregatesFilter<"ApprovalRequest"> | string | null
+    managerNotes?: StringNullableWithAggregatesFilter<"ApprovalRequest"> | string | null
+    reviewedAt?: DateTimeNullableWithAggregatesFilter<"ApprovalRequest"> | Date | string | null
+    executedAt?: DateTimeNullableWithAggregatesFilter<"ApprovalRequest"> | Date | string | null
+    createdAt?: DateTimeWithAggregatesFilter<"ApprovalRequest"> | Date | string
+    updatedAt?: DateTimeWithAggregatesFilter<"ApprovalRequest"> | Date | string
+  }
+
   export type BranchCreateInput = {
     id?: string
     name: string
@@ -40897,6 +42566,7 @@ export namespace Prisma {
     cameras?: SecurityCameraCreateNestedManyWithoutBranchInput
     staffDossiers?: StaffDossierCreateNestedManyWithoutBranchInput
     discountRequests?: DiscountRequestCreateNestedManyWithoutBranchInput
+    approvalRequests?: ApprovalRequestCreateNestedManyWithoutBranchInput
     buffetOrders?: BuffetOrderCreateNestedManyWithoutBranchInput
     ownerLedgerEntries?: OwnerLedgerEntryCreateNestedManyWithoutBranchInput
   }
@@ -40928,6 +42598,7 @@ export namespace Prisma {
     cameras?: SecurityCameraUncheckedCreateNestedManyWithoutBranchInput
     staffDossiers?: StaffDossierUncheckedCreateNestedManyWithoutBranchInput
     discountRequests?: DiscountRequestUncheckedCreateNestedManyWithoutBranchInput
+    approvalRequests?: ApprovalRequestUncheckedCreateNestedManyWithoutBranchInput
     buffetOrders?: BuffetOrderUncheckedCreateNestedManyWithoutBranchInput
     ownerLedgerEntries?: OwnerLedgerEntryUncheckedCreateNestedManyWithoutBranchInput
   }
@@ -40959,6 +42630,7 @@ export namespace Prisma {
     cameras?: SecurityCameraUpdateManyWithoutBranchNestedInput
     staffDossiers?: StaffDossierUpdateManyWithoutBranchNestedInput
     discountRequests?: DiscountRequestUpdateManyWithoutBranchNestedInput
+    approvalRequests?: ApprovalRequestUpdateManyWithoutBranchNestedInput
     buffetOrders?: BuffetOrderUpdateManyWithoutBranchNestedInput
     ownerLedgerEntries?: OwnerLedgerEntryUpdateManyWithoutBranchNestedInput
   }
@@ -40990,6 +42662,7 @@ export namespace Prisma {
     cameras?: SecurityCameraUncheckedUpdateManyWithoutBranchNestedInput
     staffDossiers?: StaffDossierUncheckedUpdateManyWithoutBranchNestedInput
     discountRequests?: DiscountRequestUncheckedUpdateManyWithoutBranchNestedInput
+    approvalRequests?: ApprovalRequestUncheckedUpdateManyWithoutBranchNestedInput
     buffetOrders?: BuffetOrderUncheckedUpdateManyWithoutBranchNestedInput
     ownerLedgerEntries?: OwnerLedgerEntryUncheckedUpdateManyWithoutBranchNestedInput
   }
@@ -44604,6 +46277,194 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
+  export type ApprovalRequestCreateInput = {
+    id?: string
+    requestType: string
+    cashierId?: string | null
+    cashierName: string
+    ticketId?: string | null
+    ticketNumber?: string | null
+    customerName?: string | null
+    originalAmount?: number | null
+    proposedAmount?: number | null
+    specialistId?: string | null
+    specialistName?: string | null
+    requestedAmount?: number | null
+    approvedAmount?: number | null
+    reason: string
+    payload?: string
+    status?: string
+    reviewedByUserId?: string | null
+    reviewedByName?: string | null
+    managerNotes?: string | null
+    reviewedAt?: Date | string | null
+    executedAt?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    branch: BranchCreateNestedOneWithoutApprovalRequestsInput
+  }
+
+  export type ApprovalRequestUncheckedCreateInput = {
+    id?: string
+    requestType: string
+    branchId: string
+    cashierId?: string | null
+    cashierName: string
+    ticketId?: string | null
+    ticketNumber?: string | null
+    customerName?: string | null
+    originalAmount?: number | null
+    proposedAmount?: number | null
+    specialistId?: string | null
+    specialistName?: string | null
+    requestedAmount?: number | null
+    approvedAmount?: number | null
+    reason: string
+    payload?: string
+    status?: string
+    reviewedByUserId?: string | null
+    reviewedByName?: string | null
+    managerNotes?: string | null
+    reviewedAt?: Date | string | null
+    executedAt?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type ApprovalRequestUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    requestType?: StringFieldUpdateOperationsInput | string
+    cashierId?: NullableStringFieldUpdateOperationsInput | string | null
+    cashierName?: StringFieldUpdateOperationsInput | string
+    ticketId?: NullableStringFieldUpdateOperationsInput | string | null
+    ticketNumber?: NullableStringFieldUpdateOperationsInput | string | null
+    customerName?: NullableStringFieldUpdateOperationsInput | string | null
+    originalAmount?: NullableFloatFieldUpdateOperationsInput | number | null
+    proposedAmount?: NullableFloatFieldUpdateOperationsInput | number | null
+    specialistId?: NullableStringFieldUpdateOperationsInput | string | null
+    specialistName?: NullableStringFieldUpdateOperationsInput | string | null
+    requestedAmount?: NullableFloatFieldUpdateOperationsInput | number | null
+    approvedAmount?: NullableFloatFieldUpdateOperationsInput | number | null
+    reason?: StringFieldUpdateOperationsInput | string
+    payload?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
+    reviewedByUserId?: NullableStringFieldUpdateOperationsInput | string | null
+    reviewedByName?: NullableStringFieldUpdateOperationsInput | string | null
+    managerNotes?: NullableStringFieldUpdateOperationsInput | string | null
+    reviewedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    executedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    branch?: BranchUpdateOneRequiredWithoutApprovalRequestsNestedInput
+  }
+
+  export type ApprovalRequestUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    requestType?: StringFieldUpdateOperationsInput | string
+    branchId?: StringFieldUpdateOperationsInput | string
+    cashierId?: NullableStringFieldUpdateOperationsInput | string | null
+    cashierName?: StringFieldUpdateOperationsInput | string
+    ticketId?: NullableStringFieldUpdateOperationsInput | string | null
+    ticketNumber?: NullableStringFieldUpdateOperationsInput | string | null
+    customerName?: NullableStringFieldUpdateOperationsInput | string | null
+    originalAmount?: NullableFloatFieldUpdateOperationsInput | number | null
+    proposedAmount?: NullableFloatFieldUpdateOperationsInput | number | null
+    specialistId?: NullableStringFieldUpdateOperationsInput | string | null
+    specialistName?: NullableStringFieldUpdateOperationsInput | string | null
+    requestedAmount?: NullableFloatFieldUpdateOperationsInput | number | null
+    approvedAmount?: NullableFloatFieldUpdateOperationsInput | number | null
+    reason?: StringFieldUpdateOperationsInput | string
+    payload?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
+    reviewedByUserId?: NullableStringFieldUpdateOperationsInput | string | null
+    reviewedByName?: NullableStringFieldUpdateOperationsInput | string | null
+    managerNotes?: NullableStringFieldUpdateOperationsInput | string | null
+    reviewedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    executedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type ApprovalRequestCreateManyInput = {
+    id?: string
+    requestType: string
+    branchId: string
+    cashierId?: string | null
+    cashierName: string
+    ticketId?: string | null
+    ticketNumber?: string | null
+    customerName?: string | null
+    originalAmount?: number | null
+    proposedAmount?: number | null
+    specialistId?: string | null
+    specialistName?: string | null
+    requestedAmount?: number | null
+    approvedAmount?: number | null
+    reason: string
+    payload?: string
+    status?: string
+    reviewedByUserId?: string | null
+    reviewedByName?: string | null
+    managerNotes?: string | null
+    reviewedAt?: Date | string | null
+    executedAt?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type ApprovalRequestUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    requestType?: StringFieldUpdateOperationsInput | string
+    cashierId?: NullableStringFieldUpdateOperationsInput | string | null
+    cashierName?: StringFieldUpdateOperationsInput | string
+    ticketId?: NullableStringFieldUpdateOperationsInput | string | null
+    ticketNumber?: NullableStringFieldUpdateOperationsInput | string | null
+    customerName?: NullableStringFieldUpdateOperationsInput | string | null
+    originalAmount?: NullableFloatFieldUpdateOperationsInput | number | null
+    proposedAmount?: NullableFloatFieldUpdateOperationsInput | number | null
+    specialistId?: NullableStringFieldUpdateOperationsInput | string | null
+    specialistName?: NullableStringFieldUpdateOperationsInput | string | null
+    requestedAmount?: NullableFloatFieldUpdateOperationsInput | number | null
+    approvedAmount?: NullableFloatFieldUpdateOperationsInput | number | null
+    reason?: StringFieldUpdateOperationsInput | string
+    payload?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
+    reviewedByUserId?: NullableStringFieldUpdateOperationsInput | string | null
+    reviewedByName?: NullableStringFieldUpdateOperationsInput | string | null
+    managerNotes?: NullableStringFieldUpdateOperationsInput | string | null
+    reviewedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    executedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type ApprovalRequestUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    requestType?: StringFieldUpdateOperationsInput | string
+    branchId?: StringFieldUpdateOperationsInput | string
+    cashierId?: NullableStringFieldUpdateOperationsInput | string | null
+    cashierName?: StringFieldUpdateOperationsInput | string
+    ticketId?: NullableStringFieldUpdateOperationsInput | string | null
+    ticketNumber?: NullableStringFieldUpdateOperationsInput | string | null
+    customerName?: NullableStringFieldUpdateOperationsInput | string | null
+    originalAmount?: NullableFloatFieldUpdateOperationsInput | number | null
+    proposedAmount?: NullableFloatFieldUpdateOperationsInput | number | null
+    specialistId?: NullableStringFieldUpdateOperationsInput | string | null
+    specialistName?: NullableStringFieldUpdateOperationsInput | string | null
+    requestedAmount?: NullableFloatFieldUpdateOperationsInput | number | null
+    approvedAmount?: NullableFloatFieldUpdateOperationsInput | number | null
+    reason?: StringFieldUpdateOperationsInput | string
+    payload?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
+    reviewedByUserId?: NullableStringFieldUpdateOperationsInput | string | null
+    reviewedByName?: NullableStringFieldUpdateOperationsInput | string | null
+    managerNotes?: NullableStringFieldUpdateOperationsInput | string | null
+    reviewedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    executedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
   export type StringFilter<$PrismaModel = never> = {
     equals?: string | StringFieldRefInput<$PrismaModel>
     in?: string[] | ListStringFieldRefInput<$PrismaModel>
@@ -44746,6 +46607,12 @@ export namespace Prisma {
     none?: DiscountRequestWhereInput
   }
 
+  export type ApprovalRequestListRelationFilter = {
+    every?: ApprovalRequestWhereInput
+    some?: ApprovalRequestWhereInput
+    none?: ApprovalRequestWhereInput
+  }
+
   export type BuffetOrderListRelationFilter = {
     every?: BuffetOrderWhereInput
     some?: BuffetOrderWhereInput
@@ -44824,6 +46691,10 @@ export namespace Prisma {
   }
 
   export type DiscountRequestOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type ApprovalRequestOrderByRelationAggregateInput = {
     _count?: SortOrder
   }
 
@@ -46925,6 +48796,101 @@ export namespace Prisma {
     createdAt?: SortOrder
   }
 
+  export type ApprovalRequestCountOrderByAggregateInput = {
+    id?: SortOrder
+    requestType?: SortOrder
+    branchId?: SortOrder
+    cashierId?: SortOrder
+    cashierName?: SortOrder
+    ticketId?: SortOrder
+    ticketNumber?: SortOrder
+    customerName?: SortOrder
+    originalAmount?: SortOrder
+    proposedAmount?: SortOrder
+    specialistId?: SortOrder
+    specialistName?: SortOrder
+    requestedAmount?: SortOrder
+    approvedAmount?: SortOrder
+    reason?: SortOrder
+    payload?: SortOrder
+    status?: SortOrder
+    reviewedByUserId?: SortOrder
+    reviewedByName?: SortOrder
+    managerNotes?: SortOrder
+    reviewedAt?: SortOrder
+    executedAt?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type ApprovalRequestAvgOrderByAggregateInput = {
+    originalAmount?: SortOrder
+    proposedAmount?: SortOrder
+    requestedAmount?: SortOrder
+    approvedAmount?: SortOrder
+  }
+
+  export type ApprovalRequestMaxOrderByAggregateInput = {
+    id?: SortOrder
+    requestType?: SortOrder
+    branchId?: SortOrder
+    cashierId?: SortOrder
+    cashierName?: SortOrder
+    ticketId?: SortOrder
+    ticketNumber?: SortOrder
+    customerName?: SortOrder
+    originalAmount?: SortOrder
+    proposedAmount?: SortOrder
+    specialistId?: SortOrder
+    specialistName?: SortOrder
+    requestedAmount?: SortOrder
+    approvedAmount?: SortOrder
+    reason?: SortOrder
+    payload?: SortOrder
+    status?: SortOrder
+    reviewedByUserId?: SortOrder
+    reviewedByName?: SortOrder
+    managerNotes?: SortOrder
+    reviewedAt?: SortOrder
+    executedAt?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type ApprovalRequestMinOrderByAggregateInput = {
+    id?: SortOrder
+    requestType?: SortOrder
+    branchId?: SortOrder
+    cashierId?: SortOrder
+    cashierName?: SortOrder
+    ticketId?: SortOrder
+    ticketNumber?: SortOrder
+    customerName?: SortOrder
+    originalAmount?: SortOrder
+    proposedAmount?: SortOrder
+    specialistId?: SortOrder
+    specialistName?: SortOrder
+    requestedAmount?: SortOrder
+    approvedAmount?: SortOrder
+    reason?: SortOrder
+    payload?: SortOrder
+    status?: SortOrder
+    reviewedByUserId?: SortOrder
+    reviewedByName?: SortOrder
+    managerNotes?: SortOrder
+    reviewedAt?: SortOrder
+    executedAt?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type ApprovalRequestSumOrderByAggregateInput = {
+    originalAmount?: SortOrder
+    proposedAmount?: SortOrder
+    requestedAmount?: SortOrder
+    approvedAmount?: SortOrder
+  }
+
   export type UserCreateNestedManyWithoutBranchInput = {
     create?: XOR<UserCreateWithoutBranchInput, UserUncheckedCreateWithoutBranchInput> | UserCreateWithoutBranchInput[] | UserUncheckedCreateWithoutBranchInput[]
     connectOrCreate?: UserCreateOrConnectWithoutBranchInput | UserCreateOrConnectWithoutBranchInput[]
@@ -47035,6 +49001,13 @@ export namespace Prisma {
     connectOrCreate?: DiscountRequestCreateOrConnectWithoutBranchInput | DiscountRequestCreateOrConnectWithoutBranchInput[]
     createMany?: DiscountRequestCreateManyBranchInputEnvelope
     connect?: DiscountRequestWhereUniqueInput | DiscountRequestWhereUniqueInput[]
+  }
+
+  export type ApprovalRequestCreateNestedManyWithoutBranchInput = {
+    create?: XOR<ApprovalRequestCreateWithoutBranchInput, ApprovalRequestUncheckedCreateWithoutBranchInput> | ApprovalRequestCreateWithoutBranchInput[] | ApprovalRequestUncheckedCreateWithoutBranchInput[]
+    connectOrCreate?: ApprovalRequestCreateOrConnectWithoutBranchInput | ApprovalRequestCreateOrConnectWithoutBranchInput[]
+    createMany?: ApprovalRequestCreateManyBranchInputEnvelope
+    connect?: ApprovalRequestWhereUniqueInput | ApprovalRequestWhereUniqueInput[]
   }
 
   export type BuffetOrderCreateNestedManyWithoutBranchInput = {
@@ -47161,6 +49134,13 @@ export namespace Prisma {
     connectOrCreate?: DiscountRequestCreateOrConnectWithoutBranchInput | DiscountRequestCreateOrConnectWithoutBranchInput[]
     createMany?: DiscountRequestCreateManyBranchInputEnvelope
     connect?: DiscountRequestWhereUniqueInput | DiscountRequestWhereUniqueInput[]
+  }
+
+  export type ApprovalRequestUncheckedCreateNestedManyWithoutBranchInput = {
+    create?: XOR<ApprovalRequestCreateWithoutBranchInput, ApprovalRequestUncheckedCreateWithoutBranchInput> | ApprovalRequestCreateWithoutBranchInput[] | ApprovalRequestUncheckedCreateWithoutBranchInput[]
+    connectOrCreate?: ApprovalRequestCreateOrConnectWithoutBranchInput | ApprovalRequestCreateOrConnectWithoutBranchInput[]
+    createMany?: ApprovalRequestCreateManyBranchInputEnvelope
+    connect?: ApprovalRequestWhereUniqueInput | ApprovalRequestWhereUniqueInput[]
   }
 
   export type BuffetOrderUncheckedCreateNestedManyWithoutBranchInput = {
@@ -47417,6 +49397,20 @@ export namespace Prisma {
     deleteMany?: DiscountRequestScalarWhereInput | DiscountRequestScalarWhereInput[]
   }
 
+  export type ApprovalRequestUpdateManyWithoutBranchNestedInput = {
+    create?: XOR<ApprovalRequestCreateWithoutBranchInput, ApprovalRequestUncheckedCreateWithoutBranchInput> | ApprovalRequestCreateWithoutBranchInput[] | ApprovalRequestUncheckedCreateWithoutBranchInput[]
+    connectOrCreate?: ApprovalRequestCreateOrConnectWithoutBranchInput | ApprovalRequestCreateOrConnectWithoutBranchInput[]
+    upsert?: ApprovalRequestUpsertWithWhereUniqueWithoutBranchInput | ApprovalRequestUpsertWithWhereUniqueWithoutBranchInput[]
+    createMany?: ApprovalRequestCreateManyBranchInputEnvelope
+    set?: ApprovalRequestWhereUniqueInput | ApprovalRequestWhereUniqueInput[]
+    disconnect?: ApprovalRequestWhereUniqueInput | ApprovalRequestWhereUniqueInput[]
+    delete?: ApprovalRequestWhereUniqueInput | ApprovalRequestWhereUniqueInput[]
+    connect?: ApprovalRequestWhereUniqueInput | ApprovalRequestWhereUniqueInput[]
+    update?: ApprovalRequestUpdateWithWhereUniqueWithoutBranchInput | ApprovalRequestUpdateWithWhereUniqueWithoutBranchInput[]
+    updateMany?: ApprovalRequestUpdateManyWithWhereWithoutBranchInput | ApprovalRequestUpdateManyWithWhereWithoutBranchInput[]
+    deleteMany?: ApprovalRequestScalarWhereInput | ApprovalRequestScalarWhereInput[]
+  }
+
   export type BuffetOrderUpdateManyWithoutBranchNestedInput = {
     create?: XOR<BuffetOrderCreateWithoutBranchInput, BuffetOrderUncheckedCreateWithoutBranchInput> | BuffetOrderCreateWithoutBranchInput[] | BuffetOrderUncheckedCreateWithoutBranchInput[]
     connectOrCreate?: BuffetOrderCreateOrConnectWithoutBranchInput | BuffetOrderCreateOrConnectWithoutBranchInput[]
@@ -47667,6 +49661,20 @@ export namespace Prisma {
     update?: DiscountRequestUpdateWithWhereUniqueWithoutBranchInput | DiscountRequestUpdateWithWhereUniqueWithoutBranchInput[]
     updateMany?: DiscountRequestUpdateManyWithWhereWithoutBranchInput | DiscountRequestUpdateManyWithWhereWithoutBranchInput[]
     deleteMany?: DiscountRequestScalarWhereInput | DiscountRequestScalarWhereInput[]
+  }
+
+  export type ApprovalRequestUncheckedUpdateManyWithoutBranchNestedInput = {
+    create?: XOR<ApprovalRequestCreateWithoutBranchInput, ApprovalRequestUncheckedCreateWithoutBranchInput> | ApprovalRequestCreateWithoutBranchInput[] | ApprovalRequestUncheckedCreateWithoutBranchInput[]
+    connectOrCreate?: ApprovalRequestCreateOrConnectWithoutBranchInput | ApprovalRequestCreateOrConnectWithoutBranchInput[]
+    upsert?: ApprovalRequestUpsertWithWhereUniqueWithoutBranchInput | ApprovalRequestUpsertWithWhereUniqueWithoutBranchInput[]
+    createMany?: ApprovalRequestCreateManyBranchInputEnvelope
+    set?: ApprovalRequestWhereUniqueInput | ApprovalRequestWhereUniqueInput[]
+    disconnect?: ApprovalRequestWhereUniqueInput | ApprovalRequestWhereUniqueInput[]
+    delete?: ApprovalRequestWhereUniqueInput | ApprovalRequestWhereUniqueInput[]
+    connect?: ApprovalRequestWhereUniqueInput | ApprovalRequestWhereUniqueInput[]
+    update?: ApprovalRequestUpdateWithWhereUniqueWithoutBranchInput | ApprovalRequestUpdateWithWhereUniqueWithoutBranchInput[]
+    updateMany?: ApprovalRequestUpdateManyWithWhereWithoutBranchInput | ApprovalRequestUpdateManyWithWhereWithoutBranchInput[]
+    deleteMany?: ApprovalRequestScalarWhereInput | ApprovalRequestScalarWhereInput[]
   }
 
   export type BuffetOrderUncheckedUpdateManyWithoutBranchNestedInput = {
@@ -48615,6 +50623,20 @@ export namespace Prisma {
     delete?: BranchWhereInput | boolean
     connect?: BranchWhereUniqueInput
     update?: XOR<XOR<BranchUpdateToOneWithWhereWithoutOwnerLedgerEntriesInput, BranchUpdateWithoutOwnerLedgerEntriesInput>, BranchUncheckedUpdateWithoutOwnerLedgerEntriesInput>
+  }
+
+  export type BranchCreateNestedOneWithoutApprovalRequestsInput = {
+    create?: XOR<BranchCreateWithoutApprovalRequestsInput, BranchUncheckedCreateWithoutApprovalRequestsInput>
+    connectOrCreate?: BranchCreateOrConnectWithoutApprovalRequestsInput
+    connect?: BranchWhereUniqueInput
+  }
+
+  export type BranchUpdateOneRequiredWithoutApprovalRequestsNestedInput = {
+    create?: XOR<BranchCreateWithoutApprovalRequestsInput, BranchUncheckedCreateWithoutApprovalRequestsInput>
+    connectOrCreate?: BranchCreateOrConnectWithoutApprovalRequestsInput
+    upsert?: BranchUpsertWithoutApprovalRequestsInput
+    connect?: BranchWhereUniqueInput
+    update?: XOR<XOR<BranchUpdateToOneWithWhereWithoutApprovalRequestsInput, BranchUpdateWithoutApprovalRequestsInput>, BranchUncheckedUpdateWithoutApprovalRequestsInput>
   }
 
   export type NestedStringFilter<$PrismaModel = never> = {
@@ -49670,6 +51692,68 @@ export namespace Prisma {
     skipDuplicates?: boolean
   }
 
+  export type ApprovalRequestCreateWithoutBranchInput = {
+    id?: string
+    requestType: string
+    cashierId?: string | null
+    cashierName: string
+    ticketId?: string | null
+    ticketNumber?: string | null
+    customerName?: string | null
+    originalAmount?: number | null
+    proposedAmount?: number | null
+    specialistId?: string | null
+    specialistName?: string | null
+    requestedAmount?: number | null
+    approvedAmount?: number | null
+    reason: string
+    payload?: string
+    status?: string
+    reviewedByUserId?: string | null
+    reviewedByName?: string | null
+    managerNotes?: string | null
+    reviewedAt?: Date | string | null
+    executedAt?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type ApprovalRequestUncheckedCreateWithoutBranchInput = {
+    id?: string
+    requestType: string
+    cashierId?: string | null
+    cashierName: string
+    ticketId?: string | null
+    ticketNumber?: string | null
+    customerName?: string | null
+    originalAmount?: number | null
+    proposedAmount?: number | null
+    specialistId?: string | null
+    specialistName?: string | null
+    requestedAmount?: number | null
+    approvedAmount?: number | null
+    reason: string
+    payload?: string
+    status?: string
+    reviewedByUserId?: string | null
+    reviewedByName?: string | null
+    managerNotes?: string | null
+    reviewedAt?: Date | string | null
+    executedAt?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type ApprovalRequestCreateOrConnectWithoutBranchInput = {
+    where: ApprovalRequestWhereUniqueInput
+    create: XOR<ApprovalRequestCreateWithoutBranchInput, ApprovalRequestUncheckedCreateWithoutBranchInput>
+  }
+
+  export type ApprovalRequestCreateManyBranchInputEnvelope = {
+    data: ApprovalRequestCreateManyBranchInput | ApprovalRequestCreateManyBranchInput[]
+    skipDuplicates?: boolean
+  }
+
   export type BuffetOrderCreateWithoutBranchInput = {
     id?: string
     itemName: string
@@ -50414,6 +52498,52 @@ export namespace Prisma {
     updatedAt?: DateTimeFilter<"DiscountRequest"> | Date | string
   }
 
+  export type ApprovalRequestUpsertWithWhereUniqueWithoutBranchInput = {
+    where: ApprovalRequestWhereUniqueInput
+    update: XOR<ApprovalRequestUpdateWithoutBranchInput, ApprovalRequestUncheckedUpdateWithoutBranchInput>
+    create: XOR<ApprovalRequestCreateWithoutBranchInput, ApprovalRequestUncheckedCreateWithoutBranchInput>
+  }
+
+  export type ApprovalRequestUpdateWithWhereUniqueWithoutBranchInput = {
+    where: ApprovalRequestWhereUniqueInput
+    data: XOR<ApprovalRequestUpdateWithoutBranchInput, ApprovalRequestUncheckedUpdateWithoutBranchInput>
+  }
+
+  export type ApprovalRequestUpdateManyWithWhereWithoutBranchInput = {
+    where: ApprovalRequestScalarWhereInput
+    data: XOR<ApprovalRequestUpdateManyMutationInput, ApprovalRequestUncheckedUpdateManyWithoutBranchInput>
+  }
+
+  export type ApprovalRequestScalarWhereInput = {
+    AND?: ApprovalRequestScalarWhereInput | ApprovalRequestScalarWhereInput[]
+    OR?: ApprovalRequestScalarWhereInput[]
+    NOT?: ApprovalRequestScalarWhereInput | ApprovalRequestScalarWhereInput[]
+    id?: StringFilter<"ApprovalRequest"> | string
+    requestType?: StringFilter<"ApprovalRequest"> | string
+    branchId?: StringFilter<"ApprovalRequest"> | string
+    cashierId?: StringNullableFilter<"ApprovalRequest"> | string | null
+    cashierName?: StringFilter<"ApprovalRequest"> | string
+    ticketId?: StringNullableFilter<"ApprovalRequest"> | string | null
+    ticketNumber?: StringNullableFilter<"ApprovalRequest"> | string | null
+    customerName?: StringNullableFilter<"ApprovalRequest"> | string | null
+    originalAmount?: FloatNullableFilter<"ApprovalRequest"> | number | null
+    proposedAmount?: FloatNullableFilter<"ApprovalRequest"> | number | null
+    specialistId?: StringNullableFilter<"ApprovalRequest"> | string | null
+    specialistName?: StringNullableFilter<"ApprovalRequest"> | string | null
+    requestedAmount?: FloatNullableFilter<"ApprovalRequest"> | number | null
+    approvedAmount?: FloatNullableFilter<"ApprovalRequest"> | number | null
+    reason?: StringFilter<"ApprovalRequest"> | string
+    payload?: StringFilter<"ApprovalRequest"> | string
+    status?: StringFilter<"ApprovalRequest"> | string
+    reviewedByUserId?: StringNullableFilter<"ApprovalRequest"> | string | null
+    reviewedByName?: StringNullableFilter<"ApprovalRequest"> | string | null
+    managerNotes?: StringNullableFilter<"ApprovalRequest"> | string | null
+    reviewedAt?: DateTimeNullableFilter<"ApprovalRequest"> | Date | string | null
+    executedAt?: DateTimeNullableFilter<"ApprovalRequest"> | Date | string | null
+    createdAt?: DateTimeFilter<"ApprovalRequest"> | Date | string
+    updatedAt?: DateTimeFilter<"ApprovalRequest"> | Date | string
+  }
+
   export type BuffetOrderUpsertWithWhereUniqueWithoutBranchInput = {
     where: BuffetOrderWhereUniqueInput
     update: XOR<BuffetOrderUpdateWithoutBranchInput, BuffetOrderUncheckedUpdateWithoutBranchInput>
@@ -50521,6 +52651,7 @@ export namespace Prisma {
     cameras?: SecurityCameraCreateNestedManyWithoutBranchInput
     staffDossiers?: StaffDossierCreateNestedManyWithoutBranchInput
     discountRequests?: DiscountRequestCreateNestedManyWithoutBranchInput
+    approvalRequests?: ApprovalRequestCreateNestedManyWithoutBranchInput
     buffetOrders?: BuffetOrderCreateNestedManyWithoutBranchInput
     ownerLedgerEntries?: OwnerLedgerEntryCreateNestedManyWithoutBranchInput
   }
@@ -50551,6 +52682,7 @@ export namespace Prisma {
     cameras?: SecurityCameraUncheckedCreateNestedManyWithoutBranchInput
     staffDossiers?: StaffDossierUncheckedCreateNestedManyWithoutBranchInput
     discountRequests?: DiscountRequestUncheckedCreateNestedManyWithoutBranchInput
+    approvalRequests?: ApprovalRequestUncheckedCreateNestedManyWithoutBranchInput
     buffetOrders?: BuffetOrderUncheckedCreateNestedManyWithoutBranchInput
     ownerLedgerEntries?: OwnerLedgerEntryUncheckedCreateNestedManyWithoutBranchInput
   }
@@ -50684,6 +52816,7 @@ export namespace Prisma {
     cameras?: SecurityCameraUpdateManyWithoutBranchNestedInput
     staffDossiers?: StaffDossierUpdateManyWithoutBranchNestedInput
     discountRequests?: DiscountRequestUpdateManyWithoutBranchNestedInput
+    approvalRequests?: ApprovalRequestUpdateManyWithoutBranchNestedInput
     buffetOrders?: BuffetOrderUpdateManyWithoutBranchNestedInput
     ownerLedgerEntries?: OwnerLedgerEntryUpdateManyWithoutBranchNestedInput
   }
@@ -50714,6 +52847,7 @@ export namespace Prisma {
     cameras?: SecurityCameraUncheckedUpdateManyWithoutBranchNestedInput
     staffDossiers?: StaffDossierUncheckedUpdateManyWithoutBranchNestedInput
     discountRequests?: DiscountRequestUncheckedUpdateManyWithoutBranchNestedInput
+    approvalRequests?: ApprovalRequestUncheckedUpdateManyWithoutBranchNestedInput
     buffetOrders?: BuffetOrderUncheckedUpdateManyWithoutBranchNestedInput
     ownerLedgerEntries?: OwnerLedgerEntryUncheckedUpdateManyWithoutBranchNestedInput
   }
@@ -50852,6 +52986,7 @@ export namespace Prisma {
     cameras?: SecurityCameraCreateNestedManyWithoutBranchInput
     staffDossiers?: StaffDossierCreateNestedManyWithoutBranchInput
     discountRequests?: DiscountRequestCreateNestedManyWithoutBranchInput
+    approvalRequests?: ApprovalRequestCreateNestedManyWithoutBranchInput
     buffetOrders?: BuffetOrderCreateNestedManyWithoutBranchInput
     ownerLedgerEntries?: OwnerLedgerEntryCreateNestedManyWithoutBranchInput
   }
@@ -50882,6 +53017,7 @@ export namespace Prisma {
     cameras?: SecurityCameraUncheckedCreateNestedManyWithoutBranchInput
     staffDossiers?: StaffDossierUncheckedCreateNestedManyWithoutBranchInput
     discountRequests?: DiscountRequestUncheckedCreateNestedManyWithoutBranchInput
+    approvalRequests?: ApprovalRequestUncheckedCreateNestedManyWithoutBranchInput
     buffetOrders?: BuffetOrderUncheckedCreateNestedManyWithoutBranchInput
     ownerLedgerEntries?: OwnerLedgerEntryUncheckedCreateNestedManyWithoutBranchInput
   }
@@ -51153,6 +53289,7 @@ export namespace Prisma {
     cameras?: SecurityCameraUpdateManyWithoutBranchNestedInput
     staffDossiers?: StaffDossierUpdateManyWithoutBranchNestedInput
     discountRequests?: DiscountRequestUpdateManyWithoutBranchNestedInput
+    approvalRequests?: ApprovalRequestUpdateManyWithoutBranchNestedInput
     buffetOrders?: BuffetOrderUpdateManyWithoutBranchNestedInput
     ownerLedgerEntries?: OwnerLedgerEntryUpdateManyWithoutBranchNestedInput
   }
@@ -51183,6 +53320,7 @@ export namespace Prisma {
     cameras?: SecurityCameraUncheckedUpdateManyWithoutBranchNestedInput
     staffDossiers?: StaffDossierUncheckedUpdateManyWithoutBranchNestedInput
     discountRequests?: DiscountRequestUncheckedUpdateManyWithoutBranchNestedInput
+    approvalRequests?: ApprovalRequestUncheckedUpdateManyWithoutBranchNestedInput
     buffetOrders?: BuffetOrderUncheckedUpdateManyWithoutBranchNestedInput
     ownerLedgerEntries?: OwnerLedgerEntryUncheckedUpdateManyWithoutBranchNestedInput
   }
@@ -51498,6 +53636,7 @@ export namespace Prisma {
     cameras?: SecurityCameraCreateNestedManyWithoutBranchInput
     staffDossiers?: StaffDossierCreateNestedManyWithoutBranchInput
     discountRequests?: DiscountRequestCreateNestedManyWithoutBranchInput
+    approvalRequests?: ApprovalRequestCreateNestedManyWithoutBranchInput
     buffetOrders?: BuffetOrderCreateNestedManyWithoutBranchInput
     ownerLedgerEntries?: OwnerLedgerEntryCreateNestedManyWithoutBranchInput
   }
@@ -51528,6 +53667,7 @@ export namespace Prisma {
     cameras?: SecurityCameraUncheckedCreateNestedManyWithoutBranchInput
     staffDossiers?: StaffDossierUncheckedCreateNestedManyWithoutBranchInput
     discountRequests?: DiscountRequestUncheckedCreateNestedManyWithoutBranchInput
+    approvalRequests?: ApprovalRequestUncheckedCreateNestedManyWithoutBranchInput
     buffetOrders?: BuffetOrderUncheckedCreateNestedManyWithoutBranchInput
     ownerLedgerEntries?: OwnerLedgerEntryUncheckedCreateNestedManyWithoutBranchInput
   }
@@ -51684,6 +53824,7 @@ export namespace Prisma {
     cameras?: SecurityCameraUpdateManyWithoutBranchNestedInput
     staffDossiers?: StaffDossierUpdateManyWithoutBranchNestedInput
     discountRequests?: DiscountRequestUpdateManyWithoutBranchNestedInput
+    approvalRequests?: ApprovalRequestUpdateManyWithoutBranchNestedInput
     buffetOrders?: BuffetOrderUpdateManyWithoutBranchNestedInput
     ownerLedgerEntries?: OwnerLedgerEntryUpdateManyWithoutBranchNestedInput
   }
@@ -51714,6 +53855,7 @@ export namespace Prisma {
     cameras?: SecurityCameraUncheckedUpdateManyWithoutBranchNestedInput
     staffDossiers?: StaffDossierUncheckedUpdateManyWithoutBranchNestedInput
     discountRequests?: DiscountRequestUncheckedUpdateManyWithoutBranchNestedInput
+    approvalRequests?: ApprovalRequestUncheckedUpdateManyWithoutBranchNestedInput
     buffetOrders?: BuffetOrderUncheckedUpdateManyWithoutBranchNestedInput
     ownerLedgerEntries?: OwnerLedgerEntryUncheckedUpdateManyWithoutBranchNestedInput
   }
@@ -51801,6 +53943,7 @@ export namespace Prisma {
     cameras?: SecurityCameraCreateNestedManyWithoutBranchInput
     staffDossiers?: StaffDossierCreateNestedManyWithoutBranchInput
     discountRequests?: DiscountRequestCreateNestedManyWithoutBranchInput
+    approvalRequests?: ApprovalRequestCreateNestedManyWithoutBranchInput
     buffetOrders?: BuffetOrderCreateNestedManyWithoutBranchInput
     ownerLedgerEntries?: OwnerLedgerEntryCreateNestedManyWithoutBranchInput
   }
@@ -51831,6 +53974,7 @@ export namespace Prisma {
     cameras?: SecurityCameraUncheckedCreateNestedManyWithoutBranchInput
     staffDossiers?: StaffDossierUncheckedCreateNestedManyWithoutBranchInput
     discountRequests?: DiscountRequestUncheckedCreateNestedManyWithoutBranchInput
+    approvalRequests?: ApprovalRequestUncheckedCreateNestedManyWithoutBranchInput
     buffetOrders?: BuffetOrderUncheckedCreateNestedManyWithoutBranchInput
     ownerLedgerEntries?: OwnerLedgerEntryUncheckedCreateNestedManyWithoutBranchInput
   }
@@ -51981,6 +54125,7 @@ export namespace Prisma {
     cameras?: SecurityCameraUpdateManyWithoutBranchNestedInput
     staffDossiers?: StaffDossierUpdateManyWithoutBranchNestedInput
     discountRequests?: DiscountRequestUpdateManyWithoutBranchNestedInput
+    approvalRequests?: ApprovalRequestUpdateManyWithoutBranchNestedInput
     buffetOrders?: BuffetOrderUpdateManyWithoutBranchNestedInput
     ownerLedgerEntries?: OwnerLedgerEntryUpdateManyWithoutBranchNestedInput
   }
@@ -52011,6 +54156,7 @@ export namespace Prisma {
     cameras?: SecurityCameraUncheckedUpdateManyWithoutBranchNestedInput
     staffDossiers?: StaffDossierUncheckedUpdateManyWithoutBranchNestedInput
     discountRequests?: DiscountRequestUncheckedUpdateManyWithoutBranchNestedInput
+    approvalRequests?: ApprovalRequestUncheckedUpdateManyWithoutBranchNestedInput
     buffetOrders?: BuffetOrderUncheckedUpdateManyWithoutBranchNestedInput
     ownerLedgerEntries?: OwnerLedgerEntryUncheckedUpdateManyWithoutBranchNestedInput
   }
@@ -52157,6 +54303,7 @@ export namespace Prisma {
     cameras?: SecurityCameraCreateNestedManyWithoutBranchInput
     staffDossiers?: StaffDossierCreateNestedManyWithoutBranchInput
     discountRequests?: DiscountRequestCreateNestedManyWithoutBranchInput
+    approvalRequests?: ApprovalRequestCreateNestedManyWithoutBranchInput
     buffetOrders?: BuffetOrderCreateNestedManyWithoutBranchInput
     ownerLedgerEntries?: OwnerLedgerEntryCreateNestedManyWithoutBranchInput
   }
@@ -52187,6 +54334,7 @@ export namespace Prisma {
     cameras?: SecurityCameraUncheckedCreateNestedManyWithoutBranchInput
     staffDossiers?: StaffDossierUncheckedCreateNestedManyWithoutBranchInput
     discountRequests?: DiscountRequestUncheckedCreateNestedManyWithoutBranchInput
+    approvalRequests?: ApprovalRequestUncheckedCreateNestedManyWithoutBranchInput
     buffetOrders?: BuffetOrderUncheckedCreateNestedManyWithoutBranchInput
     ownerLedgerEntries?: OwnerLedgerEntryUncheckedCreateNestedManyWithoutBranchInput
   }
@@ -52345,6 +54493,7 @@ export namespace Prisma {
     cameras?: SecurityCameraUpdateManyWithoutBranchNestedInput
     staffDossiers?: StaffDossierUpdateManyWithoutBranchNestedInput
     discountRequests?: DiscountRequestUpdateManyWithoutBranchNestedInput
+    approvalRequests?: ApprovalRequestUpdateManyWithoutBranchNestedInput
     buffetOrders?: BuffetOrderUpdateManyWithoutBranchNestedInput
     ownerLedgerEntries?: OwnerLedgerEntryUpdateManyWithoutBranchNestedInput
   }
@@ -52375,6 +54524,7 @@ export namespace Prisma {
     cameras?: SecurityCameraUncheckedUpdateManyWithoutBranchNestedInput
     staffDossiers?: StaffDossierUncheckedUpdateManyWithoutBranchNestedInput
     discountRequests?: DiscountRequestUncheckedUpdateManyWithoutBranchNestedInput
+    approvalRequests?: ApprovalRequestUncheckedUpdateManyWithoutBranchNestedInput
     buffetOrders?: BuffetOrderUncheckedUpdateManyWithoutBranchNestedInput
     ownerLedgerEntries?: OwnerLedgerEntryUncheckedUpdateManyWithoutBranchNestedInput
   }
@@ -52522,6 +54672,7 @@ export namespace Prisma {
     cameras?: SecurityCameraCreateNestedManyWithoutBranchInput
     staffDossiers?: StaffDossierCreateNestedManyWithoutBranchInput
     discountRequests?: DiscountRequestCreateNestedManyWithoutBranchInput
+    approvalRequests?: ApprovalRequestCreateNestedManyWithoutBranchInput
     buffetOrders?: BuffetOrderCreateNestedManyWithoutBranchInput
     ownerLedgerEntries?: OwnerLedgerEntryCreateNestedManyWithoutBranchInput
   }
@@ -52552,6 +54703,7 @@ export namespace Prisma {
     cameras?: SecurityCameraUncheckedCreateNestedManyWithoutBranchInput
     staffDossiers?: StaffDossierUncheckedCreateNestedManyWithoutBranchInput
     discountRequests?: DiscountRequestUncheckedCreateNestedManyWithoutBranchInput
+    approvalRequests?: ApprovalRequestUncheckedCreateNestedManyWithoutBranchInput
     buffetOrders?: BuffetOrderUncheckedCreateNestedManyWithoutBranchInput
     ownerLedgerEntries?: OwnerLedgerEntryUncheckedCreateNestedManyWithoutBranchInput
   }
@@ -52655,6 +54807,7 @@ export namespace Prisma {
     cameras?: SecurityCameraUpdateManyWithoutBranchNestedInput
     staffDossiers?: StaffDossierUpdateManyWithoutBranchNestedInput
     discountRequests?: DiscountRequestUpdateManyWithoutBranchNestedInput
+    approvalRequests?: ApprovalRequestUpdateManyWithoutBranchNestedInput
     buffetOrders?: BuffetOrderUpdateManyWithoutBranchNestedInput
     ownerLedgerEntries?: OwnerLedgerEntryUpdateManyWithoutBranchNestedInput
   }
@@ -52685,6 +54838,7 @@ export namespace Prisma {
     cameras?: SecurityCameraUncheckedUpdateManyWithoutBranchNestedInput
     staffDossiers?: StaffDossierUncheckedUpdateManyWithoutBranchNestedInput
     discountRequests?: DiscountRequestUncheckedUpdateManyWithoutBranchNestedInput
+    approvalRequests?: ApprovalRequestUncheckedUpdateManyWithoutBranchNestedInput
     buffetOrders?: BuffetOrderUncheckedUpdateManyWithoutBranchNestedInput
     ownerLedgerEntries?: OwnerLedgerEntryUncheckedUpdateManyWithoutBranchNestedInput
   }
@@ -52715,6 +54869,7 @@ export namespace Prisma {
     cameras?: SecurityCameraCreateNestedManyWithoutBranchInput
     staffDossiers?: StaffDossierCreateNestedManyWithoutBranchInput
     discountRequests?: DiscountRequestCreateNestedManyWithoutBranchInput
+    approvalRequests?: ApprovalRequestCreateNestedManyWithoutBranchInput
     buffetOrders?: BuffetOrderCreateNestedManyWithoutBranchInput
     ownerLedgerEntries?: OwnerLedgerEntryCreateNestedManyWithoutBranchInput
   }
@@ -52745,6 +54900,7 @@ export namespace Prisma {
     cameras?: SecurityCameraUncheckedCreateNestedManyWithoutBranchInput
     staffDossiers?: StaffDossierUncheckedCreateNestedManyWithoutBranchInput
     discountRequests?: DiscountRequestUncheckedCreateNestedManyWithoutBranchInput
+    approvalRequests?: ApprovalRequestUncheckedCreateNestedManyWithoutBranchInput
     buffetOrders?: BuffetOrderUncheckedCreateNestedManyWithoutBranchInput
     ownerLedgerEntries?: OwnerLedgerEntryUncheckedCreateNestedManyWithoutBranchInput
   }
@@ -52791,6 +54947,7 @@ export namespace Prisma {
     cameras?: SecurityCameraUpdateManyWithoutBranchNestedInput
     staffDossiers?: StaffDossierUpdateManyWithoutBranchNestedInput
     discountRequests?: DiscountRequestUpdateManyWithoutBranchNestedInput
+    approvalRequests?: ApprovalRequestUpdateManyWithoutBranchNestedInput
     buffetOrders?: BuffetOrderUpdateManyWithoutBranchNestedInput
     ownerLedgerEntries?: OwnerLedgerEntryUpdateManyWithoutBranchNestedInput
   }
@@ -52821,6 +54978,7 @@ export namespace Prisma {
     cameras?: SecurityCameraUncheckedUpdateManyWithoutBranchNestedInput
     staffDossiers?: StaffDossierUncheckedUpdateManyWithoutBranchNestedInput
     discountRequests?: DiscountRequestUncheckedUpdateManyWithoutBranchNestedInput
+    approvalRequests?: ApprovalRequestUncheckedUpdateManyWithoutBranchNestedInput
     buffetOrders?: BuffetOrderUncheckedUpdateManyWithoutBranchNestedInput
     ownerLedgerEntries?: OwnerLedgerEntryUncheckedUpdateManyWithoutBranchNestedInput
   }
@@ -52851,6 +55009,7 @@ export namespace Prisma {
     cameras?: SecurityCameraCreateNestedManyWithoutBranchInput
     staffDossiers?: StaffDossierCreateNestedManyWithoutBranchInput
     discountRequests?: DiscountRequestCreateNestedManyWithoutBranchInput
+    approvalRequests?: ApprovalRequestCreateNestedManyWithoutBranchInput
     buffetOrders?: BuffetOrderCreateNestedManyWithoutBranchInput
     ownerLedgerEntries?: OwnerLedgerEntryCreateNestedManyWithoutBranchInput
   }
@@ -52881,6 +55040,7 @@ export namespace Prisma {
     cameras?: SecurityCameraUncheckedCreateNestedManyWithoutBranchInput
     staffDossiers?: StaffDossierUncheckedCreateNestedManyWithoutBranchInput
     discountRequests?: DiscountRequestUncheckedCreateNestedManyWithoutBranchInput
+    approvalRequests?: ApprovalRequestUncheckedCreateNestedManyWithoutBranchInput
     buffetOrders?: BuffetOrderUncheckedCreateNestedManyWithoutBranchInput
     ownerLedgerEntries?: OwnerLedgerEntryUncheckedCreateNestedManyWithoutBranchInput
   }
@@ -52927,6 +55087,7 @@ export namespace Prisma {
     cameras?: SecurityCameraUpdateManyWithoutBranchNestedInput
     staffDossiers?: StaffDossierUpdateManyWithoutBranchNestedInput
     discountRequests?: DiscountRequestUpdateManyWithoutBranchNestedInput
+    approvalRequests?: ApprovalRequestUpdateManyWithoutBranchNestedInput
     buffetOrders?: BuffetOrderUpdateManyWithoutBranchNestedInput
     ownerLedgerEntries?: OwnerLedgerEntryUpdateManyWithoutBranchNestedInput
   }
@@ -52957,6 +55118,7 @@ export namespace Prisma {
     cameras?: SecurityCameraUncheckedUpdateManyWithoutBranchNestedInput
     staffDossiers?: StaffDossierUncheckedUpdateManyWithoutBranchNestedInput
     discountRequests?: DiscountRequestUncheckedUpdateManyWithoutBranchNestedInput
+    approvalRequests?: ApprovalRequestUncheckedUpdateManyWithoutBranchNestedInput
     buffetOrders?: BuffetOrderUncheckedUpdateManyWithoutBranchNestedInput
     ownerLedgerEntries?: OwnerLedgerEntryUncheckedUpdateManyWithoutBranchNestedInput
   }
@@ -52987,6 +55149,7 @@ export namespace Prisma {
     cameras?: SecurityCameraCreateNestedManyWithoutBranchInput
     staffDossiers?: StaffDossierCreateNestedManyWithoutBranchInput
     discountRequests?: DiscountRequestCreateNestedManyWithoutBranchInput
+    approvalRequests?: ApprovalRequestCreateNestedManyWithoutBranchInput
     buffetOrders?: BuffetOrderCreateNestedManyWithoutBranchInput
     ownerLedgerEntries?: OwnerLedgerEntryCreateNestedManyWithoutBranchInput
   }
@@ -53017,6 +55180,7 @@ export namespace Prisma {
     cameras?: SecurityCameraUncheckedCreateNestedManyWithoutBranchInput
     staffDossiers?: StaffDossierUncheckedCreateNestedManyWithoutBranchInput
     discountRequests?: DiscountRequestUncheckedCreateNestedManyWithoutBranchInput
+    approvalRequests?: ApprovalRequestUncheckedCreateNestedManyWithoutBranchInput
     buffetOrders?: BuffetOrderUncheckedCreateNestedManyWithoutBranchInput
     ownerLedgerEntries?: OwnerLedgerEntryUncheckedCreateNestedManyWithoutBranchInput
   }
@@ -53063,6 +55227,7 @@ export namespace Prisma {
     cameras?: SecurityCameraUpdateManyWithoutBranchNestedInput
     staffDossiers?: StaffDossierUpdateManyWithoutBranchNestedInput
     discountRequests?: DiscountRequestUpdateManyWithoutBranchNestedInput
+    approvalRequests?: ApprovalRequestUpdateManyWithoutBranchNestedInput
     buffetOrders?: BuffetOrderUpdateManyWithoutBranchNestedInput
     ownerLedgerEntries?: OwnerLedgerEntryUpdateManyWithoutBranchNestedInput
   }
@@ -53093,6 +55258,7 @@ export namespace Prisma {
     cameras?: SecurityCameraUncheckedUpdateManyWithoutBranchNestedInput
     staffDossiers?: StaffDossierUncheckedUpdateManyWithoutBranchNestedInput
     discountRequests?: DiscountRequestUncheckedUpdateManyWithoutBranchNestedInput
+    approvalRequests?: ApprovalRequestUncheckedUpdateManyWithoutBranchNestedInput
     buffetOrders?: BuffetOrderUncheckedUpdateManyWithoutBranchNestedInput
     ownerLedgerEntries?: OwnerLedgerEntryUncheckedUpdateManyWithoutBranchNestedInput
   }
@@ -53123,6 +55289,7 @@ export namespace Prisma {
     cameras?: SecurityCameraCreateNestedManyWithoutBranchInput
     staffDossiers?: StaffDossierCreateNestedManyWithoutBranchInput
     discountRequests?: DiscountRequestCreateNestedManyWithoutBranchInput
+    approvalRequests?: ApprovalRequestCreateNestedManyWithoutBranchInput
     buffetOrders?: BuffetOrderCreateNestedManyWithoutBranchInput
     ownerLedgerEntries?: OwnerLedgerEntryCreateNestedManyWithoutBranchInput
   }
@@ -53153,6 +55320,7 @@ export namespace Prisma {
     cameras?: SecurityCameraUncheckedCreateNestedManyWithoutBranchInput
     staffDossiers?: StaffDossierUncheckedCreateNestedManyWithoutBranchInput
     discountRequests?: DiscountRequestUncheckedCreateNestedManyWithoutBranchInput
+    approvalRequests?: ApprovalRequestUncheckedCreateNestedManyWithoutBranchInput
     buffetOrders?: BuffetOrderUncheckedCreateNestedManyWithoutBranchInput
     ownerLedgerEntries?: OwnerLedgerEntryUncheckedCreateNestedManyWithoutBranchInput
   }
@@ -53199,6 +55367,7 @@ export namespace Prisma {
     cameras?: SecurityCameraUpdateManyWithoutBranchNestedInput
     staffDossiers?: StaffDossierUpdateManyWithoutBranchNestedInput
     discountRequests?: DiscountRequestUpdateManyWithoutBranchNestedInput
+    approvalRequests?: ApprovalRequestUpdateManyWithoutBranchNestedInput
     buffetOrders?: BuffetOrderUpdateManyWithoutBranchNestedInput
     ownerLedgerEntries?: OwnerLedgerEntryUpdateManyWithoutBranchNestedInput
   }
@@ -53229,6 +55398,7 @@ export namespace Prisma {
     cameras?: SecurityCameraUncheckedUpdateManyWithoutBranchNestedInput
     staffDossiers?: StaffDossierUncheckedUpdateManyWithoutBranchNestedInput
     discountRequests?: DiscountRequestUncheckedUpdateManyWithoutBranchNestedInput
+    approvalRequests?: ApprovalRequestUncheckedUpdateManyWithoutBranchNestedInput
     buffetOrders?: BuffetOrderUncheckedUpdateManyWithoutBranchNestedInput
     ownerLedgerEntries?: OwnerLedgerEntryUncheckedUpdateManyWithoutBranchNestedInput
   }
@@ -53294,6 +55464,7 @@ export namespace Prisma {
     cameras?: SecurityCameraCreateNestedManyWithoutBranchInput
     staffDossiers?: StaffDossierCreateNestedManyWithoutBranchInput
     discountRequests?: DiscountRequestCreateNestedManyWithoutBranchInput
+    approvalRequests?: ApprovalRequestCreateNestedManyWithoutBranchInput
     buffetOrders?: BuffetOrderCreateNestedManyWithoutBranchInput
     ownerLedgerEntries?: OwnerLedgerEntryCreateNestedManyWithoutBranchInput
   }
@@ -53324,6 +55495,7 @@ export namespace Prisma {
     cameras?: SecurityCameraUncheckedCreateNestedManyWithoutBranchInput
     staffDossiers?: StaffDossierUncheckedCreateNestedManyWithoutBranchInput
     discountRequests?: DiscountRequestUncheckedCreateNestedManyWithoutBranchInput
+    approvalRequests?: ApprovalRequestUncheckedCreateNestedManyWithoutBranchInput
     buffetOrders?: BuffetOrderUncheckedCreateNestedManyWithoutBranchInput
     ownerLedgerEntries?: OwnerLedgerEntryUncheckedCreateNestedManyWithoutBranchInput
   }
@@ -53411,6 +55583,7 @@ export namespace Prisma {
     cameras?: SecurityCameraUpdateManyWithoutBranchNestedInput
     staffDossiers?: StaffDossierUpdateManyWithoutBranchNestedInput
     discountRequests?: DiscountRequestUpdateManyWithoutBranchNestedInput
+    approvalRequests?: ApprovalRequestUpdateManyWithoutBranchNestedInput
     buffetOrders?: BuffetOrderUpdateManyWithoutBranchNestedInput
     ownerLedgerEntries?: OwnerLedgerEntryUpdateManyWithoutBranchNestedInput
   }
@@ -53441,6 +55614,7 @@ export namespace Prisma {
     cameras?: SecurityCameraUncheckedUpdateManyWithoutBranchNestedInput
     staffDossiers?: StaffDossierUncheckedUpdateManyWithoutBranchNestedInput
     discountRequests?: DiscountRequestUncheckedUpdateManyWithoutBranchNestedInput
+    approvalRequests?: ApprovalRequestUncheckedUpdateManyWithoutBranchNestedInput
     buffetOrders?: BuffetOrderUncheckedUpdateManyWithoutBranchNestedInput
     ownerLedgerEntries?: OwnerLedgerEntryUncheckedUpdateManyWithoutBranchNestedInput
   }
@@ -53642,6 +55816,7 @@ export namespace Prisma {
     cameras?: SecurityCameraCreateNestedManyWithoutBranchInput
     staffDossiers?: StaffDossierCreateNestedManyWithoutBranchInput
     discountRequests?: DiscountRequestCreateNestedManyWithoutBranchInput
+    approvalRequests?: ApprovalRequestCreateNestedManyWithoutBranchInput
     buffetOrders?: BuffetOrderCreateNestedManyWithoutBranchInput
     ownerLedgerEntries?: OwnerLedgerEntryCreateNestedManyWithoutBranchInput
   }
@@ -53672,6 +55847,7 @@ export namespace Prisma {
     cameras?: SecurityCameraUncheckedCreateNestedManyWithoutBranchInput
     staffDossiers?: StaffDossierUncheckedCreateNestedManyWithoutBranchInput
     discountRequests?: DiscountRequestUncheckedCreateNestedManyWithoutBranchInput
+    approvalRequests?: ApprovalRequestUncheckedCreateNestedManyWithoutBranchInput
     buffetOrders?: BuffetOrderUncheckedCreateNestedManyWithoutBranchInput
     ownerLedgerEntries?: OwnerLedgerEntryUncheckedCreateNestedManyWithoutBranchInput
   }
@@ -53779,6 +55955,7 @@ export namespace Prisma {
     cameras?: SecurityCameraUpdateManyWithoutBranchNestedInput
     staffDossiers?: StaffDossierUpdateManyWithoutBranchNestedInput
     discountRequests?: DiscountRequestUpdateManyWithoutBranchNestedInput
+    approvalRequests?: ApprovalRequestUpdateManyWithoutBranchNestedInput
     buffetOrders?: BuffetOrderUpdateManyWithoutBranchNestedInput
     ownerLedgerEntries?: OwnerLedgerEntryUpdateManyWithoutBranchNestedInput
   }
@@ -53809,6 +55986,7 @@ export namespace Prisma {
     cameras?: SecurityCameraUncheckedUpdateManyWithoutBranchNestedInput
     staffDossiers?: StaffDossierUncheckedUpdateManyWithoutBranchNestedInput
     discountRequests?: DiscountRequestUncheckedUpdateManyWithoutBranchNestedInput
+    approvalRequests?: ApprovalRequestUncheckedUpdateManyWithoutBranchNestedInput
     buffetOrders?: BuffetOrderUncheckedUpdateManyWithoutBranchNestedInput
     ownerLedgerEntries?: OwnerLedgerEntryUncheckedUpdateManyWithoutBranchNestedInput
   }
@@ -53894,6 +56072,7 @@ export namespace Prisma {
     cameras?: SecurityCameraCreateNestedManyWithoutBranchInput
     staffDossiers?: StaffDossierCreateNestedManyWithoutBranchInput
     discountRequests?: DiscountRequestCreateNestedManyWithoutBranchInput
+    approvalRequests?: ApprovalRequestCreateNestedManyWithoutBranchInput
     buffetOrders?: BuffetOrderCreateNestedManyWithoutBranchInput
     ownerLedgerEntries?: OwnerLedgerEntryCreateNestedManyWithoutBranchInput
   }
@@ -53924,6 +56103,7 @@ export namespace Prisma {
     cameras?: SecurityCameraUncheckedCreateNestedManyWithoutBranchInput
     staffDossiers?: StaffDossierUncheckedCreateNestedManyWithoutBranchInput
     discountRequests?: DiscountRequestUncheckedCreateNestedManyWithoutBranchInput
+    approvalRequests?: ApprovalRequestUncheckedCreateNestedManyWithoutBranchInput
     buffetOrders?: BuffetOrderUncheckedCreateNestedManyWithoutBranchInput
     ownerLedgerEntries?: OwnerLedgerEntryUncheckedCreateNestedManyWithoutBranchInput
   }
@@ -54031,6 +56211,7 @@ export namespace Prisma {
     cameras?: SecurityCameraUpdateManyWithoutBranchNestedInput
     staffDossiers?: StaffDossierUpdateManyWithoutBranchNestedInput
     discountRequests?: DiscountRequestUpdateManyWithoutBranchNestedInput
+    approvalRequests?: ApprovalRequestUpdateManyWithoutBranchNestedInput
     buffetOrders?: BuffetOrderUpdateManyWithoutBranchNestedInput
     ownerLedgerEntries?: OwnerLedgerEntryUpdateManyWithoutBranchNestedInput
   }
@@ -54061,6 +56242,7 @@ export namespace Prisma {
     cameras?: SecurityCameraUncheckedUpdateManyWithoutBranchNestedInput
     staffDossiers?: StaffDossierUncheckedUpdateManyWithoutBranchNestedInput
     discountRequests?: DiscountRequestUncheckedUpdateManyWithoutBranchNestedInput
+    approvalRequests?: ApprovalRequestUncheckedUpdateManyWithoutBranchNestedInput
     buffetOrders?: BuffetOrderUncheckedUpdateManyWithoutBranchNestedInput
     ownerLedgerEntries?: OwnerLedgerEntryUncheckedUpdateManyWithoutBranchNestedInput
   }
@@ -54091,6 +56273,7 @@ export namespace Prisma {
     consumptionLogs?: MaterialConsumptionLogCreateNestedManyWithoutBranchInput
     staffDossiers?: StaffDossierCreateNestedManyWithoutBranchInput
     discountRequests?: DiscountRequestCreateNestedManyWithoutBranchInput
+    approvalRequests?: ApprovalRequestCreateNestedManyWithoutBranchInput
     buffetOrders?: BuffetOrderCreateNestedManyWithoutBranchInput
     ownerLedgerEntries?: OwnerLedgerEntryCreateNestedManyWithoutBranchInput
   }
@@ -54121,6 +56304,7 @@ export namespace Prisma {
     consumptionLogs?: MaterialConsumptionLogUncheckedCreateNestedManyWithoutBranchInput
     staffDossiers?: StaffDossierUncheckedCreateNestedManyWithoutBranchInput
     discountRequests?: DiscountRequestUncheckedCreateNestedManyWithoutBranchInput
+    approvalRequests?: ApprovalRequestUncheckedCreateNestedManyWithoutBranchInput
     buffetOrders?: BuffetOrderUncheckedCreateNestedManyWithoutBranchInput
     ownerLedgerEntries?: OwnerLedgerEntryUncheckedCreateNestedManyWithoutBranchInput
   }
@@ -54167,6 +56351,7 @@ export namespace Prisma {
     consumptionLogs?: MaterialConsumptionLogUpdateManyWithoutBranchNestedInput
     staffDossiers?: StaffDossierUpdateManyWithoutBranchNestedInput
     discountRequests?: DiscountRequestUpdateManyWithoutBranchNestedInput
+    approvalRequests?: ApprovalRequestUpdateManyWithoutBranchNestedInput
     buffetOrders?: BuffetOrderUpdateManyWithoutBranchNestedInput
     ownerLedgerEntries?: OwnerLedgerEntryUpdateManyWithoutBranchNestedInput
   }
@@ -54197,6 +56382,7 @@ export namespace Prisma {
     consumptionLogs?: MaterialConsumptionLogUncheckedUpdateManyWithoutBranchNestedInput
     staffDossiers?: StaffDossierUncheckedUpdateManyWithoutBranchNestedInput
     discountRequests?: DiscountRequestUncheckedUpdateManyWithoutBranchNestedInput
+    approvalRequests?: ApprovalRequestUncheckedUpdateManyWithoutBranchNestedInput
     buffetOrders?: BuffetOrderUncheckedUpdateManyWithoutBranchNestedInput
     ownerLedgerEntries?: OwnerLedgerEntryUncheckedUpdateManyWithoutBranchNestedInput
   }
@@ -54227,6 +56413,7 @@ export namespace Prisma {
     consumptionLogs?: MaterialConsumptionLogCreateNestedManyWithoutBranchInput
     cameras?: SecurityCameraCreateNestedManyWithoutBranchInput
     discountRequests?: DiscountRequestCreateNestedManyWithoutBranchInput
+    approvalRequests?: ApprovalRequestCreateNestedManyWithoutBranchInput
     buffetOrders?: BuffetOrderCreateNestedManyWithoutBranchInput
     ownerLedgerEntries?: OwnerLedgerEntryCreateNestedManyWithoutBranchInput
   }
@@ -54257,6 +56444,7 @@ export namespace Prisma {
     consumptionLogs?: MaterialConsumptionLogUncheckedCreateNestedManyWithoutBranchInput
     cameras?: SecurityCameraUncheckedCreateNestedManyWithoutBranchInput
     discountRequests?: DiscountRequestUncheckedCreateNestedManyWithoutBranchInput
+    approvalRequests?: ApprovalRequestUncheckedCreateNestedManyWithoutBranchInput
     buffetOrders?: BuffetOrderUncheckedCreateNestedManyWithoutBranchInput
     ownerLedgerEntries?: OwnerLedgerEntryUncheckedCreateNestedManyWithoutBranchInput
   }
@@ -54303,6 +56491,7 @@ export namespace Prisma {
     consumptionLogs?: MaterialConsumptionLogUpdateManyWithoutBranchNestedInput
     cameras?: SecurityCameraUpdateManyWithoutBranchNestedInput
     discountRequests?: DiscountRequestUpdateManyWithoutBranchNestedInput
+    approvalRequests?: ApprovalRequestUpdateManyWithoutBranchNestedInput
     buffetOrders?: BuffetOrderUpdateManyWithoutBranchNestedInput
     ownerLedgerEntries?: OwnerLedgerEntryUpdateManyWithoutBranchNestedInput
   }
@@ -54333,6 +56522,7 @@ export namespace Prisma {
     consumptionLogs?: MaterialConsumptionLogUncheckedUpdateManyWithoutBranchNestedInput
     cameras?: SecurityCameraUncheckedUpdateManyWithoutBranchNestedInput
     discountRequests?: DiscountRequestUncheckedUpdateManyWithoutBranchNestedInput
+    approvalRequests?: ApprovalRequestUncheckedUpdateManyWithoutBranchNestedInput
     buffetOrders?: BuffetOrderUncheckedUpdateManyWithoutBranchNestedInput
     ownerLedgerEntries?: OwnerLedgerEntryUncheckedUpdateManyWithoutBranchNestedInput
   }
@@ -54363,6 +56553,7 @@ export namespace Prisma {
     consumptionLogs?: MaterialConsumptionLogCreateNestedManyWithoutBranchInput
     cameras?: SecurityCameraCreateNestedManyWithoutBranchInput
     staffDossiers?: StaffDossierCreateNestedManyWithoutBranchInput
+    approvalRequests?: ApprovalRequestCreateNestedManyWithoutBranchInput
     buffetOrders?: BuffetOrderCreateNestedManyWithoutBranchInput
     ownerLedgerEntries?: OwnerLedgerEntryCreateNestedManyWithoutBranchInput
   }
@@ -54393,6 +56584,7 @@ export namespace Prisma {
     consumptionLogs?: MaterialConsumptionLogUncheckedCreateNestedManyWithoutBranchInput
     cameras?: SecurityCameraUncheckedCreateNestedManyWithoutBranchInput
     staffDossiers?: StaffDossierUncheckedCreateNestedManyWithoutBranchInput
+    approvalRequests?: ApprovalRequestUncheckedCreateNestedManyWithoutBranchInput
     buffetOrders?: BuffetOrderUncheckedCreateNestedManyWithoutBranchInput
     ownerLedgerEntries?: OwnerLedgerEntryUncheckedCreateNestedManyWithoutBranchInput
   }
@@ -54439,6 +56631,7 @@ export namespace Prisma {
     consumptionLogs?: MaterialConsumptionLogUpdateManyWithoutBranchNestedInput
     cameras?: SecurityCameraUpdateManyWithoutBranchNestedInput
     staffDossiers?: StaffDossierUpdateManyWithoutBranchNestedInput
+    approvalRequests?: ApprovalRequestUpdateManyWithoutBranchNestedInput
     buffetOrders?: BuffetOrderUpdateManyWithoutBranchNestedInput
     ownerLedgerEntries?: OwnerLedgerEntryUpdateManyWithoutBranchNestedInput
   }
@@ -54469,6 +56662,7 @@ export namespace Prisma {
     consumptionLogs?: MaterialConsumptionLogUncheckedUpdateManyWithoutBranchNestedInput
     cameras?: SecurityCameraUncheckedUpdateManyWithoutBranchNestedInput
     staffDossiers?: StaffDossierUncheckedUpdateManyWithoutBranchNestedInput
+    approvalRequests?: ApprovalRequestUncheckedUpdateManyWithoutBranchNestedInput
     buffetOrders?: BuffetOrderUncheckedUpdateManyWithoutBranchNestedInput
     ownerLedgerEntries?: OwnerLedgerEntryUncheckedUpdateManyWithoutBranchNestedInput
   }
@@ -54576,6 +56770,7 @@ export namespace Prisma {
     cameras?: SecurityCameraCreateNestedManyWithoutBranchInput
     staffDossiers?: StaffDossierCreateNestedManyWithoutBranchInput
     discountRequests?: DiscountRequestCreateNestedManyWithoutBranchInput
+    approvalRequests?: ApprovalRequestCreateNestedManyWithoutBranchInput
     ownerLedgerEntries?: OwnerLedgerEntryCreateNestedManyWithoutBranchInput
   }
 
@@ -54606,6 +56801,7 @@ export namespace Prisma {
     cameras?: SecurityCameraUncheckedCreateNestedManyWithoutBranchInput
     staffDossiers?: StaffDossierUncheckedCreateNestedManyWithoutBranchInput
     discountRequests?: DiscountRequestUncheckedCreateNestedManyWithoutBranchInput
+    approvalRequests?: ApprovalRequestUncheckedCreateNestedManyWithoutBranchInput
     ownerLedgerEntries?: OwnerLedgerEntryUncheckedCreateNestedManyWithoutBranchInput
   }
 
@@ -54689,6 +56885,7 @@ export namespace Prisma {
     cameras?: SecurityCameraUpdateManyWithoutBranchNestedInput
     staffDossiers?: StaffDossierUpdateManyWithoutBranchNestedInput
     discountRequests?: DiscountRequestUpdateManyWithoutBranchNestedInput
+    approvalRequests?: ApprovalRequestUpdateManyWithoutBranchNestedInput
     ownerLedgerEntries?: OwnerLedgerEntryUpdateManyWithoutBranchNestedInput
   }
 
@@ -54719,6 +56916,7 @@ export namespace Prisma {
     cameras?: SecurityCameraUncheckedUpdateManyWithoutBranchNestedInput
     staffDossiers?: StaffDossierUncheckedUpdateManyWithoutBranchNestedInput
     discountRequests?: DiscountRequestUncheckedUpdateManyWithoutBranchNestedInput
+    approvalRequests?: ApprovalRequestUncheckedUpdateManyWithoutBranchNestedInput
     ownerLedgerEntries?: OwnerLedgerEntryUncheckedUpdateManyWithoutBranchNestedInput
   }
 
@@ -54792,6 +56990,7 @@ export namespace Prisma {
     cameras?: SecurityCameraCreateNestedManyWithoutBranchInput
     staffDossiers?: StaffDossierCreateNestedManyWithoutBranchInput
     discountRequests?: DiscountRequestCreateNestedManyWithoutBranchInput
+    approvalRequests?: ApprovalRequestCreateNestedManyWithoutBranchInput
     buffetOrders?: BuffetOrderCreateNestedManyWithoutBranchInput
   }
 
@@ -54822,6 +57021,7 @@ export namespace Prisma {
     cameras?: SecurityCameraUncheckedCreateNestedManyWithoutBranchInput
     staffDossiers?: StaffDossierUncheckedCreateNestedManyWithoutBranchInput
     discountRequests?: DiscountRequestUncheckedCreateNestedManyWithoutBranchInput
+    approvalRequests?: ApprovalRequestUncheckedCreateNestedManyWithoutBranchInput
     buffetOrders?: BuffetOrderUncheckedCreateNestedManyWithoutBranchInput
   }
 
@@ -54868,6 +57068,7 @@ export namespace Prisma {
     cameras?: SecurityCameraUpdateManyWithoutBranchNestedInput
     staffDossiers?: StaffDossierUpdateManyWithoutBranchNestedInput
     discountRequests?: DiscountRequestUpdateManyWithoutBranchNestedInput
+    approvalRequests?: ApprovalRequestUpdateManyWithoutBranchNestedInput
     buffetOrders?: BuffetOrderUpdateManyWithoutBranchNestedInput
   }
 
@@ -54898,7 +57099,148 @@ export namespace Prisma {
     cameras?: SecurityCameraUncheckedUpdateManyWithoutBranchNestedInput
     staffDossiers?: StaffDossierUncheckedUpdateManyWithoutBranchNestedInput
     discountRequests?: DiscountRequestUncheckedUpdateManyWithoutBranchNestedInput
+    approvalRequests?: ApprovalRequestUncheckedUpdateManyWithoutBranchNestedInput
     buffetOrders?: BuffetOrderUncheckedUpdateManyWithoutBranchNestedInput
+  }
+
+  export type BranchCreateWithoutApprovalRequestsInput = {
+    id?: string
+    name: string
+    code: string
+    address: string
+    phone: string
+    whatsapp?: string | null
+    googleMapsUrl?: string | null
+    discountCode?: string
+    isActive?: boolean
+    createdAt?: Date | string
+    users?: UserCreateNestedManyWithoutBranchInput
+    specialists?: SpecialistCreateNestedManyWithoutBranchInput
+    bookings?: BookingCreateNestedManyWithoutBranchInput
+    tickets?: TicketCreateNestedManyWithoutBranchInput
+    products?: ProductCreateNestedManyWithoutBranchInput
+    ledgers?: SpecialistLedgerCreateNestedManyWithoutBranchInput
+    offers?: OfferCreateNestedManyWithoutBranchInput
+    chatMessages?: ChatMessageCreateNestedManyWithoutBranchInput
+    shifts?: CashShiftCreateNestedManyWithoutBranchInput
+    expenses?: TreasuryExpenseCreateNestedManyWithoutBranchInput
+    attendances?: AttendanceRecordCreateNestedManyWithoutBranchInput
+    transfers?: StockTransferCreateNestedManyWithoutToBranchInput
+    consumptionLogs?: MaterialConsumptionLogCreateNestedManyWithoutBranchInput
+    cameras?: SecurityCameraCreateNestedManyWithoutBranchInput
+    staffDossiers?: StaffDossierCreateNestedManyWithoutBranchInput
+    discountRequests?: DiscountRequestCreateNestedManyWithoutBranchInput
+    buffetOrders?: BuffetOrderCreateNestedManyWithoutBranchInput
+    ownerLedgerEntries?: OwnerLedgerEntryCreateNestedManyWithoutBranchInput
+  }
+
+  export type BranchUncheckedCreateWithoutApprovalRequestsInput = {
+    id?: string
+    name: string
+    code: string
+    address: string
+    phone: string
+    whatsapp?: string | null
+    googleMapsUrl?: string | null
+    discountCode?: string
+    isActive?: boolean
+    createdAt?: Date | string
+    users?: UserUncheckedCreateNestedManyWithoutBranchInput
+    specialists?: SpecialistUncheckedCreateNestedManyWithoutBranchInput
+    bookings?: BookingUncheckedCreateNestedManyWithoutBranchInput
+    tickets?: TicketUncheckedCreateNestedManyWithoutBranchInput
+    products?: ProductUncheckedCreateNestedManyWithoutBranchInput
+    ledgers?: SpecialistLedgerUncheckedCreateNestedManyWithoutBranchInput
+    offers?: OfferUncheckedCreateNestedManyWithoutBranchInput
+    chatMessages?: ChatMessageUncheckedCreateNestedManyWithoutBranchInput
+    shifts?: CashShiftUncheckedCreateNestedManyWithoutBranchInput
+    expenses?: TreasuryExpenseUncheckedCreateNestedManyWithoutBranchInput
+    attendances?: AttendanceRecordUncheckedCreateNestedManyWithoutBranchInput
+    transfers?: StockTransferUncheckedCreateNestedManyWithoutToBranchInput
+    consumptionLogs?: MaterialConsumptionLogUncheckedCreateNestedManyWithoutBranchInput
+    cameras?: SecurityCameraUncheckedCreateNestedManyWithoutBranchInput
+    staffDossiers?: StaffDossierUncheckedCreateNestedManyWithoutBranchInput
+    discountRequests?: DiscountRequestUncheckedCreateNestedManyWithoutBranchInput
+    buffetOrders?: BuffetOrderUncheckedCreateNestedManyWithoutBranchInput
+    ownerLedgerEntries?: OwnerLedgerEntryUncheckedCreateNestedManyWithoutBranchInput
+  }
+
+  export type BranchCreateOrConnectWithoutApprovalRequestsInput = {
+    where: BranchWhereUniqueInput
+    create: XOR<BranchCreateWithoutApprovalRequestsInput, BranchUncheckedCreateWithoutApprovalRequestsInput>
+  }
+
+  export type BranchUpsertWithoutApprovalRequestsInput = {
+    update: XOR<BranchUpdateWithoutApprovalRequestsInput, BranchUncheckedUpdateWithoutApprovalRequestsInput>
+    create: XOR<BranchCreateWithoutApprovalRequestsInput, BranchUncheckedCreateWithoutApprovalRequestsInput>
+    where?: BranchWhereInput
+  }
+
+  export type BranchUpdateToOneWithWhereWithoutApprovalRequestsInput = {
+    where?: BranchWhereInput
+    data: XOR<BranchUpdateWithoutApprovalRequestsInput, BranchUncheckedUpdateWithoutApprovalRequestsInput>
+  }
+
+  export type BranchUpdateWithoutApprovalRequestsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    code?: StringFieldUpdateOperationsInput | string
+    address?: StringFieldUpdateOperationsInput | string
+    phone?: StringFieldUpdateOperationsInput | string
+    whatsapp?: NullableStringFieldUpdateOperationsInput | string | null
+    googleMapsUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    discountCode?: StringFieldUpdateOperationsInput | string
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    users?: UserUpdateManyWithoutBranchNestedInput
+    specialists?: SpecialistUpdateManyWithoutBranchNestedInput
+    bookings?: BookingUpdateManyWithoutBranchNestedInput
+    tickets?: TicketUpdateManyWithoutBranchNestedInput
+    products?: ProductUpdateManyWithoutBranchNestedInput
+    ledgers?: SpecialistLedgerUpdateManyWithoutBranchNestedInput
+    offers?: OfferUpdateManyWithoutBranchNestedInput
+    chatMessages?: ChatMessageUpdateManyWithoutBranchNestedInput
+    shifts?: CashShiftUpdateManyWithoutBranchNestedInput
+    expenses?: TreasuryExpenseUpdateManyWithoutBranchNestedInput
+    attendances?: AttendanceRecordUpdateManyWithoutBranchNestedInput
+    transfers?: StockTransferUpdateManyWithoutToBranchNestedInput
+    consumptionLogs?: MaterialConsumptionLogUpdateManyWithoutBranchNestedInput
+    cameras?: SecurityCameraUpdateManyWithoutBranchNestedInput
+    staffDossiers?: StaffDossierUpdateManyWithoutBranchNestedInput
+    discountRequests?: DiscountRequestUpdateManyWithoutBranchNestedInput
+    buffetOrders?: BuffetOrderUpdateManyWithoutBranchNestedInput
+    ownerLedgerEntries?: OwnerLedgerEntryUpdateManyWithoutBranchNestedInput
+  }
+
+  export type BranchUncheckedUpdateWithoutApprovalRequestsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    code?: StringFieldUpdateOperationsInput | string
+    address?: StringFieldUpdateOperationsInput | string
+    phone?: StringFieldUpdateOperationsInput | string
+    whatsapp?: NullableStringFieldUpdateOperationsInput | string | null
+    googleMapsUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    discountCode?: StringFieldUpdateOperationsInput | string
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    users?: UserUncheckedUpdateManyWithoutBranchNestedInput
+    specialists?: SpecialistUncheckedUpdateManyWithoutBranchNestedInput
+    bookings?: BookingUncheckedUpdateManyWithoutBranchNestedInput
+    tickets?: TicketUncheckedUpdateManyWithoutBranchNestedInput
+    products?: ProductUncheckedUpdateManyWithoutBranchNestedInput
+    ledgers?: SpecialistLedgerUncheckedUpdateManyWithoutBranchNestedInput
+    offers?: OfferUncheckedUpdateManyWithoutBranchNestedInput
+    chatMessages?: ChatMessageUncheckedUpdateManyWithoutBranchNestedInput
+    shifts?: CashShiftUncheckedUpdateManyWithoutBranchNestedInput
+    expenses?: TreasuryExpenseUncheckedUpdateManyWithoutBranchNestedInput
+    attendances?: AttendanceRecordUncheckedUpdateManyWithoutBranchNestedInput
+    transfers?: StockTransferUncheckedUpdateManyWithoutToBranchNestedInput
+    consumptionLogs?: MaterialConsumptionLogUncheckedUpdateManyWithoutBranchNestedInput
+    cameras?: SecurityCameraUncheckedUpdateManyWithoutBranchNestedInput
+    staffDossiers?: StaffDossierUncheckedUpdateManyWithoutBranchNestedInput
+    discountRequests?: DiscountRequestUncheckedUpdateManyWithoutBranchNestedInput
+    buffetOrders?: BuffetOrderUncheckedUpdateManyWithoutBranchNestedInput
+    ownerLedgerEntries?: OwnerLedgerEntryUncheckedUpdateManyWithoutBranchNestedInput
   }
 
   export type UserCreateManyBranchInput = {
@@ -55219,6 +57561,32 @@ export namespace Prisma {
     reviewedByName?: string | null
     managerNotes?: string | null
     reviewedAt?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type ApprovalRequestCreateManyBranchInput = {
+    id?: string
+    requestType: string
+    cashierId?: string | null
+    cashierName: string
+    ticketId?: string | null
+    ticketNumber?: string | null
+    customerName?: string | null
+    originalAmount?: number | null
+    proposedAmount?: number | null
+    specialistId?: string | null
+    specialistName?: string | null
+    requestedAmount?: number | null
+    approvedAmount?: number | null
+    reason: string
+    payload?: string
+    status?: string
+    reviewedByUserId?: string | null
+    reviewedByName?: string | null
+    managerNotes?: string | null
+    reviewedAt?: Date | string | null
+    executedAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
   }
@@ -56242,6 +58610,84 @@ export namespace Prisma {
     reviewedByName?: NullableStringFieldUpdateOperationsInput | string | null
     managerNotes?: NullableStringFieldUpdateOperationsInput | string | null
     reviewedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type ApprovalRequestUpdateWithoutBranchInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    requestType?: StringFieldUpdateOperationsInput | string
+    cashierId?: NullableStringFieldUpdateOperationsInput | string | null
+    cashierName?: StringFieldUpdateOperationsInput | string
+    ticketId?: NullableStringFieldUpdateOperationsInput | string | null
+    ticketNumber?: NullableStringFieldUpdateOperationsInput | string | null
+    customerName?: NullableStringFieldUpdateOperationsInput | string | null
+    originalAmount?: NullableFloatFieldUpdateOperationsInput | number | null
+    proposedAmount?: NullableFloatFieldUpdateOperationsInput | number | null
+    specialistId?: NullableStringFieldUpdateOperationsInput | string | null
+    specialistName?: NullableStringFieldUpdateOperationsInput | string | null
+    requestedAmount?: NullableFloatFieldUpdateOperationsInput | number | null
+    approvedAmount?: NullableFloatFieldUpdateOperationsInput | number | null
+    reason?: StringFieldUpdateOperationsInput | string
+    payload?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
+    reviewedByUserId?: NullableStringFieldUpdateOperationsInput | string | null
+    reviewedByName?: NullableStringFieldUpdateOperationsInput | string | null
+    managerNotes?: NullableStringFieldUpdateOperationsInput | string | null
+    reviewedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    executedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type ApprovalRequestUncheckedUpdateWithoutBranchInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    requestType?: StringFieldUpdateOperationsInput | string
+    cashierId?: NullableStringFieldUpdateOperationsInput | string | null
+    cashierName?: StringFieldUpdateOperationsInput | string
+    ticketId?: NullableStringFieldUpdateOperationsInput | string | null
+    ticketNumber?: NullableStringFieldUpdateOperationsInput | string | null
+    customerName?: NullableStringFieldUpdateOperationsInput | string | null
+    originalAmount?: NullableFloatFieldUpdateOperationsInput | number | null
+    proposedAmount?: NullableFloatFieldUpdateOperationsInput | number | null
+    specialistId?: NullableStringFieldUpdateOperationsInput | string | null
+    specialistName?: NullableStringFieldUpdateOperationsInput | string | null
+    requestedAmount?: NullableFloatFieldUpdateOperationsInput | number | null
+    approvedAmount?: NullableFloatFieldUpdateOperationsInput | number | null
+    reason?: StringFieldUpdateOperationsInput | string
+    payload?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
+    reviewedByUserId?: NullableStringFieldUpdateOperationsInput | string | null
+    reviewedByName?: NullableStringFieldUpdateOperationsInput | string | null
+    managerNotes?: NullableStringFieldUpdateOperationsInput | string | null
+    reviewedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    executedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type ApprovalRequestUncheckedUpdateManyWithoutBranchInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    requestType?: StringFieldUpdateOperationsInput | string
+    cashierId?: NullableStringFieldUpdateOperationsInput | string | null
+    cashierName?: StringFieldUpdateOperationsInput | string
+    ticketId?: NullableStringFieldUpdateOperationsInput | string | null
+    ticketNumber?: NullableStringFieldUpdateOperationsInput | string | null
+    customerName?: NullableStringFieldUpdateOperationsInput | string | null
+    originalAmount?: NullableFloatFieldUpdateOperationsInput | number | null
+    proposedAmount?: NullableFloatFieldUpdateOperationsInput | number | null
+    specialistId?: NullableStringFieldUpdateOperationsInput | string | null
+    specialistName?: NullableStringFieldUpdateOperationsInput | string | null
+    requestedAmount?: NullableFloatFieldUpdateOperationsInput | number | null
+    approvedAmount?: NullableFloatFieldUpdateOperationsInput | number | null
+    reason?: StringFieldUpdateOperationsInput | string
+    payload?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
+    reviewedByUserId?: NullableStringFieldUpdateOperationsInput | string | null
+    reviewedByName?: NullableStringFieldUpdateOperationsInput | string | null
+    managerNotes?: NullableStringFieldUpdateOperationsInput | string | null
+    reviewedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    executedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
