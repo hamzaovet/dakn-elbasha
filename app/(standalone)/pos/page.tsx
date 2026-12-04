@@ -1189,7 +1189,7 @@ export default function CashierPosPage() {
     }
   };
 
-  // Shared hidden-iframe print helper for instant 80mm thermal output (no popup flash)
+  // Shared hidden-iframe print helper for instant 80mm thermal output (never destroys frame before print dialog completes!)
   const printHtmlViaHiddenFrame = (html: string) => {
     try {
       const prevFrame = document.getElementById("basha-thermal-print-frame");
@@ -1204,28 +1204,50 @@ export default function CashierPosPage() {
       iframe.style.visibility = "hidden";
       document.body.appendChild(iframe);
 
-      const frameDoc = iframe.contentWindow?.document;
-      if (frameDoc) {
+      const frameWin = iframe.contentWindow;
+      const frameDoc = frameWin?.document;
+      if (frameWin && frameDoc) {
         let printed = false;
         const triggerPrint = () => {
           if (printed) return;
           printed = true;
           try {
-            iframe.contentWindow?.focus();
-            iframe.contentWindow?.print();
+            // Remove frame ONLY after user finishes or cancels the browser print dialog
+            frameWin.onafterprint = () => {
+              setTimeout(() => {
+                try {
+                  iframe.remove();
+                } catch {}
+              }, 500);
+            };
+            frameWin.focus();
+            frameWin.print();
           } catch {}
-          setTimeout(() => {
-            try {
-              iframe.remove();
-            } catch {}
-          }, 2500);
         };
 
-        iframe.onload = () => setTimeout(triggerPrint, 60);
+        iframe.onload = () => {
+          const imgs = Array.from(frameDoc.images || []);
+          const pending = imgs.filter((img) => !img.complete);
+          if (pending.length === 0) {
+            setTimeout(triggerPrint, 80);
+            return;
+          }
+          let left = pending.length;
+          const onOneReady = () => {
+            left -= 1;
+            if (left <= 0) setTimeout(triggerPrint, 60);
+          };
+          pending.forEach((img) => {
+            img.addEventListener("load", onOneReady, { once: true });
+            img.addEventListener("error", onOneReady, { once: true });
+          });
+          setTimeout(triggerPrint, 900);
+        };
+
         frameDoc.open();
         frameDoc.write(html);
         frameDoc.close();
-        setTimeout(triggerPrint, 450);
+        setTimeout(triggerPrint, 1100);
         return;
       }
     } catch {}
@@ -1835,10 +1857,12 @@ export default function CashierPosPage() {
         </div>
 
         <script>
+          window.onafterprint = function() {
+            setTimeout(function() { window.close(); }, 300);
+          };
           window.onload = function() {
             window.focus();
-            window.print();
-            setTimeout(function() { window.close(); }, 1500);
+            setTimeout(function() { window.print(); }, 180);
           };
         </script>
       </body>
@@ -2211,10 +2235,12 @@ ${servicesText ? `*الخدمات:* \n${servicesText}\n` : ""}${productsText ? `
         </div>
 
         <script>
+          window.onafterprint = function() {
+            setTimeout(function() { window.close(); }, 300);
+          };
           window.onload = function() {
             window.focus();
-            window.print();
-            setTimeout(function() { window.close(); }, 1500);
+            setTimeout(function() { window.print(); }, 180);
           };
         </script>
       </body>
@@ -4696,18 +4722,32 @@ ${servicesText ? `*الخدمات:* \n${servicesText}\n` : ""}${productsText ? `
                     </button>
                   </div>
 
-                  {/* Direct Silent Printing Bar (Eliminates Windows Print Dialog when launched from Desktop App) */}
-                  <div className="p-2.5 rounded-xl bg-sky-500/10 border border-sky-500/30 flex flex-wrap items-center justify-between gap-2 text-[11px]">
-                    <span className="text-sky-200 font-bold">
-                      ⚡ لإلغاء نافذة تأكيد الطباعة والطباعة فوراً بضغطة زر على Xprinter:
-                    </span>
-                    <a
-                      href="/api/desktop-installer"
-                      download="Install-DaknElBasha-DirectPrint.bat"
-                      className="py-1 px-3 rounded-lg bg-sky-500 hover:bg-sky-400 text-slate-950 font-black transition whitespace-nowrap"
-                    >
-                      تفعيل اختصار الطباعة الصامتة 🖨️
-                    </a>
+                  {/* Direct Silent Printing Bar & Windows Default Printer Fixer */}
+                  <div className="p-2.5 rounded-xl bg-sky-500/10 border border-sky-500/30 space-y-2 text-[11px]">
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <span className="text-sky-200 font-bold">
+                        ⚡ لإصلاح طباعة Xprinter وتثبيتها كافتراضية بدلاً من حفظ PDF:
+                      </span>
+                      <div className="flex items-center gap-1.5 flex-wrap">
+                        <a
+                          href="/api/desktop-installer"
+                          download="Install-DaknElBasha-DirectPrint.bat"
+                          className="py-1 px-3 rounded-lg bg-sky-500 hover:bg-sky-400 text-slate-950 font-black transition whitespace-nowrap"
+                        >
+                          أداة ضبط الطابعة والطباعة الصامتة 🖨️
+                        </a>
+                        <button
+                          type="button"
+                          onClick={() => setShowPrinterModal(true)}
+                          className="py-1 px-2.5 rounded-lg bg-amber-500/20 hover:bg-amber-500/30 border border-amber-500/40 text-amber-300 font-bold transition whitespace-nowrap cursor-pointer"
+                        >
+                          فاحص وتعريف الطابعة ⚙️
+                        </button>
+                      </div>
+                    </div>
+                    <p className="text-[10px] text-slate-300 leading-relaxed">
+                      💡 <strong className="text-amber-300">تنبيه لو فتح معاك حفظ ملف PDF:</strong> غيّر خانة <span className="font-mono text-white">Destination</span> في شاشة الطباعة إلى <span className="text-emerald-300 font-bold">Xprinter / XP-80</span> (أو شغّل أداة الضبط أعلاه لمرة واحدة عشان تلغي Microsoft Print to PDF تلقائياً).
+                    </p>
                   </div>
                 </div>
               </div>

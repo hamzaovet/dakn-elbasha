@@ -412,10 +412,12 @@ export default function PrinterDiagnosticsTool({
           </div>
 
           <script>
+            window.onafterprint = function() {
+              setTimeout(function() { window.close(); }, 300);
+            };
             window.onload = function() {
               window.focus();
-              window.print();
-              setTimeout(function() { window.close(); }, 1200);
+              setTimeout(function() { window.print(); }, 180);
             };
           </script>
         </body>

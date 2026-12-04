@@ -13,12 +13,70 @@ export async function GET(req: NextRequest) {
   const psScript = `
 $ErrorActionPreference = 'SilentlyContinue'
 $ProgressPreference = 'SilentlyContinue'
+[Console]::OutputEncoding = [System.Text.Encoding]::UTF8
 
 $ws = New-Object -ComObject WScript.Shell
 $desktop = [Environment]::GetFolderPath('Desktop')
 $programs = [Environment]::GetFolderPath('Programs')
 
-# Find Browser
+Write-Host "[1/4] Fixing Windows 11 Default Printer lock (disable Microsoft Print to PDF hijack)..." -ForegroundColor Cyan
+try {
+    $winRegPath = "HKCU:\\Software\\Microsoft\\Windows NT\\CurrentVersion\\Windows"
+    if (-not (Test-Path $winRegPath)) { New-Item -Path $winRegPath -Force | Out-Null }
+    Set-ItemProperty -Path $winRegPath -Name "LegacyDefaultPrinterMode" -Value 1 -Type DWord -Force
+} catch {}
+
+try {
+    $sp = Get-Service -Name "Spooler"
+    if ($sp -and $sp.Status -ne "Running") { Start-Service -Name "Spooler" }
+} catch {}
+
+Write-Host "[2/4] Scanning installed Windows printers for Xprinter / 80mm Thermal..." -ForegroundColor Cyan
+$allPrinters = @(Get-CimInstance Win32_Printer)
+$thermalReceipt = $allPrinters | Where-Object {
+    (($_.Name -match '(?i)xprinter|xp-80|xp80|pos-80|pos80|xp-58|80mm|receipt|thermal|rongta|epson|star|citizen') -or
+     ($_.DriverName -match '(?i)xprinter|xp-80|xp80|pos-80|pos80|80mm|receipt|thermal|rongta|epson')) -and
+    ($_.Name -notmatch '(?i)370|barcode|label|pdf|xps|onenote|fax')
+} | Select-Object -First 1
+
+if (-not $thermalReceipt) {
+    $thermalReceipt = $allPrinters | Where-Object {
+        ($_.Name -match '(?i)xprinter|xp-|pos|thermal|receipt') -and
+        ($_.Name -notmatch '(?i)pdf|xps|onenote|fax')
+    } | Select-Object -First 1
+}
+
+$hasThermalDriver = $false
+if ($thermalReceipt) {
+    $hasThermalDriver = $true
+    try {
+        Invoke-CimMethod -InputObject $thermalReceipt -MethodName SetDefaultPrinter | Out-Null
+    } catch {}
+    try {
+        Start-Process -FilePath "rundll32.exe" -ArgumentList "printui.dll,PrintUIEntry /y /n \`"$($thermalReceipt.Name)\`"" -Wait -NoNewWindow
+    } catch {}
+    Write-Host "  [OK] Default printer locked to: $($thermalReceipt.Name) (Port: $($thermalReceipt.PortName))" -ForegroundColor Green
+} else {
+    Write-Host "  [WARN] No Xprinter / 80mm thermal driver found yet on this PC!" -ForegroundColor Yellow
+    Write-Host "  Available Windows printers:" -ForegroundColor Gray
+    foreach ($pr in $allPrinters) {
+        Write-Host "    - $($pr.Name)" -ForegroundColor Gray
+    }
+    $drvDir = Join-Path $desktop "Xprinter-80mm-Driver"
+    if (-not (Test-Path $drvDir)) { New-Item -ItemType Directory -Force -Path $drvDir | Out-Null }
+    $drvZip = Join-Path $drvDir "Xprinter_POS80_Windows_Driver.zip"
+    Write-Host "  Downloading Xprinter POS-80 driver package to Desktop\\Xprinter-80mm-Driver..." -ForegroundColor Cyan
+    try {
+        Invoke-WebRequest -Uri "${cleanOrigin}/drivers/Xprinter_POS80_Windows_Driver.zip" -OutFile $drvZip -UseBasicParsing -TimeoutSec 25
+        Expand-Archive -Path $drvZip -DestinationPath $drvDir -Force
+        Write-Host "  [OK] Driver extracted to: $drvDir" -ForegroundColor Green
+        Start-Process "explorer.exe" -ArgumentList $drvDir
+    } catch {
+        Write-Host "  [!] Could not auto-download driver zip; open Printer Diagnostics inside POS." -ForegroundColor Red
+    }
+}
+
+Write-Host "[3/4] Locating Chrome / Edge browser..." -ForegroundColor Cyan
 $browser = ''
 $paths = @(
     "$env:ProgramFiles\\Google\\Chrome\\Application\\chrome.exe",
@@ -42,11 +100,13 @@ try {
 $posProfileDir = Join-Path $dirApp "PosProfile"
 if (-not (Test-Path $posProfileDir)) { New-Item -ItemType Directory -Force -Path $posProfileDir | Out-Null }
 
+Write-Host "[4/4] Creating Desktop & Start Menu shortcuts..." -ForegroundColor Cyan
 $apps = @(
     @{ name = "Dakn El Basha VIP.lnk"; url = "${cleanOrigin}/"; desc = "Dakn El Basha VIP Salon & Spa"; args = "" },
+    @{ name = "Dakn El Basha POS.lnk"; url = "${cleanOrigin}/pos"; desc = "Cashier POS (Normal Print Preview)"; args = " --user-data-dir=\`"$posProfileDir\`"" },
     @{ name = "Dakn El Basha POS (Direct Print).lnk"; url = "${cleanOrigin}/pos"; desc = "Cashier POS with Silent Instant 80mm Printing"; args = " --kiosk-printing --user-data-dir=\`"$posProfileDir\`"" },
-    @{ name = "Dakn El Basha Admin.lnk"; url = "${cleanOrigin}/login"; desc = "Dakn El Basha Admin"; args = " --kiosk-printing --user-data-dir=\`"$posProfileDir\`"" },
-    @{ name = "Dakn El Basha Coordinator.lnk"; url = "${cleanOrigin}/coordinator"; desc = "Dakn El Basha Coordinator"; args = " --kiosk-printing --user-data-dir=\`"$posProfileDir\`"" }
+    @{ name = "Dakn El Basha Admin.lnk"; url = "${cleanOrigin}/login"; desc = "Dakn El Basha Admin"; args = " --user-data-dir=\`"$posProfileDir\`"" },
+    @{ name = "Dakn El Basha Coordinator.lnk"; url = "${cleanOrigin}/coordinator"; desc = "Dakn El Basha Coordinator"; args = " --user-data-dir=\`"$posProfileDir\`"" }
 )
 
 foreach ($app in $apps) {
@@ -67,12 +127,22 @@ foreach ($app in $apps) {
 
 Write-Host ""
 Write-Host "==========================================================" -ForegroundColor Yellow
-Write-Host "  [OK] تم بنجاح تثبيت صالونات الباشا + الطباعة الصامتة المباشرة!" -ForegroundColor Green
+if ($hasThermalDriver) {
+    Write-Host "  [OK] Xprinter Default Printer Locked + Silent Print Ready!" -ForegroundColor Green
+} else {
+    Write-Host "  [NEXT STEP] Install the Xprinter driver opened on your Desktop," -ForegroundColor Yellow
+    Write-Host "  then re-run this tool or set Xprinter as Default in Windows!" -ForegroundColor Yellow
+}
 Write-Host "==========================================================" -ForegroundColor Yellow
 Write-Host ""
 
 if ($browser) {
-    Start-Process $browser -ArgumentList ("--app=${cleanOrigin}/pos --start-maximized --kiosk-printing --user-data-dir=\`"$posProfileDir\`"")
+    if ($hasThermalDriver) {
+        Start-Process $browser -ArgumentList ("--app=${cleanOrigin}/pos --start-maximized --kiosk-printing --user-data-dir=\`"$posProfileDir\`"")
+    } else {
+        Start-Process "ms-settings:printers"
+        Start-Process $browser -ArgumentList ("--app=${cleanOrigin}/pos --start-maximized --user-data-dir=\`"$posProfileDir\`"")
+    }
 }
 `;
 
