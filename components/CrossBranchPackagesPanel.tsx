@@ -123,17 +123,17 @@ export default function CrossBranchPackagesPanel({
     setEditingPkg(null);
     setPkgForm({
       titleAr: "",
-      badge: "باكدج مشترك VIP",
+      badge: "",
       price: "",
       oldPrice: "",
-      image: "/offers/offer-groom-3500.jpg",
+      image: "",
       description: "",
       isActive: true,
       allocations: branches.map((b, idx) => ({
         enabled: idx < 2,
         branchId: b.id,
         branchName: b.name,
-        shareAmount: idx === 0 ? "2000" : idx === 1 ? "1500" : "1000",
+        shareAmount: "",
         servicesSummary: "",
       })),
     });

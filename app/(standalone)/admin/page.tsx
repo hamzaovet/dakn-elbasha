@@ -341,8 +341,8 @@ export default function AdminPage() {
   const [serviceForm, setServiceForm] = useState({
     nameAr: "",
     category: "HAIR",
-    price: 150,
-    durationMinutes: 30,
+    price: "" as number | string,
+    durationMinutes: "" as number | string,
     description: "",
     image: "",
     sortOrder: 0,
@@ -354,13 +354,13 @@ export default function AdminPage() {
   const [editingOffer, setEditingOffer] = useState<any>(null);
   const [offerForm, setOfferForm] = useState({
     titleAr: "",
-    badge: "خصم 46% 🔥",
-    price: 1000,
-    oldPrice: 1350,
-    discountPercent: 26,
-    image: "/offers/offer-vip-1000.jpg",
+    badge: "",
+    price: "" as number | string,
+    oldPrice: "" as number | string,
+    discountPercent: "" as number | string,
+    image: "",
     description: "",
-    features: "قص شعر وتدريج عالمي\nتحديد دقن بالموس والبخار\nسشوار وتصفيف احترافي",
+    features: "",
     branchId: "",
     isActive: true,
     sortOrder: 1,
@@ -1147,14 +1147,14 @@ export default function AdminPage() {
     setEditingOffer(null);
     setOfferForm({
       titleAr: "",
-      badge: "خصم 46% 🔥",
-      price: 1000,
-      oldPrice: 1350,
-      discountPercent: 26,
-      image: "/offers/offer-vip-1000.jpg",
+      badge: "",
+      price: "",
+      oldPrice: "",
+      discountPercent: "",
+      image: "",
       description: "",
-      features: "قص شعر وتدريج عالمي\nتحديد دقن بالموس والبخار\nسشوار وتصفيف احترافي",
-      branchId: "",
+      features: "",
+      branchId: activeBranchId !== "ALL" ? activeBranchId : "",
       isActive: true,
       sortOrder: (offers.length || 0) + 1,
     });
@@ -1198,15 +1198,15 @@ export default function AdminPage() {
       const payload = {
         titleAr: offerForm.titleAr,
         badge: offerForm.badge,
-        price: Number(offerForm.price),
+        price: Number(offerForm.price || 0),
         oldPrice: offerForm.oldPrice ? Number(offerForm.oldPrice) : null,
         discountPercent: offerForm.discountPercent ? Number(offerForm.discountPercent) : null,
-        image: offerForm.image,
+        image: offerForm.image?.trim() || "/offers/offer-vip-1000.jpg",
         description: offerForm.description,
         features: featuresArr,
         branchId: offerForm.branchId || null,
         isActive: offerForm.isActive,
-        sortOrder: Number(offerForm.sortOrder),
+        sortOrder: Number(offerForm.sortOrder || 1),
       };
 
       if (editingOffer) {
@@ -1468,10 +1468,19 @@ export default function AdminPage() {
   // Service Actions
   const handleSaveService = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (!serviceForm.nameAr.trim() || !serviceForm.price) {
+      showToast("error", "اسم الخدمة والسعر مطلوبان");
+      return;
+    }
     try {
       const url = "/api/services";
       const method = editingService ? "PATCH" : "POST";
-      const body = editingService ? { id: editingService.id, ...serviceForm } : serviceForm;
+      const payload = {
+        ...serviceForm,
+        price: Number(serviceForm.price),
+        durationMinutes: Number(serviceForm.durationMinutes || 30),
+      };
+      const body = editingService ? { id: editingService.id, ...payload } : payload;
 
       const res = await fetch(url, {
         method,
@@ -1493,7 +1502,55 @@ export default function AdminPage() {
     }
   };
 
-  // Upload image to ImgBB and return URL
+  // Compress large camera photos cleanly via HTML5 Canvas before uploading
+  const compressImageForUpload = async (file: File): Promise<File | Blob> => {
+    if (!file.type.startsWith("image/") || file.type === "image/svg+xml" || file.size <= 350 * 1024) {
+      return file;
+    }
+    return new Promise((resolve) => {
+      try {
+        const img = new Image();
+        const objectUrl = URL.createObjectURL(file);
+        img.onload = () => {
+          URL.revokeObjectURL(objectUrl);
+          try {
+            const maxDim = 1280;
+            let { width, height } = img;
+            if (width > maxDim || height > maxDim) {
+              const ratio = Math.min(maxDim / width, maxDim / height);
+              width = Math.round(width * ratio);
+              height = Math.round(height * ratio);
+            }
+            const canvas = document.createElement("canvas");
+            canvas.width = width;
+            canvas.height = height;
+            const ctx = canvas.getContext("2d");
+            if (!ctx) return resolve(file);
+            ctx.drawImage(img, 0, 0, width, height);
+            canvas.toBlob(
+              (blob) => {
+                if (blob && blob.size > 0) resolve(blob);
+                else resolve(file);
+              },
+              "image/jpeg",
+              0.84
+            );
+          } catch {
+            resolve(file);
+          }
+        };
+        img.onerror = () => {
+          URL.revokeObjectURL(objectUrl);
+          resolve(file);
+        };
+        img.src = objectUrl;
+      } catch {
+        resolve(file);
+      }
+    });
+  };
+
+  // Upload image and return persistent URL (ImgBB with instant Postgres DB fallback)
   const handleUploadFile = async (
     e: React.ChangeEvent<HTMLInputElement>,
     onSuccess: (url: string) => void
@@ -1503,8 +1560,9 @@ export default function AdminPage() {
 
     try {
       setUploadingImage(true);
+      const prepared = await compressImageForUpload(file);
       const formData = new FormData();
-      formData.append("image", file);
+      formData.append("image", prepared, file.name || "upload.jpg");
 
       const res = await fetch("/api/upload", {
         method: "POST",
@@ -1514,8 +1572,9 @@ export default function AdminPage() {
       const data = await res.json();
       if (data.success && data.url) {
         onSuccess(data.url);
+        showToast("success", "تم رفع الصورة وحفظها بنجاح 📷✅");
       } else {
-        showToast("error", data.error || "فشل رفع الصورة على ImgBB");
+        showToast("error", data.error || "فشل رفع الصورة");
       }
     } catch {
       showToast("error", "تعذر الاتصال بخادم رفع الصور");
@@ -4695,11 +4754,11 @@ export default function AdminPage() {
                   setServiceForm({
                     nameAr: "",
                     category: isNewSkinTheme ? "NEWSKIN_PEDICURE" : isWomenTheme ? "LADIES_SPA" : "HAIR",
-                    price: isNewSkinTheme ? 350 : isWomenTheme ? 250 : 150,
-                    durationMinutes: isNewSkinTheme ? 45 : isWomenTheme ? 45 : 30,
+                    price: "",
+                    durationMinutes: "",
                     description: "",
-                    image: isNewSkinTheme ? "/newskin-hero.jpg" : isWomenTheme ? "/ladies/ladies-moroccan-bath.jpg" : "",
-                    sortOrder: 0,
+                    image: "",
+                    sortOrder: (services.length || 0) + 1,
                     isActive: true,
                   });
                   setShowServiceModal(true);
@@ -6112,7 +6171,7 @@ export default function AdminPage() {
                         className="hidden"
                         disabled={uploadingImage}
                         onChange={(e) =>
-                          handleUploadFile(e, (url) => setSpecForm({ ...specForm, photo: url }))
+                          handleUploadFile(e, (url) => setSpecForm((prev) => ({ ...prev, photo: url })))
                         }
                       />
                     </label>
@@ -6391,37 +6450,40 @@ export default function AdminPage() {
 
               <div className="space-y-1.5 p-3 rounded-2xl bg-black/40 border border-white/10">
                 <label className="text-slate-300 font-bold block text-xs">
-                  فلاير أو صورة العرض الإعلانية (رفع فوري عبر ImgBB 📷):
+                  فلاير أو صورة العرض الإعلانية (رفع مباشر 📷):
                 </label>
                 <div className="flex items-center gap-3">
                   <div className="w-14 h-14 rounded-2xl overflow-hidden border-2 border-amber-400 bg-black shrink-0 flex items-center justify-center">
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img
-                      src={offerForm.image || "/offers/offer-vip-1000.jpg"}
-                      alt="Flyer Preview"
-                      className="w-full h-full object-cover"
-                    />
+                    {offerForm.image ? (
+                      // eslint-disable-next-line @next/next/no-img-element
+                      <img
+                        src={offerForm.image}
+                        alt="Flyer Preview"
+                        className="w-full h-full object-cover"
+                      />
+                    ) : (
+                      <Upload className="w-5 h-5 text-slate-500" />
+                    )}
                   </div>
                   <div className="flex-1 space-y-1.5">
                     <label className="w-full py-2 px-3 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 text-amber-300 border border-amber-400/30 text-xs font-bold transition flex items-center justify-center gap-2 cursor-pointer shadow-sm">
                       <Upload className="w-4 h-4 text-amber-400" />
-                      <span>{uploadingImage ? "جاري الرفع على ImgBB..." : "اختر فلاير العرض لرفعه 📷"}</span>
+                      <span>{uploadingImage ? "جاري رفع الصورة..." : "اختر فلاير العرض لرفعه 📷"}</span>
                       <input
                         type="file"
                         accept="image/*"
                         className="hidden"
                         disabled={uploadingImage}
                         onChange={(e) =>
-                          handleUploadFile(e, (url) => setOfferForm({ ...offerForm, image: url }))
+                          handleUploadFile(e, (url) => setOfferForm((prev) => ({ ...prev, image: url })))
                         }
                       />
                     </label>
                     <input
                       type="text"
-                      required
                       value={offerForm.image}
                       onChange={(e) => setOfferForm({ ...offerForm, image: e.target.value })}
-                      placeholder="/offers/offer-vip-1000.jpg أو رابط ImgBB"
+                      placeholder="اختياري: ارفع صورة أو الصق رابطها هنا"
                       className="w-full py-1 px-2.5 rounded-lg bg-black/60 border border-white/10 text-white font-mono text-[10px] focus:outline-none"
                     />
                   </div>
@@ -6752,31 +6814,32 @@ export default function AdminPage() {
 
               <div className="space-y-1.5 p-3 rounded-2xl bg-black/40 border border-white/10">
                 <label className="text-slate-300 font-bold block text-xs">
-                  صورة الخدمة (رفع فوري عبر ImgBB 📷):
+                  صورة الخدمة (رفع مباشر 📷):
                 </label>
                 <div className="flex items-center gap-3">
                   <div className="w-14 h-14 rounded-2xl overflow-hidden border-2 border-amber-400 bg-black shrink-0 flex items-center justify-center">
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img
-                      src={
-                        serviceForm.image ||
-                        "https://images.unsplash.com/photo-1621605815971-fbc98d665033?w=600&auto=format&fit=crop&q=80"
-                      }
-                      alt="Preview"
-                      className="w-full h-full object-cover"
-                    />
+                    {serviceForm.image ? (
+                      // eslint-disable-next-line @next/next/no-img-element
+                      <img
+                        src={serviceForm.image}
+                        alt="Preview"
+                        className="w-full h-full object-cover"
+                      />
+                    ) : (
+                      <Upload className="w-5 h-5 text-slate-500" />
+                    )}
                   </div>
                   <div className="flex-1 space-y-1.5">
                     <label className="w-full py-2 px-3 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 text-amber-300 border border-amber-400/30 text-xs font-bold transition flex items-center justify-center gap-2 cursor-pointer shadow-sm">
                       <Upload className="w-4 h-4 text-amber-400" />
-                      <span>{uploadingImage ? "جاري الرفع على ImgBB..." : "اختر صورة للخدمة لرفعها 📷"}</span>
+                      <span>{uploadingImage ? "جاري رفع الصورة..." : "اختر صورة للخدمة لرفعها 📷"}</span>
                       <input
                         type="file"
                         accept="image/*"
                         className="hidden"
                         disabled={uploadingImage}
                         onChange={(e) =>
-                          handleUploadFile(e, (url) => setServiceForm({ ...serviceForm, image: url }))
+                          handleUploadFile(e, (url) => setServiceForm((prev) => ({ ...prev, image: url })))
                         }
                       />
                     </label>
@@ -6784,7 +6847,7 @@ export default function AdminPage() {
                       type="text"
                       value={serviceForm.image}
                       onChange={(e) => setServiceForm({ ...serviceForm, image: e.target.value })}
-                      placeholder="رابط ImgBB أو مسار الصورة"
+                      placeholder="اختياري: ارفع صورة أو الصق رابطها هنا"
                       className="w-full py-1 px-2.5 rounded-lg bg-black/60 border border-white/10 text-white font-mono text-[10px] focus:outline-none"
                     />
                   </div>
@@ -7072,7 +7135,7 @@ export default function AdminPage() {
                       />
                     </label>
                     <input
-                      type="url"
+                      type="text"
                       value={productForm.image}
                       onChange={(e) => setProductForm({ ...productForm, image: e.target.value })}
                       placeholder="أو اكتب رابط الصورة هنا"

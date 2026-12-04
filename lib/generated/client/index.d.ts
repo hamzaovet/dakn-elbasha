@@ -138,6 +138,11 @@ export type BuffetOrder = $Result.DefaultSelection<Prisma.$BuffetOrderPayload>
  * 
  */
 export type OwnerLedgerEntry = $Result.DefaultSelection<Prisma.$OwnerLedgerEntryPayload>
+/**
+ * Model UploadedImage
+ * 
+ */
+export type UploadedImage = $Result.DefaultSelection<Prisma.$UploadedImagePayload>
 
 /**
  * ##  Prisma Client ʲˢ
@@ -509,6 +514,16 @@ export class PrismaClient<
     * ```
     */
   get ownerLedgerEntry(): Prisma.OwnerLedgerEntryDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.uploadedImage`: Exposes CRUD operations for the **UploadedImage** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more UploadedImages
+    * const uploadedImages = await prisma.uploadedImage.findMany()
+    * ```
+    */
+  get uploadedImage(): Prisma.UploadedImageDelegate<ExtArgs, ClientOptions>;
 }
 
 export namespace Prisma {
@@ -980,7 +995,8 @@ export namespace Prisma {
     DiscountRequest: 'DiscountRequest',
     BuffetItem: 'BuffetItem',
     BuffetOrder: 'BuffetOrder',
-    OwnerLedgerEntry: 'OwnerLedgerEntry'
+    OwnerLedgerEntry: 'OwnerLedgerEntry',
+    UploadedImage: 'UploadedImage'
   };
 
   export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -996,7 +1012,7 @@ export namespace Prisma {
       omit: GlobalOmitOptions
     }
     meta: {
-      modelProps: "branch" | "user" | "specialist" | "service" | "customer" | "booking" | "ticket" | "product" | "specialistLedger" | "systemSettings" | "offer" | "chatMessage" | "cashShift" | "treasuryExpense" | "attendanceRecord" | "stockPurchase" | "stockTransfer" | "materialConsumptionLog" | "securityCamera" | "staffDossier" | "jobApplication" | "discountRequest" | "buffetItem" | "buffetOrder" | "ownerLedgerEntry"
+      modelProps: "branch" | "user" | "specialist" | "service" | "customer" | "booking" | "ticket" | "product" | "specialistLedger" | "systemSettings" | "offer" | "chatMessage" | "cashShift" | "treasuryExpense" | "attendanceRecord" | "stockPurchase" | "stockTransfer" | "materialConsumptionLog" | "securityCamera" | "staffDossier" | "jobApplication" | "discountRequest" | "buffetItem" | "buffetOrder" | "ownerLedgerEntry" | "uploadedImage"
       txIsolationLevel: Prisma.TransactionIsolationLevel
     }
     model: {
@@ -2850,6 +2866,80 @@ export namespace Prisma {
           }
         }
       }
+      UploadedImage: {
+        payload: Prisma.$UploadedImagePayload<ExtArgs>
+        fields: Prisma.UploadedImageFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.UploadedImageFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$UploadedImagePayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.UploadedImageFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$UploadedImagePayload>
+          }
+          findFirst: {
+            args: Prisma.UploadedImageFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$UploadedImagePayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.UploadedImageFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$UploadedImagePayload>
+          }
+          findMany: {
+            args: Prisma.UploadedImageFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$UploadedImagePayload>[]
+          }
+          create: {
+            args: Prisma.UploadedImageCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$UploadedImagePayload>
+          }
+          createMany: {
+            args: Prisma.UploadedImageCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.UploadedImageCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$UploadedImagePayload>[]
+          }
+          delete: {
+            args: Prisma.UploadedImageDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$UploadedImagePayload>
+          }
+          update: {
+            args: Prisma.UploadedImageUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$UploadedImagePayload>
+          }
+          deleteMany: {
+            args: Prisma.UploadedImageDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.UploadedImageUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.UploadedImageUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$UploadedImagePayload>[]
+          }
+          upsert: {
+            args: Prisma.UploadedImageUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$UploadedImagePayload>
+          }
+          aggregate: {
+            args: Prisma.UploadedImageAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateUploadedImage>
+          }
+          groupBy: {
+            args: Prisma.UploadedImageGroupByArgs<ExtArgs>
+            result: $Utils.Optional<UploadedImageGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.UploadedImageCountArgs<ExtArgs>
+            result: $Utils.Optional<UploadedImageCountAggregateOutputType> | number
+          }
+        }
+      }
     }
   } & {
     other: {
@@ -2998,6 +3088,7 @@ export namespace Prisma {
     buffetItem?: BuffetItemOmit
     buffetOrder?: BuffetOrderOmit
     ownerLedgerEntry?: OwnerLedgerEntryOmit
+    uploadedImage?: UploadedImageOmit
   }
 
   /* Types for Logging */
@@ -35952,6 +36043,993 @@ export namespace Prisma {
 
 
   /**
+   * Model UploadedImage
+   */
+
+  export type AggregateUploadedImage = {
+    _count: UploadedImageCountAggregateOutputType | null
+    _min: UploadedImageMinAggregateOutputType | null
+    _max: UploadedImageMaxAggregateOutputType | null
+  }
+
+  export type UploadedImageMinAggregateOutputType = {
+    id: string | null
+    mimeType: string | null
+    data: string | null
+    createdAt: Date | null
+  }
+
+  export type UploadedImageMaxAggregateOutputType = {
+    id: string | null
+    mimeType: string | null
+    data: string | null
+    createdAt: Date | null
+  }
+
+  export type UploadedImageCountAggregateOutputType = {
+    id: number
+    mimeType: number
+    data: number
+    createdAt: number
+    _all: number
+  }
+
+
+  export type UploadedImageMinAggregateInputType = {
+    id?: true
+    mimeType?: true
+    data?: true
+    createdAt?: true
+  }
+
+  export type UploadedImageMaxAggregateInputType = {
+    id?: true
+    mimeType?: true
+    data?: true
+    createdAt?: true
+  }
+
+  export type UploadedImageCountAggregateInputType = {
+    id?: true
+    mimeType?: true
+    data?: true
+    createdAt?: true
+    _all?: true
+  }
+
+  export type UploadedImageAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which UploadedImage to aggregate.
+     */
+    where?: UploadedImageWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of UploadedImages to fetch.
+     */
+    orderBy?: UploadedImageOrderByWithRelationInput | UploadedImageOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: UploadedImageWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` UploadedImages from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` UploadedImages.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned UploadedImages
+    **/
+    _count?: true | UploadedImageCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: UploadedImageMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: UploadedImageMaxAggregateInputType
+  }
+
+  export type GetUploadedImageAggregateType<T extends UploadedImageAggregateArgs> = {
+        [P in keyof T & keyof AggregateUploadedImage]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateUploadedImage[P]>
+      : GetScalarType<T[P], AggregateUploadedImage[P]>
+  }
+
+
+
+
+  export type UploadedImageGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: UploadedImageWhereInput
+    orderBy?: UploadedImageOrderByWithAggregationInput | UploadedImageOrderByWithAggregationInput[]
+    by: UploadedImageScalarFieldEnum[] | UploadedImageScalarFieldEnum
+    having?: UploadedImageScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: UploadedImageCountAggregateInputType | true
+    _min?: UploadedImageMinAggregateInputType
+    _max?: UploadedImageMaxAggregateInputType
+  }
+
+  export type UploadedImageGroupByOutputType = {
+    id: string
+    mimeType: string
+    data: string
+    createdAt: Date
+    _count: UploadedImageCountAggregateOutputType | null
+    _min: UploadedImageMinAggregateOutputType | null
+    _max: UploadedImageMaxAggregateOutputType | null
+  }
+
+  type GetUploadedImageGroupByPayload<T extends UploadedImageGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<UploadedImageGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof UploadedImageGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], UploadedImageGroupByOutputType[P]>
+            : GetScalarType<T[P], UploadedImageGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type UploadedImageSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    mimeType?: boolean
+    data?: boolean
+    createdAt?: boolean
+  }, ExtArgs["result"]["uploadedImage"]>
+
+  export type UploadedImageSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    mimeType?: boolean
+    data?: boolean
+    createdAt?: boolean
+  }, ExtArgs["result"]["uploadedImage"]>
+
+  export type UploadedImageSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    mimeType?: boolean
+    data?: boolean
+    createdAt?: boolean
+  }, ExtArgs["result"]["uploadedImage"]>
+
+  export type UploadedImageSelectScalar = {
+    id?: boolean
+    mimeType?: boolean
+    data?: boolean
+    createdAt?: boolean
+  }
+
+  export type UploadedImageOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "mimeType" | "data" | "createdAt", ExtArgs["result"]["uploadedImage"]>
+
+  export type $UploadedImagePayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "UploadedImage"
+    objects: {}
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      mimeType: string
+      data: string
+      createdAt: Date
+    }, ExtArgs["result"]["uploadedImage"]>
+    composites: {}
+  }
+
+  type UploadedImageGetPayload<S extends boolean | null | undefined | UploadedImageDefaultArgs> = $Result.GetResult<Prisma.$UploadedImagePayload, S>
+
+  type UploadedImageCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<UploadedImageFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: UploadedImageCountAggregateInputType | true
+    }
+
+  export interface UploadedImageDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['UploadedImage'], meta: { name: 'UploadedImage' } }
+    /**
+     * Find zero or one UploadedImage that matches the filter.
+     * @param {UploadedImageFindUniqueArgs} args - Arguments to find a UploadedImage
+     * @example
+     * // Get one UploadedImage
+     * const uploadedImage = await prisma.uploadedImage.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends UploadedImageFindUniqueArgs>(args: SelectSubset<T, UploadedImageFindUniqueArgs<ExtArgs>>): Prisma__UploadedImageClient<$Result.GetResult<Prisma.$UploadedImagePayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one UploadedImage that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {UploadedImageFindUniqueOrThrowArgs} args - Arguments to find a UploadedImage
+     * @example
+     * // Get one UploadedImage
+     * const uploadedImage = await prisma.uploadedImage.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends UploadedImageFindUniqueOrThrowArgs>(args: SelectSubset<T, UploadedImageFindUniqueOrThrowArgs<ExtArgs>>): Prisma__UploadedImageClient<$Result.GetResult<Prisma.$UploadedImagePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first UploadedImage that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {UploadedImageFindFirstArgs} args - Arguments to find a UploadedImage
+     * @example
+     * // Get one UploadedImage
+     * const uploadedImage = await prisma.uploadedImage.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends UploadedImageFindFirstArgs>(args?: SelectSubset<T, UploadedImageFindFirstArgs<ExtArgs>>): Prisma__UploadedImageClient<$Result.GetResult<Prisma.$UploadedImagePayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first UploadedImage that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {UploadedImageFindFirstOrThrowArgs} args - Arguments to find a UploadedImage
+     * @example
+     * // Get one UploadedImage
+     * const uploadedImage = await prisma.uploadedImage.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends UploadedImageFindFirstOrThrowArgs>(args?: SelectSubset<T, UploadedImageFindFirstOrThrowArgs<ExtArgs>>): Prisma__UploadedImageClient<$Result.GetResult<Prisma.$UploadedImagePayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more UploadedImages that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {UploadedImageFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all UploadedImages
+     * const uploadedImages = await prisma.uploadedImage.findMany()
+     * 
+     * // Get first 10 UploadedImages
+     * const uploadedImages = await prisma.uploadedImage.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const uploadedImageWithIdOnly = await prisma.uploadedImage.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends UploadedImageFindManyArgs>(args?: SelectSubset<T, UploadedImageFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$UploadedImagePayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a UploadedImage.
+     * @param {UploadedImageCreateArgs} args - Arguments to create a UploadedImage.
+     * @example
+     * // Create one UploadedImage
+     * const UploadedImage = await prisma.uploadedImage.create({
+     *   data: {
+     *     // ... data to create a UploadedImage
+     *   }
+     * })
+     * 
+     */
+    create<T extends UploadedImageCreateArgs>(args: SelectSubset<T, UploadedImageCreateArgs<ExtArgs>>): Prisma__UploadedImageClient<$Result.GetResult<Prisma.$UploadedImagePayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many UploadedImages.
+     * @param {UploadedImageCreateManyArgs} args - Arguments to create many UploadedImages.
+     * @example
+     * // Create many UploadedImages
+     * const uploadedImage = await prisma.uploadedImage.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends UploadedImageCreateManyArgs>(args?: SelectSubset<T, UploadedImageCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many UploadedImages and returns the data saved in the database.
+     * @param {UploadedImageCreateManyAndReturnArgs} args - Arguments to create many UploadedImages.
+     * @example
+     * // Create many UploadedImages
+     * const uploadedImage = await prisma.uploadedImage.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many UploadedImages and only return the `id`
+     * const uploadedImageWithIdOnly = await prisma.uploadedImage.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends UploadedImageCreateManyAndReturnArgs>(args?: SelectSubset<T, UploadedImageCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$UploadedImagePayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a UploadedImage.
+     * @param {UploadedImageDeleteArgs} args - Arguments to delete one UploadedImage.
+     * @example
+     * // Delete one UploadedImage
+     * const UploadedImage = await prisma.uploadedImage.delete({
+     *   where: {
+     *     // ... filter to delete one UploadedImage
+     *   }
+     * })
+     * 
+     */
+    delete<T extends UploadedImageDeleteArgs>(args: SelectSubset<T, UploadedImageDeleteArgs<ExtArgs>>): Prisma__UploadedImageClient<$Result.GetResult<Prisma.$UploadedImagePayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one UploadedImage.
+     * @param {UploadedImageUpdateArgs} args - Arguments to update one UploadedImage.
+     * @example
+     * // Update one UploadedImage
+     * const uploadedImage = await prisma.uploadedImage.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends UploadedImageUpdateArgs>(args: SelectSubset<T, UploadedImageUpdateArgs<ExtArgs>>): Prisma__UploadedImageClient<$Result.GetResult<Prisma.$UploadedImagePayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more UploadedImages.
+     * @param {UploadedImageDeleteManyArgs} args - Arguments to filter UploadedImages to delete.
+     * @example
+     * // Delete a few UploadedImages
+     * const { count } = await prisma.uploadedImage.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends UploadedImageDeleteManyArgs>(args?: SelectSubset<T, UploadedImageDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more UploadedImages.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {UploadedImageUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many UploadedImages
+     * const uploadedImage = await prisma.uploadedImage.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends UploadedImageUpdateManyArgs>(args: SelectSubset<T, UploadedImageUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more UploadedImages and returns the data updated in the database.
+     * @param {UploadedImageUpdateManyAndReturnArgs} args - Arguments to update many UploadedImages.
+     * @example
+     * // Update many UploadedImages
+     * const uploadedImage = await prisma.uploadedImage.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more UploadedImages and only return the `id`
+     * const uploadedImageWithIdOnly = await prisma.uploadedImage.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends UploadedImageUpdateManyAndReturnArgs>(args: SelectSubset<T, UploadedImageUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$UploadedImagePayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one UploadedImage.
+     * @param {UploadedImageUpsertArgs} args - Arguments to update or create a UploadedImage.
+     * @example
+     * // Update or create a UploadedImage
+     * const uploadedImage = await prisma.uploadedImage.upsert({
+     *   create: {
+     *     // ... data to create a UploadedImage
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the UploadedImage we want to update
+     *   }
+     * })
+     */
+    upsert<T extends UploadedImageUpsertArgs>(args: SelectSubset<T, UploadedImageUpsertArgs<ExtArgs>>): Prisma__UploadedImageClient<$Result.GetResult<Prisma.$UploadedImagePayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of UploadedImages.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {UploadedImageCountArgs} args - Arguments to filter UploadedImages to count.
+     * @example
+     * // Count the number of UploadedImages
+     * const count = await prisma.uploadedImage.count({
+     *   where: {
+     *     // ... the filter for the UploadedImages we want to count
+     *   }
+     * })
+    **/
+    count<T extends UploadedImageCountArgs>(
+      args?: Subset<T, UploadedImageCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], UploadedImageCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a UploadedImage.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {UploadedImageAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends UploadedImageAggregateArgs>(args: Subset<T, UploadedImageAggregateArgs>): Prisma.PrismaPromise<GetUploadedImageAggregateType<T>>
+
+    /**
+     * Group by UploadedImage.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {UploadedImageGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends UploadedImageGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: UploadedImageGroupByArgs['orderBy'] }
+        : { orderBy?: UploadedImageGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, UploadedImageGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetUploadedImageGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the UploadedImage model
+   */
+  readonly fields: UploadedImageFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for UploadedImage.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__UploadedImageClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the UploadedImage model
+   */
+  interface UploadedImageFieldRefs {
+    readonly id: FieldRef<"UploadedImage", 'String'>
+    readonly mimeType: FieldRef<"UploadedImage", 'String'>
+    readonly data: FieldRef<"UploadedImage", 'String'>
+    readonly createdAt: FieldRef<"UploadedImage", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * UploadedImage findUnique
+   */
+  export type UploadedImageFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the UploadedImage
+     */
+    select?: UploadedImageSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the UploadedImage
+     */
+    omit?: UploadedImageOmit<ExtArgs> | null
+    /**
+     * Filter, which UploadedImage to fetch.
+     */
+    where: UploadedImageWhereUniqueInput
+  }
+
+  /**
+   * UploadedImage findUniqueOrThrow
+   */
+  export type UploadedImageFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the UploadedImage
+     */
+    select?: UploadedImageSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the UploadedImage
+     */
+    omit?: UploadedImageOmit<ExtArgs> | null
+    /**
+     * Filter, which UploadedImage to fetch.
+     */
+    where: UploadedImageWhereUniqueInput
+  }
+
+  /**
+   * UploadedImage findFirst
+   */
+  export type UploadedImageFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the UploadedImage
+     */
+    select?: UploadedImageSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the UploadedImage
+     */
+    omit?: UploadedImageOmit<ExtArgs> | null
+    /**
+     * Filter, which UploadedImage to fetch.
+     */
+    where?: UploadedImageWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of UploadedImages to fetch.
+     */
+    orderBy?: UploadedImageOrderByWithRelationInput | UploadedImageOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for UploadedImages.
+     */
+    cursor?: UploadedImageWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` UploadedImages from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` UploadedImages.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of UploadedImages.
+     */
+    distinct?: UploadedImageScalarFieldEnum | UploadedImageScalarFieldEnum[]
+  }
+
+  /**
+   * UploadedImage findFirstOrThrow
+   */
+  export type UploadedImageFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the UploadedImage
+     */
+    select?: UploadedImageSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the UploadedImage
+     */
+    omit?: UploadedImageOmit<ExtArgs> | null
+    /**
+     * Filter, which UploadedImage to fetch.
+     */
+    where?: UploadedImageWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of UploadedImages to fetch.
+     */
+    orderBy?: UploadedImageOrderByWithRelationInput | UploadedImageOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for UploadedImages.
+     */
+    cursor?: UploadedImageWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` UploadedImages from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` UploadedImages.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of UploadedImages.
+     */
+    distinct?: UploadedImageScalarFieldEnum | UploadedImageScalarFieldEnum[]
+  }
+
+  /**
+   * UploadedImage findMany
+   */
+  export type UploadedImageFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the UploadedImage
+     */
+    select?: UploadedImageSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the UploadedImage
+     */
+    omit?: UploadedImageOmit<ExtArgs> | null
+    /**
+     * Filter, which UploadedImages to fetch.
+     */
+    where?: UploadedImageWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of UploadedImages to fetch.
+     */
+    orderBy?: UploadedImageOrderByWithRelationInput | UploadedImageOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing UploadedImages.
+     */
+    cursor?: UploadedImageWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` UploadedImages from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` UploadedImages.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of UploadedImages.
+     */
+    distinct?: UploadedImageScalarFieldEnum | UploadedImageScalarFieldEnum[]
+  }
+
+  /**
+   * UploadedImage create
+   */
+  export type UploadedImageCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the UploadedImage
+     */
+    select?: UploadedImageSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the UploadedImage
+     */
+    omit?: UploadedImageOmit<ExtArgs> | null
+    /**
+     * The data needed to create a UploadedImage.
+     */
+    data: XOR<UploadedImageCreateInput, UploadedImageUncheckedCreateInput>
+  }
+
+  /**
+   * UploadedImage createMany
+   */
+  export type UploadedImageCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many UploadedImages.
+     */
+    data: UploadedImageCreateManyInput | UploadedImageCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * UploadedImage createManyAndReturn
+   */
+  export type UploadedImageCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the UploadedImage
+     */
+    select?: UploadedImageSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the UploadedImage
+     */
+    omit?: UploadedImageOmit<ExtArgs> | null
+    /**
+     * The data used to create many UploadedImages.
+     */
+    data: UploadedImageCreateManyInput | UploadedImageCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * UploadedImage update
+   */
+  export type UploadedImageUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the UploadedImage
+     */
+    select?: UploadedImageSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the UploadedImage
+     */
+    omit?: UploadedImageOmit<ExtArgs> | null
+    /**
+     * The data needed to update a UploadedImage.
+     */
+    data: XOR<UploadedImageUpdateInput, UploadedImageUncheckedUpdateInput>
+    /**
+     * Choose, which UploadedImage to update.
+     */
+    where: UploadedImageWhereUniqueInput
+  }
+
+  /**
+   * UploadedImage updateMany
+   */
+  export type UploadedImageUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update UploadedImages.
+     */
+    data: XOR<UploadedImageUpdateManyMutationInput, UploadedImageUncheckedUpdateManyInput>
+    /**
+     * Filter which UploadedImages to update
+     */
+    where?: UploadedImageWhereInput
+    /**
+     * Limit how many UploadedImages to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * UploadedImage updateManyAndReturn
+   */
+  export type UploadedImageUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the UploadedImage
+     */
+    select?: UploadedImageSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the UploadedImage
+     */
+    omit?: UploadedImageOmit<ExtArgs> | null
+    /**
+     * The data used to update UploadedImages.
+     */
+    data: XOR<UploadedImageUpdateManyMutationInput, UploadedImageUncheckedUpdateManyInput>
+    /**
+     * Filter which UploadedImages to update
+     */
+    where?: UploadedImageWhereInput
+    /**
+     * Limit how many UploadedImages to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * UploadedImage upsert
+   */
+  export type UploadedImageUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the UploadedImage
+     */
+    select?: UploadedImageSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the UploadedImage
+     */
+    omit?: UploadedImageOmit<ExtArgs> | null
+    /**
+     * The filter to search for the UploadedImage to update in case it exists.
+     */
+    where: UploadedImageWhereUniqueInput
+    /**
+     * In case the UploadedImage found by the `where` argument doesn't exist, create a new UploadedImage with this data.
+     */
+    create: XOR<UploadedImageCreateInput, UploadedImageUncheckedCreateInput>
+    /**
+     * In case the UploadedImage was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<UploadedImageUpdateInput, UploadedImageUncheckedUpdateInput>
+  }
+
+  /**
+   * UploadedImage delete
+   */
+  export type UploadedImageDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the UploadedImage
+     */
+    select?: UploadedImageSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the UploadedImage
+     */
+    omit?: UploadedImageOmit<ExtArgs> | null
+    /**
+     * Filter which UploadedImage to delete.
+     */
+    where: UploadedImageWhereUniqueInput
+  }
+
+  /**
+   * UploadedImage deleteMany
+   */
+  export type UploadedImageDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which UploadedImages to delete
+     */
+    where?: UploadedImageWhereInput
+    /**
+     * Limit how many UploadedImages to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * UploadedImage without action
+   */
+  export type UploadedImageDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the UploadedImage
+     */
+    select?: UploadedImageSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the UploadedImage
+     */
+    omit?: UploadedImageOmit<ExtArgs> | null
+  }
+
+
+  /**
    * Enums
    */
 
@@ -36552,6 +37630,16 @@ export namespace Prisma {
   };
 
   export type OwnerLedgerEntryScalarFieldEnum = (typeof OwnerLedgerEntryScalarFieldEnum)[keyof typeof OwnerLedgerEntryScalarFieldEnum]
+
+
+  export const UploadedImageScalarFieldEnum: {
+    id: 'id',
+    mimeType: 'mimeType',
+    data: 'data',
+    createdAt: 'createdAt'
+  };
+
+  export type UploadedImageScalarFieldEnum = (typeof UploadedImageScalarFieldEnum)[keyof typeof UploadedImageScalarFieldEnum]
 
 
   export const SortOrder: {
@@ -39733,6 +40821,53 @@ export namespace Prisma {
     recordedByName?: StringWithAggregatesFilter<"OwnerLedgerEntry"> | string
     entryDate?: DateTimeWithAggregatesFilter<"OwnerLedgerEntry"> | Date | string
     createdAt?: DateTimeWithAggregatesFilter<"OwnerLedgerEntry"> | Date | string
+  }
+
+  export type UploadedImageWhereInput = {
+    AND?: UploadedImageWhereInput | UploadedImageWhereInput[]
+    OR?: UploadedImageWhereInput[]
+    NOT?: UploadedImageWhereInput | UploadedImageWhereInput[]
+    id?: StringFilter<"UploadedImage"> | string
+    mimeType?: StringFilter<"UploadedImage"> | string
+    data?: StringFilter<"UploadedImage"> | string
+    createdAt?: DateTimeFilter<"UploadedImage"> | Date | string
+  }
+
+  export type UploadedImageOrderByWithRelationInput = {
+    id?: SortOrder
+    mimeType?: SortOrder
+    data?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type UploadedImageWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    AND?: UploadedImageWhereInput | UploadedImageWhereInput[]
+    OR?: UploadedImageWhereInput[]
+    NOT?: UploadedImageWhereInput | UploadedImageWhereInput[]
+    mimeType?: StringFilter<"UploadedImage"> | string
+    data?: StringFilter<"UploadedImage"> | string
+    createdAt?: DateTimeFilter<"UploadedImage"> | Date | string
+  }, "id">
+
+  export type UploadedImageOrderByWithAggregationInput = {
+    id?: SortOrder
+    mimeType?: SortOrder
+    data?: SortOrder
+    createdAt?: SortOrder
+    _count?: UploadedImageCountOrderByAggregateInput
+    _max?: UploadedImageMaxOrderByAggregateInput
+    _min?: UploadedImageMinOrderByAggregateInput
+  }
+
+  export type UploadedImageScalarWhereWithAggregatesInput = {
+    AND?: UploadedImageScalarWhereWithAggregatesInput | UploadedImageScalarWhereWithAggregatesInput[]
+    OR?: UploadedImageScalarWhereWithAggregatesInput[]
+    NOT?: UploadedImageScalarWhereWithAggregatesInput | UploadedImageScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"UploadedImage"> | string
+    mimeType?: StringWithAggregatesFilter<"UploadedImage"> | string
+    data?: StringWithAggregatesFilter<"UploadedImage"> | string
+    createdAt?: DateTimeWithAggregatesFilter<"UploadedImage"> | Date | string
   }
 
   export type BranchCreateInput = {
@@ -43420,6 +44555,55 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
+  export type UploadedImageCreateInput = {
+    id?: string
+    mimeType?: string
+    data: string
+    createdAt?: Date | string
+  }
+
+  export type UploadedImageUncheckedCreateInput = {
+    id?: string
+    mimeType?: string
+    data: string
+    createdAt?: Date | string
+  }
+
+  export type UploadedImageUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    mimeType?: StringFieldUpdateOperationsInput | string
+    data?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type UploadedImageUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    mimeType?: StringFieldUpdateOperationsInput | string
+    data?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type UploadedImageCreateManyInput = {
+    id?: string
+    mimeType?: string
+    data: string
+    createdAt?: Date | string
+  }
+
+  export type UploadedImageUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    mimeType?: StringFieldUpdateOperationsInput | string
+    data?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type UploadedImageUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    mimeType?: StringFieldUpdateOperationsInput | string
+    data?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
   export type StringFilter<$PrismaModel = never> = {
     equals?: string | StringFieldRefInput<$PrismaModel>
     in?: string[] | ListStringFieldRefInput<$PrismaModel>
@@ -45718,6 +46902,27 @@ export namespace Prisma {
 
   export type OwnerLedgerEntrySumOrderByAggregateInput = {
     amount?: SortOrder
+  }
+
+  export type UploadedImageCountOrderByAggregateInput = {
+    id?: SortOrder
+    mimeType?: SortOrder
+    data?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type UploadedImageMaxOrderByAggregateInput = {
+    id?: SortOrder
+    mimeType?: SortOrder
+    data?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type UploadedImageMinOrderByAggregateInput = {
+    id?: SortOrder
+    mimeType?: SortOrder
+    data?: SortOrder
+    createdAt?: SortOrder
   }
 
   export type UserCreateNestedManyWithoutBranchInput = {

@@ -674,6 +674,16 @@ model OwnerLedgerEntry {
   createdAt        DateTime  @default(now())
 }
 
+// ----------------------------------------------------
+// 25. RELIABLE DATABASE IMAGE STORAGE (مخزن صور احتياطي سريع ومضمون)
+// ----------------------------------------------------
+model UploadedImage {
+  id        String   @id @default(cuid())
+  mimeType  String   @default("image/jpeg")
+  data      String
+  createdAt DateTime @default(now())
+}
+
 
 
 
