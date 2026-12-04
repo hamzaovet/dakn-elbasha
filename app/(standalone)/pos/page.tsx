@@ -1190,7 +1190,7 @@ export default function CashierPosPage() {
   };
 
   // Shared hidden-iframe print helper for instant 80mm thermal output (never destroys frame before print dialog completes!)
-  const printHtmlViaHiddenFrame = (html: string) => {
+  const printHtmlViaHiddenFrame = (html: string, onAfterPrint?: () => void) => {
     try {
       const prevFrame = document.getElementById("basha-thermal-print-frame");
       if (prevFrame) prevFrame.remove();
@@ -1211,18 +1211,25 @@ export default function CashierPosPage() {
       const frameDoc = frameWin?.document;
       if (frameWin && frameDoc) {
         let printed = false;
+        let finalized = false;
+        const handleAfterPrint = () => {
+          if (finalized) return;
+          finalized = true;
+          setTimeout(() => {
+            try {
+              iframe.remove();
+            } catch {}
+            try {
+              onAfterPrint?.();
+            } catch {}
+          }, 350);
+        };
         const triggerPrint = () => {
           if (printed) return;
           printed = true;
           try {
-            // Remove frame ONLY after user finishes or cancels the browser print dialog
-            frameWin.onafterprint = () => {
-              setTimeout(() => {
-                try {
-                  iframe.remove();
-                } catch {}
-              }, 500);
-            };
+            // Remove frame & trigger auto-close ONLY after user finishes or cancels the browser print dialog
+            frameWin.onafterprint = handleAfterPrint;
             frameWin.focus();
             frameWin.print();
           } catch {}
@@ -1255,11 +1262,14 @@ export default function CashierPosPage() {
       }
     } catch {}
 
+    if (onAfterPrint) {
+      window.addEventListener("afterprint", () => onAfterPrint(), { once: true });
+    }
     window.print();
   };
 
   // 1. Direct Thermal Print (80mm / 76mm printable roll for Xprinter & POS)
-  const executePrintThermal = (ticket: any) => {
+  const executePrintThermal = (ticket: any, autoCloseReceiptModal = true) => {
     if (!ticket) return;
 
     let services: any[] = [];
@@ -1547,13 +1557,26 @@ export default function CashierPosPage() {
       </html>
     `;
 
-    // Print via hidden in-page iframe (instant, zero extra popup window flash, works silently with --kiosk-printing)
-    printHtmlViaHiddenFrame(receiptHtml);
+    // Print via hidden in-page iframe and automatically close the receipt preview modal after printing completes
+    printHtmlViaHiddenFrame(receiptHtml, () => {
+      if (autoCloseReceiptModal) {
+        setShowReceiptModal(false);
+        showToast("success", "✅ تمت الطباعة وإغلاق نافذة المعاينة تلقائياً (يمكنك إعادة فتح الإيصال من الزر بالأعلى)");
+      }
+    });
   };
 
   // 2. Direct A4 Royal Invoice Print (Full-Page Corporate Tax Invoice)
-  const executePrintA4Invoice = (ticket: any) => {
+  const executePrintA4Invoice = (ticket: any, autoCloseReceiptModal = true) => {
     if (!ticket) return;
+    if (typeof window !== "undefined") {
+      (window as any).__onReceiptA4Done = () => {
+        if (autoCloseReceiptModal) {
+          setShowReceiptModal(false);
+          showToast("success", "✅ تمت طباعة الفاتورة وإغلاق نافذة المعاينة تلقائياً");
+        }
+      };
+    }
 
     let services: any[] = [];
     try {
@@ -1861,6 +1884,12 @@ export default function CashierPosPage() {
 
         <script>
           window.onafterprint = function() {
+            try {
+              if (window.opener && typeof window.opener.__onReceiptA4Done === "function") {
+                window.opener.__onReceiptA4Done();
+                delete window.opener.__onReceiptA4Done;
+              }
+            } catch (e) {}
             setTimeout(function() { window.close(); }, 300);
           };
           window.onload = function() {
@@ -2239,6 +2268,12 @@ ${servicesText ? `*الخدمات:* \n${servicesText}\n` : ""}${productsText ? `
 
         <script>
           window.onafterprint = function() {
+            try {
+              if (window.opener && typeof window.opener.__onReceiptA4Done === "function") {
+                window.opener.__onReceiptA4Done();
+                delete window.opener.__onReceiptA4Done;
+              }
+            } catch (e) {}
             setTimeout(function() { window.close(); }, 300);
           };
           window.onload = function() {
