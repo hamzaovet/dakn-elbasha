@@ -937,8 +937,17 @@ export default function CashierPosPage() {
     if (currentUser) {
       fetchStaticData();
       fetchDynamicPosData();
-      const interval = setInterval(fetchDynamicPosData, 7500);
-      return () => clearInterval(interval);
+      const interval = setInterval(fetchDynamicPosData, 12000);
+      const onVis = () => {
+        if (typeof document !== "undefined" && !document.hidden) {
+          fetchDynamicPosData();
+        }
+      };
+      document.addEventListener("visibilitychange", onVis);
+      return () => {
+        clearInterval(interval);
+        document.removeEventListener("visibilitychange", onVis);
+      };
     }
   }, [currentUser, selectedBranchId, activeBranchId]);
 

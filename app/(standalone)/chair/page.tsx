@@ -329,7 +329,10 @@ export default function SpecialistChairPage() {
   useEffect(() => {
     if (currentUser) {
       fetchChairData();
-      const interval = setInterval(fetchChairData, 5000);
+      const interval = setInterval(() => {
+        if (typeof document !== "undefined" && document.hidden) return;
+        fetchChairData();
+      }, 10000);
       return () => clearInterval(interval);
     }
   }, [currentUser]);

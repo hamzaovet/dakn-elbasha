@@ -338,7 +338,10 @@ export default function CoordinatorControlPage() {
   useEffect(() => {
     if (!currentUser) return;
     fetchAll(false);
-    const timer = setInterval(() => fetchAll(true), 4000);
+    const timer = setInterval(() => {
+      if (typeof document !== "undefined" && document.hidden) return;
+      fetchAll(true);
+    }, 12000);
     return () => clearInterval(timer);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [currentUser, selectedBranchId]);

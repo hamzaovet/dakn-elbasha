@@ -28,8 +28,9 @@ yarn-error.log*
 *.db
 *.sqlite
 
-# vercel
+# vercel & netlify
 .vercel
+.netlify
 
 # typescript
 *.tsbuildinfo
