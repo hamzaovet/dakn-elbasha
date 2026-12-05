@@ -794,8 +794,20 @@ export default function AdminPage() {
   useEffect(() => {
     if (currentUser) {
       loadAllData();
-      const interval = setInterval(loadAllData, 4000);
-      return () => clearInterval(interval);
+      const interval = setInterval(() => {
+        if (typeof document !== "undefined" && document.hidden) return;
+        loadAllData();
+      }, 12000);
+      const onVis = () => {
+        if (typeof document !== "undefined" && !document.hidden) {
+          loadAllData();
+        }
+      };
+      document.addEventListener("visibilitychange", onVis);
+      return () => {
+        clearInterval(interval);
+        document.removeEventListener("visibilitychange", onVis);
+      };
     }
   }, [currentUser, selectedBranchId, activeBranchId]);
 

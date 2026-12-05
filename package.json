@@ -5,11 +5,15 @@
   "scripts": {
     "dev": "next dev --webpack --port 3098",
     "build": "next build --webpack",
-    "start": "next start --port 3098",
+    "start": "next start -H 0.0.0.0",
+    "start:local": "next start --port 3098",
     "postinstall": "prisma generate",
     "db:generate": "prisma generate",
     "db:push": "prisma db push",
     "db:seed": "npx tsx scripts/seed.ts"
+  },
+  "engines": {
+    "node": ">=20.11.0"
   },
   "dependencies": {
     "@capacitor/android": "^9.0.0",
